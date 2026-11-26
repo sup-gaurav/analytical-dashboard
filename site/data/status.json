@@ -1,0 +1,592 @@
+{
+ "schema": 1,
+ "state": "complete",
+ "started": "2026-11-26T04:23:18Z",
+ "finished": "2026-11-26T04:23:54Z",
+ "duration_seconds": 36,
+ "trigger": "local",
+ "run_id": null,
+ "run_url": null,
+ "secondary_window_used": false,
+ "phases": [
+  {
+   "id": 1,
+   "name": "LinkedIn company scans",
+   "state": "ok",
+   "started": "2026-11-26T04:23:18Z",
+   "seconds": 5.3,
+   "queries": 1,
+   "completed": 1,
+   "window_hours": 30,
+   "company_filter": 1,
+   "keyword_fallback": 0,
+   "attempted": 1,
+   "outcomes": {
+    "ok": 1
+   }
+  },
+  {
+   "id": 2,
+   "name": "LinkedIn skill searches",
+   "state": "ok",
+   "started": "2026-11-26T04:23:23Z",
+   "seconds": 20.4,
+   "queries": 1,
+   "completed": 1,
+   "window_hours": 30,
+   "attempted": 1,
+   "outcomes": {
+    "ok": 1
+   }
+  },
+  {
+   "id": 3,
+   "name": "Naukri.com",
+   "state": "manual",
+   "started": "2026-11-26T04:23:48Z",
+   "seconds": 0.9,
+   "source_state": "interaction_required",
+   "http": 406,
+   "note": "Naukri requires an interactive check for automated search; use the launcher links"
+  },
+  {
+   "id": 4,
+   "name": "Career-portal (ATS) checks",
+   "state": "ok",
+   "started": "2026-11-26T04:23:49Z",
+   "seconds": 4.6,
+   "portals": 1,
+   "responded": 1
+  },
+  {
+   "id": 5,
+   "name": "Deduplication, enrichment and ranking",
+   "state": "partial",
+   "started": "2026-11-26T04:23:54Z",
+   "seconds": 0.3,
+   "unique_roles": 80,
+   "descriptions": {
+    "read": 2,
+    "failed": 0,
+    "unread": 161
+   }
+  },
+  {
+   "id": 6,
+   "name": "Scoring, top-10 digest and publication",
+   "state": "ok",
+   "started": "2026-11-26T04:23:54Z",
+   "seconds": 0.0
+  }
+ ],
+ "sources": {
+  "naukri": {
+   "state": "interaction_required",
+   "http": 406,
+   "note": "Naukri requires an interactive check for automated search; use the launcher links"
+  },
+  "linkedin": {
+   "details": {
+    "read": 2,
+    "failed": 0,
+    "unread": 161
+   },
+   "id_refresh": {
+    "attempted": 0,
+    "refreshed": 0
+   },
+   "queries": 2,
+   "ok": 2,
+   "capped": 1,
+   "throttle_events": 0,
+   "aborted": false,
+   "requests": 13,
+   "state": "ok"
+  },
+  "ats": {
+   "configured": 1,
+   "ok": 1,
+   "state": "ok"
+  }
+ },
+ "funnel": {
+  "irrelevant_titles": 20,
+  "qualified_primary_before_supplement": 67,
+  "observations": 101,
+  "roles_in_archive": 2088,
+  "published": 599,
+  "dropped_low_relevance": 1489,
+  "qualified_total": 300,
+  "qualified_primary": 89,
+  "qualified_secondary": 148,
+  "tier1_primary": 0,
+  "tier2_primary": 37,
+  "tier3_primary": 52
+ },
+ "queries": [
+  {
+   "id": "C01",
+   "kind": "company",
+   "label": "JPMorgan Chase",
+   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "JPMorganChase",
+    "J.P. Morgan",
+    "J.P. Morgan Private Bank",
+    "JPMorgan Chase",
+    "Jpmorgan Service India Private Limited."
+   ],
+   "employer_id": "jpmorgan-chase",
+   "set": null,
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 3,
+   "returned": 18,
+   "capped": false
+  },
+  {
+   "id": "S01",
+   "kind": "skill",
+   "label": "Data Analyst",
+   "keywords": "\"Data Analyst\" OR \"Senior Data Analyst\"",
+   "location": "India",
+   "employer_id": null,
+   "set": "Core analytical roles",
+   "window_hours": 30,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  }
+ ],
+ "ats": {
+  "lloyds-banking-group": {
+   "state": "ok",
+   "scope": "workday_sitemap",
+   "listings_read": true,
+   "india_observed": 39,
+   "pages": 1,
+   "indexed": 39,
+   "candidates": 3,
+   "returned": 3,
+   "name": "Lloyds Banking Group",
+   "type": "public_listings",
+   "requests": 5,
+   "previously_verified": false,
+   "qualified_primary": 0,
+   "qualified_secondary": 0
+  }
+ },
+ "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
+ "history": [
+  {
+   "started": "2026-11-15T09:01:09Z",
+   "duration_seconds": 1077,
+   "trigger": "manual",
+   "qualified_primary": 8,
+   "qualified_secondary": 12,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 39,
+   "observations": 4170
+  },
+  {
+   "started": "2026-11-15T09:29:56Z",
+   "duration_seconds": 1421,
+   "trigger": "manual",
+   "qualified_primary": 6,
+   "qualified_secondary": 29,
+   "linkedin_ok": 220,
+   "linkedin_queries": 220,
+   "ats_ok": 39,
+   "observations": 2910
+  },
+  {
+   "started": "2026-11-15T09:58:04Z",
+   "duration_seconds": 960,
+   "trigger": "manual",
+   "qualified_primary": 10,
+   "qualified_secondary": 36,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 39,
+   "observations": 1529
+  },
+  {
+   "started": "2026-11-15T10:16:25Z",
+   "duration_seconds": 888,
+   "trigger": "manual",
+   "qualified_primary": 10,
+   "qualified_secondary": 37,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 39,
+   "observations": 1534
+  },
+  {
+   "started": "2026-11-15T10:38:51Z",
+   "duration_seconds": 588,
+   "trigger": "manual",
+   "qualified_primary": 10,
+   "qualified_secondary": 37,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 39,
+   "observations": 1535
+  },
+  {
+   "started": "2026-11-15T14:07:51Z",
+   "duration_seconds": 621,
+   "trigger": "manual",
+   "qualified_primary": 10,
+   "qualified_secondary": 37,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 39,
+   "observations": 1518
+  },
+  {
+   "started": "2026-11-16T11:53:11Z",
+   "duration_seconds": 2630,
+   "trigger": "schedule",
+   "qualified_primary": 13,
+   "qualified_secondary": 28,
+   "linkedin_ok": 106,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 1137
+  },
+  {
+   "started": "2026-11-16T15:18:37Z",
+   "duration_seconds": 2574,
+   "trigger": "manual",
+   "qualified_primary": 18,
+   "qualified_secondary": 33,
+   "linkedin_ok": 97,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 887
+  },
+  {
+   "started": "2026-11-17T02:36:20Z",
+   "duration_seconds": 2296,
+   "trigger": "manual",
+   "qualified_primary": 26,
+   "qualified_secondary": 35,
+   "linkedin_ok": 104,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 1272
+  },
+  {
+   "started": "2026-11-17T10:57:03Z",
+   "duration_seconds": 2704,
+   "trigger": "manual",
+   "qualified_primary": 44,
+   "qualified_secondary": 49,
+   "linkedin_ok": 97,
+   "linkedin_queries": 110,
+   "ats_ok": 8,
+   "observations": 674
+  },
+  {
+   "started": "2026-11-17T12:15:32Z",
+   "duration_seconds": 798,
+   "trigger": "schedule",
+   "qualified_primary": 46,
+   "qualified_secondary": 50,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 1553
+  },
+  {
+   "started": "2026-11-18T01:57:33Z",
+   "duration_seconds": 741,
+   "trigger": "manual",
+   "qualified_primary": 42,
+   "qualified_secondary": 62,
+   "linkedin_ok": 110,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 1511
+  },
+  {
+   "started": "2026-11-18T12:02:20Z",
+   "duration_seconds": 2239,
+   "trigger": "schedule",
+   "qualified_primary": 49,
+   "qualified_secondary": 76,
+   "linkedin_ok": 99,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 734
+  },
+  {
+   "started": "2026-11-19T01:10:49Z",
+   "duration_seconds": 2061,
+   "trigger": "manual",
+   "qualified_primary": 31,
+   "qualified_secondary": 85,
+   "linkedin_ok": 108,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 1432
+  },
+  {
+   "started": "2026-11-19T11:58:15Z",
+   "duration_seconds": 2376,
+   "trigger": "schedule",
+   "qualified_primary": 34,
+   "qualified_secondary": 84,
+   "linkedin_ok": 91,
+   "linkedin_queries": 110,
+   "ats_ok": 10,
+   "observations": 492
+  },
+  {
+   "started": "2026-11-19T18:11:02Z",
+   "duration_seconds": 149,
+   "trigger": "local",
+   "qualified_primary": 30,
+   "qualified_secondary": 79,
+   "linkedin_ok": 6,
+   "linkedin_queries": 6,
+   "ats_ok": 0,
+   "observations": 48
+  },
+  {
+   "started": "2026-11-19T18:13:00Z",
+   "duration_seconds": 0,
+   "trigger": "local",
+   "qualified_primary": 30,
+   "qualified_secondary": 79,
+   "linkedin_ok": 0,
+   "linkedin_queries": 0,
+   "ats_ok": 0,
+   "observations": 0
+  },
+  {
+   "started": "2026-11-20T02:11:47Z",
+   "duration_seconds": 2907,
+   "trigger": "manual",
+   "qualified_primary": 15,
+   "qualified_secondary": 73,
+   "linkedin_ok": 0,
+   "linkedin_queries": 446,
+   "ats_ok": 1,
+   "observations": 3
+  },
+  {
+   "started": "2026-11-20T04:19:30Z",
+   "duration_seconds": 2699,
+   "trigger": "manual",
+   "qualified_primary": 29,
+   "qualified_secondary": 88,
+   "linkedin_ok": 130,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 775
+  },
+  {
+   "started": "2026-11-20T05:56:14Z",
+   "duration_seconds": 2006,
+   "trigger": "manual",
+   "qualified_primary": 33,
+   "qualified_secondary": 88,
+   "linkedin_ok": 41,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 146
+  },
+  {
+   "started": "2026-11-20T08:42:56Z",
+   "duration_seconds": 4,
+   "trigger": "manual",
+   "qualified_primary": 35,
+   "qualified_secondary": 88,
+   "linkedin_ok": 85,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 484
+  },
+  {
+   "started": "2026-11-20T15:06:35Z",
+   "duration_seconds": 5,
+   "trigger": "schedule",
+   "qualified_primary": 40,
+   "qualified_secondary": 82,
+   "linkedin_ok": 132,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 995
+  },
+  {
+   "started": "2026-11-20T23:24:57Z",
+   "duration_seconds": 5,
+   "trigger": "schedule",
+   "qualified_primary": 31,
+   "qualified_secondary": 75,
+   "linkedin_ok": 35,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 149
+  },
+  {
+   "started": "2026-11-21T09:00:55Z",
+   "duration_seconds": 5,
+   "trigger": "schedule",
+   "qualified_primary": 42,
+   "qualified_secondary": 86,
+   "linkedin_ok": 140,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 1057
+  },
+  {
+   "started": "2026-11-21T18:09:43Z",
+   "duration_seconds": 5,
+   "trigger": "schedule",
+   "qualified_primary": 44,
+   "qualified_secondary": 79,
+   "linkedin_ok": 172,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 2373
+  },
+  {
+   "started": "2026-11-21T23:16:17Z",
+   "duration_seconds": 4,
+   "trigger": "schedule",
+   "qualified_primary": 34,
+   "qualified_secondary": 75,
+   "linkedin_ok": 132,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 564
+  },
+  {
+   "started": "2026-11-22T07:53:42Z",
+   "duration_seconds": 907,
+   "trigger": "schedule",
+   "qualified_primary": 21,
+   "qualified_secondary": 65,
+   "linkedin_ok": 223,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 4597
+  },
+  {
+   "started": "2026-11-22T17:59:50Z",
+   "duration_seconds": 847,
+   "trigger": "schedule",
+   "qualified_primary": 22,
+   "qualified_secondary": 55,
+   "linkedin_ok": 204,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 3562
+  },
+  {
+   "started": "2026-11-23T02:35:53Z",
+   "duration_seconds": 2716,
+   "trigger": "schedule",
+   "qualified_primary": 9,
+   "qualified_secondary": 55,
+   "linkedin_ok": 272,
+   "linkedin_queries": 446,
+   "ats_ok": 1,
+   "observations": 4517
+  },
+  {
+   "started": "2026-11-23T16:51:52Z",
+   "duration_seconds": 379,
+   "trigger": "schedule",
+   "qualified_primary": 34,
+   "qualified_secondary": 69,
+   "linkedin_ok": 202,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 3829
+  },
+  {
+   "started": "2026-11-24T04:30:36Z",
+   "duration_seconds": 4,
+   "trigger": "schedule",
+   "qualified_primary": 33,
+   "qualified_secondary": 59,
+   "linkedin_ok": 181,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 2754
+  },
+  {
+   "started": "2026-11-24T16:32:04Z",
+   "duration_seconds": 8,
+   "trigger": "schedule",
+   "qualified_primary": 50,
+   "qualified_secondary": 63,
+   "linkedin_ok": 134,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 857
+  },
+  {
+   "started": "2026-11-25T02:17:42Z",
+   "duration_seconds": 4,
+   "trigger": "schedule",
+   "qualified_primary": 33,
+   "qualified_secondary": 71,
+   "linkedin_ok": 149,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 1195
+  },
+  {
+   "started": "2026-11-25T06:24:16Z",
+   "duration_seconds": 4,
+   "trigger": "manual",
+   "qualified_primary": 32,
+   "qualified_secondary": 71,
+   "linkedin_ok": 144,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 1240
+  },
+  {
+   "started": "2026-11-25T16:14:33Z",
+   "duration_seconds": 5,
+   "trigger": "schedule",
+   "qualified_primary": 39,
+   "qualified_secondary": 79,
+   "linkedin_ok": 205,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 4030
+  },
+  {
+   "started": "2026-11-26T02:04:59Z",
+   "duration_seconds": 905,
+   "trigger": "schedule",
+   "qualified_primary": 22,
+   "qualified_secondary": 75,
+   "linkedin_ok": 187,
+   "linkedin_queries": 223,
+   "ats_ok": 1,
+   "observations": 2969
+  },
+  {
+   "started": "2026-11-26T04:23:18Z",
+   "duration_seconds": 36,
+   "trigger": "local",
+   "qualified_primary": 89,
+   "qualified_secondary": 148,
+   "linkedin_ok": 2,
+   "linkedin_queries": 2,
+   "ats_ok": 1,
+   "observations": 101
+  }
+ ]
+}

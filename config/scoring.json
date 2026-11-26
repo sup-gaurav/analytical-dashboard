@@ -1,0 +1,394 @@
+{
+ "version": "2.0",
+ "note": "Analytical roles scoring configuration: prioritizes SAS (highest boost), Python, SQL, and Advanced Excel, and penalizes non-core coding languages.",
+ "weights": {
+  "role": 35,
+  "skills": 25,
+  "employer": 15,
+  "seniority": 10,
+  "location": 5,
+  "freshness": 10
+ },
+ "bands": [
+  {
+   "label": "Tier 1",
+   "min": 90,
+   "range": "90-100",
+   "meaning": "Apply first"
+  },
+  {
+   "label": "Tier 2",
+   "min": 75,
+   "range": "75-89",
+   "meaning": "Strong match"
+  },
+  {
+   "label": "Tier 3",
+   "min": 60,
+   "range": "60-74",
+   "meaning": "Consider selectively"
+  }
+ ],
+ "threshold": 60,
+ "windows": {
+  "primary_hours": 30,
+  "secondary_hours": 72,
+  "secondary_trigger_below": 10,
+  "verified_single_platform_hours": 12,
+  "retain_days": 14
+ },
+ "role": {
+  "core": {
+   "points": 35,
+   "label": "Core analytical title",
+   "patterns": [
+    "data analyst",
+    "business analyst",
+    "analytics consultant",
+    "decision analytics",
+    "insights analyst",
+    "reporting analyst",
+    "\\bbi\\b analyst",
+    "business intelligence analyst",
+    "analytics specialist",
+    "operations analyst",
+    "marketing analyst",
+    "product analyst",
+    "\\bmis\\b analyst",
+    "portfolio analyst",
+    "customer analyst",
+    "quantitative analyst",
+    "financial analyst",
+    "strategy analyst",
+    "commercial analyst",
+    "campaign analyst",
+    "crm analyst",
+    "research analyst",
+    "pricing analyst",
+    "supply chain analyst",
+    "revenue analyst",
+    "growth analyst",
+    "risk analyst",
+    "data analytics"
+   ],
+   "cap": 100
+  },
+  "strong": {
+   "points": 30,
+   "label": "BI / Analytics / Decision Science title",
+   "patterns": [
+    "business intelligence",
+    "\\bbi\\b.{0,12}(specialist|consultant|lead|manager|analyst)",
+    "decision scien",
+    "data scien",
+    "\\banalytics\\b.{0,15}(manager|lead|head|director|specialist|consultant|associate)",
+    "(manager|lead|head|director).{0,15}\\banalytics\\b",
+    "statistical analy",
+    "predictive analy",
+    "web analy",
+    "digital analy",
+    "customer analytics",
+    "marketing analytics",
+    "product analytics",
+    "operations analytics"
+   ],
+   "cap": 100
+  },
+  "adjacent": {
+   "points": 20,
+   "label": "Adjacent analytical title",
+   "boost_points": 27,
+   "boost_core_hits": 2,
+   "patterns": [
+    "analytics engineer",
+    "data specialist",
+    "management information",
+    "market research",
+    "quantitative",
+    "economist",
+    "statistician",
+    "forecasting",
+    "\\bconsultant\\b",
+    "strategist",
+    "\\banalytics\\b"
+   ],
+   "cap": 89,
+   "boost_cap": 100,
+   "context_core_hits": 1,
+   "context_title": "analy|data|bi|insight|report|sas|sql"
+  },
+  "weak": {
+   "points": 8,
+   "label": "Loosely related title",
+   "patterns": [
+    "\\bdata\\b",
+    "\\breporting\\b",
+    "\\bmetrics\\b",
+    "\\bdashboard"
+   ],
+   "cap": 74
+  },
+  "generic": {
+   "label": "Generic grade title, classified from the description",
+   "points": 30,
+   "cap": 100,
+   "min_core_hits": 2,
+   "max_words": 5
+  }
+ },
+ "skills": {
+  "sas": {
+   "each": 10,
+   "cap": 10,
+   "terms": {
+    "SAS": "\\bsas\\b|sas enterprise|sas viya|base sas|sas studio"
+   }
+  },
+  "core_stack": {
+   "each": 5,
+   "cap": 15,
+   "terms": {
+    "Python": "\\bpython\\b",
+    "SQL": "\\bsql\\b|t-sql|pl/sql|postgresql|mysql|bigquery|snowflake",
+    "Advanced Excel": "advanced excel|\\bexcel\\b|\\bvba\\b|\\bmacros?\\b|pivot tables?|power query"
+   }
+  },
+  "bi_domain": {
+   "each": 1,
+   "cap": 4,
+   "terms": {
+    "Tableau": "tableau",
+    "Power BI": "power ?bi",
+    "Looker": "\\blooker\\b",
+    "Qlik": "qlik",
+    "Statistics": "statistic|econometric|hypothesis test|a/b test",
+    "Data Modeling": "data model|\\betl\\b|data warehouse|\\bkpi\\b|dashboard",
+    "Forecasting": "forecast|time.series|regression",
+    "Reporting": "ad.?hoc|mis reporting|executive reporting"
+   }
+  },
+  "title_only_scale": 0.6
+ },
+ "penalties": {
+  "each": 7,
+  "cap": 28,
+  "languages": {
+   "Java": "\\bjava\\b",
+   "C++": "(?<!\\w)c\\+\\+(?!\\w)",
+   "C#": "(?<!\\w)c#(?!\\w)",
+   "JavaScript": "\\bjavascript\\b",
+   "TypeScript": "\\btypescript\\b",
+   "Go": "\\bgolang\\b|(?-i:\\bGo\\b)(?!\\s+(?:to|for|beyond|above|through|into|with|on|live|ahead|back|down|up|out|over|under|away|about|around|against|along|at|by|from|in|of|off|near|fast|far|deep|all|the|a|an|that|this|these|those|getter))",
+   "Rust": "\\brust\\b",
+   "Ruby": "\\bruby\\b",
+   "PHP": "\\bphp\\b",
+   "Swift": "(?-i:\\bSwift\\b)",
+   "Kotlin": "\\bkotlin\\b",
+   "Scala": "\\bscala\\b",
+   "Perl": "\\bperl\\b",
+   "MATLAB": "\\bmatlab\\b",
+   "R": "(?-i:\\bR\\b)(?=[ ,/)+]|\\s+programming|\\s+language|\\s+studio)(?!&D)|\\brstudio\\b"
+  }
+ },
+ "employer": {
+  "tier_points": {
+   "A1": 15,
+   "A2": 14,
+   "A3": 14,
+   "B1": 13,
+   "B2": 11,
+   "B3": 12,
+   "B4": 11,
+   "B5": 11,
+   "C1": 13,
+   "C2": 12,
+   "D1": 13,
+   "D2": 15,
+   "E1": 11,
+   "F1": 13,
+   "F2": 13,
+   "G1": 11,
+   "G2": 10,
+   "G3": 8,
+   "H": 10
+  },
+  "non_target_financial": 7,
+  "non_target_other": 6,
+  "financial_hint": "bank|financ|capital|credit|lending|nbfc|insur|securit|invest|asset|wealth|fintech|payments?|loans?|ratings?|bureau|analytics|consult|advisory",
+  "top_tier_ids": [
+   "jpmorgan-chase",
+   "goldman-sachs",
+   "morgan-stanley",
+   "mckinsey-company",
+   "boston-consulting-group",
+   "bain-company"
+  ],
+  "tier1_firm_tiers": [
+   "A1",
+   "A2",
+   "A3"
+  ]
+ },
+ "seniority": {
+  "levels": [
+   {
+    "label": "VP / AVP / Director",
+    "points": 10,
+    "pattern": "\\bsvp\\b|\\bevp\\b|\\bavp\\b|\\bvp\\b|vice president|\\bdirector\\b|\\bhead\\b|\\bprincipal\\b|\\bpartner\\b|\\bchief\\b|managing director|\\bmd\\b",
+    "cap": 100
+   },
+   {
+    "label": "Senior Manager / Lead",
+    "points": 9,
+    "pattern": "senior manager|sr\\.? manager|\\blead\\b|associate director|deputy general manager|\\bdgm\\b|\\bagm\\b|chief manager|deputy vice president|\\bdvp\\b|senior principal|engagement manager|staff data scien",
+    "cap": 100
+   },
+   {
+    "label": "Manager / Senior Consultant",
+    "points": 9,
+    "pattern": "\\bmanager\\b|senior consultant|sr\\.? consultant|senior data scien|sr\\.? data scien|\\bspecialist\\b|\\bexpert\\b|team lead",
+    "cap": 100
+   },
+   {
+    "label": "Senior Analyst / Consultant",
+    "points": 8,
+    "tier1_points": 9,
+    "pattern": "senior (\\w+ ){0,3}analyst|sr\\.? (\\w+ ){0,3}analyst|senior (\\w+ ){0,3}associate|sr\\.? (\\w+ ){0,3}associate|\\bconsultant\\b|assistant manager|deputy manager|data scien|\\bquant",
+    "cap": 100,
+    "tier1_cap": 100
+   },
+   {
+    "label": "Analyst / Associate",
+    "points": 7,
+    "top_tier_points": 8,
+    "pattern": "\\banalyst\\b|\\bassociate\\b|\\bexecutive\\b|\\bofficer\\b",
+    "cap": 100
+   }
+  ],
+  "unknown_points": 6,
+  "unknown_cap": 100,
+  "overrides": [
+   {
+    "pattern": "assistant manager|deputy manager|associate manager",
+    "level": 3
+   },
+   {
+    "pattern": "associate director|deputy vice president|\\bdvp\\b",
+    "level": 1
+   }
+  ]
+ },
+ "location": {
+  "primary": {
+   "points": 5,
+   "cities": {
+    "Mumbai": "mumbai|navi mumbai|thane|bombay|powai|bkc",
+    "Bengaluru": "bengaluru|bangalore",
+    "Pune": "\\bpune\\b",
+    "Delhi NCR": "gurugram|gurgaon|delhi|noida|\\bncr\\b|faridabad|ghaziabad",
+    "Dubai": "\\bdubai\\b|united arab emirates|\\buae\\b",
+    "Riyadh": "\\briyadh\\b|saudi arabia",
+    "Doha": "\\bdoha\\b|\\bqatar\\b"
+   }
+  },
+  "secondary": {
+   "points": 4,
+   "cities": {
+    "Hyderabad": "hyderabad|secunderabad",
+    "Chennai": "chennai|madras",
+    "Kolkata": "kolkata|calcutta",
+    "Abu Dhabi": "abu dhabi",
+    "Jeddah": "\\bjeddah\\b",
+    "Muscat": "\\bmuscat\\b|oman",
+    "Manama": "\\bmanama\\b|bahrain",
+    "Kuwait City": "kuwait city|kuwait"
+   }
+  },
+  "remote": {
+   "points": 4,
+   "pattern": "remote|work from home|\\bwfh\\b|anywhere in india|pan india|hybrid"
+  },
+  "other_india": {
+   "points": 2,
+   "pattern": "india|ahmedabad|gift city|gandhinagar|jaipur|kochi|coimbatore|indore|chandigarh|mohali|vadodara|nagpur|lucknow|bhubaneswar|thiruvananthapuram|trivandrum|mysuru|mysore|surat|goa|visakhapatnam|maharashtra|karnataka|tamil nadu|telangana|haryana|uttar pradesh|west bengal|gujarat|rajasthan|kerala"
+  }
+ },
+ "freshness": {
+  "age_points": [
+   {
+    "max_hours": 12,
+    "points": 7
+   },
+   {
+    "max_hours": 30,
+    "points": 6
+   },
+   {
+    "max_hours": 48,
+    "points": 4
+   },
+   {
+    "max_hours": 72,
+    "points": 2
+   },
+   {
+    "max_hours": 168,
+    "points": 1
+   }
+  ],
+  "unknown_age_points": 1,
+  "applicant_points": [
+   {
+    "max": 25,
+    "points": 3
+   },
+   {
+    "max": 100,
+    "points": 2
+   },
+   {
+    "max": 200,
+    "points": 1
+   }
+  ],
+  "unknown_applicant_points": 1
+ },
+ "exclusions": [
+  {
+   "id": "junior",
+   "label": "Intern, trainee, graduate or fresher role",
+   "title": "\\bintern(ship)?\\b|\\btrainee\\b|\\bgraduate\\b|\\bfresher|apprentice|campus|\\bentry.level\\b|\\bjunior\\b|\\bjr\\b",
+   "unless_title": "\\bvp\\b|vice president",
+   "unless_top_tier_only": true,
+   "kept_when": "A “Junior VP” title is kept at GS, JPM, MS and MBB, capped at Tier 3."
+  },
+  {
+   "id": "engineering",
+   "label": "Software engineering or delivery role without an analytical component",
+   "title": "software engineer|software developer|\\bdevops\\b|full.?stack|\\bjava\\b|\\b\\.net\\b|\\bsre\\b|\\bqa\\b|test engineer|automation engineer|platform engineer|cloud engineer|\\barchitect\\b|scrum|\\bpmo\\b",
+   "unless_title": "analy|\\bbi\\b|business intelligence|data scien|reporting|insights",
+   "kept_when": "Kept when the title also names analytics, BI, reporting, insights or data science."
+  },
+  {
+   "id": "non_analytical",
+   "label": "Sales, call center, or non-analytical operations role",
+   "title": "\\bsales\\b|call cent|telecall|customer service|back office|field executive|branch manager|relationship manager|recruiter|talent acquisition|receptionist",
+   "unless_title": "analy|\\bbi\\b|business intelligence|data scien|reporting|insights",
+   "kept_when": "Kept when the title also names analytics, BI, reporting or insights."
+  },
+  {
+   "id": "non_india",
+   "label": "Location outside India"
+  },
+  {
+   "id": "no_analytical_context",
+   "label": "Adjacent title with no analytical content in the description",
+   "kept_when": "Applies to adjacent titles once the description has been read."
+  },
+  {
+   "id": "below_threshold",
+   "label": "Score below 60"
+  }
+ ],
+ "junior_title_cap": 74
+}

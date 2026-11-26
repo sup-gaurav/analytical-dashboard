@@ -1,0 +1,66 @@
+{
+  "linkedin": {
+    "company_terms": [
+      "data analyst",
+      "business analyst",
+      "analytics",
+      "BI analyst",
+      "reporting analyst",
+      "insights analyst",
+      "decision analytics",
+      "SAS"
+    ],
+    "max_pages_company": 5,
+    "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
+    "max_pages_skill": 8,
+    "skill_queries": [
+      {"id": "S01", "set": "Core analytical roles", "label": "Data Analyst", "keywords": "\"Data Analyst\" OR \"Senior Data Analyst\""},
+      {"id": "S02", "set": "Core analytical roles", "label": "Business Analyst", "keywords": "\"Business Analyst\" OR \"Senior Business Analyst\""},
+      {"id": "S03", "set": "Core analytical roles", "label": "Analytics Consultant & Decision Analytics", "keywords": "\"Analytics Consultant\" OR \"Decision Analytics\""},
+      {"id": "S04", "set": "Core analytical roles", "label": "Insights & Reporting Analyst", "keywords": "\"Insights Analyst\" OR \"Reporting Analyst\" OR \"MIS Analyst\""},
+      {"id": "S05", "set": "Core analytical roles", "label": "BI & Analytics Specialist", "keywords": "\"BI Analyst\" OR \"Business Intelligence Analyst\" OR \"Analytics Specialist\""},
+      {"id": "S06", "set": "Priority tech stack", "label": "SAS + Analytics", "keywords": "\"SAS\" AND (\"Data Analyst\" OR \"Business Analyst\" OR \"Analytics\")"},
+      {"id": "S07", "set": "Priority tech stack", "label": "SAS + SQL / Python", "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND \"Analyst\""},
+      {"id": "S08", "set": "Priority tech stack", "label": "Python + SQL + Excel", "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND \"Analyst\""},
+      {"id": "S09", "set": "Priority tech stack", "label": "SQL + Advanced Excel + VBA", "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND \"Analyst\""},
+      {"id": "S10", "set": "Priority tech stack", "label": "SAS + Excel / Reporting", "keywords": "\"SAS\" AND (\"Excel\" OR \"Reporting\" OR \"MIS\")"},
+      {"id": "S11", "set": "Specialized analytics", "label": "Operations Analyst", "keywords": "\"Operations Analyst\" OR \"Process Analyst\""},
+      {"id": "S12", "set": "Specialized analytics", "label": "Marketing & Growth Analyst", "keywords": "\"Marketing Analyst\" OR \"Campaign Analyst\" OR \"CRM Analyst\""},
+      {"id": "S13", "set": "Specialized analytics", "label": "Product Analyst", "keywords": "\"Product Analyst\" OR \"Digital Analytics\""},
+      {"id": "S14", "set": "Specialized analytics", "label": "Financial & Strategy Analyst", "keywords": "\"Financial Analyst\" OR \"Strategy Analyst\" OR \"Commercial Analyst\""},
+      {"id": "S15", "set": "Specialized analytics", "label": "Customer & Portfolio Analytics", "keywords": "\"Customer Analytics\" OR \"Portfolio Analytics\" OR \"Risk Analyst\""}
+    ]
+  },
+  "ats": {
+    "search_terms": ["data analyst", "business analyst", "analytics", "reporting analyst", "insights analyst"],
+    "max_pages": 2,
+    "max_details_per_employer": 12
+  },
+  "naukri": {
+    "skill_searches": [
+      {"label": "Data Analyst, Bengaluru", "k": "data analyst", "l": "bengaluru"},
+      {"label": "Senior Data Analyst", "k": "senior data analyst"},
+      {"label": "Business Analyst", "k": "business analyst"},
+      {"label": "SAS Data Analyst", "k": "sas data analyst"},
+      {"label": "Python SQL Excel Analyst", "k": "python sql excel analyst"},
+      {"label": "BI & Reporting Analyst", "k": "bi reporting analyst"},
+      {"label": "Analytics Consultant", "k": "analytics consultant"},
+      {"label": "Operations Analyst", "k": "operations analyst"},
+      {"label": "Marketing Analyst", "k": "marketing analyst"},
+      {"label": "Product Analyst", "k": "product analyst"}
+    ]
+  },
+  "manual_platforms": [
+    {"id": "iimjobs", "name": "iimjobs.com", "cadence": "Weekly, Monday 9 AM", "cadence_days": 7, "why": "Senior analytics, BI and consulting roles", "params": "Data Analyst, Business Analyst, Analytics Consultant · India", "links": [
+      {"label": "Data analyst", "url": "https://www.iimjobs.com/k/data-analyst-jobs"}, {"label": "Business analyst", "url": "https://www.iimjobs.com/k/business-analyst-jobs"}, {"label": "Analytics", "url": "https://www.iimjobs.com/k/analytics-jobs"}, {"label": "SAS", "url": "https://www.iimjobs.com/k/sas-jobs"}, {"label": "BI analyst", "url": "https://www.iimjobs.com/k/bi-analyst-jobs"}]},
+    {"id": "efc", "name": "eFinancialCareers", "cadence": "Weekly", "cadence_days": 7, "why": "Banking and financial analytics roles", "params": "Data & Business Analytics · India · Last 7 days", "links": [
+      {"label": "Analytics, India", "url": "https://www.efinancialcareers.com/jobs/analytics/in/india"}]},
+    {"id": "instahyre", "name": "Instahyre", "cadence": "Weekly", "cadence_days": 7, "why": "Tech, product and analytics firms", "params": "Data Analyst · Business Analyst · India", "links": [
+      {"label": "Data analyst", "url": "https://www.instahyre.com/search-jobs/?q=data%20analyst"}]},
+    {"id": "wellfound", "name": "Wellfound (AngelList)", "cadence": "Weekly", "cadence_days": 7, "why": "Startups and product analytics teams", "params": "Data Analyst · India · Remote OK", "links": [
+      {"label": "Data analyst, India", "url": "https://wellfound.com/jobs?q=data%20analyst&location=india"}]},
+    {"id": "cutshort", "name": "Cutshort", "cadence": "Monthly", "cadence_days": 30, "why": "Analytics, BI and data roles", "params": "Data & business analytics", "links": [
+      {"label": "Data analyst", "url": "https://cutshort.io/jobs/data-analyst-jobs"}]}
+  ],
+  "schedule": {"cron_utc": "30 */4 * * *", "label": "Every 4 hours", "hour_ist": null, "minute_ist": 30}
+}
