@@ -10,9 +10,9 @@
       "decision analytics",
       "SAS"
     ],
-    "max_pages_company": 5,
+    "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
-    "max_pages_skill": 8,
+    "max_pages_skill": 4,
     "skill_queries": [
       {"id": "S01", "set": "Core analytical roles", "label": "Data Analyst", "keywords": "\"Data Analyst\" OR \"Senior Data Analyst\""},
       {"id": "S02", "set": "Core analytical roles", "label": "Business Analyst", "keywords": "\"Business Analyst\" OR \"Senior Business Analyst\""},

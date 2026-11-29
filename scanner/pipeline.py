@@ -55,6 +55,7 @@ class Scan:
         self.windows = self.scoring["windows"]
         self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP", 1.6)), max_gap=float(os.environ.get("LI_MAX_GAP", 3.2)))
         self.guard = linkedin.ThrottleGuard()
+        self.detail_guard = linkedin.ThrottleGuard(waits=(15, 45), cooloff=90, max_strikes=3)
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
         self.touched = set()
@@ -339,9 +340,9 @@ class Scan:
         limit = max(0, self.args.max_details - self.details["read"])
         read = failed = 0
         for _, _, key, job_id in candidates[:limit]:
-            if budget.spent or self.guard.aborted:
+            if budget.spent or self.detail_guard.aborted:
                 break
-            detail = self.guard.run(lambda job_id=job_id: linkedin.fetch_detail(self.li_http, job_id), budget)
+            detail = self.detail_guard.run(lambda job_id=job_id: linkedin.fetch_detail(self.li_http, job_id), budget)
             if detail is None:
                 failed += 1
                 continue
@@ -558,18 +559,18 @@ class Scan:
                 self.queries.append(outcomes.get(q["id"], {**q, "window_hours": primary, "state": "skipped_missing_shard", "returned": 0}))
             return sum(outcomes.get(q["id"], {}).get("state") == "ok" for q in queries)
 
-        p1 = self.phase(1, "LinkedIn company scans")
+        p1 = self.phase(1, "LinkedIn skill searches")
+        with li_budget:
+            done = primary_search(skill)
+        self.close(p1, "ok" if done == len(skill) else "partial" if done else "failed", queries=len(skill), completed=done, window_hours=primary,
+                   **self.search_counts(len(skill)))
+
+        p2 = self.phase(2, "LinkedIn company scans")
         with li_budget:
             resolved = self.prepare_companies(company)
             done = primary_search(company)
-        self.close(p1, "ok" if done == len(company) else "partial" if done else "failed", queries=len(company), completed=done,
+        self.close(p2, "ok" if done == len(company) else "partial" if done else "failed", queries=len(company), completed=done,
                    window_hours=primary, company_filter=resolved, keyword_fallback=len(company) - resolved, **self.search_counts(len(company)))
-
-        p2 = self.phase(2, "LinkedIn skill searches")
-        with li_budget:
-            done = primary_search(skill)
-        self.close(p2, "ok" if done == len(skill) else "partial" if done else "failed", queries=len(skill), completed=done, window_hours=primary,
-                   **self.search_counts(len(skill)))
 
         if args.linkedin_shard_out:
             self.write_shard(args.linkedin_shard_out)

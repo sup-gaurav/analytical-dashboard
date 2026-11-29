@@ -360,7 +360,7 @@ class PipelineTests(unittest.TestCase):
 
         with patch.object(pipeline.Scan, "run_linkedin", search), patch.object(pipeline, "main", main):
             _, status = self.run_scan({}, warm_cache=False)
-        phase = status["phases"][0]
+        phase = status["phases"][1]
         self.assertEqual(order, ["search", "search", "search", "lookup"])
         self.assertEqual(phase["attempted"], phase["queries"])
         self.assertEqual(phase["completed"], phase["queries"])
@@ -376,7 +376,7 @@ class PipelineTests(unittest.TestCase):
 
         with patch.object(pipeline, "main", main):
             _, status = self.run_scan({}, argv=("--max-queries", "2", "--no-secondary"))
-        phase = status["phases"][0]
+        phase = status["phases"][1]
         self.assertEqual((phase["attempted"], phase["completed"], phase["outcomes"]), (2, 0, {"http_503": 2}))
 
     def test_invalid_shard_ranges(self):
@@ -397,7 +397,7 @@ class PipelineTests(unittest.TestCase):
                 pipeline.main()
             data = json.loads(path.read_text())
             self.assertEqual(len(data["queries"]), 2)
-            self.assertEqual(data["queries"][0]["id"], "C02")
+            self.assertEqual({q["id"] for q in data["queries"]}, {"S01", "C02"})
             self.assertEqual(len(data["observations"]), 2)
             self.assertFalse(pipeline.ARCHIVE.exists())
             (Path(tmp) / "duplicate.json").write_bytes(path.read_bytes())
@@ -405,8 +405,8 @@ class PipelineTests(unittest.TestCase):
                 jobs, status = self.run_scan({}, argv=("--linkedin-shards-in", tmp, "--no-secondary"))
             self.assertEqual(len(jobs), 1)
             self.assertEqual(status["funnel"]["observations"], 2)
-            self.assertEqual(status["phases"][0]["completed"], 1)
-            self.assertGreater(status["phases"][0]["outcomes"]["skipped_missing_shard"], 0)
+            self.assertEqual(status["phases"][1]["completed"], 1)
+            self.assertGreater(status["phases"][1]["outcomes"]["skipped_missing_shard"], 0)
             self.assertEqual(set(jobs[0]["sources"][0]["via"]), {q["id"] for q in data["queries"]})
 
     def test_generic_grade_title_is_classified_from_description(self):

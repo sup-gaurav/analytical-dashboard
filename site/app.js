@@ -6,7 +6,7 @@ const OWNER = meta('crjs-owner'), REPO = meta('crjs-repo');
 const PAGES = `https://${OWNER}.github.io/${REPO}/`;
 const GH = `https://github.com/${OWNER}/${REPO}`;
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
-const LOCAL = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const LOCAL = location.protocol !== 'file:' && (/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|^\[?::1\]?$/.test(location.hostname) || !location.hostname.includes('.'));
 const DATA = LOCAL ? 'data/' : PAGES + 'data/';
 const WORKFLOW = 'scan.yml';
 const $ = (s, r = document) => r.querySelector(s);
@@ -552,7 +552,11 @@ function render(keepFocus) {
   const main = $('#main');
   renderScanState(); renderTabs();
   if (!S.loaded) { main.innerHTML = `<section class="view"><div class="kpis">${'<div class="kpi"><div class="skeleton" style="height:28px;width:60%"></div><div class="skeleton" style="height:14px;width:80%;margin-top:10px"></div></div>'.repeat(6)}</div><div class="skeleton" style="height:320px"></div></section>`; return; }
-  if (S.loadError || !S.cfg) { main.innerHTML = `<section class="view"><div class="panel empty" data-testid="error-load"><h3>Could not load the published data</h3><p>${esc(S.loadError || 'Unknown error')}</p><button class="btn primary" data-act="reload">Try again</button></div></section>`; return; }
+  if (S.loadError || !S.cfg) {
+    const fileTip = location.protocol === 'file:' ? ' Open this folder over a local web server (run <code>python -m http.server --directory site</code> and open <code>http://localhost:8000</code>) because browsers block JSON loading from <code>file://</code>.' : '';
+    main.innerHTML = `<section class="view"><div class="panel empty" data-testid="error-load"><h3>Could not load the published data</h3><p>${esc(S.loadError || 'Unknown error')}${fileTip}</p><button class="btn primary" data-act="reload">Try again</button></div></section>`;
+    return;
+  }
   const focusId = keepFocus && document.activeElement?.id, pos = focusId === 'q' ? document.activeElement.selectionStart : null;
   main.innerHTML = ({shortlist: viewShortlist, employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab])();
   if (S.tab === 'shortlist') syncSelection();

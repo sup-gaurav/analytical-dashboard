@@ -68,7 +68,6 @@
     "supply chain analyst",
     "revenue analyst",
     "growth analyst",
-    "risk analyst",
     "data analytics"
    ],
    "cap": 100
@@ -100,6 +99,7 @@
    "boost_points": 27,
    "boost_core_hits": 2,
    "patterns": [
+    "risk analyst",
     "analytics engineer",
     "data specialist",
     "management information",

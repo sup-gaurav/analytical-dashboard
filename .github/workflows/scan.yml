@@ -29,27 +29,27 @@ jobs:
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
-      bounds: '0 50 0 6'
+      bounds: '0 35 0 15'
   shard2:
     needs: shard1
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '2'
-      bounds: '50 100 6 12'
+      bounds: '35 90 15 15'
       prior_guard: ${{ needs.shard1.outputs.guard }}
   shard3:
     needs: shard2
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
-      bounds: '100 150 12 18'
+      bounds: '90 145 15 15'
       prior_guard: ${{ needs.shard2.outputs.guard }}
   shard4:
     needs: shard3
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
-      bounds: '150 200 18 23'
+      bounds: '145 200 15 15'
       prior_guard: ${{ needs.shard3.outputs.guard }}
   scan:
     needs: [shard1, shard2, shard3, shard4]
@@ -109,16 +109,6 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-      - name: Publish dashboard
-        id: deploy
-        uses: actions/deploy-pages@v4
-
       - name: Daily top-10 alert
         # GitHub emails the owner about the new issue: the free replacement for an SMTP alert.
         # Turn off with repository variable DIGEST_ISSUE=off.
@@ -131,7 +121,7 @@ jobs:
           {
             cat site/data/digest.md
             echo
-            echo "Dashboard: ${{ steps.deploy.outputs.page_url }}"
+            echo "Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
             echo
             echo "@${{ github.repository_owner }}"
           } > /tmp/digest.md
@@ -142,11 +132,21 @@ jobs:
         if: github.event_name == 'issues'
         run: |
           {
-            echo "Scan finished and the dashboard is updated: ${{ steps.deploy.outputs.page_url }}"
+            echo "Scan finished and the dashboard is updated: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
             echo
             cat site/data/digest.md
           } > /tmp/done.md
           gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --comment "$(cat /tmp/done.md)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publish dashboard
+        id: deploy
+        uses: actions/deploy-pages@v4
 
       - name: Report a failed request
         if: failure() && github.event_name == 'issues'
