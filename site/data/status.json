@@ -1,34 +1,35 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-01T03:18:43Z",
- "finished": "2026-12-01T03:33:48Z",
- "duration_seconds": 905,
+ "started": "2026-12-01T23:22:15Z",
+ "finished": "2026-12-01T23:37:22Z",
+ "duration_seconds": 907,
  "trigger": "schedule",
- "run_id": "46564665638",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/46564665638",
+ "run_id": "46765190710",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/46765190710",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-01T03:18:43Z",
+   "started": "2026-12-01T23:22:15Z",
    "seconds": 0.0,
    "queries": 15,
    "completed": 4,
    "window_hours": 30,
-   "attempted": 15,
+   "attempted": 14,
    "outcomes": {
-    "throttled": 11,
-    "ok": 4
+    "throttled": 10,
+    "ok": 4,
+    "skipped_throttled": 1
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "failed",
-   "started": "2026-12-01T03:18:43Z",
+   "started": "2026-12-01T23:22:15Z",
    "seconds": 0.0,
    "queries": 200,
    "completed": 0,
@@ -44,7 +45,7 @@
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-01T03:33:44Z",
+   "started": "2026-12-01T23:37:16Z",
    "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
@@ -54,8 +55,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-01T03:33:44Z",
-   "seconds": 3.7,
+   "started": "2026-12-01T23:37:17Z",
+   "seconds": 5.7,
    "portals": 26,
    "responded": 4
   },
@@ -63,20 +64,20 @@
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-01T03:33:48Z",
+   "started": "2026-12-01T23:37:22Z",
    "seconds": 0.0,
-   "unique_roles": 108,
+   "unique_roles": 105,
    "descriptions": {
-    "read": 54,
-    "failed": 11,
-    "unread": 44
+    "read": 53,
+    "failed": 9,
+    "unread": 45
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-01T03:33:48Z",
+   "started": "2026-12-01T23:37:22Z",
    "seconds": 0.0
   }
  ],
@@ -88,9 +89,9 @@
   },
   "linkedin": {
    "details": {
-    "read": 54,
-    "failed": 11,
-    "unread": 44
+    "read": 53,
+    "failed": 9,
+    "unread": 45
    },
    "id_refresh": {
     "attempted": 0,
@@ -111,18 +112,18 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 66,
-  "qualified_primary_before_supplement": 61,
-  "observations": 273,
-  "roles_in_archive": 427,
-  "published": 262,
-  "dropped_low_relevance": 165,
-  "qualified_total": 246,
-  "qualified_primary": 87,
-  "qualified_secondary": 135,
-  "tier1_primary": 0,
-  "tier2_primary": 29,
-  "tier3_primary": 58
+  "irrelevant_titles": 90,
+  "qualified_primary_before_supplement": 70,
+  "observations": 275,
+  "roles_in_archive": 487,
+  "published": 317,
+  "dropped_low_relevance": 170,
+  "qualified_total": 296,
+  "qualified_primary": 76,
+  "qualified_secondary": 169,
+  "tier1_primary": 1,
+  "tier2_primary": 25,
+  "tier3_primary": 50
  },
  "queries": [
   {
@@ -158,10 +159,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S04",
@@ -172,8 +171,10 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S05",
@@ -184,10 +185,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S06",
@@ -262,8 +261,10 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S12",
@@ -310,7 +311,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -3524,8 +3525,8 @@
  "ats": {
   "jpmorgan-chase": {
    "state": "ok",
-   "returned": 33,
-   "seconds": 3.6,
+   "returned": 31,
+   "seconds": 3.1,
    "name": "JPMorgan Chase",
    "type": "oracle",
    "requests": 5,
@@ -3544,7 +3545,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Bank of America",
    "type": "workday",
-   "requests": 1,
+   "requests": 3,
    "previously_verified": true
   },
   "citi": {
@@ -3576,7 +3577,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Wells Fargo",
    "type": "workday",
-   "requests": 1,
+   "requests": 3,
    "previously_verified": true
   },
   "state-street": {
@@ -3584,7 +3585,7 @@
    "error": "Throttled: HTTP 429",
    "name": "State Street",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "northern-trust": {
@@ -3592,7 +3593,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Northern Trust",
    "type": "workday",
-   "requests": 1,
+   "requests": 4,
    "previously_verified": true
   },
   "mufg": {
@@ -3621,8 +3622,8 @@
   },
   "kpmg": {
    "state": "ok",
-   "returned": 29,
-   "seconds": 3.3,
+   "returned": 33,
+   "seconds": 4.1,
    "name": "KPMG",
    "type": "oracle",
    "requests": 5,
@@ -3641,7 +3642,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Oliver Wyman",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "genpact": {
@@ -3649,13 +3650,13 @@
    "error": "Throttled: HTTP 429",
    "name": "Genpact",
    "type": "workday",
-   "requests": 1,
+   "requests": 6,
    "previously_verified": true
   },
   "experian": {
    "state": "ok",
    "returned": 14,
-   "seconds": 1.5,
+   "seconds": 2.0,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 3,
@@ -3674,7 +3675,7 @@
    "error": "Throttled: HTTP 429",
    "name": "BlackRock",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "us-bank": {
@@ -3815,6 +3816,17 @@
    "linkedin_queries": 215,
    "ats_ok": 4,
    "observations": 273
+  },
+  {
+   "started": "2026-12-01T23:22:15Z",
+   "duration_seconds": 907,
+   "trigger": "schedule",
+   "qualified_primary": 76,
+   "qualified_secondary": 169,
+   "linkedin_ok": 4,
+   "linkedin_queries": 215,
+   "ats_ok": 4,
+   "observations": 275
   }
  ]
 }

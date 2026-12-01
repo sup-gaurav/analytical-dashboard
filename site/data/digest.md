@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 01 Dec 2026, 09:03 IST. Window: last 30 hours. 87 roles cleared the threshold in the last 30 hours.
+Scan finished 02 Dec 2026, 05:07 IST. Window: last 30 hours. 76 roles cleared the threshold in the last 30 hours.
 
-1. **Data Analyst  Regulatory Reporting** · Genpact · Delhi NCR
-   Score 89 (Tier 2) · 22h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4494505535) · [Listing](https://www.linkedin.com/jobs/view/4494505535)
-2. **Patient Analytics Consultant** · IQVIA · Bengaluru
-   Score 87 (Tier 2) · 16h ago · fresh, single source · 95 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4495949067) · [Listing](https://www.linkedin.com/jobs/view/4495949067)
-3. **Data Science Analyst - Periscope** · McKinsey & Company · Delhi NCR
-   Score 86 (Tier 2) · 4h ago · verified fresh · 66 applicants
+1. **Data Analyst** · Citi · Bengaluru
+   Score 91 (Tier 1) · 6h ago · verified fresh
+   [Apply](https://citi.wd5.myworkdayjobs.com/2/job/Bangalore-Karnataka-India/Data-Analyst_26987238) · [Listing](https://www.linkedin.com/jobs/view/4488397521)
+2. **External Reporting - Analyst** · JPMorgan Chase · Bengaluru
+   Score 86 (Tier 2) · 12h ago · verified fresh
+   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812823) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812823)
+3. **FBS Data Analyst II** · Capgemini · Pune
+   Score 86 (Tier 2) · 12h ago · fresh, single source · 63 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4489431417) · [Listing](https://www.linkedin.com/jobs/view/4489431417)
+4. **Data Science Analyst - Periscope** · McKinsey & Company · Delhi NCR
+   Score 85 (Tier 2) · 24h ago · fresh, single source · 66 applicants
    [Apply](https://www.linkedin.com/jobs/view/4496505030) · [Listing](https://www.linkedin.com/jobs/view/4496505030)
-4. **Decision Analytics Consultant - Primary Market Research** · ZS Associates · Delhi NCR
-   Score 85 (Tier 2) · 17h ago · fresh, single source
-   [Apply](https://www.linkedin.com/jobs/view/4494527233) · [Listing](https://www.linkedin.com/jobs/view/4494527233)
-5. **Data Analyst_Power Utilities** · Capco · Bengaluru
-   Score 83 (Tier 2) · 15h ago · fresh, single source · 115 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4496347416) · [Listing](https://www.linkedin.com/jobs/view/4496347416)
-6. **Senior Financial Data Analyst** · Moody's Analytics · Bengaluru
-   Score 82 (Tier 2) · 4h ago · verified fresh · Be among the first 25 applicants
+5. **SENIOR, DATA ANALYST** · Walmart Global Tech Finance Risk · Bengaluru
+   Score 84 (Tier 2) · 11h ago · verified fresh · 111 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4494850762) · [Listing](https://www.linkedin.com/jobs/view/4494850762)
+6. **FBS Data Analyst II** · Capgemini · Hyderabad
+   Score 84 (Tier 2) · 12h ago · verified fresh
+   [Apply](https://www.linkedin.com/jobs/view/4489419709) · [Listing](https://www.linkedin.com/jobs/view/4489419709)
+7. **Senior Financial Data Analyst** · Moody's Analytics · Bengaluru
+   Score 81 (Tier 2) · 24h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4496548270) · [Listing](https://www.linkedin.com/jobs/view/4496548270)
-7. **Finance-Reporting and Data Analytics-Senior Associate** · EY · Other India
-   Score 81 (Tier 2) · 9h ago · verified fresh
-   [Apply](https://www.linkedin.com/jobs/view/4487669466) · [Listing](https://www.linkedin.com/jobs/view/4487669466)
-8. **Manager - Transaction Services Data Analytics** · Riveron India · Bengaluru
-   Score 80 (Tier 2) · 17h ago · fresh, single source · 26 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4495936082) · [Listing](https://www.linkedin.com/jobs/view/4495936082)
-9. **Data Scientist Associate - Payments Data & Analytics** · JPMorgan Chase · Mumbai
-   Score 79 (Tier 2) · 1d ago · fresh, single source
-   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210790720) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210790720)
-10. **Data Analyst (Reporting, Analytics & Automation)** · Shift · Bengaluru
-   Score 78 (Tier 2) · 12h ago · verified fresh · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4478250991) · [Listing](https://www.linkedin.com/jobs/view/4478250991)
+8. **Senior Associate - Transaction Services Data Analytics** · Riveron India · Bengaluru
+   Score 80 (Tier 2) · 2h ago · verified fresh · 66 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4495926461) · [Listing](https://www.linkedin.com/jobs/view/4495926461)
+9. **Senior Analyst-Data Analytics** · American Express · Delhi NCR
+   Score 80 (Tier 2) · 11h ago · verified fresh · 72 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4496603569) · [Listing](https://www.linkedin.com/jobs/view/4496603569)
+10. **Data Analyst** · U.S. Bank · Chennai
+   Score 79 (Tier 2) · 1h ago · verified fresh
+   [Apply](https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Data-Analyst_2026-0014622) · [Listing](https://www.linkedin.com/jobs/view/4487248213)
 
 Coverage: LinkedIn 4/215 queries answered, career portals 4/26, Naukri interaction_required.
