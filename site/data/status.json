@@ -1,35 +1,35 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-06T11:04:45Z",
- "finished": "2026-12-06T11:18:48Z",
- "duration_seconds": 843,
- "trigger": "manual",
- "run_id": "47640338175",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/47640338175",
+ "started": "2026-12-06T14:10:44Z",
+ "finished": "2026-12-06T14:24:24Z",
+ "duration_seconds": 820,
+ "trigger": "schedule",
+ "run_id": "47657223463",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/47657223463",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-06T11:04:45Z",
+   "started": "2026-12-06T14:10:44Z",
    "seconds": 0.0,
    "queries": 15,
-   "completed": 3,
+   "completed": 2,
    "window_hours": 30,
-   "attempted": 10,
+   "attempted": 12,
    "outcomes": {
-    "ok": 3,
-    "throttled": 7,
-    "skipped_throttled": 5
+    "throttled": 10,
+    "ok": 2,
+    "skipped_throttled": 3
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "failed",
-   "started": "2026-12-06T11:04:45Z",
+   "started": "2026-12-06T14:10:44Z",
    "seconds": 0.0,
    "queries": 200,
    "completed": 0,
@@ -45,7 +45,7 @@
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-06T11:18:31Z",
+   "started": "2026-12-06T14:24:04Z",
    "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
@@ -55,8 +55,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-06T11:18:31Z",
-   "seconds": 17.2,
+   "started": "2026-12-06T14:24:05Z",
+   "seconds": 19.0,
    "portals": 26,
    "responded": 5
   },
@@ -64,20 +64,20 @@
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-06T11:18:48Z",
-   "seconds": 0.1,
-   "unique_roles": 110,
+   "started": "2026-12-06T14:24:24Z",
+   "seconds": 0.0,
+   "unique_roles": 102,
    "descriptions": {
-    "read": 53,
-    "failed": 8,
-    "unread": 148
+    "read": 16,
+    "failed": 10,
+    "unread": 132
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-06T11:18:48Z",
+   "started": "2026-12-06T14:24:24Z",
    "seconds": 0.0
   }
  ],
@@ -89,20 +89,20 @@
   },
   "linkedin": {
    "details": {
-    "read": 53,
-    "failed": 8,
-    "unread": 148
+    "read": 16,
+    "failed": 10,
+    "unread": 132
    },
    "id_refresh": {
     "attempted": 0,
     "refreshed": 0
    },
    "queries": 215,
-   "ok": 3,
-   "capped": 3,
-   "throttle_events": 22,
+   "ok": 2,
+   "capped": 2,
+   "throttle_events": 30,
    "aborted": true,
-   "requests": 134,
+   "requests": 94,
    "state": "partial"
   },
   "ats": {
@@ -112,18 +112,18 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 79,
-  "qualified_primary_before_supplement": 47,
-  "observations": 274,
-  "roles_in_archive": 1341,
-  "published": 757,
-  "dropped_low_relevance": 584,
-  "qualified_total": 679,
-  "qualified_primary": 81,
-  "qualified_secondary": 244,
+  "irrelevant_titles": 84,
+  "qualified_primary_before_supplement": 38,
+  "observations": 234,
+  "roles_in_archive": 1363,
+  "published": 768,
+  "dropped_low_relevance": 595,
+  "qualified_total": 686,
+  "qualified_primary": 89,
+  "qualified_secondary": 235,
   "tier1_primary": 0,
   "tier2_primary": 22,
-  "tier3_primary": 59
+  "tier3_primary": 67
  },
  "queries": [
   {
@@ -135,10 +135,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S02",
@@ -161,8 +159,10 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S04",
@@ -185,10 +185,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S06",
@@ -199,8 +197,10 @@
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S07",
@@ -211,10 +211,8 @@
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S08",
@@ -261,7 +259,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "skipped_throttled",
+   "state": "throttled",
    "returned": 0
   },
   {
@@ -273,7 +271,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "skipped_throttled",
+   "state": "throttled",
    "returned": 0
   },
   {
@@ -3524,7 +3522,7 @@
   "jpmorgan-chase": {
    "state": "ok",
    "returned": 38,
-   "seconds": 3.6,
+   "seconds": 3.7,
    "name": "JPMorgan Chase",
    "type": "oracle",
    "requests": 5,
@@ -3535,7 +3533,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Morgan Stanley",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "bank-of-america": {
@@ -3551,7 +3549,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Citi",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "barclays": {
@@ -3621,7 +3619,7 @@
   "kpmg": {
    "state": "ok",
    "returned": 29,
-   "seconds": 3.4,
+   "seconds": 4.4,
    "name": "KPMG",
    "type": "oracle",
    "requests": 5,
@@ -3646,7 +3644,7 @@
   "genpact": {
    "state": "ok",
    "returned": 37,
-   "seconds": 17.2,
+   "seconds": 18.7,
    "name": "Genpact",
    "type": "workday",
    "requests": 23,
@@ -3655,7 +3653,7 @@
   "experian": {
    "state": "ok",
    "returned": 13,
-   "seconds": 1.7,
+   "seconds": 1.8,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 3,
@@ -3914,6 +3912,17 @@
    "linkedin_queries": 215,
    "ats_ok": 5,
    "observations": 274
+  },
+  {
+   "started": "2026-12-06T14:10:44Z",
+   "duration_seconds": 820,
+   "trigger": "schedule",
+   "qualified_primary": 89,
+   "qualified_secondary": 235,
+   "linkedin_ok": 2,
+   "linkedin_queries": 215,
+   "ats_ok": 5,
+   "observations": 234
   }
  ]
 }
