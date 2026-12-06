@@ -1,53 +1,52 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-06T02:19:40Z",
- "finished": "2026-12-06T02:34:39Z",
- "duration_seconds": 900,
- "trigger": "schedule",
- "run_id": "47595123734",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/47595123734",
+ "started": "2026-12-06T11:04:45Z",
+ "finished": "2026-12-06T11:18:48Z",
+ "duration_seconds": 843,
+ "trigger": "manual",
+ "run_id": "47640338175",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/47640338175",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-06T02:19:40Z",
+   "started": "2026-12-06T11:04:45Z",
    "seconds": 0.0,
    "queries": 15,
-   "completed": 5,
+   "completed": 3,
    "window_hours": 30,
-   "attempted": 15,
+   "attempted": 10,
    "outcomes": {
-    "throttled": 10,
-    "ok": 5
+    "ok": 3,
+    "throttled": 7,
+    "skipped_throttled": 5
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
-   "state": "partial",
-   "started": "2026-12-06T02:19:40Z",
+   "state": "failed",
+   "started": "2026-12-06T11:04:45Z",
    "seconds": 0.0,
    "queries": 200,
-   "completed": 3,
+   "completed": 0,
    "window_hours": 30,
    "company_filter": 130,
    "keyword_fallback": 70,
-   "attempted": 6,
+   "attempted": 0,
    "outcomes": {
-    "ok": 3,
-    "throttled": 3,
-    "skipped_throttled": 194
+    "skipped_throttled": 200
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-06T02:34:22Z",
-   "seconds": 0.5,
+   "started": "2026-12-06T11:18:31Z",
+   "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -56,8 +55,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-06T02:34:23Z",
-   "seconds": 16.4,
+   "started": "2026-12-06T11:18:31Z",
+   "seconds": 17.2,
    "portals": 26,
    "responded": 5
   },
@@ -65,20 +64,20 @@
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-06T02:34:39Z",
+   "started": "2026-12-06T11:18:48Z",
    "seconds": 0.1,
-   "unique_roles": 141,
+   "unique_roles": 110,
    "descriptions": {
-    "read": 32,
-    "failed": 6,
-    "unread": 205
+    "read": 53,
+    "failed": 8,
+    "unread": 148
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-06T02:34:39Z",
+   "started": "2026-12-06T11:18:48Z",
    "seconds": 0.0
   }
  ],
@@ -90,20 +89,20 @@
   },
   "linkedin": {
    "details": {
-    "read": 32,
-    "failed": 6,
-    "unread": 205
+    "read": 53,
+    "failed": 8,
+    "unread": 148
    },
    "id_refresh": {
     "attempted": 0,
     "refreshed": 0
    },
    "queries": 215,
-   "ok": 8,
-   "capped": 5,
-   "throttle_events": 42,
+   "ok": 3,
+   "capped": 3,
+   "throttle_events": 22,
    "aborted": true,
-   "requests": 151,
+   "requests": 134,
    "state": "partial"
   },
   "ats": {
@@ -113,18 +112,18 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 120,
-  "qualified_primary_before_supplement": 67,
-  "observations": 358,
-  "roles_in_archive": 1329,
-  "published": 747,
-  "dropped_low_relevance": 582,
-  "qualified_total": 677,
-  "qualified_primary": 79,
-  "qualified_secondary": 272,
+  "irrelevant_titles": 79,
+  "qualified_primary_before_supplement": 47,
+  "observations": 274,
+  "roles_in_archive": 1341,
+  "published": 757,
+  "dropped_low_relevance": 584,
+  "qualified_total": 679,
+  "qualified_primary": 81,
+  "qualified_secondary": 244,
   "tier1_primary": 0,
-  "tier2_primary": 16,
-  "tier3_primary": 63
+  "tier2_primary": 22,
+  "tier3_primary": 59
  },
  "queries": [
   {
@@ -136,8 +135,10 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S02",
@@ -148,10 +149,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S03",
@@ -186,8 +185,10 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S06",
@@ -236,10 +237,8 @@
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S10",
@@ -262,7 +261,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -274,10 +273,8 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "skipped_throttled",
+   "returned": 0
   },
   {
    "id": "S13",
@@ -288,7 +285,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -300,7 +297,7 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -312,10 +309,8 @@
    "employer_id": null,
    "set": "Specialized analytics",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "skipped_throttled",
+   "returned": 0
   },
   {
    "id": "C01",
@@ -334,10 +329,8 @@
    "employer_id": "jpmorgan-chase",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 2,
-   "capped": false
+   "state": "skipped_throttled",
+   "returned": 0
   },
   {
    "id": "C02",
@@ -356,10 +349,8 @@
    "employer_id": "goldman-sachs",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 1,
-   "capped": false
+   "state": "skipped_throttled",
+   "returned": 0
   },
   {
    "id": "C03",
@@ -378,10 +369,8 @@
    "employer_id": "morgan-stanley",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 1,
-   "returned": 0,
-   "capped": false
+   "state": "skipped_throttled",
+   "returned": 0
   },
   {
    "id": "C04",
@@ -400,7 +389,7 @@
    "employer_id": "bank-of-america",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -418,7 +407,7 @@
    "employer_id": "citi",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -435,7 +424,7 @@
    "employer_id": "barclays",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
+   "state": "skipped_throttled",
    "returned": 0
   },
   {
@@ -3535,7 +3524,7 @@
   "jpmorgan-chase": {
    "state": "ok",
    "returned": 38,
-   "seconds": 3.5,
+   "seconds": 3.6,
    "name": "JPMorgan Chase",
    "type": "oracle",
    "requests": 5,
@@ -3632,7 +3621,7 @@
   "kpmg": {
    "state": "ok",
    "returned": 29,
-   "seconds": 3.5,
+   "seconds": 3.4,
    "name": "KPMG",
    "type": "oracle",
    "requests": 5,
@@ -3656,8 +3645,8 @@
   },
   "genpact": {
    "state": "ok",
-   "returned": 38,
-   "seconds": 16.3,
+   "returned": 37,
+   "seconds": 17.2,
    "name": "Genpact",
    "type": "workday",
    "requests": 23,
@@ -3666,7 +3655,7 @@
   "experian": {
    "state": "ok",
    "returned": 13,
-   "seconds": 1.4,
+   "seconds": 1.7,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 3,
@@ -3914,6 +3903,17 @@
    "linkedin_queries": 215,
    "ats_ok": 5,
    "observations": 358
+  },
+  {
+   "started": "2026-12-06T11:04:45Z",
+   "duration_seconds": 843,
+   "trigger": "manual",
+   "qualified_primary": 81,
+   "qualified_secondary": 244,
+   "linkedin_ok": 3,
+   "linkedin_queries": 215,
+   "ats_ok": 5,
+   "observations": 274
   }
  ]
 }
