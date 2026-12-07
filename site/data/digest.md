@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 07 Dec 2026, 04:53 IST. Window: last 30 hours. 45 roles cleared the threshold in the last 30 hours.
+Scan finished 07 Dec 2026, 14:46 IST. Window: last 30 hours. 37 roles cleared the threshold in the last 30 hours.
 
-1. **Lead Data Analyst** · EXL · Pune
-   Score 83 (Tier 2) · 12h ago · verified fresh
-   [Apply](https://www.linkedin.com/jobs/view/4446724287) · [Listing](https://www.linkedin.com/jobs/view/4446724287)
-2. **Senior Data Analyst** · EXL · Bengaluru
-   Score 82 (Tier 2) · 11h ago · verified fresh
-   [Apply](https://www.linkedin.com/jobs/view/4446724293) · [Listing](https://www.linkedin.com/jobs/view/4446724293)
-3. **Assistant Vice President, Asset Analytics** · HSBC · Mumbai
-   Score 81 (Tier 2) · 4h ago · verified fresh · Be among the first 25 applicants
+1. **Assistant Vice President, Asset Analytics** · HSBC · Mumbai
+   Score 80 (Tier 2) · 14h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4498993289) · [Listing](https://www.linkedin.com/jobs/view/4498993289)
-4. **Assistant Manager-Risk Management-Reporting & Analytics** · EXL · Delhi NCR
-   Score 79 (Tier 2) · 11h ago · verified fresh · Be among the first 25 applicants
+2. **Assistant Manager-Risk Management-Reporting & Analytics** · EXL · Delhi NCR
+   Score 78 (Tier 2) · 21h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4446728393) · [Listing](https://www.linkedin.com/jobs/view/4446728393)
-5. **Yes Madam - Lead Product Analyst - Python/SQL** · YesMadam · Delhi NCR
-   Score 79 (Tier 2) · 23h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4498941357) · [Listing](https://www.linkedin.com/jobs/view/4498941357)
-6. **Commercial & Investment Bank - Payments Data Scientist Associate** · JPMorgan Chase · Mumbai
-   Score 78 (Tier 2) · 14h ago · fresh, single source · 191 applicants
+3. **Commercial & Investment Bank - Payments Data Scientist Associate** · JPMorgan Chase · Mumbai
+   Score 78 (Tier 2) · 24h ago · fresh, single source · 191 applicants
    [Apply](https://www.linkedin.com/jobs/view/4491070313) · [Listing](https://www.linkedin.com/jobs/view/4491070313)
-7. **Data Analyst (m/f/d) – Remote** · GesA-m.b.H. · Other India
-   Score 77 (Tier 2) · 3h ago · verified fresh · 73 applicants
+4. **Data & Analytics Engineer - Consultant** · KPMG · Bengaluru
+   Score 77 (Tier 2) · 5h ago · verified fresh
+   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30050250) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30050250)
+5. **Lead Data Analyst** · EXL · Pune
+   Score 77 (Tier 2) · 22h ago · fresh, single source · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4446724287) · [Listing](https://www.linkedin.com/jobs/view/4446724287)
+6. **Data Analyst (m/f/d) – Remote** · GesA-m.b.H. · Other India
+   Score 76 (Tier 2) · 13h ago · fresh, single source · 73 applicants
    [Apply](https://www.linkedin.com/jobs/view/4495788721) · [Listing](https://www.linkedin.com/jobs/view/4495788721)
-8. **Data Science** · EXL · Delhi NCR
-   Score 77 (Tier 2) · 11h ago · verified fresh · Over 200 applicants
+7. **Data Science** · EXL · Delhi NCR
+   Score 76 (Tier 2) · 21h ago · fresh, single source · Over 200 applicants
    [Apply](https://www.linkedin.com/jobs/view/4446731368) · [Listing](https://www.linkedin.com/jobs/view/4446731368)
-9. **Yes Madam - Product Analyst - BI Tools** · YesMadam · Delhi NCR
-   Score 77 (Tier 2) · 23h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4498940357) · [Listing](https://www.linkedin.com/jobs/view/4498940357)
-10. **Data Analyst, Operational Intelligence** · Quickbase · Bengaluru
-   Score 76 (Tier 2) · 10h ago · verified fresh
-   [Apply](https://www.linkedin.com/jobs/view/4434580191) · [Listing](https://www.linkedin.com/jobs/view/4434580191)
+8. **Financial Analyst (VBA & BI Specialist)** · Fluor Corporation · Other India
+   Score 75 (Tier 2) · 11h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4496363689) · [Listing](https://www.linkedin.com/jobs/view/4496363689)
+9. **S&C Global Network - AI - Software & Platform - Gen AI - Consultant** · Accenture · Delhi NCR
+   Score 75 (Tier 2) · 24h ago · fresh, single source · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4497784462) · [Listing](https://www.linkedin.com/jobs/view/4497784462)
+10. **Data Analyst** · Scoutit · Bengaluru
+   Score 74 (Tier 3) · 24h ago · fresh, single source · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4495397942) · [Listing](https://www.linkedin.com/jobs/view/4495397942)
 
-Coverage: LinkedIn 3/215 queries answered, career portals 5/26, Naukri interaction_required.
+Coverage: LinkedIn 0/430 queries answered, career portals 5/26, Naukri interaction_required.
