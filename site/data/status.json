@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-10T09:14:10Z",
- "finished": "2026-12-10T09:29:28Z",
- "duration_seconds": 918,
+ "started": "2026-12-11T06:19:13Z",
+ "finished": "2026-12-11T06:34:34Z",
+ "duration_seconds": 921,
  "trigger": "schedule",
- "run_id": "48509669899",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/48509669899",
+ "run_id": "48725289847",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/48725289847",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-10T09:14:10Z",
+   "started": "2026-12-11T06:19:13Z",
    "seconds": 0.0,
    "queries": 15,
    "completed": 1,
@@ -29,7 +29,7 @@
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "failed",
-   "started": "2026-12-10T09:14:10Z",
+   "started": "2026-12-11T06:19:13Z",
    "seconds": 0.0,
    "queries": 200,
    "completed": 0,
@@ -45,8 +45,8 @@
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-10T09:29:07Z",
-   "seconds": 0.5,
+   "started": "2026-12-11T06:34:14Z",
+   "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -55,29 +55,29 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-10T09:29:08Z",
+   "started": "2026-12-11T06:34:14Z",
    "seconds": 19.8,
    "portals": 26,
-   "responded": 6
+   "responded": 5
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-10T09:29:28Z",
+   "started": "2026-12-11T06:34:34Z",
    "seconds": 0.0,
-   "unique_roles": 97,
+   "unique_roles": 89,
    "descriptions": {
-    "read": 29,
-    "failed": 15,
-    "unread": 62
+    "read": 58,
+    "failed": 5,
+    "unread": 8
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-10T09:29:28Z",
+   "started": "2026-12-11T06:34:34Z",
    "seconds": 0.0
   }
  ],
@@ -89,9 +89,9 @@
   },
   "linkedin": {
    "details": {
-    "read": 29,
-    "failed": 15,
-    "unread": 62
+    "read": 58,
+    "failed": 5,
+    "unread": 8
    },
    "id_refresh": {
     "attempted": 0,
@@ -100,30 +100,30 @@
    "queries": 215,
    "ok": 1,
    "capped": 1,
-   "throttle_events": 22,
+   "throttle_events": 21,
    "aborted": true,
-   "requests": 103,
+   "requests": 126,
    "state": "partial"
   },
   "ats": {
    "configured": 26,
-   "ok": 6,
+   "ok": 5,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 99,
-  "qualified_primary_before_supplement": 26,
-  "observations": 254,
-  "roles_in_archive": 1688,
-  "published": 969,
+  "irrelevant_titles": 64,
+  "qualified_primary_before_supplement": 34,
+  "observations": 204,
+  "roles_in_archive": 1725,
+  "published": 1006,
   "dropped_low_relevance": 719,
-  "qualified_total": 815,
-  "qualified_primary": 42,
-  "qualified_secondary": 180,
+  "qualified_total": 840,
+  "qualified_primary": 51,
+  "qualified_secondary": 159,
   "tier1_primary": 0,
-  "tier2_primary": 14,
-  "tier3_primary": 28
+  "tier2_primary": 9,
+  "tier3_primary": 42
  },
  "queries": [
   {
@@ -147,8 +147,10 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S03",
@@ -183,10 +185,8 @@
    "employer_id": null,
    "set": "Core analytical roles",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S06",
@@ -3519,8 +3519,8 @@
  "ats": {
   "jpmorgan-chase": {
    "state": "ok",
-   "returned": 33,
-   "seconds": 4.5,
+   "returned": 32,
+   "seconds": 3.1,
    "name": "JPMorgan Chase",
    "type": "oracle",
    "requests": 5,
@@ -3531,7 +3531,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Morgan Stanley",
    "type": "workday",
-   "requests": 6,
+   "requests": 2,
    "previously_verified": true
   },
   "bank-of-america": {
@@ -3539,7 +3539,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Bank of America",
    "type": "workday",
-   "requests": 5,
+   "requests": 1,
    "previously_verified": true
   },
   "citi": {
@@ -3547,7 +3547,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Citi",
    "type": "workday",
-   "requests": 5,
+   "requests": 3,
    "previously_verified": true
   },
   "barclays": {
@@ -3571,7 +3571,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Wells Fargo",
    "type": "workday",
-   "requests": 5,
+   "requests": 1,
    "previously_verified": true
   },
   "state-street": {
@@ -3579,16 +3579,15 @@
    "error": "Throttled: HTTP 429",
    "name": "State Street",
    "type": "workday",
-   "requests": 4,
+   "requests": 1,
    "previously_verified": true
   },
   "northern-trust": {
-   "state": "ok",
-   "returned": 29,
-   "seconds": 16.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Northern Trust",
    "type": "workday",
-   "requests": 21,
+   "requests": 1,
    "previously_verified": true
   },
   "mufg": {
@@ -3618,7 +3617,7 @@
   "kpmg": {
    "state": "ok",
    "returned": 29,
-   "seconds": 3.7,
+   "seconds": 4.3,
    "name": "KPMG",
    "type": "oracle",
    "requests": 5,
@@ -3637,13 +3636,13 @@
    "error": "Throttled: HTTP 429",
    "name": "Oliver Wyman",
    "type": "workday",
-   "requests": 3,
+   "requests": 1,
    "previously_verified": true
   },
   "genpact": {
    "state": "ok",
-   "returned": 73,
-   "seconds": 18.7,
+   "returned": 53,
+   "seconds": 19.3,
    "name": "Genpact",
    "type": "workday",
    "requests": 23,
@@ -3652,7 +3651,7 @@
   "experian": {
    "state": "ok",
    "returned": 13,
-   "seconds": 1.8,
+   "seconds": 1.7,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 3,
@@ -3729,20 +3728,14 @@
   "ameriprise-financial": {
    "state": "blocked",
    "scope": "workday_sitemap",
-   "listings_read": true,
-   "india_observed": 26,
-   "pages": 1,
-   "indexed": 100,
-   "candidates": 12,
-   "coverage_limit": "sitemap may stop at 100 jobs",
+   "listings_read": false,
+   "india_observed": null,
    "error": "HTTP 429",
    "returned": 0,
    "name": "Ameriprise Financial",
    "type": "public_listings",
-   "requests": 3,
-   "previously_verified": false,
-   "qualified_primary": 0,
-   "qualified_secondary": 0
+   "requests": 2,
+   "previously_verified": false
   },
   "voya-financial": {
    "state": "ok",
@@ -4005,6 +3998,17 @@
    "linkedin_queries": 215,
    "ats_ok": 6,
    "observations": 254
+  },
+  {
+   "started": "2026-12-11T06:19:13Z",
+   "duration_seconds": 921,
+   "trigger": "schedule",
+   "qualified_primary": 51,
+   "qualified_secondary": 159,
+   "linkedin_ok": 1,
+   "linkedin_queries": 215,
+   "ats_ok": 5,
+   "observations": 204
   }
  ]
 }
