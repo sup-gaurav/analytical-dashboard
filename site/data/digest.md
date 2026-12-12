@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 12 Dec 2026, 08:22 IST. Window: last 30 hours. 100 roles cleared the threshold in the last 30 hours.
+Scan finished 13 Dec 2026, 01:58 IST. Window: last 30 hours. 53 roles cleared the threshold in the last 30 hours.
 
 1. **Business Analyst- Cards and Wholesale Banking -Assistant Vice president** · Citi · Pune
-   Score 87 (Tier 2) · 10h ago · verified fresh · Be among the first 25 applicants
+   Score 86 (Tier 2) · 27h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4500178463) · [Listing](https://www.linkedin.com/jobs/view/4500178463)
 2. **Lead Data Business Analyst – Wealth Data Strategy** · Citi · Chennai
-   Score 85 (Tier 2) · 10h ago · verified fresh · 162 applicants
+   Score 84 (Tier 2) · 28h ago · fresh, single source · 162 applicants
    [Apply](https://www.linkedin.com/jobs/view/4492530011) · [Listing](https://www.linkedin.com/jobs/view/4492530011)
-3. **AM - Compliance Data Analytics & Reporting Automation Analyst** · BNP Paribas · Mumbai
-   Score 85 (Tier 2) · 15h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4484970986) · [Listing](https://www.linkedin.com/jobs/view/4484970986)
-4. **Power BI Developer & Data Analyst** · UBS · Pune
-   Score 84 (Tier 2) · 15h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4500132647) · [Listing](https://www.linkedin.com/jobs/view/4500132647)
-5. **Finance Project Manager and Business Analyst (AM)** · BNP Paribas · Mumbai
-   Score 82 (Tier 2) · 16h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4501325884) · [Listing](https://www.linkedin.com/jobs/view/4501325884)
-6. **Reporting Analyst – Talent Acquisition** · AtkinsRéalis · Bengaluru
-   Score 81 (Tier 2) · 4h ago · verified fresh · Be among the first 25 applicants
+3. **Manager** · Bank of America · Chennai
+   Score 81 (Tier 2) · 27h ago · fresh, single source · 56 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501389729) · [Listing](https://www.linkedin.com/jobs/view/4501389729)
+4. **Senior Data Analyst** · Corpay · Chennai
+   Score 80 (Tier 2) · 5h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4492896232) · [Listing](https://www.linkedin.com/jobs/view/4492896232)
+5. **Reporting Analyst – Talent Acquisition** · AtkinsRéalis · Bengaluru
+   Score 80 (Tier 2) · 23h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4501528630) · [Listing](https://www.linkedin.com/jobs/view/4501528630)
-7. **Senior Manager - Business Analytics** · Citi · Pune
-   Score 80 (Tier 2) · 9h ago · verified fresh
-   [Apply](https://citi.wd5.myworkdayjobs.com/2/job/Pune-Maharashtra-India/Senior-Manager---Business-Analytics_261002696) · [Listing](https://www.linkedin.com/jobs/view/4492805651)
-8. **Chief Data Office - Data Quality - Business Analytics Associate** · JPMorgan Chase · Mumbai
-   Score 80 (Tier 2) · 17h ago · fresh, single source
-   [Apply](https://www.linkedin.com/jobs/view/4458503022) · [Listing](https://www.linkedin.com/jobs/view/4458503022)
-9. **Deloitte USI - Sales Analytics and Insights – Specialist Assistant Manager | Hyderabad** · Deloitte · Hyderabad
-   Score 80 (Tier 2) · 17h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4457656040) · [Listing](https://www.linkedin.com/jobs/view/4457656040)
-10. **Global Banking and Market Operations - FCO Analytics - Associate - Bengaluru** · Goldman Sachs · Bengaluru
-   Score 79 (Tier 2) · 11h ago · verified fresh
-   [Apply](https://www.linkedin.com/jobs/view/4484175467) · [Listing](https://www.linkedin.com/jobs/view/4484175467)
+6. **Manager** · Bank of America · Hyderabad
+   Score 80 (Tier 2) · 27h ago · fresh, single source · 52 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501392540) · [Listing](https://www.linkedin.com/jobs/view/4501392540)
+7. **Data Analyst** · Haleon · Delhi NCR
+   Score 79 (Tier 2) · 2h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4497188072) · [Listing](https://www.linkedin.com/jobs/view/4497188072)
+8. **Data Analyst** · TalentConnect · Other India
+   Score 77 (Tier 2) · 3h ago · verified fresh · 152 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501732246) · [Listing](https://www.linkedin.com/jobs/view/4501732246)
+9. **Data Analyst** · Talent to Job · Other India
+   Score 77 (Tier 2) · 3h ago · verified fresh · 115 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501729353) · [Listing](https://www.linkedin.com/jobs/view/4501729353)
+10. **Senior Lead Business Analyst, Fraud Technology** · Citi · Chennai
+   Score 77 (Tier 2) · 27h ago · fresh, single source · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4500170657) · [Listing](https://www.linkedin.com/jobs/view/4500170657)
 
-Coverage: LinkedIn 41/215 queries answered, career portals 4/26, Naukri interaction_required.
+Coverage: LinkedIn 1/215 queries answered, career portals 5/26, Naukri interaction_required.
