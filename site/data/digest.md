@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 17 Dec 2026, 21:16 IST. Window: last 30 hours. 12 roles cleared the threshold in the last 30 hours.
+Scan finished 18 Dec 2026, 02:42 IST. Window: last 30 hours. 51 roles cleared the threshold in the last 30 hours.
 
-1. **Business Analyst 4A** · Genpact · Hyderabad
-   Score 75 (Tier 2) · 12h ago · fresh, single source
-   [Apply](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-LR-STPI-Hyderabad/Business-Analyst-4A_JR10017604) · [Listing](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-LR-STPI-Hyderabad/Business-Analyst-4A_JR10017604)
-2. **Sr. Data Analyst 4A** · Genpact · Bengaluru
-   Score 73 (Tier 3) · 1d ago · fresh, single source
-   [Apply](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Data-Analyst-4A_JR10037798) · [Listing](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Data-Analyst-4A_JR10037798)
-3. **Data & Analytics Engineer - AM** · KPMG · Bengaluru
-   Score 69 (Tier 3) · 1d ago · fresh, single source
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30051011) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30051011)
-4. **Servicenow Consultant** · KPMG · Bengaluru
-   Score 63 (Tier 3) · 8h ago · verified fresh
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052323) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052323)
-5. **Associate Consultant** · KPMG · Bengaluru
-   Score 63 (Tier 3) · 8h ago · verified fresh
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052320) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052320)
-6. **DEO - Consultant, Event Management Operations** · KPMG · Bengaluru
-   Score 63 (Tier 3) · 8h ago · verified fresh
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30050239) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30050239)
-7. **Sr. Data Scientist 4B** · Genpact · Bengaluru
-   Score 63 (Tier 3) · 1d ago · fresh, single source
-   [Apply](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Data-Scientist-4B_JR10037979) · [Listing](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Data-Scientist-4B_JR10037979)
-8. **Vulnerability Ops Consultant_MAST** · KPMG · Bengaluru
-   Score 61 (Tier 3) · 8h ago · verified fresh
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30051444) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30051444)
-9. **Consultant_Saviynt UAR** · KPMG · Pune
-   Score 61 (Tier 3) · 8h ago · verified fresh
-   [Apply](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052746) · [Listing](https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052746)
-10. **Specialist, Domain Analytics, S&M 4B** · Genpact · Delhi NCR
-   Score 61 (Tier 3) · 1d ago · fresh, single source
-   [Apply](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-GF-2-4--22B-STPI-Gurgaon/Specialist--Domain-Analytics--S-M-4B_JR10041077-1) · [Listing](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-GF-2-4--22B-STPI-Gurgaon/Specialist--Domain-Analytics--S-M-4B_JR10041077-1)
+1. **Senior Data Analyst** · ICE · Hyderabad
+   Score 84 (Tier 2) · 2h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503743946) · [Listing](https://www.linkedin.com/jobs/view/4503743946)
+2. **Reporting Analyst – Talent Acquisition** · AtkinsRéalis · Bengaluru
+   Score 80 (Tier 2) · 1d ago · fresh, single source · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501528630) · [Listing](https://www.linkedin.com/jobs/view/4501528630)
+3. **Data Analyst** · TalentRabbit · Bengaluru
+   Score 79 (Tier 2) · 7h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4495183961) · [Listing](https://www.linkedin.com/jobs/view/4495183961)
+4. **Ocean Freight Data Analyst & Automation** · PSA BDP · Mumbai
+   Score 79 (Tier 2) · 10h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4489794923) · [Listing](https://www.linkedin.com/jobs/view/4489794923)
+5. **Data and Product Analyst** · Vola Finance · Bengaluru
+   Score 79 (Tier 2) · 14h ago · fresh, single source · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501663135) · [Listing](https://www.linkedin.com/jobs/view/4501663135)
+6. **Analyst-Data Analytics** · American Express · Delhi NCR
+   Score 78 (Tier 2) · 3h ago · verified fresh · 186 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4496295877) · [Listing](https://www.linkedin.com/jobs/view/4496295877)
+7. **Senior Data Analyst (CX)** · Global Payments Inc. · Pune
+   Score 78 (Tier 2) · 5h ago · verified fresh
+   [Apply](https://www.linkedin.com/jobs/view/4503724421) · [Listing](https://www.linkedin.com/jobs/view/4503724421)
+8. **Senior Data Analyst** · Guidehouse · Chennai
+   Score 78 (Tier 2) · 8h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4442740683) · [Listing](https://www.linkedin.com/jobs/view/4442740683)
+9. **Senior Business Intelligence Analyst (US Healthcare)** · Abacus Insights · Pune
+   Score 78 (Tier 2) · 10h ago · verified fresh · 54 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501676822) · [Listing](https://www.linkedin.com/jobs/view/4501676822)
+10. **Data Analyst** · Sova Health · Delhi NCR
+   Score 78 (Tier 2) · 14h ago · fresh, single source · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4502350461) · [Listing](https://www.linkedin.com/jobs/view/4502350461)
 
-Coverage: LinkedIn 0/430 queries answered, career portals 4/26, Naukri interaction_required.
+Coverage: LinkedIn 2/215 queries answered, career portals 4/26, Naukri interaction_required.
