@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-17T06:37:42Z",
- "finished": "2026-12-17T06:51:33Z",
- "duration_seconds": 831,
+ "started": "2026-12-17T15:31:01Z",
+ "finished": "2026-12-17T15:46:20Z",
+ "duration_seconds": 919,
  "trigger": "schedule",
- "run_id": "49991539356",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/49991539356",
+ "run_id": "50086160938",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/50086160938",
  "secondary_window_used": true,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "failed",
-   "started": "2026-12-17T06:37:42Z",
+   "started": "2026-12-17T15:31:01Z",
    "seconds": 0.0,
    "queries": 15,
    "completed": 0,
@@ -28,7 +28,7 @@
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "failed",
-   "started": "2026-12-17T06:37:42Z",
+   "started": "2026-12-17T15:31:01Z",
    "seconds": 0.0,
    "queries": 200,
    "completed": 0,
@@ -44,7 +44,7 @@
    "id": "2b",
    "name": "Secondary window (72h) volume supplement",
    "state": "failed",
-   "started": "2026-12-17T06:51:13Z",
+   "started": "2026-12-17T15:46:02Z",
    "seconds": 0.0,
    "reason": "only 0 roles cleared the threshold in 30h",
    "queries": 215,
@@ -58,8 +58,8 @@
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-17T06:51:13Z",
-   "seconds": 0.4,
+   "started": "2026-12-17T15:46:02Z",
+   "seconds": 0.6,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -68,8 +68,8 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-17T06:51:14Z",
-   "seconds": 19.2,
+   "started": "2026-12-17T15:46:02Z",
+   "seconds": 17.4,
    "portals": 26,
    "responded": 4
   },
@@ -77,20 +77,20 @@
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-17T06:51:33Z",
+   "started": "2026-12-17T15:46:20Z",
    "seconds": 0.0,
-   "unique_roles": 33,
+   "unique_roles": 34,
    "descriptions": {
-    "read": 11,
-    "failed": 10,
-    "unread": 175
+    "read": 58,
+    "failed": 11,
+    "unread": 99
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-17T06:51:33Z",
+   "started": "2026-12-17T15:46:20Z",
    "seconds": 0.0
   }
  ],
@@ -102,9 +102,9 @@
   },
   "linkedin": {
    "details": {
-    "read": 11,
-    "failed": 10,
-    "unread": 175
+    "read": 58,
+    "failed": 11,
+    "unread": 99
    },
    "id_refresh": {
     "attempted": 0,
@@ -115,7 +115,7 @@
    "capped": 0,
    "throttle_events": 18,
    "aborted": true,
-   "requests": 73,
+   "requests": 123,
    "state": "failed"
   },
   "ats": {
@@ -125,18 +125,18 @@
   }
  },
  "funnel": {
-  "irrelevant_titles": 49,
+  "irrelevant_titles": 42,
   "qualified_primary_before_supplement": 0,
-  "observations": 126,
-  "roles_in_archive": 1635,
-  "published": 949,
-  "dropped_low_relevance": 686,
-  "qualified_total": 740,
-  "qualified_primary": 15,
-  "qualified_secondary": 236,
+  "observations": 121,
+  "roles_in_archive": 1644,
+  "published": 947,
+  "dropped_low_relevance": 697,
+  "qualified_total": 723,
+  "qualified_primary": 12,
+  "qualified_secondary": 185,
   "tier1_primary": 0,
   "tier2_primary": 1,
-  "tier3_primary": 14
+  "tier3_primary": 11
  },
  "queries": [
   {
@@ -6918,7 +6918,7 @@
   "jpmorgan-chase": {
    "state": "http_302",
    "returned": 0,
-   "seconds": 0.1,
+   "seconds": 0.3,
    "name": "JPMorgan Chase",
    "type": "oracle",
    "requests": 1,
@@ -6929,7 +6929,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Morgan Stanley",
    "type": "workday",
-   "requests": 2,
+   "requests": 1,
    "previously_verified": true
   },
   "bank-of-america": {
@@ -6937,7 +6937,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Bank of America",
    "type": "workday",
-   "requests": 4,
+   "requests": 1,
    "previously_verified": true
   },
   "citi": {
@@ -6945,7 +6945,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Citi",
    "type": "workday",
-   "requests": 2,
+   "requests": 1,
    "previously_verified": true
   },
   "barclays": {
@@ -7014,8 +7014,8 @@
   },
   "kpmg": {
    "state": "ok",
-   "returned": 22,
-   "seconds": 4.3,
+   "returned": 28,
+   "seconds": 4.0,
    "name": "KPMG",
    "type": "oracle",
    "requests": 5,
@@ -7039,8 +7039,8 @@
   },
   "genpact": {
    "state": "ok",
-   "returned": 54,
-   "seconds": 18.7,
+   "returned": 43,
+   "seconds": 17.4,
    "name": "Genpact",
    "type": "workday",
    "requests": 23,
@@ -7049,7 +7049,7 @@
   "experian": {
    "state": "ok",
    "returned": 13,
-   "seconds": 1.7,
+   "seconds": 1.5,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 3,
@@ -7068,7 +7068,7 @@
    "error": "Throttled: HTTP 429",
    "name": "BlackRock",
    "type": "workday",
-   "requests": 1,
+   "requests": 2,
    "previously_verified": true
   },
   "us-bank": {
@@ -7506,6 +7506,17 @@
    "linkedin_queries": 430,
    "ats_ok": 4,
    "observations": 126
+  },
+  {
+   "started": "2026-12-17T15:31:01Z",
+   "duration_seconds": 919,
+   "trigger": "schedule",
+   "qualified_primary": 12,
+   "qualified_secondary": 185,
+   "linkedin_ok": 0,
+   "linkedin_queries": 430,
+   "ats_ok": 4,
+   "observations": 121
   }
  ]
 }
