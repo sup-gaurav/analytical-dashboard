@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 19 Dec 2026, 11:26 IST. Window: last 30 hours. 37 roles cleared the threshold in the last 30 hours.
+Scan finished 19 Dec 2026, 21:32 IST. Window: last 30 hours. 132 roles cleared the threshold in the last 30 hours.
 
-1. **Data Analyst** · HuntingCube · Delhi NCR
-   Score 79 (Tier 2) · 17h ago · fresh, single source · 125 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4503993238) · [Listing](https://www.linkedin.com/jobs/view/4503993238)
-2. **Product Analyst** · Olyv · Bengaluru
-   Score 79 (Tier 2) · 20h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502518025) · [Listing](https://www.linkedin.com/jobs/view/4502518025)
-3. **Consultant - Forensics - National - ASU - Forensics - Discovery - New Delhi** · EY · Delhi NCR
-   Score 78 (Tier 2) · 13h ago · fresh, single source · 93 applicants
+1. **Business Data Analytics Group Manager - Senior Vice President** · Citi · Pune
+   Score 90 (Tier 1) · 1h ago · verified fresh · 196 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4486911589) · [Listing](https://www.linkedin.com/jobs/view/4486911589)
+2. **Assistant Vice President-Data Analytics & Reporting** · BNP Paribas · Mumbai
+   Score 85 (Tier 2) · 5h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4479839581) · [Listing](https://www.linkedin.com/jobs/view/4479839581)
+3. **Research Analyst** · JPMorgan Chase · Mumbai
+   Score 85 (Tier 2) · 1d ago · fresh, single source
+   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210805463) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210805463)
+4. **Regulatory Reporting Analyst** · JPMorgan Chase · Mumbai
+   Score 85 (Tier 2) · 1d ago · fresh, single source
+   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818205) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818205)
+5. **Associate - Business Management Associate, Operations Analytics and Transformation** · JPMorgan Chase · Mumbai
+   Score 83 (Tier 2) · 7h ago · verified fresh · Over 200 applicants
+   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812263) · [Listing](https://www.linkedin.com/jobs/view/4495879911)
+6. **Manager II, Data Analyst/Engineer** · Bristol Myers Squibb · Hyderabad
+   Score 80 (Tier 2) · 7h ago · verified fresh · 151 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4492979149) · [Listing](https://www.linkedin.com/jobs/view/4492979149)
+7. **Reporting Analyst – Talent Acquisition** · AtkinsRéalis · Bengaluru
+   Score 80 (Tier 2) · 24h ago · fresh, single source · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4501528630) · [Listing](https://www.linkedin.com/jobs/view/4501528630)
+8. **Consultant - Forensics - National - ASU - Forensics - Discovery - New Delhi** · EY · Delhi NCR
+   Score 79 (Tier 2) · 1h ago · verified fresh · 93 applicants
    [Apply](https://www.linkedin.com/jobs/view/4485865700) · [Listing](https://www.linkedin.com/jobs/view/4485865700)
-4. **Data Analyst** · TalentConnect · Other India
-   Score 77 (Tier 2) · 2h ago · verified fresh · 152 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4501732246) · [Listing](https://www.linkedin.com/jobs/view/4501732246)
-5. **Assistant Manager - Analytics** · JioStar · Mumbai
-   Score 76 (Tier 2) · 13h ago · fresh, single source · 67 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502555029) · [Listing](https://www.linkedin.com/jobs/view/4502555029)
-6. **Lead Business Analyst** · Ameriprise Financial Services, LLC · Delhi NCR
-   Score 76 (Tier 2) · 18h ago · fresh, single source · 33 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4502710611) · [Listing](https://www.linkedin.com/jobs/view/4502710611)
-7. **Data Analyst** · Whipl · Other India
-   Score 75 (Tier 2) · 29h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4500902336) · [Listing](https://www.linkedin.com/jobs/view/4500902336)
-8. **Business Analyst** · Barclays · Pune
-   Score 74 (Tier 3) · 18h ago · verified fresh · 154 applicants
-   [Apply](https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Pune-Gera-Commerzone-SEZ/Business-Analyst_JR-0000122323-1) · [Listing](https://www.linkedin.com/jobs/view/4498763609)
-9. **Senior Data Analyst** · MongoDB · Delhi NCR
-   Score 73 (Tier 3) · 12h ago · verified fresh · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4473511488) · [Listing](https://www.linkedin.com/jobs/view/4473511488)
-10. **Data Analyst - Global Procurement & Planning COE** · Revvity · Mumbai
-   Score 73 (Tier 3) · 16h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4470642747) · [Listing](https://www.linkedin.com/jobs/view/4470642747)
+9. **Data Analyst** · TalentRabbit · Bengaluru
+   Score 79 (Tier 2) · 2h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4495183961) · [Listing](https://www.linkedin.com/jobs/view/4495183961)
+10. **Business Data Analyst** · Zazzle Salons · Chennai
+   Score 79 (Tier 2) · 3h ago · verified fresh · 117 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503372208) · [Listing](https://www.linkedin.com/jobs/view/4503372208)
 
-Coverage: LinkedIn 2/215 queries answered, career portals 4/26, Naukri interaction_required.
+Coverage: LinkedIn 202/215 queries answered, career portals 5/26, Naukri interaction_required.
