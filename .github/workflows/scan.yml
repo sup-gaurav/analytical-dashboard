@@ -67,6 +67,8 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # always start from latest archive/data, even if another scan committed while this run was queued
 
       - uses: actions/setup-python@v5
         with:
@@ -104,8 +106,17 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Scan results $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash origin main
+            MSG="Scan results $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "$MSG"
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort
+              git checkout origin/main -- .
+              git checkout HEAD -- site/data state
+              git reset --soft origin/main
+              git add site/data state
+              git commit -m "$MSG"
+            fi
             git push origin HEAD:main
           fi
 
