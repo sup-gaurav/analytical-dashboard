@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 21 Dec 2026, 15:09 IST. Window: last 30 hours. 128 roles cleared the threshold in the last 30 hours.
+Scan finished 22 Dec 2026, 01:38 IST. Window: last 30 hours. 179 roles cleared the threshold in the last 30 hours.
 
-1. **Lead Quantitative Analytics Specialist - AI, Gen AI, Agentic AI, ML** · Wells Fargo · Bengaluru
-   Score 87 (Tier 2) · 14h ago · fresh, single source
-   [Apply](https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Bengaluru-India/Lead-Quantitative-Analytics-Specialist_R-576548) · [Listing](https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Bengaluru-India/Lead-Quantitative-Analytics-Specialist_R-576548)
-2. **Research Analyst** · JPMorgan Chase · Mumbai
-   Score 86 (Tier 2) · 6h ago · verified fresh
+1. **Head of BI & Data Analytics | Retail Lending** · Michael Page · Mumbai
+   Score 91 (Tier 1) · 3h ago · verified fresh · 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504042478) · [Listing](https://www.linkedin.com/jobs/view/4504042478)
+2. **Lead Quantitative Analytics Specialist - AI, Gen AI, Agentic AI, ML** · Wells Fargo · Bengaluru
+   Score 88 (Tier 2) · 5h ago · verified fresh
+   [Apply](https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/job/Bengaluru-India/Lead-Quantitative-Analytics-Specialist_R-576548) · [Listing](https://www.linkedin.com/jobs/view/4484098878)
+3. **Data Analyst (Lead - Personal Loan Analytics) - Mumbai (WFO) - upto 48LPA** · datavruti · Mumbai
+   Score 88 (Tier 2) · 11h ago · verified fresh · 169 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4503655864) · [Listing](https://www.linkedin.com/jobs/view/4503655864)
+4. **Data Scientist** · Societe Generale · Bengaluru
+   Score 87 (Tier 2) · 8h ago · verified fresh · 72 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4498526982) · [Listing](https://www.linkedin.com/jobs/view/4498526982)
+5. **Research Analyst** · JPMorgan Chase · Mumbai
+   Score 85 (Tier 2) · 16h ago · fresh, single source
    [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210805463) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210805463)
-3. **Senior Specialist, PPK Reporting & Analytics CoE** · Bain & Company · Delhi NCR
-   Score 83 (Tier 2) · 2h ago · verified fresh · Be among the first 25 applicants
+6. **Research Analyst - Competitive Intelligence** · Oliver Wyman · Delhi NCR
+   Score 84 (Tier 2) · 3h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504840435) · [Listing](https://www.linkedin.com/jobs/view/4504840435)
+7. **Quant Analytics Associate - Cards** · JPMorgan Chase · Bengaluru
+   Score 84 (Tier 2) · 3h ago · verified fresh · 71 applicants
+   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210773697) · [Listing](https://www.linkedin.com/jobs/view/4504826795)
+8. **Senior Specialist, PPK Reporting & Analytics CoE** · Bain & Company · Delhi NCR
+   Score 83 (Tier 2) · 12h ago · verified fresh · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4504578156) · [Listing](https://www.linkedin.com/jobs/view/4504578156)
-4. **Finance Project Manager and Business Analyst (AM)** · BNP Paribas · Mumbai
-   Score 82 (Tier 2) · 22h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4501325884) · [Listing](https://www.linkedin.com/jobs/view/4501325884)
-5. **Securities Research Analyst - Corporate Banking/Underwriting** · Wells Fargo · Hyderabad
-   Score 81 (Tier 2) · 14h ago · fresh, single source
-   [Apply](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/Hyderabad-India/Securities-Research-Analyst---Corporate-Banking-Underwriting_R-585868) · [Listing](https://wf.wd1.myworkdayjobs.com/WellsFargoJobs/job/Hyderabad-India/Securities-Research-Analyst---Corporate-Banking-Underwriting_R-585868)
-6. **Quant Analytics Associate - Cards** · JPMorgan Chase · Bengaluru
-   Score 80 (Tier 2) · 6h ago · verified fresh
-   [Apply](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210773697) · [Listing](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210773697)
-7. **Strategy & Business Intelligence - Associate/Senior Associate** · JPMorgan Chase · Mumbai
-   Score 79 (Tier 2) · 24h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4393934653) · [Listing](https://www.linkedin.com/jobs/view/4393934653)
-8. **Data Analyst** · Talent to Opportunity · Other India
-   Score 78 (Tier 2) · 1h ago · verified fresh · 80 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504364640) · [Listing](https://www.linkedin.com/jobs/view/4504364640)
-9. **Data Analyst** · TalentRabbit · Bengaluru
-   Score 78 (Tier 2) · 22h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4495183961) · [Listing](https://www.linkedin.com/jobs/view/4495183961)
-10. **Associate - Auto Treasury Finance** · JPMorgan Chase · Bengaluru
-   Score 78 (Tier 2) · 24h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4476989056) · [Listing](https://www.linkedin.com/jobs/view/4476989056)
+9. **Senior Financial Data Analyst** · Moody's Analytics · Bengaluru
+   Score 82 (Tier 2) · 9h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4496548270) · [Listing](https://www.linkedin.com/jobs/view/4496548270)
+10. **Vice President - Data Science** · Citi · Pune
+   Score 81 (Tier 2) · 3h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4504042722) · [Listing](https://www.linkedin.com/jobs/view/4504042722)
 
-Coverage: LinkedIn 189/215 queries answered, career portals 74/103, Naukri interaction_required.
+Coverage: LinkedIn 190/215 queries answered, career portals 77/103, Naukri interaction_required.
