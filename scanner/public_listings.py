@@ -26,7 +26,7 @@ def scan(http, emp, settings, budget):
             raise ValueError('unexpected listing host')
         if check_policy and not robots.can_fetch('*', link):
             raise PermissionError('robots.txt')
-        options = {'retries': 0, 'allow_redirects': False}
+        options = {'retries': 2, 'allow_redirects': False}
         response = http.post(link, data=data, **options) if data is not None else http.get(link, **options)
         if response.status_code in (401, 403, 429):
             raise PermissionError(f'HTTP {response.status_code}')

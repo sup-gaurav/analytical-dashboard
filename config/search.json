@@ -33,8 +33,9 @@
   },
   "ats": {
     "search_terms": ["data analyst", "business analyst", "analytics", "reporting analyst", "insights analyst"],
+    "workday_terms": ["analyst", "analytics"],
     "max_pages": 2,
-    "max_details_per_employer": 12
+    "max_details_per_employer": 8
   },
   "naukri": {
     "skill_searches": [

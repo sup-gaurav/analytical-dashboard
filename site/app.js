@@ -94,7 +94,7 @@ function live(j) {
 const bandCls = b => b === 'Tier 1' ? 't1' : b === 'Tier 2' ? 't2' : b === 'Tier 3' ? 't3' : 'x';
 const scoreBox = (j, L) => `<span class="score ${bandCls(L.band)}" title="${esc(L.band || 'Filtered out')}">${L.total}<small>${L.band ? L.band.replace('Tier ', 'T') : 'OUT'}</small></span>`;
 const applyUrl = j => safeUrl(j.apply_url) || safeUrl((j.sources.find(s => s.platform === 'linkedin') || j.sources[0] || {}).url);
-const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM'};
+const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM', ashby: 'Ashby'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => id === 'irrelevant' ? 'Not relevant' : ((S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id);
 const emp = id => S.cfg.employers.find(e => e.id === id);
@@ -459,7 +459,7 @@ function viewLogic() {
       <li><b>LinkedIn company scans.</b> One query per employer, restricted to that employer with LinkedIn’s company filter, for any of ${se.linkedin.company_terms.map(t => `“${esc(t)}”`).join(', ')}. Location India, most recent first, up to ${se.linkedin.max_pages_company} pages. An employer LinkedIn cannot identify falls back to a keyword match and is flagged under Coverage.</li>
       <li><b>LinkedIn skill searches.</b> The 15 aggregated queries in three sets, up to ${se.linkedin.max_pages_skill} pages each.</li>
       <li><b>Naukri.com.</b> One probe per scan. Naukri requires an interactive check, so its searches open from the Search launcher instead.</li>
-      <li><b>Career portals.</b> Public job feeds on Workday, Oracle, Greenhouse, Lever and SmartRecruiters for employers that expose one, searched for ${se.ats.search_terms.map(t => `“${esc(t)}”`).join(', ')}.</li>
+      <li><b>Career portals.</b> Public job feeds on Workday, Oracle, Greenhouse, Lever, SmartRecruiters and Ashby for employers that expose one, searched for ${se.ats.search_terms.map(t => `“${esc(t)}”`).join(', ')}.</li>
       <li><b>Deduplication and enrichment.</b> Listings merge on employer, normalised title and city. LinkedIn is the source of truth for posting time. The most promising unread roles get their description, applicant count and apply link read.</li>
       <li><b>Scoring and digest.</b> Every role is scored, the top 10 are written to a digest and the dashboard is republished.</li>
     </ol>

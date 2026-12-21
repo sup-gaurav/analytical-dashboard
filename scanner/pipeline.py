@@ -198,14 +198,23 @@ class Scan:
         if self.args.max_queries:
             targets = targets[: self.args.max_queries]
         settings, terms = self.search["ats"], self.search["ats"]["search_terms"]
+        import threading
+        shared_pace = ({}, {}, threading.Lock())
 
         def work(emp):
-            http = Http(min_gap=0.5, max_gap=1.1, timeout=20)
+            is_wd = emp["ats"]["type"] == "workday" or emp["ats"].get("format") == "workday_sitemap"
+            http = Http(
+                min_gap=1.1 if is_wd else 0.25,
+                max_gap=1.9 if is_wd else 0.55,
+                timeout=20,
+                retry_throttled=True,
+                shared_pace=shared_pace,
+            )
             seen_at = now_utc()
             rows, status = ats.scan_employer(http, emp, terms, settings, budget)
             return emp, rows, status, seen_at, http.requests
 
-        with ThreadPoolExecutor(max_workers=10) as pool:
+        with ThreadPoolExecutor(max_workers=12) as pool:
             for emp, rows, status, seen_at, requests_made in pool.map(work, targets):
                 status.update(name=emp["name"], type=emp["ats"]["type"], requests=requests_made,
                               previously_verified=bool(emp["ats"].get("verified")))
@@ -636,7 +645,7 @@ def main():
     parser.add_argument("--no-secondary", action="store_true")
     parser.add_argument("--linkedin-minutes", type=float, default=float(os.environ.get("LINKEDIN_MINUTES", 40)))
     parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 15)))
-    parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 8)))
+    parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 10)))
     for kind in ("employer", "skill"):
         parser.add_argument(f"--{kind}-start", type=int, default=0, help="inclusive index")
         parser.add_argument(f"--{kind}-end", type=int, default=None, help="exclusive index")

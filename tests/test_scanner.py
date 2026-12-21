@@ -204,6 +204,35 @@ class AtsTests(unittest.TestCase):
         self.assertIn("SAS Python SQL", rows[0]["description"])
         self.assertEqual(ats.posted_from_row(rows[0], T0)[3], "day")
 
+    def test_ashby_filters_india_and_relevance(self):
+        payload = {"jobs": [
+            {"id": "a1", "title": "Senior Data Analyst", "location": "Bengaluru, India", "secondaryLocations": [],
+             "jobUrl": "https://jobs.ashbyhq.com/x/a1", "applyUrl": "https://jobs.ashbyhq.com/x/a1/application",
+             "publishedAt": "2026-11-15T05:00:00Z", "descriptionPlain": "SAS Python SQL Advanced Excel"},
+            {"id": "a2", "title": "Business Analyst", "location": "New York, USA", "secondaryLocations": [],
+             "jobUrl": "https://jobs.ashbyhq.com/x/a2"},
+            {"id": "a3", "title": "Office Manager", "location": "Mumbai, India", "secondaryLocations": [],
+             "jobUrl": "https://jobs.ashbyhq.com/x/a3"},
+        ]}
+
+        class FakeHttp:
+            requests = 0
+
+            def get(self, url, **kw):
+                return AtsTests.FakeResp(payload)
+
+        emp = {"name": "ExampleAshby", "ats": {"type": "ashby", "board": "example"}}
+        rows, status = ats.scan_employer(FakeHttp(), emp, [], {}, common.Budget(60))
+        self.assertEqual(status["state"], "ok")
+        self.assertEqual([r["title"] for r in rows], ["Senior Data Analyst"])
+        self.assertEqual(rows[0]["platform"], "ashby")
+        self.assertEqual(ats.posted_from_row(rows[0], T0)[3], "hour")
+
+    def test_workday_cluster_pace_key(self):
+        self.assertEqual(common.Http._pace_key("barclays.wd3.myworkdayjobs.com"), "wd3.myworkdayjobs.com")
+        self.assertEqual(common.Http._pace_key("db.wd3.myworkdayjobs.com"), "wd3.myworkdayjobs.com")
+        self.assertEqual(common.Http._pace_key("boards-api.greenhouse.io"), "boards-api.greenhouse.io")
+
     def test_failed_portal_is_a_gap_not_zero(self):
         class Boom:
             def post(self, *a, **k):

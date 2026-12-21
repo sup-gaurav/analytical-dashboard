@@ -42,21 +42,28 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
     host, site = cfg["host"], cfg["site"]
     tenant = host.split(".")[0]
     root = f"https://{host}/wday/cxs/{tenant}/{site}"
+    wd_headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": f"https://{host}",
+        "Referer": f"https://{host}/{site}",
+    }
+    search_terms = settings.get("workday_terms") or terms
     seen_paths, rows = {}, []
     india_only = cfg.get("india_only")
     facet_ok = not india_only
-    for term in terms:
+    for term in search_terms:
         for page in range(settings.get("max_pages", 2)):
             if budget.spent:
                 return rows, "budget_exhausted"
             body = {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term}
             if facet_ok:
                 body["appliedFacets"] = {"locationCountry": [WORKDAY_INDIA]}
-            resp = http.post(root + "/jobs", json=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+            resp = http.post(root + "/jobs", json=body, headers=wd_headers)
             if resp.status_code in (400, 422) and facet_ok:
                 facet_ok = False  # this tenant names its country facet differently
                 body["appliedFacets"] = {}
-                resp = http.post(root + "/jobs", json=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+                resp = http.post(root + "/jobs", json=body, headers=wd_headers)
             if resp.status_code != 200:
                 return rows, f"http_{resp.status_code}"
             data = resp.json()
@@ -145,7 +152,8 @@ def lever(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
 
 def smartrecruiters(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     rows, seen = [], set()
-    for term in terms[:3]:
+    sr_terms = settings.get("workday_terms") or terms[:2]
+    for term in sr_terms:
         resp = http.get(f"https://api.smartrecruiters.com/v1/companies/{cfg['company']}/postings",
                         params={"country": "in", "q": term, "limit": 100})
         if resp.status_code != 200:
@@ -162,10 +170,30 @@ def smartrecruiters(http: Http, emp: dict, cfg: dict, terms, settings, budget: B
     return rows, "ok"
 
 
+def ashby(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
+    resp = http.get(f"https://api.ashbyhq.com/posting-api/job-board/{cfg['board']}")
+    if resp.status_code != 200:
+        return [], f"http_{resp.status_code}"
+    rows = []
+    for job in resp.json().get("jobs", []):
+        secs = " ".join((s.get("location") or "") for s in (job.get("secondaryLocations") or []))
+        location = job.get("location") or ""
+        if not RELEVANT.search(job.get("title", "")) or not INDIA.search(location + " " + secs):
+            continue
+        rows.append(
+            _row(emp["name"], job.get("title"), location or secs, job.get("jobUrl"),
+                 job.get("id") or job.get("jobUrl"), "ashby",
+                 description=clean_text(job.get("descriptionPlain") or job.get("descriptionHtml") or ""),
+                 posted_iso=job.get("publishedAt"), apply_url=job.get("applyUrl"))
+        )
+    return rows, "ok"
+
+
 def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     host, site = cfg["host"].rstrip("/"), cfg["site"]
     rows, seen = [], set()
-    for term in terms:
+    ora_terms = settings.get("workday_terms") or terms
+    for term in ora_terms:
         if budget.spent:
             return rows, "budget_exhausted"
         finder = f'findReqs;siteNumber={site},facetsList=LOCATIONS;POSTING_DATES,limit=25,keyword="{term}",sortBy=POSTING_DATES_DESC'
@@ -190,7 +218,7 @@ def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     return rows, "ok"
 
 
-ADAPTERS = {"workday": workday, "greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters, "oracle": oracle}
+ADAPTERS = {"workday": workday, "greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters, "oracle": oracle, "ashby": ashby}
 
 
 def posted_from_row(row: dict, seen: datetime):

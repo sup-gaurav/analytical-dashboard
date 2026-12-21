@@ -105,26 +105,37 @@ class Budget:
 
 
 class Http:
-    """Small polite client: per-host pacing, bounded retries, no bypass tricks."""
+    """Small polite client: per-host/cluster pacing, bounded retries, no bypass tricks."""
 
-    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25):
+    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25, retry_throttled=False, shared_pace=None):
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
         self.min_gap, self.max_gap, self.timeout = min_gap, max_gap, timeout
-        self._locks: dict[str, threading.Lock] = {}
-        self._next: dict[str, float] = {}
-        self._guard = threading.Lock()
+        self.retry_throttled = retry_throttled
+        if shared_pace is not None:
+            self._locks, self._next, self._guard = shared_pace
+        else:
+            self._locks: dict[str, threading.Lock] = {}
+            self._next: dict[str, float] = {}
+            self._guard = threading.Lock()
         self.requests = 0
         self.failures = 0
 
+    @staticmethod
+    def _pace_key(host: str) -> str:
+        # Workday rate-limits per cluster (wd1/wd3/wd5.myworkdayjobs.com) across tenants.
+        m = re.search(r"(wd\d+\.myworkdayjobs\.com)$", host or "", re.I)
+        return m.group(1).lower() if m else (host or "").lower()
+
     def _pace(self, host: str):
+        key = self._pace_key(host)
         with self._guard:
-            lock = self._locks.setdefault(host, threading.Lock())
+            lock = self._locks.setdefault(key, threading.Lock())
         with lock:
-            wait = self._next.get(host, 0) - time.monotonic()
+            wait = self._next.get(key, 0) - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
-            self._next[host] = time.monotonic() + random.uniform(self.min_gap, self.max_gap)
+            self._next[key] = time.monotonic() + random.uniform(self.min_gap, self.max_gap)
 
     def request(self, method, url, *, retries=2, throttle_codes=(429, 999), **kwargs):
         host = re.sub(r"^https?://([^/]+).*$", r"\1", url)
@@ -141,6 +152,11 @@ class Http:
                 continue
             if resp.status_code in throttle_codes:
                 self.failures += 1
+                if self.retry_throttled and attempt < retries:
+                    retry_after = resp.headers.get("Retry-After")
+                    delay = float(retry_after) if retry_after and retry_after.isdigit() else (3 + attempt * 5)
+                    time.sleep(min(15.0, max(2.0, delay)))
+                    continue
                 raise Throttled(f"HTTP {resp.status_code}")
             if resp.status_code >= 500 and attempt < retries:
                 self.failures += 1

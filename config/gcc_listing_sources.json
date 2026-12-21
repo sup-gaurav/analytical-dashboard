@@ -1,7 +1,672 @@
 [
-  {"id":"lloyds-banking-group","name":"Lloyds Banking Group","careers_url":"https://www.lloydstechnologycentre.com/","ats":{"type":"public_listings","format":"workday_sitemap","url":"https://lbg.wd3.myworkdayjobs.com/Lloyds_Technology_Centre/siteMap.xml"}},
-  {"id":"sun-life-financial","name":"Sun Life Financial","careers_url":"https://www.sunlife.com/slgs/en/careers/","ats":{"type":"public_listings","format":"workday_sitemap","url":"https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/siteMap.xml"}},
-  {"id":"synchrony-financial","name":"Synchrony Financial","careers_url":"https://www.synchronycareers.com/","ats":{"type":"public_listings","format":"featured_cards","url":"https://www.synchronycareers.com/About-Us-India"}},
-  {"id":"ameriprise-financial","name":"Ameriprise Financial","careers_url":"https://www.ameriprise.com/careers/india-jobs","ats":{"type":"public_listings","format":"workday_sitemap","url":"https://ameriprise.wd5.myworkdayjobs.com/Ameriprise/siteMap.xml"}},
-  {"id":"voya-financial","name":"Voya Financial","careers_url":"https://www.voyaindia.com/career/","ats":{"type":"public_listings","format":"voya_india","url":"https://www.voyaindia.com/wp-admin/admin-ajax.php"}}
+  {
+    "id": "lloyds-banking-group",
+    "name": "Lloyds Banking Group",
+    "careers_url": "https://www.lloydstechnologycentre.com/",
+    "ats": {
+      "type": "public_listings",
+      "format": "workday_sitemap",
+      "url": "https://lbg.wd3.myworkdayjobs.com/Lloyds_Technology_Centre/siteMap.xml"
+    }
+  },
+  {
+    "id": "sun-life-financial",
+    "name": "Sun Life Financial",
+    "careers_url": "https://www.sunlife.com/slgs/en/careers/",
+    "ats": {
+      "type": "public_listings",
+      "format": "workday_sitemap",
+      "url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/siteMap.xml"
+    }
+  },
+  {
+    "id": "ameriprise-financial",
+    "name": "Ameriprise Financial",
+    "careers_url": "https://www.ameriprise.com/careers/india-jobs",
+    "ats": {
+      "type": "public_listings",
+      "format": "workday_sitemap",
+      "url": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise/siteMap.xml"
+    }
+  },
+  {
+    "id": "voya-financial",
+    "name": "Voya Financial",
+    "careers_url": "https://www.voyaindia.com/career/",
+    "ats": {
+      "type": "public_listings",
+      "format": "voya_india",
+      "url": "https://www.voyaindia.com/wp-admin/admin-ajax.php"
+    }
+  },
+  {
+    "id": "nielseniq",
+    "name": "NielsenIQ",
+    "careers_url": "https://jobs.smartrecruiters.com/NielsenIQ",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "NielsenIQ",
+      "verified": true
+    }
+  },
+  {
+    "id": "eurofins",
+    "name": "Eurofins",
+    "careers_url": "https://jobs.smartrecruiters.com/Eurofins",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "Eurofins",
+      "verified": true
+    }
+  },
+  {
+    "id": "sigmoid",
+    "name": "Sigmoid",
+    "careers_url": "https://boards.greenhouse.io/sigmoid",
+    "ats": {
+      "type": "greenhouse",
+      "board": "sigmoid",
+      "verified": true
+    }
+  },
+  {
+    "id": "okta",
+    "name": "Okta",
+    "careers_url": "https://boards.greenhouse.io/okta",
+    "ats": {
+      "type": "greenhouse",
+      "board": "okta",
+      "verified": true
+    }
+  },
+  {
+    "id": "zscaler",
+    "name": "Zscaler",
+    "careers_url": "https://boards.greenhouse.io/zscaler",
+    "ats": {
+      "type": "greenhouse",
+      "board": "zscaler",
+      "verified": true
+    }
+  },
+  {
+    "id": "paytm",
+    "name": "Paytm",
+    "careers_url": "https://jobs.lever.co/paytm",
+    "ats": {
+      "type": "lever",
+      "company": "paytm",
+      "verified": true
+    }
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "careers_url": "https://boards.greenhouse.io/mongodb",
+    "ats": {
+      "type": "greenhouse",
+      "board": "mongodb",
+      "verified": true
+    }
+  },
+  {
+    "id": "anaplan",
+    "name": "Anaplan",
+    "careers_url": "https://boards.greenhouse.io/anaplan",
+    "ats": {
+      "type": "greenhouse",
+      "board": "anaplan",
+      "verified": true
+    }
+  },
+  {
+    "id": "rubrik",
+    "name": "Rubrik",
+    "careers_url": "https://boards.greenhouse.io/rubrik",
+    "ats": {
+      "type": "greenhouse",
+      "board": "rubrik",
+      "verified": true
+    }
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "careers_url": "https://boards.greenhouse.io/roblox",
+    "ats": {
+      "type": "greenhouse",
+      "board": "roblox",
+      "verified": true
+    }
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "careers_url": "https://boards.greenhouse.io/cloudflare",
+    "ats": {
+      "type": "greenhouse",
+      "board": "cloudflare",
+      "verified": true
+    }
+  },
+  {
+    "id": "meesho-lv",
+    "name": "Meesho",
+    "careers_url": "https://jobs.lever.co/meesho",
+    "ats": {
+      "type": "lever",
+      "company": "meesho",
+      "verified": true
+    }
+  },
+  {
+    "id": "highradius",
+    "name": "HighRadius",
+    "careers_url": "https://boards.greenhouse.io/highradius",
+    "ats": {
+      "type": "greenhouse",
+      "board": "highradius",
+      "verified": true
+    }
+  },
+  {
+    "id": "sutherland",
+    "name": "Sutherland",
+    "careers_url": "https://jobs.smartrecruiters.com/Sutherland",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "Sutherland",
+      "verified": true
+    }
+  },
+  {
+    "id": "point72",
+    "name": "Point72",
+    "careers_url": "https://boards.greenhouse.io/point72",
+    "ats": {
+      "type": "greenhouse",
+      "board": "point72",
+      "verified": true
+    }
+  },
+  {
+    "id": "zoominfo",
+    "name": "ZoomInfo",
+    "careers_url": "https://boards.greenhouse.io/zoominfo",
+    "ats": {
+      "type": "greenhouse",
+      "board": "zoominfo",
+      "verified": true
+    }
+  },
+  {
+    "id": "purestorage",
+    "name": "Pure Storage",
+    "careers_url": "https://boards.greenhouse.io/purestorage",
+    "ats": {
+      "type": "greenhouse",
+      "board": "purestorage",
+      "verified": true
+    }
+  },
+  {
+    "id": "imc",
+    "name": "IMC Trading",
+    "careers_url": "https://boards.greenhouse.io/imc",
+    "ats": {
+      "type": "greenhouse",
+      "board": "imc",
+      "verified": true
+    }
+  },
+  {
+    "id": "continental",
+    "name": "Continental",
+    "careers_url": "https://jobs.smartrecruiters.com/Continental",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "Continental",
+      "verified": true
+    }
+  },
+  {
+    "id": "abbvie",
+    "name": "AbbVie",
+    "careers_url": "https://jobs.smartrecruiters.com/AbbVie",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "AbbVie",
+      "verified": true
+    }
+  },
+  {
+    "id": "inmobi",
+    "name": "InMobi",
+    "careers_url": "https://boards.greenhouse.io/inmobi",
+    "ats": {
+      "type": "greenhouse",
+      "board": "inmobi",
+      "verified": true
+    }
+  },
+  {
+    "id": "celonis",
+    "name": "Celonis",
+    "careers_url": "https://boards.greenhouse.io/celonis",
+    "ats": {
+      "type": "greenhouse",
+      "board": "celonis",
+      "verified": true
+    }
+  },
+  {
+    "id": "appian",
+    "name": "Appian",
+    "careers_url": "https://boards.greenhouse.io/appian",
+    "ats": {
+      "type": "greenhouse",
+      "board": "appian",
+      "verified": true
+    }
+  },
+  {
+    "id": "western-digital",
+    "name": "Western Digital",
+    "careers_url": "https://jobs.smartrecruiters.com/WesternDigital",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "WesternDigital",
+      "verified": true
+    }
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "careers_url": "https://jobs.ashbyhq.com/elevenlabs",
+    "ats": {
+      "type": "ashby",
+      "board": "elevenlabs",
+      "verified": true
+    }
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "careers_url": "https://boards.greenhouse.io/gitlab",
+    "ats": {
+      "type": "greenhouse",
+      "board": "gitlab",
+      "verified": true
+    }
+  },
+  {
+    "id": "commvault",
+    "name": "Commvault",
+    "careers_url": "https://boards.greenhouse.io/commvault",
+    "ats": {
+      "type": "greenhouse",
+      "board": "commvault",
+      "verified": true
+    }
+  },
+  {
+    "id": "elastic",
+    "name": "Elastic",
+    "careers_url": "https://boards.greenhouse.io/elastic",
+    "ats": {
+      "type": "greenhouse",
+      "board": "elastic",
+      "verified": true
+    }
+  },
+  {
+    "id": "hevo",
+    "name": "Hevo Data",
+    "careers_url": "https://jobs.lever.co/hevodata",
+    "ats": {
+      "type": "lever",
+      "company": "hevodata",
+      "verified": true
+    }
+  },
+  {
+    "id": "fivetran",
+    "name": "Fivetran",
+    "careers_url": "https://boards.greenhouse.io/fivetran",
+    "ats": {
+      "type": "greenhouse",
+      "board": "fivetran",
+      "verified": true
+    }
+  },
+  {
+    "id": "cred",
+    "name": "CRED",
+    "careers_url": "https://jobs.lever.co/cred",
+    "ats": {
+      "type": "lever",
+      "company": "cred",
+      "verified": true
+    }
+  },
+  {
+    "id": "groww",
+    "name": "Groww",
+    "careers_url": "https://boards.greenhouse.io/groww",
+    "ats": {
+      "type": "greenhouse",
+      "board": "groww",
+      "verified": true
+    }
+  },
+  {
+    "id": "6sense",
+    "name": "6sense",
+    "careers_url": "https://boards.greenhouse.io/6sense",
+    "ats": {
+      "type": "greenhouse",
+      "board": "6sense",
+      "verified": true
+    }
+  },
+  {
+    "id": "datadog",
+    "name": "Datadog",
+    "careers_url": "https://boards.greenhouse.io/datadog",
+    "ats": {
+      "type": "greenhouse",
+      "board": "datadog",
+      "verified": true
+    }
+  },
+  {
+    "id": "agoda",
+    "name": "Agoda",
+    "careers_url": "https://boards.greenhouse.io/agoda",
+    "ats": {
+      "type": "greenhouse",
+      "board": "agoda",
+      "verified": true
+    }
+  },
+  {
+    "id": "avery-dennison",
+    "name": "Avery Dennison",
+    "careers_url": "https://jobs.smartrecruiters.com/AveryDennison",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "AveryDennison",
+      "verified": true
+    }
+  },
+  {
+    "id": "razorpay",
+    "name": "Razorpay",
+    "careers_url": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited",
+    "ats": {
+      "type": "greenhouse",
+      "board": "razorpaysoftwareprivatelimited",
+      "verified": true
+    }
+  },
+  {
+    "id": "airwallex",
+    "name": "Airwallex",
+    "careers_url": "https://jobs.ashbyhq.com/airwallex",
+    "ats": {
+      "type": "ashby",
+      "board": "airwallex",
+      "verified": true
+    }
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "careers_url": "https://boards.greenhouse.io/toast",
+    "ats": {
+      "type": "greenhouse",
+      "board": "toast",
+      "verified": true
+    }
+  },
+  {
+    "id": "snowflake-ash",
+    "name": "Snowflake",
+    "careers_url": "https://jobs.ashbyhq.com/snowflake",
+    "ats": {
+      "type": "ashby",
+      "board": "snowflake",
+      "verified": true
+    }
+  },
+  {
+    "id": "twilio",
+    "name": "Twilio",
+    "careers_url": "https://boards.greenhouse.io/twilio",
+    "ats": {
+      "type": "greenhouse",
+      "board": "twilio",
+      "verified": true
+    }
+  },
+  {
+    "id": "newrelic",
+    "name": "New Relic",
+    "careers_url": "https://boards.greenhouse.io/newrelic",
+    "ats": {
+      "type": "greenhouse",
+      "board": "newrelic",
+      "verified": true
+    }
+  },
+  {
+    "id": "druva",
+    "name": "Druva",
+    "careers_url": "https://boards.greenhouse.io/druva",
+    "ats": {
+      "type": "greenhouse",
+      "board": "druva",
+      "verified": true
+    }
+  },
+  {
+    "id": "braze",
+    "name": "Braze",
+    "careers_url": "https://boards.greenhouse.io/braze",
+    "ats": {
+      "type": "greenhouse",
+      "board": "braze",
+      "verified": true
+    }
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "careers_url": "https://boards.greenhouse.io/figma",
+    "ats": {
+      "type": "greenhouse",
+      "board": "figma",
+      "verified": true
+    }
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "careers_url": "https://jobs.ashbyhq.com/notion",
+    "ats": {
+      "type": "ashby",
+      "board": "notion",
+      "verified": true
+    }
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "careers_url": "https://jobs.ashbyhq.com/openai",
+    "ats": {
+      "type": "ashby",
+      "board": "openai",
+      "verified": true
+    }
+  },
+  {
+    "id": "sumologic",
+    "name": "Sumo Logic",
+    "careers_url": "https://boards.greenhouse.io/sumologic",
+    "ats": {
+      "type": "greenhouse",
+      "board": "sumologic",
+      "verified": true
+    }
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "careers_url": "https://jobs.ashbyhq.com/clickhouse",
+    "ats": {
+      "type": "ashby",
+      "board": "clickhouse",
+      "verified": true
+    }
+  },
+  {
+    "id": "flexport",
+    "name": "Flexport",
+    "careers_url": "https://boards.greenhouse.io/flexport",
+    "ats": {
+      "type": "greenhouse",
+      "board": "flexport",
+      "verified": true
+    }
+  },
+  {
+    "id": "harvey",
+    "name": "Harvey",
+    "careers_url": "https://jobs.ashbyhq.com/harvey",
+    "ats": {
+      "type": "ashby",
+      "board": "harvey",
+      "verified": true
+    }
+  },
+  {
+    "id": "samsara",
+    "name": "Samsara",
+    "careers_url": "https://boards.greenhouse.io/samsara",
+    "ats": {
+      "type": "greenhouse",
+      "board": "samsara",
+      "verified": true
+    }
+  },
+  {
+    "id": "atlan-ash",
+    "name": "Atlan",
+    "careers_url": "https://jobs.ashbyhq.com/atlan",
+    "ats": {
+      "type": "ashby",
+      "board": "atlan",
+      "verified": true
+    }
+  },
+  {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "careers_url": "https://boards.greenhouse.io/coinbase",
+    "ats": {
+      "type": "greenhouse",
+      "board": "coinbase",
+      "verified": true
+    }
+  },
+  {
+    "id": "hackerone",
+    "name": "HackerOne",
+    "careers_url": "https://jobs.ashbyhq.com/hackerone",
+    "ats": {
+      "type": "ashby",
+      "board": "hackerone",
+      "verified": true
+    }
+  },
+  {
+    "id": "mixpanel",
+    "name": "Mixpanel",
+    "careers_url": "https://boards.greenhouse.io/mixpanel",
+    "ats": {
+      "type": "greenhouse",
+      "board": "mixpanel",
+      "verified": true
+    }
+  },
+  {
+    "id": "launchdarkly",
+    "name": "LaunchDarkly",
+    "careers_url": "https://boards.greenhouse.io/launchdarkly",
+    "ats": {
+      "type": "greenhouse",
+      "board": "launchdarkly",
+      "verified": true
+    }
+  },
+  {
+    "id": "neo4j",
+    "name": "Neo4j",
+    "careers_url": "https://boards.greenhouse.io/neo4j",
+    "ats": {
+      "type": "greenhouse",
+      "board": "neo4j",
+      "verified": true
+    }
+  },
+  {
+    "id": "adyen",
+    "name": "Adyen",
+    "careers_url": "https://boards.greenhouse.io/adyen",
+    "ats": {
+      "type": "greenhouse",
+      "board": "adyen",
+      "verified": true
+    }
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "careers_url": "https://boards.greenhouse.io/duolingo",
+    "ats": {
+      "type": "greenhouse",
+      "board": "duolingo",
+      "verified": true
+    }
+  },
+  {
+    "id": "lendingkart",
+    "name": "Lendingkart",
+    "careers_url": "https://jobs.smartrecruiters.com/Lendingkart",
+    "ats": {
+      "type": "smartrecruiters",
+      "company": "Lendingkart",
+      "verified": true
+    }
+  },
+  {
+    "id": "pingidentity",
+    "name": "Ping Identity",
+    "careers_url": "https://boards.greenhouse.io/pingidentity",
+    "ats": {
+      "type": "greenhouse",
+      "board": "pingidentity",
+      "verified": true
+    }
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "careers_url": "https://jobs.ashbyhq.com/zapier",
+    "ats": {
+      "type": "ashby",
+      "board": "zapier",
+      "verified": true
+    }
+  }
 ]
