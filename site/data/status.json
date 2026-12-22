@@ -1,52 +1,51 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-21T19:51:23Z",
- "finished": "2026-12-21T20:08:35Z",
- "duration_seconds": 1032,
- "trigger": "schedule",
- "run_id": "50865268057",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/50865268057",
+ "started": "2026-12-22T03:49:30Z",
+ "finished": "2026-12-22T03:58:14Z",
+ "duration_seconds": 524,
+ "trigger": "manual",
+ "run_id": "50957339458",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/50957339458",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
-   "state": "partial",
-   "started": "2026-12-21T19:51:23Z",
+   "state": "ok",
+   "started": "2026-12-22T03:49:30Z",
    "seconds": 0.0,
    "queries": 15,
-   "completed": 10,
+   "completed": 15,
    "window_hours": 30,
    "attempted": 15,
    "outcomes": {
-    "ok": 10,
-    "throttled": 5
+    "ok": 15
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-21T19:51:23Z",
+   "started": "2026-12-22T03:49:30Z",
    "seconds": 0.0,
    "queries": 200,
-   "completed": 180,
+   "completed": 195,
    "window_hours": 30,
    "company_filter": 130,
    "keyword_fallback": 70,
    "attempted": 200,
    "outcomes": {
-    "throttled": 20,
-    "ok": 180
+    "ok": 195,
+    "throttled": 5
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-21T20:06:23Z",
-   "seconds": 1.1,
+   "started": "2026-12-22T03:56:48Z",
+   "seconds": 0.3,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -55,29 +54,29 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-21T20:06:24Z",
-   "seconds": 130.1,
+   "started": "2026-12-22T03:56:48Z",
+   "seconds": 66.7,
    "portals": 103,
-   "responded": 77
+   "responded": 73
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-21T20:08:34Z",
-   "seconds": 0.1,
-   "unique_roles": 417,
+   "started": "2026-12-22T03:57:55Z",
+   "seconds": 18.6,
+   "unique_roles": 432,
    "descriptions": {
-    "read": 103,
-    "failed": 3,
-    "unread": 33
+    "read": 60,
+    "failed": 2,
+    "unread": 0
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-21T20:08:35Z",
+   "started": "2026-12-22T03:58:14Z",
    "seconds": 0.0
   }
  ],
@@ -89,51 +88,51 @@
   },
   "linkedin": {
    "details": {
-    "read": 103,
-    "failed": 3,
-    "unread": 33
+    "read": 60,
+    "failed": 2,
+    "unread": 0
    },
    "id_refresh": {
     "attempted": 0,
     "refreshed": 0
    },
    "queries": 215,
-   "ok": 190,
-   "capped": 79,
-   "throttle_events": 143,
+   "ok": 210,
+   "capped": 89,
+   "throttle_events": 72,
    "aborted": false,
-   "requests": 636,
+   "requests": 529,
    "state": "partial"
   },
   "ats": {
    "configured": 103,
-   "ok": 77,
+   "ok": 73,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 726,
-  "qualified_primary_before_supplement": 142,
-  "observations": 2321,
-  "roles_in_archive": 2117,
-  "published": 958,
-  "dropped_low_relevance": 1159,
-  "qualified_total": 191,
-  "qualified_primary": 25,
-  "qualified_secondary": 53,
+  "irrelevant_titles": 957,
+  "qualified_primary_before_supplement": 30,
+  "observations": 2609,
+  "roles_in_archive": 2186,
+  "published": 970,
+  "dropped_low_relevance": 1216,
+  "qualified_total": 198,
+  "qualified_primary": 34,
+  "qualified_secondary": 61,
   "tier1_primary": 1,
   "tier2_primary": 5,
-  "tier3_primary": 19
+  "tier3_primary": 28
  },
  "queries": [
   {
    "id": "S01",
    "kind": "skill",
-   "label": "Data Analyst",
-   "keywords": "\"Data Analyst\" OR \"Senior Data Analyst\"",
+   "label": "VP / Head of Analytics",
+   "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
    "location": "India",
    "employer_id": null,
-   "set": "Core analytical roles",
+   "set": "Leadership analytics",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -143,35 +142,39 @@
   {
    "id": "S02",
    "kind": "skill",
-   "label": "Business Analyst",
-   "keywords": "\"Business Analyst\" OR \"Senior Business Analyst\"",
+   "label": "Director of Analytics / BI",
+   "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
    "location": "India",
    "employer_id": null,
-   "set": "Core analytical roles",
+   "set": "Leadership analytics",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S03",
    "kind": "skill",
-   "label": "Analytics Consultant & Decision Analytics",
-   "keywords": "\"Analytics Consultant\" OR \"Decision Analytics\"",
+   "label": "AVP Analytics & Insights",
+   "keywords": "(\"AVP\" OR \"Assistant Vice President\") AND (\"Analytics\" OR \"Insights\" OR \"Reporting\" OR \"Business Analyst\")",
    "location": "India",
    "employer_id": null,
-   "set": "Core analytical roles",
+   "set": "Leadership analytics",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S04",
    "kind": "skill",
-   "label": "Insights & Reporting Analyst",
-   "keywords": "\"Insights Analyst\" OR \"Reporting Analyst\" OR \"MIS Analyst\"",
+   "label": "Senior Manager Analytics",
+   "keywords": "(\"Senior Manager\" OR \"Group Manager\") AND (\"Data Analytics\" OR \"Business Analytics\" OR \"Decision Analytics\")",
    "location": "India",
    "employer_id": null,
-   "set": "Core analytical roles",
+   "set": "Leadership analytics",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -181,32 +184,36 @@
   {
    "id": "S05",
    "kind": "skill",
-   "label": "BI & Analytics Specialist",
-   "keywords": "\"BI Analyst\" OR \"Business Intelligence Analyst\" OR \"Analytics Specialist\"",
+   "label": "Analytics Manager / Lead",
+   "keywords": "(\"Analytics Manager\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"SQL\" OR \"Python\" OR \"SAS\")",
    "location": "India",
    "employer_id": null,
-   "set": "Core analytical roles",
+   "set": "Leadership analytics",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S06",
    "kind": "skill",
-   "label": "SAS + Analytics",
-   "keywords": "\"SAS\" AND (\"Data Analyst\" OR \"Business Analyst\" OR \"Analytics\")",
+   "label": "SAS + VP / Director / AVP",
+   "keywords": "\"SAS\" AND (\"VP\" OR \"AVP\" OR \"Director\" OR \"Head\" OR \"Senior Manager\") AND \"Analytics\"",
    "location": "India",
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S07",
    "kind": "skill",
-   "label": "SAS + SQL / Python",
-   "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND \"Analyst\"",
+   "label": "SAS + SQL / Python (Senior)",
+   "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"AVP\")",
    "location": "India",
    "employer_id": null,
    "set": "Priority tech stack",
@@ -219,8 +226,8 @@
   {
    "id": "S08",
    "kind": "skill",
-   "label": "Python + SQL + Excel",
-   "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND \"Analyst\"",
+   "label": "Python + SQL + Excel (Lead/Mgr)",
+   "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\")",
    "location": "India",
    "employer_id": null,
    "set": "Priority tech stack",
@@ -233,8 +240,8 @@
   {
    "id": "S09",
    "kind": "skill",
-   "label": "SQL + Advanced Excel + VBA",
-   "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND \"Analyst\"",
+   "label": "SQL + Excel / Reporting Lead",
+   "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND (\"Manager\" OR \"Lead\" OR \"Head\" OR \"AVP\")",
    "location": "India",
    "employer_id": null,
    "set": "Priority tech stack",
@@ -247,8 +254,8 @@
   {
    "id": "S10",
    "kind": "skill",
-   "label": "SAS + Excel / Reporting",
-   "keywords": "\"SAS\" AND (\"Excel\" OR \"Reporting\" OR \"MIS\")",
+   "label": "SAS + Reporting / BI Leadership",
+   "keywords": "\"SAS\" AND (\"Reporting\" OR \"MIS\" OR \"BI\") AND (\"Manager\" OR \"Head\" OR \"Director\" OR \"AVP\")",
    "location": "India",
    "employer_id": null,
    "set": "Priority tech stack",
@@ -261,23 +268,25 @@
   {
    "id": "S11",
    "kind": "skill",
-   "label": "Operations Analyst",
-   "keywords": "\"Operations Analyst\" OR \"Process Analyst\"",
+   "label": "Senior Business Analyst / Mgr",
+   "keywords": "(\"Lead Business Analyst\" OR \"Principal Business Analyst\" OR \"Business Analyst Manager\" OR \"AVP Business Analyst\")",
    "location": "India",
    "employer_id": null,
-   "set": "Specialized analytics",
+   "set": "Specialized leadership",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S12",
    "kind": "skill",
-   "label": "Marketing & Growth Analyst",
-   "keywords": "\"Marketing Analyst\" OR \"Campaign Analyst\" OR \"CRM Analyst\"",
+   "label": "Decision Analytics Lead / Dir",
+   "keywords": "(\"Decision Analytics\" OR \"Analytics Consultant\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\" OR \"Principal\")",
    "location": "India",
    "employer_id": null,
-   "set": "Specialized analytics",
+   "set": "Specialized leadership",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -287,11 +296,11 @@
   {
    "id": "S13",
    "kind": "skill",
-   "label": "Product Analyst",
-   "keywords": "\"Product Analyst\" OR \"Digital Analytics\"",
+   "label": "Insights & Reporting Head / Dir",
+   "keywords": "(\"Insights\" OR \"Reporting\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\") AND \"Analytics\"",
    "location": "India",
    "employer_id": null,
-   "set": "Specialized analytics",
+   "set": "Specialized leadership",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -301,11 +310,11 @@
   {
    "id": "S14",
    "kind": "skill",
-   "label": "Financial & Strategy Analyst",
-   "keywords": "\"Financial Analyst\" OR \"Strategy Analyst\" OR \"Commercial Analyst\"",
+   "label": "Marketing & Product Analytics Lead",
+   "keywords": "(\"Marketing Analytics\" OR \"Product Analytics\" OR \"Customer Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"Senior Manager\" OR \"Lead\")",
    "location": "India",
    "employer_id": null,
-   "set": "Specialized analytics",
+   "set": "Specialized leadership",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -315,11 +324,11 @@
   {
    "id": "S15",
    "kind": "skill",
-   "label": "Customer & Portfolio Analytics",
-   "keywords": "\"Customer Analytics\" OR \"Portfolio Analytics\" OR \"Risk Analyst\"",
+   "label": "Operations & Strategy Analytics Lead",
+   "keywords": "(\"Operations Analytics\" OR \"Strategy Analytics\" OR \"Commercial Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\")",
    "location": "India",
    "employer_id": null,
-   "set": "Specialized analytics",
+   "set": "Specialized leadership",
    "window_hours": 30,
    "state": "ok",
    "pages": 4,
@@ -330,7 +339,7 @@
    "id": "C01",
    "kind": "company",
    "label": "JPMorgan Chase",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -343,14 +352,16 @@
    "employer_id": "jpmorgan-chase",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 8,
+   "capped": false
   },
   {
    "id": "C02",
    "kind": "company",
    "label": "Goldman Sachs",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -372,7 +383,7 @@
    "id": "C03",
    "kind": "company",
    "label": "Morgan Stanley",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -394,7 +405,7 @@
    "id": "C04",
    "kind": "company",
    "label": "Bank of America",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -416,7 +427,7 @@
    "id": "C05",
    "kind": "company",
    "label": "Citi",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -429,14 +440,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 13,
+   "returned": 15,
    "capped": true
   },
   {
    "id": "C06",
    "kind": "company",
    "label": "Barclays",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -455,7 +466,7 @@
    "id": "C07",
    "kind": "company",
    "label": "Deutsche Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -469,15 +480,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C08",
    "kind": "company",
    "label": "UBS",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -496,7 +507,7 @@
    "id": "C09",
    "kind": "company",
    "label": "BNP Paribas",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -511,14 +522,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 6,
+   "returned": 4,
    "capped": false
   },
   {
    "id": "C10",
    "kind": "company",
    "label": "Crédit Agricole CIB",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -540,7 +551,7 @@
    "id": "C11",
    "kind": "company",
    "label": "Societe Generale",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -562,20 +573,22 @@
    "id": "C12",
    "kind": "company",
    "label": "Natixis",
-   "keywords": "\"Natixis\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Natixis\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "natixis",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C13",
    "kind": "company",
    "label": "HSBC",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -586,14 +599,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 8,
+   "returned": 4,
    "capped": false
   },
   {
    "id": "C14",
    "kind": "company",
    "label": "Standard Chartered",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -608,14 +621,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 3,
+   "returned": 5,
    "capped": false
   },
   {
    "id": "C15",
    "kind": "company",
    "label": "Wells Fargo",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -630,14 +643,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 5,
+   "returned": 3,
    "capped": false
   },
   {
    "id": "C16",
    "kind": "company",
    "label": "State Street",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -659,7 +672,7 @@
    "id": "C17",
    "kind": "company",
    "label": "Northern Trust",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -674,14 +687,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C18",
    "kind": "company",
    "label": "MUFG",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -692,15 +705,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C19",
    "kind": "company",
    "label": "Sumitomo Mitsui Banking Corporation",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -710,14 +723,16 @@
    "employer_id": "sumitomo-mitsui",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C20",
    "kind": "company",
    "label": "Mizuho",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -726,14 +741,16 @@
    "employer_id": "mizuho",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C21",
    "kind": "company",
    "label": "Nomura",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -751,7 +768,7 @@
    "id": "C22",
    "kind": "company",
    "label": "DBS Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -772,7 +789,7 @@
    "id": "C23",
    "kind": "company",
    "label": "ANZ",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -781,14 +798,16 @@
    "employer_id": "anz",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C24",
    "kind": "company",
    "label": "National Australia Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -806,7 +825,7 @@
    "id": "C25",
    "kind": "company",
    "label": "Commonwealth Bank of Australia",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -825,7 +844,7 @@
    "id": "C26",
    "kind": "company",
    "label": "Westpac",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -845,7 +864,7 @@
    "id": "C27",
    "kind": "company",
    "label": "Royal Bank of Canada",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -864,7 +883,7 @@
    "id": "C28",
    "kind": "company",
    "label": "TD Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -883,7 +902,7 @@
    "id": "C29",
    "kind": "company",
    "label": "Scotiabank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -892,14 +911,16 @@
    "employer_id": "scotiabank",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C30",
    "kind": "company",
    "label": "BMO Financial Group",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -918,7 +939,7 @@
    "id": "C31",
    "kind": "company",
    "label": "Emirates NBD",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -931,14 +952,16 @@
    "employer_id": "emirates-nbd",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C32",
    "kind": "company",
    "label": "First Abu Dhabi Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -957,7 +980,7 @@
    "id": "C33",
    "kind": "company",
    "label": "Abu Dhabi Commercial Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -976,7 +999,7 @@
    "id": "C34",
    "kind": "company",
    "label": "Dubai Islamic Bank",
-   "keywords": "\"Dubai Islamic Bank\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Dubai Islamic Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "dubai-islamic-bank",
@@ -991,7 +1014,7 @@
    "id": "C35",
    "kind": "company",
    "label": "Abu Dhabi Islamic Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1013,7 +1036,7 @@
    "id": "C36",
    "kind": "company",
    "label": "Mashreq Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1029,7 +1052,7 @@
    "id": "C37",
    "kind": "company",
    "label": "Commercial Bank of Dubai",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1047,7 +1070,7 @@
    "id": "C38",
    "kind": "company",
    "label": "National Bank of Kuwait",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1060,14 +1083,16 @@
    "employer_id": "national-bank-of-kuwait",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C39",
    "kind": "company",
    "label": "Boubyan Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1085,7 +1110,7 @@
    "id": "C40",
    "kind": "company",
    "label": "Gulf Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1098,14 +1123,16 @@
    "employer_id": "gulf-bank-kuwait",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C41",
    "kind": "company",
    "label": "Qatar National Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1123,7 +1150,7 @@
    "id": "C42",
    "kind": "company",
    "label": "Commercial Bank of Qatar",
-   "keywords": "\"Commercial Bank Qatar\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Commercial Bank Qatar\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "commercial-bank-qatar",
@@ -1138,7 +1165,7 @@
    "id": "C43",
    "kind": "company",
    "label": "Qatar Islamic Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1156,7 +1183,7 @@
    "id": "C44",
    "kind": "company",
    "label": "Doha Bank",
-   "keywords": "\"Doha Bank\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Doha Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "doha-bank",
@@ -1171,7 +1198,7 @@
    "id": "C45",
    "kind": "company",
    "label": "Bank Albilad",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1191,7 +1218,7 @@
    "id": "C46",
    "kind": "company",
    "label": "Saudi National Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1209,22 +1236,20 @@
    "id": "C47",
    "kind": "company",
    "label": "Al Rajhi Bank",
-   "keywords": "\"Al Rajhi Bank\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Al Rajhi Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "al-rajhi-bank",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C48",
    "kind": "company",
    "label": "Riyad Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1234,14 +1259,16 @@
    "employer_id": "riyad-bank",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C49",
    "kind": "company",
    "label": "Saudi British Bank",
-   "keywords": "\"SABB\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"SABB\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "saudi-british-bank",
@@ -1256,7 +1283,7 @@
    "id": "C50",
    "kind": "company",
    "label": "Arab National Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1274,7 +1301,7 @@
    "id": "C51",
    "kind": "company",
    "label": "NCB Capital",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1295,7 +1322,7 @@
    "id": "C52",
    "kind": "company",
    "label": "Bank Muscat",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1314,7 +1341,7 @@
    "id": "C53",
    "kind": "company",
    "label": "National Bank of Oman",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1332,7 +1359,7 @@
    "id": "C54",
    "kind": "company",
    "label": "Sohar International",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1354,7 +1381,7 @@
    "id": "C55",
    "kind": "company",
    "label": "Bank of Bahrain and Kuwait",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1376,7 +1403,7 @@
    "id": "C56",
    "kind": "company",
    "label": "National Bank of Bahrain",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1394,7 +1421,7 @@
    "id": "C57",
    "kind": "company",
    "label": "Bahrain Islamic Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1412,7 +1439,7 @@
    "id": "C58",
    "kind": "company",
    "label": "Deloitte",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1423,14 +1450,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 7,
+   "returned": 9,
    "capped": false
   },
   {
    "id": "C59",
    "kind": "company",
    "label": "EY",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1449,7 +1476,7 @@
    "id": "C60",
    "kind": "company",
    "label": "KPMG",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1468,7 +1495,7 @@
    "id": "C61",
    "kind": "company",
    "label": "PwC",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1488,7 +1515,7 @@
    "id": "C62",
    "kind": "company",
    "label": "McKinsey & Company",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1507,7 +1534,7 @@
    "id": "C63",
    "kind": "company",
    "label": "Boston Consulting Group",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1528,7 +1555,7 @@
    "id": "C64",
    "kind": "company",
    "label": "Bain & Company",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1546,7 +1573,7 @@
    "id": "C65",
    "kind": "company",
    "label": "Oliver Wyman",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1565,7 +1592,7 @@
    "id": "C66",
    "kind": "company",
    "label": "Roland Berger",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1587,7 +1614,7 @@
    "id": "C67",
    "kind": "company",
    "label": "Alvarez & Marsal",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1609,7 +1636,7 @@
    "id": "C68",
    "kind": "company",
    "label": "FTI Consulting",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1631,7 +1658,7 @@
    "id": "C69",
    "kind": "company",
    "label": "Protiviti",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1649,7 +1676,7 @@
    "id": "C70",
    "kind": "company",
    "label": "Capco",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1662,14 +1689,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 1,
+   "returned": 2,
    "capped": false
   },
   {
    "id": "C71",
    "kind": "company",
    "label": "Genpact",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1681,15 +1708,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C72",
    "kind": "company",
    "label": "EXL",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1707,7 +1734,7 @@
    "id": "C73",
    "kind": "company",
    "label": "Fractal Analytics",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1729,7 +1756,7 @@
    "id": "C74",
    "kind": "company",
    "label": "Tiger Analytics",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1747,7 +1774,7 @@
    "id": "C75",
    "kind": "company",
    "label": "LatentView Analytics",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1767,7 +1794,7 @@
    "id": "C76",
    "kind": "company",
    "label": "CRISIL",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1778,15 +1805,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C77",
    "kind": "company",
    "label": "Moody's Analytics",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1808,20 +1835,22 @@
    "id": "C78",
    "kind": "company",
    "label": "S&P Global",
-   "keywords": "\"S&P Global\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"S&P Global\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "sp-global",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C79",
    "kind": "company",
    "label": "Fitch Ratings",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1842,7 +1871,7 @@
    "id": "C80",
    "kind": "company",
    "label": "Morningstar",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1861,7 +1890,7 @@
    "id": "C81",
    "kind": "company",
    "label": "TransUnion",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1881,7 +1910,7 @@
    "id": "C82",
    "kind": "company",
    "label": "Experian",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1891,14 +1920,16 @@
    "employer_id": "experian",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
   },
   {
    "id": "C83",
    "kind": "company",
    "label": "Equifax",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1917,7 +1948,7 @@
    "id": "C84",
    "kind": "company",
    "label": "CRIF",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1936,7 +1967,7 @@
    "id": "C85",
    "kind": "company",
    "label": "Mastercard",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1945,14 +1976,16 @@
    "employer_id": "mastercard",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 3,
+   "capped": false
   },
   {
    "id": "C86",
    "kind": "company",
    "label": "Visa",
-   "keywords": "\"Visa\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Visa\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "visa",
@@ -1967,7 +2000,7 @@
    "id": "C87",
    "kind": "company",
    "label": "American Express",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -1980,16 +2013,14 @@
    "employer_id": "amex",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 9,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C88",
    "kind": "company",
    "label": "Discover Financial Services",
-   "keywords": "\"Discover\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Discover\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "discover",
@@ -2004,7 +2035,7 @@
    "id": "C89",
    "kind": "company",
    "label": "Capital One",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2026,7 +2057,7 @@
    "id": "C90",
    "kind": "company",
    "label": "Stripe",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2045,7 +2076,7 @@
    "id": "C91",
    "kind": "company",
    "label": "PayPal",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2054,14 +2085,16 @@
    "employer_id": "paypal",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
   },
   {
    "id": "C92",
    "kind": "company",
    "label": "Adobe Financial Services",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2070,16 +2103,14 @@
    "employer_id": "adobe-finance",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 1,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C93",
    "kind": "company",
    "label": "Block",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2098,7 +2129,7 @@
    "id": "C94",
    "kind": "company",
    "label": "SoFi",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2116,7 +2147,7 @@
    "id": "C95",
    "kind": "company",
    "label": "LendingClub",
-   "keywords": "\"LendingClub\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"LendingClub\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "lendingclub",
@@ -2131,7 +2162,7 @@
    "id": "C96",
    "kind": "company",
    "label": "Upstart",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2153,7 +2184,7 @@
    "id": "C97",
    "kind": "company",
    "label": "Affirm",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2171,7 +2202,7 @@
    "id": "C98",
    "kind": "company",
    "label": "Klarna",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2190,7 +2221,7 @@
    "id": "C99",
    "kind": "company",
    "label": "Revolut",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2208,7 +2239,7 @@
    "id": "C100",
    "kind": "company",
    "label": "N26",
-   "keywords": "\"N26\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"N26\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "n26",
@@ -2223,7 +2254,7 @@
    "id": "C101",
    "kind": "company",
    "label": "Monzo",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2242,7 +2273,7 @@
    "id": "C102",
    "kind": "company",
    "label": "Starling Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2261,7 +2292,7 @@
    "id": "C103",
    "kind": "company",
    "label": "BlackRock",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2279,7 +2310,7 @@
    "id": "C104",
    "kind": "company",
    "label": "Vanguard",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2291,14 +2322,16 @@
    "employer_id": "vanguard",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 4,
+   "capped": false
   },
   {
    "id": "C105",
    "kind": "company",
    "label": "Fidelity Investments",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2318,7 +2351,7 @@
    "id": "C106",
    "kind": "company",
    "label": "T. Rowe Price",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2340,7 +2373,7 @@
    "id": "C107",
    "kind": "company",
    "label": "PIMCO",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2359,7 +2392,7 @@
    "id": "C108",
    "kind": "company",
    "label": "Invesco",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2370,16 +2403,14 @@
    "employer_id": "invesco",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 1,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C109",
    "kind": "company",
    "label": "Franklin Templeton",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2401,7 +2432,7 @@
    "id": "C110",
    "kind": "company",
    "label": "Schroders",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2419,7 +2450,7 @@
    "id": "C111",
    "kind": "company",
    "label": "Allianz",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2439,7 +2470,7 @@
    "id": "C112",
    "kind": "company",
    "label": "Zurich Insurance",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2457,7 +2488,7 @@
    "id": "C113",
    "kind": "company",
    "label": "AXA",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2476,7 +2507,7 @@
    "id": "C114",
    "kind": "company",
    "label": "Prudential plc",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2495,7 +2526,7 @@
    "id": "C115",
    "kind": "company",
    "label": "Aviva",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2517,7 +2548,7 @@
    "id": "C116",
    "kind": "company",
    "label": "MetLife",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2536,7 +2567,7 @@
    "id": "C117",
    "kind": "company",
    "label": "AIG",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2556,7 +2587,7 @@
    "id": "C118",
    "kind": "company",
    "label": "Chubb",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2574,7 +2605,7 @@
    "id": "C119",
    "kind": "company",
    "label": "Marsh McLennan",
-   "keywords": "\"Marsh McLennan\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Marsh McLennan\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "marsh-mclennan",
@@ -2589,20 +2620,22 @@
    "id": "C120",
    "kind": "company",
    "label": "Aon",
-   "keywords": "\"Aon\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Aon\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "aon",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C121",
    "kind": "company",
    "label": "WTW",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2622,20 +2655,22 @@
    "id": "C122",
    "kind": "company",
    "label": "Bain Capability Network",
-   "keywords": "\"Bain Capability Network\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Bain Capability Network\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "bain-advantage",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C123",
    "kind": "company",
    "label": "BNY",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2645,15 +2680,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C124",
    "kind": "company",
    "label": "U.S. Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2673,7 +2708,7 @@
    "id": "C125",
    "kind": "company",
    "label": "PNC Financial Services",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2694,7 +2729,7 @@
    "id": "C126",
    "kind": "company",
    "label": "Truist",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2713,7 +2748,7 @@
    "id": "C127",
    "kind": "company",
    "label": "Regions Bank",
-   "keywords": "\"Regions Bank\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Regions Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "regions-bank",
@@ -2728,7 +2763,7 @@
    "id": "C128",
    "kind": "company",
    "label": "Fifth Third Bank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2750,7 +2785,7 @@
    "id": "C129",
    "kind": "company",
    "label": "ING",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2768,7 +2803,7 @@
    "id": "C130",
    "kind": "company",
    "label": "Rabobank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2786,7 +2821,7 @@
    "id": "C131",
    "kind": "company",
    "label": "ABN AMRO",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2808,7 +2843,7 @@
    "id": "C132",
    "kind": "company",
    "label": "BBVA",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2826,7 +2861,7 @@
    "id": "C133",
    "kind": "company",
    "label": "Santander",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2844,7 +2879,7 @@
    "id": "C134",
    "kind": "company",
    "label": "CaixaBank",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2862,7 +2897,7 @@
    "id": "C135",
    "kind": "company",
    "label": "KBC Group",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2881,7 +2916,7 @@
    "id": "C136",
    "kind": "company",
    "label": "Swiss Re",
-   "keywords": "\"Swiss Re\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Swiss Re\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "swiss-re",
@@ -2896,7 +2931,7 @@
    "id": "C137",
    "kind": "company",
    "label": "Munich Re",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2918,7 +2953,7 @@
    "id": "C138",
    "kind": "company",
    "label": "Legal & General",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2940,7 +2975,7 @@
    "id": "C139",
    "kind": "company",
    "label": "SCOR",
-   "keywords": "\"SCOR\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"SCOR\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "scor",
@@ -2955,7 +2990,7 @@
    "id": "C140",
    "kind": "company",
    "label": "LSEG",
-   "keywords": "\"LSEG\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"LSEG\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "london-stock-exchange",
@@ -2970,7 +3005,7 @@
    "id": "C141",
    "kind": "company",
    "label": "Bloomberg",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2988,7 +3023,7 @@
    "id": "C142",
    "kind": "company",
    "label": "FactSet",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -2998,15 +3033,15 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 1,
-   "returned": 0,
+   "pages": 2,
+   "returned": 1,
    "capped": false
   },
   {
    "id": "C143",
    "kind": "company",
    "label": "ICE",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3026,7 +3061,7 @@
    "id": "C144",
    "kind": "company",
    "label": "Nasdaq",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3044,7 +3079,7 @@
    "id": "C145",
    "kind": "company",
    "label": "Acadia",
-   "keywords": "\"Acadia\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Acadia\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "acadia",
@@ -3059,7 +3094,7 @@
    "id": "C146",
    "kind": "company",
    "label": "Numerix",
-   "keywords": "\"Numerix\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Numerix\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "numerix",
@@ -3074,7 +3109,7 @@
    "id": "C147",
    "kind": "company",
    "label": "SAS",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3092,7 +3127,7 @@
    "id": "C148",
    "kind": "company",
    "label": "Teradata",
-   "keywords": "\"Teradata\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Teradata\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "teradata",
@@ -3107,7 +3142,7 @@
    "id": "C149",
    "kind": "company",
    "label": "Palantir",
-   "keywords": "\"Palantir\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Palantir\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "palantir",
@@ -3122,7 +3157,7 @@
    "id": "C150",
    "kind": "company",
    "label": "Databricks",
-   "keywords": "\"Databricks\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Databricks\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "databricks",
@@ -3137,7 +3172,7 @@
    "id": "C151",
    "kind": "company",
    "label": "Amazon Finance and Risk GCC",
-   "keywords": "\"Amazon Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Amazon Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "amazon-finance-gcc",
@@ -3152,7 +3187,7 @@
    "id": "C152",
    "kind": "company",
    "label": "Google Finance Risk GCC",
-   "keywords": "\"Google Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Google Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "google-finance-gcc",
@@ -3167,7 +3202,7 @@
    "id": "C153",
    "kind": "company",
    "label": "Microsoft Finance GCC",
-   "keywords": "\"Microsoft Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Microsoft Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "microsoft-finance-gcc",
@@ -3182,7 +3217,7 @@
    "id": "C154",
    "kind": "company",
    "label": "Apple Finance GCC",
-   "keywords": "\"Apple Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Apple Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "apple-finance-gcc",
@@ -3197,7 +3232,7 @@
    "id": "C155",
    "kind": "company",
    "label": "Meta Finance Risk GCC",
-   "keywords": "\"Meta Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Meta Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "meta-finance-gcc",
@@ -3212,7 +3247,7 @@
    "id": "C156",
    "kind": "company",
    "label": "NVIDIA Finance GCC",
-   "keywords": "\"NVIDIA Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"NVIDIA Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "nvidia-finance-gcc",
@@ -3227,7 +3262,7 @@
    "id": "C157",
    "kind": "company",
    "label": "Intel Finance GCC",
-   "keywords": "\"Intel Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Intel Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "intel-finance-gcc",
@@ -3242,7 +3277,7 @@
    "id": "C158",
    "kind": "company",
    "label": "IBM Finance and Risk GCC",
-   "keywords": "\"IBM Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"IBM Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "ibm-finance-gcc",
@@ -3257,7 +3292,7 @@
    "id": "C159",
    "kind": "company",
    "label": "Oracle Financials GCC",
-   "keywords": "\"Oracle Financials\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Oracle Financials\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "oracle-finance-gcc",
@@ -3272,7 +3307,7 @@
    "id": "C160",
    "kind": "company",
    "label": "SAP Financial Services GCC",
-   "keywords": "\"SAP Financial Services\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"SAP Financial Services\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "sap-finance-gcc",
@@ -3287,7 +3322,7 @@
    "id": "C161",
    "kind": "company",
    "label": "Salesforce Finance Risk GCC",
-   "keywords": "\"Salesforce Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Salesforce Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "salesforce-finance-gcc",
@@ -3302,7 +3337,7 @@
    "id": "C162",
    "kind": "company",
    "label": "Uber Risk Analytics GCC",
-   "keywords": "\"Uber Risk\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Uber Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "uber-risk-gcc",
@@ -3317,7 +3352,7 @@
    "id": "C163",
    "kind": "company",
    "label": "Airbnb Risk Analytics GCC",
-   "keywords": "\"Airbnb Risk\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Airbnb Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "airbnb-risk-gcc",
@@ -3332,7 +3367,7 @@
    "id": "C164",
    "kind": "company",
    "label": "Booking Holdings Risk GCC",
-   "keywords": "\"Booking Risk\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Booking Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "booking-risk-gcc",
@@ -3347,7 +3382,7 @@
    "id": "C165",
    "kind": "company",
    "label": "Expedia Risk Analytics GCC",
-   "keywords": "\"Expedia Risk\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Expedia Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "expedia-risk-gcc",
@@ -3362,7 +3397,7 @@
    "id": "C166",
    "kind": "company",
    "label": "Walmart Global Tech Finance Risk",
-   "keywords": "\"Walmart Risk\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Walmart Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "walmart-global-tech",
@@ -3377,7 +3412,7 @@
    "id": "C167",
    "kind": "company",
    "label": "Target India Finance Analytics",
-   "keywords": "\"Target India\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Target India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "target-india",
@@ -3392,7 +3427,7 @@
    "id": "C168",
    "kind": "company",
    "label": "Best Buy India Finance Analytics",
-   "keywords": "\"Best Buy India\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Best Buy India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "best-buy-india",
@@ -3407,7 +3442,7 @@
    "id": "C169",
    "kind": "company",
    "label": "Tesco Business Services",
-   "keywords": "\"Tesco Business Services\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Tesco Business Services\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "tesco-business-services",
@@ -3422,7 +3457,7 @@
    "id": "C170",
    "kind": "company",
    "label": "Shell India Finance and Risk",
-   "keywords": "\"Shell Finance India\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Shell Finance India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "shell-india-finance",
@@ -3437,7 +3472,7 @@
    "id": "C171",
    "kind": "company",
    "label": "BP Finance GCC",
-   "keywords": "\"BP Finance India\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"BP Finance India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "bp-finance-gcc",
@@ -3452,7 +3487,7 @@
    "id": "C172",
    "kind": "company",
    "label": "Siemens Finance GCC",
-   "keywords": "\"Siemens Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Siemens Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "siemens-finance-gcc",
@@ -3467,7 +3502,7 @@
    "id": "C173",
    "kind": "company",
    "label": "GE Corporate Finance GCC",
-   "keywords": "\"GE Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"GE Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "ge-finance-gcc",
@@ -3482,7 +3517,7 @@
    "id": "C174",
    "kind": "company",
    "label": "Bosch Finance GCC",
-   "keywords": "\"Bosch Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Bosch Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "bosch-finance-gcc",
@@ -3497,7 +3532,7 @@
    "id": "C175",
    "kind": "company",
    "label": "PepsiCo Finance GCC",
-   "keywords": "\"PepsiCo Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"PepsiCo Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "pepsico-finance-gcc",
@@ -3512,20 +3547,22 @@
    "id": "C176",
    "kind": "company",
    "label": "Unilever Finance GCC",
-   "keywords": "\"Unilever Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Unilever Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "unilever-finance-gcc",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C177",
    "kind": "company",
    "label": "Nestlé Finance GCC",
-   "keywords": "\"Nestle Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Nestle Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "nestle-finance-gcc",
@@ -3540,7 +3577,7 @@
    "id": "C178",
    "kind": "company",
    "label": "Coca-Cola Finance GCC",
-   "keywords": "\"Coca-Cola Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Coca-Cola Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "coca-cola-finance-gcc",
@@ -3555,7 +3592,7 @@
    "id": "C179",
    "kind": "company",
    "label": "P&G Finance GCC",
-   "keywords": "\"P&G Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"P&G Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "procter-gamble-gcc",
@@ -3570,7 +3607,7 @@
    "id": "C180",
    "kind": "company",
    "label": "Pfizer Finance GCC",
-   "keywords": "\"Pfizer Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Pfizer Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "pfizer-finance-gcc",
@@ -3585,7 +3622,7 @@
    "id": "C181",
    "kind": "company",
    "label": "Johnson & Johnson Finance GCC",
-   "keywords": "\"J&J Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"J&J Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "johnson-johnson-gcc",
@@ -3600,7 +3637,7 @@
    "id": "C182",
    "kind": "company",
    "label": "Novartis Finance GCC",
-   "keywords": "\"Novartis Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Novartis Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "novartis-finance-gcc",
@@ -3615,7 +3652,7 @@
    "id": "C183",
    "kind": "company",
    "label": "GSK Finance GCC",
-   "keywords": "\"GSK Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"GSK Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "gsk-finance-gcc",
@@ -3630,7 +3667,7 @@
    "id": "C184",
    "kind": "company",
    "label": "Sanofi Finance GCC",
-   "keywords": "\"Sanofi Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Sanofi Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "sanofi-finance-gcc",
@@ -3645,7 +3682,7 @@
    "id": "C185",
    "kind": "company",
    "label": "AstraZeneca Finance GCC",
-   "keywords": "\"AstraZeneca Finance\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"AstraZeneca Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "astrazeneca-finance-gcc",
@@ -3660,7 +3697,7 @@
    "id": "C186",
    "kind": "company",
    "label": "Accenture",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3672,14 +3709,14 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 19,
+   "returned": 20,
    "capped": true
   },
   {
    "id": "C187",
    "kind": "company",
    "label": "Capgemini",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3701,7 +3738,7 @@
    "id": "C188",
    "kind": "company",
    "label": "Cognizant",
-   "keywords": "\"Cognizant\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Cognizant\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "cognizant",
@@ -3716,7 +3753,7 @@
    "id": "C189",
    "kind": "company",
    "label": "Tata Consultancy Services",
-   "keywords": "\"TCS\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"TCS\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "tcs",
@@ -3731,7 +3768,7 @@
    "id": "C190",
    "kind": "company",
    "label": "Infosys",
-   "keywords": "\"Infosys\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Infosys\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "infosys",
@@ -3746,7 +3783,7 @@
    "id": "C191",
    "kind": "company",
    "label": "Wipro",
-   "keywords": "\"Wipro\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Wipro\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "wipro",
@@ -3761,20 +3798,22 @@
    "id": "C192",
    "kind": "company",
    "label": "HCLTech",
-   "keywords": "\"HCLTech\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"HCLTech\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "hcltech",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C193",
    "kind": "company",
    "label": "Tech Mahindra",
-   "keywords": "\"Tech Mahindra\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Tech Mahindra\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "tech-mahindra",
@@ -3789,7 +3828,7 @@
    "id": "C194",
    "kind": "company",
    "label": "Nagarro",
-   "keywords": "\"Nagarro\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Nagarro\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "nagarro",
@@ -3804,7 +3843,7 @@
    "id": "C195",
    "kind": "company",
    "label": "Persistent Systems",
-   "keywords": "\"Persistent Systems\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Persistent Systems\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "persistent",
@@ -3819,7 +3858,7 @@
    "id": "C196",
    "kind": "company",
    "label": "Publicis Sapient",
-   "keywords": "\"Publicis Sapient\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Publicis Sapient\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "publicis-sapient",
@@ -3834,7 +3873,7 @@
    "id": "C197",
    "kind": "company",
    "label": "Thoughtworks",
-   "keywords": "\"Thoughtworks\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Thoughtworks\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "thoughtworks",
@@ -3849,7 +3888,7 @@
    "id": "C198",
    "kind": "company",
    "label": "ZS Associates",
-   "keywords": "\"ZS Associates\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"ZS Associates\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "zs",
@@ -3864,7 +3903,7 @@
    "id": "C199",
    "kind": "company",
    "label": "Acuity Knowledge Partners",
-   "keywords": "\"Acuity\" AND (\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\")",
+   "keywords": "\"Acuity\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
    "location": "India",
    "mode": "keyword",
    "employer_id": "acuity",
@@ -3879,7 +3918,7 @@
    "id": "C200",
    "kind": "company",
    "label": "Evalueserve",
-   "keywords": "\"data analyst\" OR \"business analyst\" OR \"analytics\" OR \"BI analyst\" OR \"reporting analyst\" OR \"insights analyst\" OR \"decision analytics\" OR \"SAS\"",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
    "location": "India",
    "mode": "company_filter",
    "company_names": [
@@ -3905,21 +3944,19 @@
    "previously_verified": true
   },
   "morgan-stanley": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 65.8,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Morgan Stanley",
    "type": "workday",
-   "requests": 20,
+   "requests": 3,
    "previously_verified": true
   },
   "bank-of-america": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 16.7,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Bank of America",
    "type": "workday",
-   "requests": 5,
+   "requests": 3,
    "previously_verified": true
   },
   "citi": {
@@ -3927,7 +3964,7 @@
    "error": "Throttled: HTTP 429",
    "name": "Citi",
    "type": "workday",
-   "requests": 5,
+   "requests": 3,
    "previously_verified": true
   },
   "barclays": {
@@ -4023,7 +4060,7 @@
    "error": "Throttled: HTTP 429",
    "name": "BMO Financial Group",
    "type": "workday",
-   "requests": 5,
+   "requests": 3,
    "previously_verified": true
   },
   "kpmg": {
@@ -4053,8 +4090,8 @@
   },
   "genpact": {
    "state": "ok",
-   "returned": 20,
-   "seconds": 18.3,
+   "returned": 21,
+   "seconds": 19.1,
    "name": "Genpact",
    "type": "workday",
    "requests": 13,
@@ -4077,9 +4114,8 @@
    "previously_verified": true
   },
   "transunion": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 6.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "TransUnion",
    "type": "workday",
    "requests": 3,
@@ -4125,7 +4161,7 @@
    "error": "Throttled: HTTP 429",
    "name": "BlackRock",
    "type": "workday",
-   "requests": 6,
+   "requests": 7,
    "previously_verified": true
   },
   "fidelity": {
@@ -4133,16 +4169,15 @@
    "error": "Throttled: HTTP 429",
    "name": "Fidelity Investments",
    "type": "workday",
-   "requests": 3,
+   "requests": 6,
    "previously_verified": true
   },
   "us-bank": {
-   "state": "ok",
-   "returned": 15,
-   "seconds": 94.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "U.S. Bank",
    "type": "workday",
-   "requests": 25,
+   "requests": 3,
    "previously_verified": true
   },
   "pnc": {
@@ -4172,7 +4207,7 @@
   "databricks": {
    "state": "ok",
    "returned": 7,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "name": "Databricks",
    "type": "greenhouse",
    "requests": 1,
@@ -4181,7 +4216,7 @@
   "airbnb-risk-gcc": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "name": "Airbnb Risk Analytics GCC",
    "type": "greenhouse",
    "requests": 1,
@@ -4217,7 +4252,7 @@
    "returned": 0,
    "name": "Sun Life Financial",
    "type": "public_listings",
-   "requests": 4,
+   "requests": 3,
    "previously_verified": false
   },
   "ameriprise-financial": {
@@ -4236,9 +4271,9 @@
    "state": "ok",
    "scope": "voya_india",
    "listings_read": true,
-   "india_observed": 155,
+   "india_observed": 154,
    "pages": 1,
-   "indexed": 155,
+   "indexed": 154,
    "candidates": 37,
    "returned": 37,
    "date_available": false,
@@ -4260,8 +4295,8 @@
   },
   "eurofins": {
    "state": "ok",
-   "returned": 40,
-   "seconds": 0.9,
+   "returned": 39,
+   "seconds": 0.8,
    "name": "Eurofins",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4270,7 +4305,7 @@
   "sigmoid": {
    "state": "ok",
    "returned": 14,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "name": "Sigmoid",
    "type": "greenhouse",
    "requests": 1,
@@ -4279,7 +4314,7 @@
   "okta": {
    "state": "ok",
    "returned": 13,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "name": "Okta",
    "type": "greenhouse",
    "requests": 1,
@@ -4288,7 +4323,7 @@
   "zscaler": {
    "state": "ok",
    "returned": 12,
-   "seconds": 0.9,
+   "seconds": 0.5,
    "name": "Zscaler",
    "type": "greenhouse",
    "requests": 1,
@@ -4297,7 +4332,7 @@
   "paytm": {
    "state": "ok",
    "returned": 11,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "name": "Paytm",
    "type": "lever",
    "requests": 1,
@@ -4306,7 +4341,7 @@
   "mongodb": {
    "state": "ok",
    "returned": 11,
-   "seconds": 0.9,
+   "seconds": 0.3,
    "name": "MongoDB",
    "type": "greenhouse",
    "requests": 1,
@@ -4315,7 +4350,7 @@
   "anaplan": {
    "state": "ok",
    "returned": 11,
-   "seconds": 1.1,
+   "seconds": 0.3,
    "name": "Anaplan",
    "type": "greenhouse",
    "requests": 1,
@@ -4323,8 +4358,8 @@
   },
   "rubrik": {
    "state": "ok",
-   "returned": 11,
-   "seconds": 1.0,
+   "returned": 12,
+   "seconds": 0.9,
    "name": "Rubrik",
    "type": "greenhouse",
    "requests": 1,
@@ -4333,7 +4368,7 @@
   "roblox": {
    "state": "ok",
    "returned": 10,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "name": "Roblox",
    "type": "greenhouse",
    "requests": 1,
@@ -4342,7 +4377,7 @@
   "cloudflare": {
    "state": "ok",
    "returned": 12,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "name": "Cloudflare",
    "type": "greenhouse",
    "requests": 1,
@@ -4360,7 +4395,7 @@
   "highradius": {
    "state": "ok",
    "returned": 8,
-   "seconds": 0.7,
+   "seconds": 0.1,
    "name": "HighRadius",
    "type": "greenhouse",
    "requests": 1,
@@ -4369,7 +4404,7 @@
   "sutherland": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "name": "Sutherland",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4378,7 +4413,7 @@
   "point72": {
    "state": "ok",
    "returned": 7,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "name": "Point72",
    "type": "greenhouse",
    "requests": 1,
@@ -4387,7 +4422,7 @@
   "zoominfo": {
    "state": "ok",
    "returned": 8,
-   "seconds": 0.8,
+   "seconds": 0.3,
    "name": "ZoomInfo",
    "type": "greenhouse",
    "requests": 1,
@@ -4396,7 +4431,7 @@
   "purestorage": {
    "state": "ok",
    "returned": 6,
-   "seconds": 1.2,
+   "seconds": 0.8,
    "name": "Pure Storage",
    "type": "greenhouse",
    "requests": 1,
@@ -4405,7 +4440,7 @@
   "imc": {
    "state": "ok",
    "returned": 6,
-   "seconds": 1.4,
+   "seconds": 0.7,
    "name": "IMC Trading",
    "type": "greenhouse",
    "requests": 1,
@@ -4414,7 +4449,7 @@
   "continental": {
    "state": "ok",
    "returned": 0,
-   "seconds": 1.2,
+   "seconds": 0.7,
    "name": "Continental",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4423,7 +4458,7 @@
   "abbvie": {
    "state": "ok",
    "returned": 0,
-   "seconds": 1.2,
+   "seconds": 0.8,
    "name": "AbbVie",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4432,7 +4467,7 @@
   "inmobi": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.7,
+   "seconds": 0.5,
    "name": "InMobi",
    "type": "greenhouse",
    "requests": 1,
@@ -4441,7 +4476,7 @@
   "celonis": {
    "state": "ok",
    "returned": 5,
-   "seconds": 1.1,
+   "seconds": 0.9,
    "name": "Celonis",
    "type": "greenhouse",
    "requests": 1,
@@ -4450,7 +4485,7 @@
   "appian": {
    "state": "ok",
    "returned": 5,
-   "seconds": 1.2,
+   "seconds": 1.3,
    "name": "Appian",
    "type": "greenhouse",
    "requests": 1,
@@ -4459,7 +4494,7 @@
   "western-digital": {
    "state": "ok",
    "returned": 4,
-   "seconds": 1.3,
+   "seconds": 1.2,
    "name": "Western Digital",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4477,7 +4512,7 @@
   "gitlab": {
    "state": "ok",
    "returned": 3,
-   "seconds": 1.6,
+   "seconds": 1.0,
    "name": "GitLab",
    "type": "greenhouse",
    "requests": 1,
@@ -4486,7 +4521,7 @@
   "commvault": {
    "state": "ok",
    "returned": 3,
-   "seconds": 1.7,
+   "seconds": 1.0,
    "name": "Commvault",
    "type": "greenhouse",
    "requests": 1,
@@ -4495,7 +4530,7 @@
   "elastic": {
    "state": "ok",
    "returned": 3,
-   "seconds": 1.5,
+   "seconds": 1.0,
    "name": "Elastic",
    "type": "greenhouse",
    "requests": 1,
@@ -4504,7 +4539,7 @@
   "hevo": {
    "state": "ok",
    "returned": 2,
-   "seconds": 17.5,
+   "seconds": 0.2,
    "name": "Hevo Data",
    "type": "lever",
    "requests": 1,
@@ -4513,7 +4548,7 @@
   "fivetran": {
    "state": "ok",
    "returned": 2,
-   "seconds": 1.5,
+   "seconds": 1.1,
    "name": "Fivetran",
    "type": "greenhouse",
    "requests": 1,
@@ -4522,7 +4557,7 @@
   "cred": {
    "state": "ok",
    "returned": 2,
-   "seconds": 0.3,
+   "seconds": 13.3,
    "name": "CRED",
    "type": "lever",
    "requests": 1,
@@ -4531,7 +4566,7 @@
   "groww": {
    "state": "ok",
    "returned": 2,
-   "seconds": 1.3,
+   "seconds": 1.2,
    "name": "Groww",
    "type": "greenhouse",
    "requests": 1,
@@ -4540,7 +4575,7 @@
   "6sense": {
    "state": "ok",
    "returned": 2,
-   "seconds": 1.6,
+   "seconds": 1.3,
    "name": "6sense",
    "type": "greenhouse",
    "requests": 1,
@@ -4549,7 +4584,7 @@
   "datadog": {
    "state": "ok",
    "returned": 2,
-   "seconds": 2.0,
+   "seconds": 1.3,
    "name": "Datadog",
    "type": "greenhouse",
    "requests": 1,
@@ -4558,7 +4593,7 @@
   "agoda": {
    "state": "ok",
    "returned": 2,
-   "seconds": 2.2,
+   "seconds": 1.4,
    "name": "Agoda",
    "type": "greenhouse",
    "requests": 1,
@@ -4567,7 +4602,7 @@
   "avery-dennison": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "name": "Avery Dennison",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4576,7 +4611,7 @@
   "razorpay": {
    "state": "ok",
    "returned": 1,
-   "seconds": 1.8,
+   "seconds": 0.7,
    "name": "Razorpay",
    "type": "greenhouse",
    "requests": 1,
@@ -4594,7 +4629,7 @@
   "toast": {
    "state": "ok",
    "returned": 4,
-   "seconds": 1.9,
+   "seconds": 0.7,
    "name": "Toast",
    "type": "greenhouse",
    "requests": 1,
@@ -4612,7 +4647,7 @@
   "twilio": {
    "state": "ok",
    "returned": 1,
-   "seconds": 2.1,
+   "seconds": 0.9,
    "name": "Twilio",
    "type": "greenhouse",
    "requests": 1,
@@ -4621,7 +4656,7 @@
   "newrelic": {
    "state": "ok",
    "returned": 1,
-   "seconds": 2.3,
+   "seconds": 1.1,
    "name": "New Relic",
    "type": "greenhouse",
    "requests": 1,
@@ -4630,7 +4665,7 @@
   "druva": {
    "state": "ok",
    "returned": 1,
-   "seconds": 2.5,
+   "seconds": 1.4,
    "name": "Druva",
    "type": "greenhouse",
    "requests": 1,
@@ -4639,7 +4674,7 @@
   "braze": {
    "state": "ok",
    "returned": 1,
-   "seconds": 2.8,
+   "seconds": 1.8,
    "name": "Braze",
    "type": "greenhouse",
    "requests": 1,
@@ -4648,7 +4683,7 @@
   "figma": {
    "state": "ok",
    "returned": 1,
-   "seconds": 2.6,
+   "seconds": 1.7,
    "name": "Figma",
    "type": "greenhouse",
    "requests": 1,
@@ -4666,7 +4701,7 @@
   "openai": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "name": "OpenAI",
    "type": "ashby",
    "requests": 1,
@@ -4675,7 +4710,7 @@
   "sumologic": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.7,
+   "seconds": 1.6,
    "name": "Sumo Logic",
    "type": "greenhouse",
    "requests": 1,
@@ -4684,7 +4719,7 @@
   "clickhouse": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "name": "ClickHouse",
    "type": "ashby",
    "requests": 1,
@@ -4693,7 +4728,7 @@
   "flexport": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.7,
+   "seconds": 1.6,
    "name": "Flexport",
    "type": "greenhouse",
    "requests": 1,
@@ -4702,7 +4737,7 @@
   "harvey": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "name": "Harvey",
    "type": "ashby",
    "requests": 1,
@@ -4711,7 +4746,7 @@
   "samsara": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.7,
+   "seconds": 2.0,
    "name": "Samsara",
    "type": "greenhouse",
    "requests": 1,
@@ -4720,7 +4755,7 @@
   "atlan-ash": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.8,
+   "seconds": 0.2,
    "name": "Atlan",
    "type": "ashby",
    "requests": 1,
@@ -4729,7 +4764,7 @@
   "coinbase": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.8,
+   "seconds": 1.8,
    "name": "Coinbase",
    "type": "greenhouse",
    "requests": 1,
@@ -4738,7 +4773,7 @@
   "hackerone": {
    "state": "ok",
    "returned": 0,
-   "seconds": 1.0,
+   "seconds": 0.4,
    "name": "HackerOne",
    "type": "ashby",
    "requests": 1,
@@ -4747,7 +4782,7 @@
   "mixpanel": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.9,
+   "seconds": 2.1,
    "name": "Mixpanel",
    "type": "greenhouse",
    "requests": 1,
@@ -4756,7 +4791,7 @@
   "launchdarkly": {
    "state": "ok",
    "returned": 1,
-   "seconds": 3.3,
+   "seconds": 2.3,
    "name": "LaunchDarkly",
    "type": "greenhouse",
    "requests": 1,
@@ -4765,7 +4800,7 @@
   "neo4j": {
    "state": "ok",
    "returned": 0,
-   "seconds": 3.4,
+   "seconds": 2.5,
    "name": "Neo4j",
    "type": "greenhouse",
    "requests": 1,
@@ -4774,7 +4809,7 @@
   "adyen": {
    "state": "ok",
    "returned": 0,
-   "seconds": 3.7,
+   "seconds": 2.6,
    "name": "Adyen",
    "type": "greenhouse",
    "requests": 1,
@@ -4783,7 +4818,7 @@
   "duolingo": {
    "state": "ok",
    "returned": 0,
-   "seconds": 4.0,
+   "seconds": 2.7,
    "name": "Duolingo",
    "type": "greenhouse",
    "requests": 1,
@@ -4801,7 +4836,7 @@
   "pingidentity": {
    "state": "ok",
    "returned": 0,
-   "seconds": 3.3,
+   "seconds": 2.2,
    "name": "Ping Identity",
    "type": "greenhouse",
    "requests": 1,
@@ -4810,7 +4845,7 @@
   "zapier": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "name": "Zapier",
    "type": "ashby",
    "requests": 1,
@@ -4819,17 +4854,6 @@
  },
  "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
  "history": [
-  {
-   "started": "2026-11-30T09:31:39Z",
-   "duration_seconds": 908,
-   "trigger": "schedule",
-   "qualified_primary": 73,
-   "qualified_secondary": 101,
-   "linkedin_ok": 32,
-   "linkedin_queries": 215,
-   "ats_ok": 4,
-   "observations": 419
-  },
   {
    "started": "2026-12-01T03:18:43Z",
    "duration_seconds": 905,
@@ -5313,7 +5337,17 @@
    "linkedin_queries": 215,
    "ats_ok": 77,
    "observations": 2321
+  },
+  {
+   "started": "2026-12-22T03:49:30Z",
+   "duration_seconds": 524,
+   "trigger": "manual",
+   "qualified_primary": 34,
+   "qualified_secondary": 61,
+   "linkedin_ok": 210,
+   "linkedin_queries": 215,
+   "ats_ok": 73,
+   "observations": 2609
   }
- ],
- "rescored_at": "2026-12-22T02:43:44Z"
+ ]
 }
