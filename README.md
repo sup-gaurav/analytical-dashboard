@@ -1,6 +1,6 @@
-# Analytical Dashboard v2.0
+# Analytical Dashboard v2.1
 
-A free, self-refreshing dashboard for analytical roles in India (Data Analyst, Business Analyst, Analytics Consultant, Decision/Insights/Reporting/BI/Operations/Marketing/Product Analyst). A GitHub Actions workflow runs the search every four hours and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
+A free, self-refreshing dashboard for senior & leadership analytical roles in India (**8+ years experience**, prioritizing **VP, SVP, Director, Head, Principal, AVP, Associate Director, and Senior Manager** designations). A GitHub Actions workflow runs the search every four hours and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
 
 **Dashboard:** https://sup-gaurav.github.io/analytical-dashboard/
 
@@ -23,8 +23,8 @@ Failed, capped, rate-limited or blocked sources are recorded as coverage gaps an
 ## Scoring formula
 
 ```
-FINAL_SCORE = min(cap, max(0, role fit (0-35) + skills match (0-25) + employer tier (0-15)
-                              + seniority (0-10) + location (0-5) - coding penalty (0-28))
+FINAL_SCORE = min(cap, max(0, role fit (0-28) + skills match (0-25) + employer tier (0-12)
+                              + seniority (0-20) + location (0-5) - coding penalty (0-28))
                        + freshness (0-10))
 ```
 
@@ -35,6 +35,7 @@ FINAL_SCORE = min(cap, max(0, role fit (0-35) + skills match (0-25) + employer t
 | Tier 3 | 60-74 |
 | Filtered out | below 60 |
 
+- **Experience & Seniority Filter:** Roles requiring fewer than **8 years** of experience are filtered out (`low_experience`). Analyst, Senior Analyst, Associate, and ungraded titles are approved **only** when the posting explicitly requires **8+ years** (`analyst_level`), and remain capped at Tier 3 (`<= 74`). Only **VP / Director / Head** (`20 pts`) and **AVP / Associate Director** (`17 pts`) can reach Tier 1 (`90–100`), ahead of **Senior Manager / Lead** (`14 pts`, cap `89`) and **Manager / Senior Consultant** (`10 pts`, cap `84`).
 - **Highest Priority Tool:** **SAS** receives the single highest tool weight (+10 points).
 - **Core Stack:** **Python** (+5), **SQL** (+5), and **Advanced Excel** (+5, matching `Advanced Excel`, `Excel`, `VBA`, `Macros`, `Pivot Tables`, `Power Query`). Jobs combining **SAS + Python + SQL + Advanced Excel** reach the full 25/25 skills score and rank at the top.
 - **Other Coding Languages (Penalty):** Mentions of non-core coding languages (**Java, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, Scala, Perl, MATLAB, or R**) deduct 7 points each (up to −28) using word-boundary regexes to avoid false positives.

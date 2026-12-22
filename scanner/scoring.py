@@ -54,6 +54,82 @@ class Scorer:
         self.fin_rx = _rx(emp_cfg["financial_hint"])
         self.top_tier = set(emp_cfg["top_tier_ids"])
         self.tier1_tiers = set(emp_cfg["tier1_firm_tiers"])
+        exp_cfg = scoring.get("experience") or {}
+        self.min_exp_years = exp_cfg.get("min_years", 8)
+        self.max_exp_years = exp_cfg.get("max_plausible_years", 25)
+
+    # ------------------------------------------------------------ experience
+    _EXP_RANGE_RX = re.compile(
+        r"\b(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|—|\bto\b)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?\.?)\b", re.I
+    )
+    _EXP_PLUS_RX = re.compile(
+        r"\b(\d{1,2})\s*(?:\+|plus)\s*(?:years?|yrs?\.?)\b", re.I
+    )
+    _EXP_PREFIX_RX = re.compile(
+        r"\b(?:minimum|min\.?|at least|over|more than|requiring|requires|required|experience\s*(?:of|is|:|-|—)?\s*(?:at least|minimum|min\.?|over)?)\s*(?:of\s+)?(\d{1,2})\s*\+?\s*(?:years?|yrs?\.?)\b",
+        re.I,
+    )
+    _EXP_WORDS_RX = re.compile(
+        r"\b(\d{1,2})\s*(?:years?|yrs?\.?)\s*(?:\+\s*)?(?:of\s+)?(?:[\w/&,-]+\s+){0,4}?(?:experience|exp\.?)\b", re.I
+    )
+    _EXP_CTX_RX = re.compile(
+        r"\b(?:exp(?:erience)?|minimum|min\.?|at least|requir(?:ed|es|ing)|hands[- ]on|relevant|total|overall|professional|prior|proven)\b",
+        re.I,
+    )
+    _EXP_IGNORE_BEFORE_RX = re.compile(
+        r"(?:\bpast|\blast|\bprevious|\bover the|\bnext|\bwithin|\bheritage|\bhistory|\bfounded|\blegacy|\bfor over|\bcelebrat\w*|\bserving|\bfiscal)\s*$",
+        re.I,
+    )
+    _EXP_IGNORE_AFTER_RX = re.compile(
+        r"^\s*(?:of\s+)?(?:[\w-]+\s+){0,2}(?:heritage|history|legacy|roadmap|strategy|plan|vision|bond|term|period|warranty|lease|anniversary|old|track record|excellence|innovation)\b",
+        re.I,
+    )
+
+    def extract_experience(self, text: str) -> dict | None:
+        """Extract the primary required experience (min/max years) while ignoring non-experience phrases."""
+        if not text:
+            return None
+        title_end = text.find("\n")
+        if title_end < 0:
+            title_end = len(text)
+        candidates: list[tuple[int, int | None, str]] = []
+
+        def consider(lo: int, hi: int | None, start: int, end: int, need_ctx: bool):
+            if lo < 0 or lo > self.max_exp_years:
+                return
+            if lo == 0 and hi is None:
+                return
+            if hi is not None and (hi < lo or hi > self.max_exp_years):
+                return
+            before = text[max(0, start - 32):start]
+            after = text[end:min(len(text), end + 36)]
+            if self._EXP_IGNORE_BEFORE_RX.search(before) or self._EXP_IGNORE_AFTER_RX.search(after):
+                return
+            if need_ctx and start >= title_end:
+                window = text[max(0, start - 45):min(len(text), end + 45)]
+                if not self._EXP_CTX_RX.search(window):
+                    return
+            snippet = f"{lo}–{hi} yrs" if hi is not None else f"{lo}+ yrs"
+            candidates.append((lo, hi, snippet))
+
+        for m in self._EXP_RANGE_RX.finditer(text):
+            consider(int(m.group(1)), int(m.group(2)), m.start(), m.end(), need_ctx=True)
+        for m in self._EXP_PLUS_RX.finditer(text):
+            # avoid double-counting upper bound of a range like "5-8+ years"
+            if re.search(r"(?:-|–|—|\bto\b)\s*$", text[max(0, m.start() - 6):m.start()], re.I):
+                continue
+            consider(int(m.group(1)), None, m.start(), m.end(), need_ctx=False)
+        for m in self._EXP_PREFIX_RX.finditer(text):
+            consider(int(m.group(1)), None, m.start(), m.end(), need_ctx=False)
+        for m in self._EXP_WORDS_RX.finditer(text):
+            if re.search(r"(?:-|–|—|\bto\b)\s*$", text[max(0, m.start() - 6):m.start()], re.I):
+                continue
+            consider(int(m.group(1)), None, m.start(), m.end(), need_ctx=False)
+
+        if not candidates:
+            return None
+        best_min, best_max, best_text = max(candidates, key=lambda c: (c[0], c[1] if c[1] is not None else 0))
+        return {"min": best_min, "max": best_max, "text": best_text}
 
     # ------------------------------------------------------------ employer
     def match_employer(self, company: str):
@@ -163,10 +239,12 @@ class Scorer:
             skill_pts = sum(min(grp["cap"], len(stored.get(name, [])) * grp["each"]) for name, grp, _ in self.skill_groups)
             penalized = job.get("penalized_hits") or []
             penalty_pts = min(self.penalty_cap, len(penalized) * self.penalty_each)
+            exp = job.get("exp_years") if "exp_years" in job else self.extract_experience(title + "\n" + (job.get("excerpt") or ""))
         else:
             combined = title + "\n" + desc
             skill_pts, matched = self.skills(combined)
             penalty_pts, penalized = self.penalties(combined)
+            exp = self.extract_experience(title + "\n" + (desc or job.get("excerpt") or ""))
         core_hits = len(matched.get("sas", [])) + len(matched.get("core_stack", []))
         read = bool(stored) or len(desc) >= 200
         if cls == "generic":
@@ -210,11 +288,28 @@ class Scorer:
         fresh = self.freshness(age_hours, job.get("applicants_n"))
         total = max(0, min(cap, base + fresh))
 
+        li_sen = (job.get("seniority_level") or "").strip().lower()
+        level_idx = next((i for i, (lvl, _) in enumerate(self.levels) if lvl is level), None)
+        is_exec_or_avp = level_idx in (0, 1)
+        is_senior_li = li_sen in ("director", "executive")
+
         excluded = None
         if not place["india"]:
             excluded = "non_india"
         if not excluded:
             excluded = self.title_exclusion(title, emp)
+        if not excluded and exp and exp["min"] < self.min_exp_years:
+            excluded = "low_experience"
+        if not excluded and li_sen in ("entry level", "internship") and not is_exec_or_avp:
+            excluded = "junior"
+        if not excluded and (
+            (level and level.get("require_min_exp"))
+            or (level is None and cfg["seniority"].get("unknown_require_min_exp"))
+        ):
+            if not (exp and exp["min"] >= self.min_exp_years) and not is_senior_li:
+                excluded = "analyst_level"
+        if not excluded and li_sen == "associate" and level_idx not in (0, 1, 2, 3) and not (exp and exp["min"] >= self.min_exp_years):
+            excluded = "analyst_level"
         if (not excluded and cls == "adjacent" and read and core_hits < role_cfg["context_core_hits"]
                 and not re.search(role_cfg["context_title"], title.lower())):
             excluded = "no_analytical_context"
@@ -231,6 +326,7 @@ class Scorer:
         }
         job["matched"] = matched
         job["penalized"] = penalized
+        job["exp_years"] = exp
         job["excluded"] = excluded
         job["band"] = self.band(total) if not excluded else None
         return job

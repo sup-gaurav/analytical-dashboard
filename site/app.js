@@ -206,6 +206,13 @@ function filtered() {
 }
 const freshTag = L => `<span class="tag ${L.fs.cls}" title="${esc(L.fs.why)}">${ico(L.fs.icon)}${esc(L.fs.label)}</span>`;
 const srcTags = j => j.platforms.map(p => `<span class="tag">${esc(pname(p))}</span>`).join('');
+const senExpTags = j => {
+  const label = j.score?.seniority_label || '';
+  const isHigh = label === 'VP / Director / Head' || label === 'AVP / Associate Director';
+  const exp = j.exp_years?.text;
+  return (label && label !== 'Not stated' ? `<span class="tag${isHigh ? ' info' : ''}">${esc(label)}</span>` : '')
+    + (exp ? `<span class="tag">${esc(exp)}</span>` : '');
+};
 const toolTags = j => {
   const tools = [...(j.matched?.sas || []), ...(j.matched?.core_stack || [])];
   const pen = j.penalized || [];
@@ -278,7 +285,7 @@ function viewShortlist() {
   <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
-      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${toolTags(j)}</div></div>
+      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${esc(j.city)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
@@ -308,7 +315,7 @@ function viewShortlist() {
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${toolTags(j)}</div></td>
+      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${senExpTags(j)}${toolTags(j)}</div></td>
       <td>${esc(j.city)}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div style="margin-top:4px">${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
@@ -323,7 +330,7 @@ function viewShortlist() {
 function openDrawer(id) {
   const j = S.jobs.find(x => x.id === id); if (!j) return;
   const L = live(j), w = S.cfg.scoring.weights, s = j.score, e = j.employer_id && emp(j.employer_id);
-  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : 'Outside the target list'], ['Seniority', s.seniority, w.seniority, s.seniority_label], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
+  const parts = [['Role fit', s.role, w.role, s.role_class], ['Skills match', s.skills, w.skills, s.title_only ? 'Estimated from title; description not read' : ''], ['Employer', s.employer, w.employer, e ? `${S.cfg.categories[e.category]} · ${S.cfg.tiers[e.tier]}` : 'Outside the target list'], ['Seniority', s.seniority, w.seniority, s.seniority_label + (j.exp_years?.text ? ` · ${j.exp_years.text} required` : '')], ['Location', s.location, w.location, j.city], ['Freshness', L.fresh, w.freshness, `${fmtAge(L.age, j.precision)}${j.applicants_text ? ', ' + j.applicants_text : ''}`]];
   const kw = [...(j.matched?.sas || []), ...(j.matched?.core_stack || []), ...(j.matched?.bi_domain || [])];
   const pen = j.penalized || [];
   const d = $('#drawer');
@@ -449,7 +456,7 @@ function viewLogic() {
   const pat = p => esc(p.replace(/\\b/g, '').replace(/\\/g, '').replace(/ \?/g, ' '));
   const roleRows = ['core', 'strong', 'adjacent', 'weak'].map(k => { const r = sc.role[k]; return `<tr><td><b>${esc(r.label)}</b></td><td class="num">${r.points}${r.boost_points ? ` → ${r.boost_points}` : ''}</td><td class="num">${r.boost_cap ? `${r.cap} → ${r.boost_cap}` : r.cap}</td><td class="sub">${r.patterns.slice(0, 14).map(pat).join(', ')}${r.patterns.length > 14 ? `, +${r.patterns.length - 14} more` : ''}</td></tr>`; }).join('');
   const skillRows = Object.entries(sc.skills).filter(([, g]) => g && g.terms).map(([k, g]) => `<tr><td><b>${esc(k[0].toUpperCase() + k.slice(1))}</b></td><td class="num">${g.each}</td><td class="num">${g.cap}</td><td class="sub">${Object.keys(g.terms).map(esc).join(', ')}</td></tr>`).join('');
-  const senRows = sc.seniority.levels.map(l => `<tr><td><b>${esc(l.label)}</b></td><td class="num">${l.points}${l.tier1_points ? ` (${l.tier1_points} at tier-1 banks)` : ''}${l.top_tier_points ? ` (${l.top_tier_points} at GS, JPM, MS, MBB)` : ''}</td><td class="num">${l.cap}${l.tier1_cap ? ` (${l.tier1_cap})` : ''}</td><td class="sub">${l.junior ? 'Filtered out below the top-tier firms' : ''}</td></tr>`).join('');
+  const senRows = sc.seniority.levels.map(l => `<tr><td><b>${esc(l.label)}</b></td><td class="num">${l.points}${l.tier1_points ? ` (${l.tier1_points} at tier-1 banks)` : ''}${l.top_tier_points ? ` (${l.top_tier_points} at GS, JPM, MS, MBB)` : ''}</td><td class="num">${l.cap}${l.tier1_cap ? ` (${l.tier1_cap})` : ''}</td><td class="sub">${l.require_min_exp ? `Requires ${sc.experience?.min_years || 8}+ yrs stated` : l.junior ? 'Filtered out below the top-tier firms' : ''}</td></tr>`).join('');
   const tierPts = Object.entries(sc.employer.tier_points).map(([t, p]) => `<tr><td><b>${t}</b></td><td>${esc(S.cfg.tiers[t])}</td><td class="num">${p}</td></tr>`).join('');
   return `<section class="view"><div class="grid2">
   <div class="doc">
@@ -497,8 +504,9 @@ function viewLogic() {
     <div class="tablewrap"><table><thead><tr><th>Group</th><th class="num">Each</th><th class="num">Max</th><th>Terms</th></tr></thead><tbody>${skillRows}</tbody></table></div>
     <p><b>SAS</b> carries the single highest tool weight (+10), followed by the core stack (<b>Python</b>, <b>SQL</b>, <b>Advanced Excel</b> at +5 each). Non-core coding languages (${Object.keys(sc.penalties?.languages || {}).map(esc).join(', ')}) deduct <b>${sc.penalties?.each || 0}</b> points each (up to −${sc.penalties?.cap || 0}).</p>
     <p>When a description has not been read, skills are estimated at ${Math.round(sc.skills.title_only_scale * 100)}% of the role-fit share and the role is tagged “Title only”.</p>
-    <h3>Seniority</h3>
-    <div class="tablewrap"><table><thead><tr><th>Grade</th><th class="num">Points</th><th class="num">Cap</th><th></th></tr></thead><tbody>${senRows}</tbody></table></div>
+    <h3>Seniority &amp; Experience (min ${sc.experience?.min_years || 8}+ years)</h3>
+    <div class="tablewrap"><table><thead><tr><th>Grade</th><th class="num">Points</th><th class="num">Cap</th><th>Rule</th></tr></thead><tbody>${senRows}</tbody></table></div>
+    <p>Only <b>VP / Director / Head</b> and <b>AVP / Associate Director</b> designations can reach <b>Tier 1 (90–100)</b>. Any role requiring fewer than <b>${sc.experience?.min_years || 8} years</b> of experience is filtered out, and Analyst / Senior Analyst / Associate / ungraded titles must explicitly state <b>${sc.experience?.min_years || 8}+ years</b> to be approved.</p>
     <h3>Employer</h3>
     <div class="tablewrap"><table><thead><tr><th>Tier</th><th>Group</th><th class="num">Points</th></tr></thead><tbody>${tierPts}<tr><td class="muted">—</td><td>Other financial-sector employer</td><td class="num">${sc.employer.non_target_financial}</td></tr><tr><td class="muted">—</td><td>Any other employer</td><td class="num">${sc.employer.non_target_other}</td></tr></tbody></table></div>
     <h3>Location and freshness</h3>

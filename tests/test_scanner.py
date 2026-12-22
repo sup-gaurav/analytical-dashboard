@@ -24,7 +24,7 @@ ACTIVE_EMPLOYERS = common.load_json(common.CONFIG / "gcc_employers.json") or LEG
 SCORER = Scorer(SCORING, ACTIVE_EMPLOYERS)
 T0 = datetime(2026, 11, 15, 7, 30, tzinfo=timezone.utc)
 
-RICH = ("Senior Data Analyst role building dashboards and automated MIS reporting using SAS, Python, SQL, "
+RICH = ("10+ years of experience leading data analytics teams building dashboards and automated MIS reporting using SAS, Python, SQL, "
         "Advanced Excel, VBA, Macros, Pivot Tables, and Power Query. Experience with Tableau and forecasting. " * 2)
 
 
@@ -88,65 +88,112 @@ class LinkedInTests(unittest.TestCase):
 
 class ScoringTests(unittest.TestCase):
     def test_case_a_sas_python_sql_excel_highest_score(self):
-        desc_a = ("Build executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
+        desc_a = ("10+ years of experience building executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
                   "and Advanced Excel (VBA, Macros, Pivot Tables, Power Query). " * 2)
-        job_a = score("Senior Data Analyst", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
+        job_a = score("VP - Data Analytics", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
         self.assertIsNone(job_a["excluded"])
         self.assertEqual(job_a["band"], "Tier 1")
         self.assertGreaterEqual(job_a["score"]["total"], 90)
+        self.assertEqual(job_a["score"]["seniority_label"], "VP / Director / Head")
         self.assertIn("SAS", job_a["matched"]["sas"])
         self.assertEqual(set(job_a["matched"]["core_stack"]), {"Python", "SQL", "Advanced Excel"})
         self.assertEqual(job_a["penalized"], [])
         self.assertEqual(job_a["score"]["penalty"], 0)
 
     def test_case_b_python_sql_excel_no_sas_strictly_below_a(self):
-        desc_a = ("Build executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
+        desc_a = ("10+ years of experience building executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
                   "and Advanced Excel (VBA, Macros, Pivot Tables, Power Query). " * 2)
-        desc_b = ("Build executive reporting, KPI dashboards, and business insights using Python, SQL, "
+        desc_b = ("10+ years of experience building executive reporting, KPI dashboards, and business insights using Python, SQL, "
                   "and Advanced Excel (VBA, Macros, Pivot Tables, Power Query). " * 2)
-        job_a = score("Senior Data Analyst", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
-        job_b = score("Senior Data Analyst", "Barclays", "Bengaluru, Karnataka, India", description=desc_b, applicants_n=10)
+        job_a = score("VP - Data Analytics", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
+        job_b = score("VP - Data Analytics", "Barclays", "Bengaluru, Karnataka, India", description=desc_b, applicants_n=10)
         self.assertIsNone(job_b["excluded"])
         self.assertGreater(job_b["score"]["total"], 75)
         self.assertLess(job_b["score"]["total"], job_a["score"]["total"])
 
     def test_case_c_sas_python_sql_java_scala_downgraded(self):
-        desc_a = ("Build executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
+        desc_a = ("10+ years of experience building executive reporting, KPI dashboards, and business insights using SAS, Python, SQL, "
                   "and Advanced Excel (VBA, Macros, Pivot Tables, Power Query). " * 2)
-        desc_c = ("Build executive reporting and data pipelines using SAS, Python, SQL, Java, and Scala. " * 2)
-        job_a = score("Senior Data Analyst", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
-        job_c = score("Senior Data Analyst", "Barclays", "Bengaluru, Karnataka, India", description=desc_c, applicants_n=10)
+        desc_c = ("10+ years of experience building executive reporting and data pipelines using SAS, Python, SQL, Java, and Scala. " * 2)
+        job_a = score("VP - Data Analytics", "Barclays", "Bengaluru, Karnataka, India", description=desc_a, applicants_n=10)
+        job_c = score("VP - Data Analytics", "Barclays", "Bengaluru, Karnataka, India", description=desc_c, applicants_n=10)
         self.assertEqual(set(job_c["penalized"]), {"Java", "Scala"})
         self.assertGreater(job_c["score"]["penalty"], 0)
         self.assertLess(job_c["score"]["total"], job_a["score"]["total"])
 
     def test_case_d_software_heavy_heavily_downgraded(self):
-        desc_d = ("Build backend services and distributed systems using Python + C++ + Go + JavaScript. " * 2)
-        job_d = score("Data Analyst", "Some Tech Pvt Ltd", "Bengaluru, Karnataka, India", description=desc_d, applicants_n=10)
+        desc_d = ("8+ years of experience building backend services and distributed systems using Python + C++ + Go + JavaScript. " * 2)
+        job_d = score("Senior Manager - Analytics", "Some Tech Pvt Ltd", "Bengaluru, Karnataka, India", description=desc_d, applicants_n=10)
         self.assertEqual(set(job_d["penalized"]), {"C++", "Go", "JavaScript"})
         self.assertGreaterEqual(job_d["score"]["penalty"], 21)
         self.assertEqual(job_d["excluded"], "below_threshold")
         self.assertLess(job_d["score"]["total"], 60)
 
     def test_word_boundary_no_false_positives_on_english_text(self):
-        desc = ("Business Analyst working with HR and R&D teams on go-to-market strategy, "
+        desc = ("10+ years of experience as Business Analytics Director working with HR and R&D teams on go-to-market strategy, "
                 "helping stakeholders go live with dashboards using SAS, SQL, and Excel. " * 2)
-        job = score("Business Analyst", "Deloitte", "Mumbai, Maharashtra, India", description=desc, applicants_n=10)
+        job = score("Director, Business Analytics", "Deloitte", "Mumbai, Maharashtra, India", description=desc, applicants_n=10)
         self.assertEqual(job["penalized"], [])
         self.assertEqual(job["score"]["penalty"], 0)
         self.assertIsNone(job["excluded"])
 
+    def test_experience_filter_excludes_below_8_years(self):
+        for phrase in ("5-6 years of experience", "3-5 years experience", "5+ years of experience", "7-10 years of relevant experience"):
+            with self.subTest(phrase=phrase):
+                desc = f"Lead analytics and reporting teams. Requirements: {phrase} in SQL, SAS, and Python. " * 2
+                job = score("Senior Manager - Analytics", "Barclays", description=desc, applicants_n=10)
+                self.assertEqual(job["excluded"], "low_experience")
+
+    def test_experience_filter_approves_8_plus_and_uses_highest_min(self):
+        for phrase in ("8+ years of experience", "8-12 years of experience", "10+ years in analytics and 3+ years in Python"):
+            with self.subTest(phrase=phrase):
+                desc = f"Lead analytics and reporting teams. Requirements: {phrase} with SAS, SQL, and Excel. " * 2
+                job = score("Director, Business Analytics", "Barclays", description=desc, applicants_n=10)
+                self.assertIsNone(job["excluded"])
+                self.assertGreaterEqual(job["exp_years"]["min"], 8)
+        multi = score("VP - Data Analytics", "Barclays", description="10+ years in analytics and 3+ years in Python. " * 2, applicants_n=10)
+        self.assertEqual(multi["exp_years"]["min"], 10)
+
+    def test_non_experience_years_are_ignored(self):
+        desc = "Join a bank with 100 years of banking heritage executing our 5-year strategy and past 3 years growth roadmap. " * 2
+        self.assertIsNone(SCORER.extract_experience("VP - Data Analytics\n" + desc))
+
+    def test_analyst_titles_require_8_plus_years_and_rank_below_leadership(self):
+        plain_no_exp = "Build dashboards using SAS, Python, SQL, and Advanced Excel. " * 3
+        self.assertEqual(score("Data Analyst", "Barclays", description=plain_no_exp)["excluded"], "analyst_level")
+        self.assertEqual(score("Senior Data Analyst", "Barclays", description=plain_no_exp)["excluded"], "analyst_level")
+
+        exp9 = "9+ years of experience in analytics using SAS, Python, SQL, and Advanced Excel. " * 3
+        sr_analyst = score("Senior Data Analyst", "Barclays", description=exp9, applicants_n=10)
+        mgr = score("Analytics Manager", "Barclays", description=exp9, applicants_n=10)
+        sr_mgr = score("Senior Manager - Analytics", "Barclays", description=exp9, applicants_n=10)
+        avp = score("AVP - Data Analytics", "Barclays", description=exp9, applicants_n=10)
+        vp = score("VP - Data Analytics", "Barclays", description=exp9, applicants_n=10)
+
+        self.assertIsNone(sr_analyst["excluded"])
+        self.assertLessEqual(sr_analyst["score"]["total"], 74)
+        self.assertEqual(sr_analyst["band"], "Tier 3")
+        self.assertLessEqual(mgr["score"]["total"], 84)
+        self.assertLessEqual(sr_mgr["score"]["total"], 89)
+        self.assertEqual(avp["score"]["seniority_label"], "AVP / Associate Director")
+        self.assertEqual(vp["score"]["seniority_label"], "VP / Director / Head")
+        self.assertEqual(vp["band"], "Tier 1")
+        self.assertLess(sr_analyst["score"]["total"], mgr["score"]["total"])
+        self.assertLess(mgr["score"]["total"], sr_mgr["score"]["total"])
+        self.assertLess(sr_mgr["score"]["total"], avp["score"]["total"])
+        self.assertLess(avp["score"]["total"], vp["score"]["total"])
+
     def test_exclusions(self):
         self.assertEqual(score("Software Engineer - Data Platform", "Citi", "Chennai")["excluded"], "engineering")
-        self.assertIsNone(score("Business Analyst", "Deloitte", "Pune", description=RICH)["excluded"])
+        self.assertIsNone(score("Director, Business Analytics", "Deloitte", "Pune", description=RICH)["excluded"])
         self.assertEqual(score("Data Analyst Intern", "Goldman Sachs")["excluded"], "junior")
-        self.assertEqual(score("Senior Data Analyst", "Citi", "London, United Kingdom")["excluded"], "non_india")
+        self.assertEqual(score("VP - Data Analytics", "Citi", "London, United Kingdom")["excluded"], "non_india")
         self.assertEqual(score("Receptionist", "Bajaj Finance Limited")["excluded"], "irrelevant")
 
     def test_adjacent_title_needs_analytical_context_once_read(self):
-        plain = "Coordinate office logistics and vendor invoices across regions. " * 5
-        self.assertEqual(score("Consultant", "Barclays", description=plain)["excluded"], "no_analytical_context")
-        self.assertIsNone(score("Consultant", "Barclays", description=RICH)["excluded"])
+        plain = "10+ years of experience coordinating office logistics and vendor invoices across regions. " * 3
+        self.assertEqual(score("Senior Manager, Consultant", "Barclays", description=plain)["excluded"], "no_analytical_context")
+        self.assertIsNone(score("Senior Manager, Consultant", "Barclays", description=RICH)["excluded"])
 
     def test_senior_analyst_seniority_label(self):
         self.assertEqual(score("Senior Data Analyst", "Deutsche Bank")["score"]["seniority_label"], "Senior Analyst / Consultant")
@@ -328,14 +375,14 @@ class PipelineTests(unittest.TestCase):
                 "posted_text": posted, "posted_date": None, "badge": "", "url": f"https://www.linkedin.com/jobs/view/{job_id}", **extra}
 
     def test_dedup_across_queries_and_platforms(self):
-        avp = self.card("1", "Senior Data Analyst", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
+        avp = self.card("1", "VP - Data Analytics", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
         jobs, status = self.run_scan(
-            {"id:Barclays": [avp], '"Data Analyst"': [avp], "id:JPMorgan": [self.card("2", "Analytics Consultant", "JPMorganChase", "Mumbai Metropolitan Region", "14 hours ago")]},
-            ats_rows={"barclays": [{"company": "Barclays", "title": "Senior Data Analyst", "location": "Noida", "url": "https://search.jobs.barclays/x", "job_id": "R9", "platform": "workday", "posted_text": "Posted Today"}]},
+            {"id:Barclays": [avp], '"VP"': [avp], "id:JPMorgan": [self.card("2", "Director, Business Analytics", "JPMorganChase", "Mumbai Metropolitan Region", "14 hours ago")]},
+            ats_rows={"barclays": [{"company": "Barclays", "title": "VP - Data Analytics", "location": "Noida", "url": "https://search.jobs.barclays/x", "job_id": "R9", "platform": "workday", "posted_text": "Posted Today"}]},
         )
         by_title = {j["title"]: j for j in jobs}
         self.assertEqual(len(jobs), 2)
-        barclays = by_title["Senior Data Analyst"]
+        barclays = by_title["VP - Data Analytics"]
         self.assertEqual(barclays["platforms"], ["linkedin", "workday"])
         self.assertEqual(barclays["posted_source"], "linkedin")  # LinkedIn is the source of truth for time
         self.assertEqual(barclays["precision"], "hour")
@@ -349,13 +396,13 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([p["id"] for p in status["phases"]], [1, 2, "2b", 3, 4, 5, 6])
 
     def test_secondary_window_only_when_primary_is_thin(self):
-        many = [self.card(str(100 + i), f"Senior Data Analyst {i}", "Barclays", "Pune, Maharashtra, India", "2 hours ago") for i in range(12)]
+        many = [self.card(str(100 + i), f"VP - Data Analytics {i}", "Barclays", "Pune, Maharashtra, India", "2 hours ago") for i in range(12)]
         jobs, status = self.run_scan({"id:Barclays": many})
         self.assertFalse(status["secondary_window_used"])
         self.assertEqual(status["funnel"]["qualified_primary"], 12)
 
     def test_rescan_keeps_first_reading_and_first_seen(self):
-        card = self.card("7", "Business Analyst", "KPMG India", "Mumbai, Maharashtra, India", "5 hours ago")
+        card = self.card("7", "Director, Business Analytics", "KPMG India", "Mumbai, Maharashtra, India", "5 hours ago")
         first, _ = self.run_scan({"id:KPMG": [card]})
         second, _ = self.run_scan({"id:KPMG": [dict(card, posted_text="5 hours ago")]})
         self.assertEqual(first[0]["first_seen"], second[0]["first_seen"])
@@ -418,7 +465,7 @@ class PipelineTests(unittest.TestCase):
     def test_primary_shard_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "shard-1.json"
-            card = self.card("1", "Senior Data Analyst", "Barclays", "Mumbai, India", "2 hours ago")
+            card = self.card("1", "VP - Data Analytics", "Barclays", "Mumbai, India", "2 hours ago")
             with patch.object(sys, "argv", ["pipeline", "--employer-start", "1", "--employer-end", "2", "--skill-end", "1",
                                             "--linkedin-shard-out", str(path)]), patch.object(linkedin, "search", return_value=(
                     [card], {"state": "ok", "returned": 1})), patch.object(pipeline.Scan, "publish", side_effect=AssertionError), \
@@ -443,10 +490,10 @@ class PipelineTests(unittest.TestCase):
         offtopic = self.card("56", "Receptionist", "EXL", "Gurugram, Haryana, India", "4 hours ago")
         jobs, _ = self.run_scan({"id:EXL": [generic, offtopic]})
         self.assertEqual([j["title"] for j in jobs], ["3562971-Manager"])
-        self.assertEqual(jobs[0]["score"]["role"], 30)
+        self.assertEqual(jobs[0]["score"]["role"], 24)
         self.assertIn("Generic grade title", jobs[0]["score"]["role_class"])
         # the same bare title from an untargeted skill search is not kept
-        jobs, _ = self.run_scan({'"Data Analyst"': [self.card("57", "Manager", "Unknown Co", "Pune", "2 hours ago")]})
+        jobs, _ = self.run_scan({'"VP"': [self.card("57", "Manager", "Unknown Co", "Pune", "2 hours ago")]})
         self.assertFalse([j for j in jobs if j["title"] == "Manager"])
 
     def test_slow_search_phases_do_not_use_up_the_description_allowance(self):
@@ -463,7 +510,7 @@ class PipelineTests(unittest.TestCase):
             return real_main()
         time.monotonic, pipeline.main = (lambda: clock[0]), main
         try:
-            avp = self.card("71", "Senior Data Analyst", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
+            avp = self.card("71", "VP - Data Analytics", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
             jobs, status = self.run_scan({"id:Barclays": [avp]}, argv=("--max-details", "20", "--linkedin-minutes", "1000000"))
         finally:
             time.monotonic, pipeline.main = real_clock, real_main
@@ -471,7 +518,7 @@ class PipelineTests(unittest.TestCase):
         self.assertGreater(jobs[0]["score"]["skills"], 0)
 
     def test_rescore_keeps_the_scan_record(self):
-        avp = self.card("81", "Senior Data Analyst", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
+        avp = self.card("81", "VP - Data Analytics", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
         _, before = self.run_scan({"id:Barclays": [avp]})
         self.assertGreater(before["funnel"]["observations"], 0)
         before["sources"]["linkedin"].update(requests=195, aborted=True)
@@ -484,7 +531,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(after["queries"]), len(before["queries"]))
 
     def test_recent_title_only_role_is_read_on_the_next_scan(self):
-        avp = self.card("91", "Senior Data Analyst", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
+        avp = self.card("91", "VP - Data Analytics", "Barclays", "Noida, Uttar Pradesh, India", "3 hours ago")
         jobs, _ = self.run_scan({"id:Barclays": [avp]}, argv=("--max-details", "0"))
         self.assertTrue(jobs[0]["score"]["title_only"])
         jobs, status = self.run_scan({})  # the listing is not returned again, but it is still recent
@@ -492,14 +539,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(status["sources"]["linkedin"]["details"]["read"], 1)
 
     def test_ats_only_role_is_flagged(self):
-        jobs, _ = self.run_scan({}, ats_rows={"genpact": [{"company": "Genpact", "title": "Senior Data Analyst", "location": "Gurugram",
+        jobs, _ = self.run_scan({}, ats_rows={"genpact": [{"company": "Genpact", "title": "Senior Manager - Analytics", "location": "Gurugram",
                                                          "url": "https://genpact.example/1", "job_id": "G1", "platform": "workday", "posted_text": "Posted Today", "description": RICH}]})
         self.assertEqual(len(jobs), 1)
         self.assertTrue(jobs[0]["ats_only"])
         self.assertEqual(jobs[0]["precision"], "day")
 
     def test_newly_seen_old_or_undated_ats_jobs_are_not_fresh(self):
-        rows = [{"company": "Genpact", "title": f"Senior Data Analyst {i}",
+        rows = [{"company": "Genpact", "title": f"Senior Manager - Analytics {i}",
                  "location": "Gurugram", "url": f"https://genpact.example/{i}", "job_id": f"OLD{i}",
                  "platform": "workday", "description": RICH, **stamp}
                 for i, stamp in enumerate(({"posted_iso": "2020-01-01T00:00:00Z"}, {}))]

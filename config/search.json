@@ -1,34 +1,34 @@
 {
   "linkedin": {
     "company_terms": [
-      "data analyst",
-      "business analyst",
       "analytics",
-      "BI analyst",
-      "reporting analyst",
-      "insights analyst",
+      "data analytics",
+      "business intelligence",
       "decision analytics",
-      "SAS"
+      "SAS",
+      "reporting",
+      "insights",
+      "business analyst"
     ],
     "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
     "max_pages_skill": 4,
     "skill_queries": [
-      {"id": "S01", "set": "Core analytical roles", "label": "Data Analyst", "keywords": "\"Data Analyst\" OR \"Senior Data Analyst\""},
-      {"id": "S02", "set": "Core analytical roles", "label": "Business Analyst", "keywords": "\"Business Analyst\" OR \"Senior Business Analyst\""},
-      {"id": "S03", "set": "Core analytical roles", "label": "Analytics Consultant & Decision Analytics", "keywords": "\"Analytics Consultant\" OR \"Decision Analytics\""},
-      {"id": "S04", "set": "Core analytical roles", "label": "Insights & Reporting Analyst", "keywords": "\"Insights Analyst\" OR \"Reporting Analyst\" OR \"MIS Analyst\""},
-      {"id": "S05", "set": "Core analytical roles", "label": "BI & Analytics Specialist", "keywords": "\"BI Analyst\" OR \"Business Intelligence Analyst\" OR \"Analytics Specialist\""},
-      {"id": "S06", "set": "Priority tech stack", "label": "SAS + Analytics", "keywords": "\"SAS\" AND (\"Data Analyst\" OR \"Business Analyst\" OR \"Analytics\")"},
-      {"id": "S07", "set": "Priority tech stack", "label": "SAS + SQL / Python", "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND \"Analyst\""},
-      {"id": "S08", "set": "Priority tech stack", "label": "Python + SQL + Excel", "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND \"Analyst\""},
-      {"id": "S09", "set": "Priority tech stack", "label": "SQL + Advanced Excel + VBA", "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND \"Analyst\""},
-      {"id": "S10", "set": "Priority tech stack", "label": "SAS + Excel / Reporting", "keywords": "\"SAS\" AND (\"Excel\" OR \"Reporting\" OR \"MIS\")"},
-      {"id": "S11", "set": "Specialized analytics", "label": "Operations Analyst", "keywords": "\"Operations Analyst\" OR \"Process Analyst\""},
-      {"id": "S12", "set": "Specialized analytics", "label": "Marketing & Growth Analyst", "keywords": "\"Marketing Analyst\" OR \"Campaign Analyst\" OR \"CRM Analyst\""},
-      {"id": "S13", "set": "Specialized analytics", "label": "Product Analyst", "keywords": "\"Product Analyst\" OR \"Digital Analytics\""},
-      {"id": "S14", "set": "Specialized analytics", "label": "Financial & Strategy Analyst", "keywords": "\"Financial Analyst\" OR \"Strategy Analyst\" OR \"Commercial Analyst\""},
-      {"id": "S15", "set": "Specialized analytics", "label": "Customer & Portfolio Analytics", "keywords": "\"Customer Analytics\" OR \"Portfolio Analytics\" OR \"Risk Analyst\""}
+      {"id": "S01", "set": "Leadership analytics", "label": "VP / Head of Analytics", "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
+      {"id": "S02", "set": "Leadership analytics", "label": "Director of Analytics / BI", "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
+      {"id": "S03", "set": "Leadership analytics", "label": "AVP Analytics & Insights", "keywords": "(\"AVP\" OR \"Assistant Vice President\") AND (\"Analytics\" OR \"Insights\" OR \"Reporting\" OR \"Business Analyst\")"},
+      {"id": "S04", "set": "Leadership analytics", "label": "Senior Manager Analytics", "keywords": "(\"Senior Manager\" OR \"Group Manager\") AND (\"Data Analytics\" OR \"Business Analytics\" OR \"Decision Analytics\")"},
+      {"id": "S05", "set": "Leadership analytics", "label": "Analytics Manager / Lead", "keywords": "(\"Analytics Manager\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"SQL\" OR \"Python\" OR \"SAS\")"},
+      {"id": "S06", "set": "Priority tech stack", "label": "SAS + VP / Director / AVP", "keywords": "\"SAS\" AND (\"VP\" OR \"AVP\" OR \"Director\" OR \"Head\" OR \"Senior Manager\") AND \"Analytics\""},
+      {"id": "S07", "set": "Priority tech stack", "label": "SAS + SQL / Python (Senior)", "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"AVP\")"},
+      {"id": "S08", "set": "Priority tech stack", "label": "Python + SQL + Excel (Lead/Mgr)", "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\")"},
+      {"id": "S09", "set": "Priority tech stack", "label": "SQL + Excel / Reporting Lead", "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND (\"Manager\" OR \"Lead\" OR \"Head\" OR \"AVP\")"},
+      {"id": "S10", "set": "Priority tech stack", "label": "SAS + Reporting / BI Leadership", "keywords": "\"SAS\" AND (\"Reporting\" OR \"MIS\" OR \"BI\") AND (\"Manager\" OR \"Head\" OR \"Director\" OR \"AVP\")"},
+      {"id": "S11", "set": "Specialized leadership", "label": "Senior Business Analyst / Mgr", "keywords": "(\"Lead Business Analyst\" OR \"Principal Business Analyst\" OR \"Business Analyst Manager\" OR \"AVP Business Analyst\")"},
+      {"id": "S12", "set": "Specialized leadership", "label": "Decision Analytics Lead / Dir", "keywords": "(\"Decision Analytics\" OR \"Analytics Consultant\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\" OR \"Principal\")"},
+      {"id": "S13", "set": "Specialized leadership", "label": "Insights & Reporting Head / Dir", "keywords": "(\"Insights\" OR \"Reporting\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\") AND \"Analytics\""},
+      {"id": "S14", "set": "Specialized leadership", "label": "Marketing & Product Analytics Lead", "keywords": "(\"Marketing Analytics\" OR \"Product Analytics\" OR \"Customer Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"Senior Manager\" OR \"Lead\")"},
+      {"id": "S15", "set": "Specialized leadership", "label": "Operations & Strategy Analytics Lead", "keywords": "(\"Operations Analytics\" OR \"Strategy Analytics\" OR \"Commercial Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\")"}
     ]
   },
   "ats": {
@@ -39,29 +39,29 @@
   },
   "naukri": {
     "skill_searches": [
-      {"label": "Data Analyst, Bengaluru", "k": "data analyst", "l": "bengaluru"},
-      {"label": "Senior Data Analyst", "k": "senior data analyst"},
-      {"label": "Business Analyst", "k": "business analyst"},
-      {"label": "SAS Data Analyst", "k": "sas data analyst"},
-      {"label": "Python SQL Excel Analyst", "k": "python sql excel analyst"},
-      {"label": "BI & Reporting Analyst", "k": "bi reporting analyst"},
-      {"label": "Analytics Consultant", "k": "analytics consultant"},
-      {"label": "Operations Analyst", "k": "operations analyst"},
-      {"label": "Marketing Analyst", "k": "marketing analyst"},
-      {"label": "Product Analyst", "k": "product analyst"}
+      {"label": "VP / Director Analytics (10+ yrs)", "k": "vp director analytics", "experience": 10},
+      {"label": "Head of Analytics (10+ yrs)", "k": "head of analytics", "experience": 10},
+      {"label": "AVP Data Analytics (8+ yrs)", "k": "avp data analytics", "experience": 8},
+      {"label": "Senior Manager Analytics (8+ yrs)", "k": "senior manager data analytics", "experience": 8},
+      {"label": "SAS Director / Manager (8+ yrs)", "k": "sas analytics manager director", "experience": 8},
+      {"label": "BI & Reporting Head / Lead (8+ yrs)", "k": "bi reporting lead manager", "experience": 8},
+      {"label": "Principal Analytics Consultant (8+ yrs)", "k": "principal analytics consultant", "experience": 8},
+      {"label": "Operations Analytics Lead (8+ yrs)", "k": "operations analytics lead manager", "experience": 8},
+      {"label": "Marketing Analytics Head (8+ yrs)", "k": "marketing analytics head manager", "experience": 8},
+      {"label": "Product Analytics Lead (8+ yrs)", "k": "product analytics lead manager", "experience": 8}
     ]
   },
   "manual_platforms": [
-    {"id": "iimjobs", "name": "iimjobs.com", "cadence": "Weekly, Monday 9 AM", "cadence_days": 7, "why": "Senior analytics, BI and consulting roles", "params": "Data Analyst, Business Analyst, Analytics Consultant · India", "links": [
-      {"label": "Data analyst", "url": "https://www.iimjobs.com/k/data-analyst-jobs"}, {"label": "Business analyst", "url": "https://www.iimjobs.com/k/business-analyst-jobs"}, {"label": "Analytics", "url": "https://www.iimjobs.com/k/analytics-jobs"}, {"label": "SAS", "url": "https://www.iimjobs.com/k/sas-jobs"}, {"label": "BI analyst", "url": "https://www.iimjobs.com/k/bi-analyst-jobs"}]},
-    {"id": "efc", "name": "eFinancialCareers", "cadence": "Weekly", "cadence_days": 7, "why": "Banking and financial analytics roles", "params": "Data & Business Analytics · India · Last 7 days", "links": [
+    {"id": "iimjobs", "name": "iimjobs.com", "cadence": "Weekly, Monday 9 AM", "cadence_days": 7, "why": "Senior analytics, BI and consulting leadership roles", "params": "VP / Director / AVP / Senior Manager Analytics · 8+ yrs · India", "links": [
+      {"label": "VP/Dir analytics", "url": "https://www.iimjobs.com/k/analytics-director-jobs"}, {"label": "Analytics manager", "url": "https://www.iimjobs.com/k/analytics-manager-jobs"}, {"label": "Head of analytics", "url": "https://www.iimjobs.com/k/head-of-analytics-jobs"}, {"label": "SAS", "url": "https://www.iimjobs.com/k/sas-jobs"}, {"label": "BI manager", "url": "https://www.iimjobs.com/k/bi-manager-jobs"}]},
+    {"id": "efc", "name": "eFinancialCareers", "cadence": "Weekly", "cadence_days": 7, "why": "Banking and financial analytics leadership roles", "params": "VP / Director / AVP Analytics · 8+ yrs · India · Last 7 days", "links": [
       {"label": "Analytics, India", "url": "https://www.efinancialcareers.com/jobs/analytics/in/india"}]},
-    {"id": "instahyre", "name": "Instahyre", "cadence": "Weekly", "cadence_days": 7, "why": "Tech, product and analytics firms", "params": "Data Analyst · Business Analyst · India", "links": [
-      {"label": "Data analyst", "url": "https://www.instahyre.com/search-jobs/?q=data%20analyst"}]},
-    {"id": "wellfound", "name": "Wellfound (AngelList)", "cadence": "Weekly", "cadence_days": 7, "why": "Startups and product analytics teams", "params": "Data Analyst · India · Remote OK", "links": [
-      {"label": "Data analyst, India", "url": "https://wellfound.com/jobs?q=data%20analyst&location=india"}]},
-    {"id": "cutshort", "name": "Cutshort", "cadence": "Monthly", "cadence_days": 30, "why": "Analytics, BI and data roles", "params": "Data & business analytics", "links": [
-      {"label": "Data analyst", "url": "https://cutshort.io/jobs/data-analyst-jobs"}]}
+    {"id": "instahyre", "name": "Instahyre", "cadence": "Weekly", "cadence_days": 7, "why": "Tech, product and analytics firms", "params": "VP / Director / Senior Manager Analytics · 8+ yrs · India", "links": [
+      {"label": "Analytics leadership", "url": "https://www.instahyre.com/search-jobs/?q=analytics%20manager"}]},
+    {"id": "wellfound", "name": "Wellfound (AngelList)", "cadence": "Weekly", "cadence_days": 7, "why": "Startups and product analytics leadership teams", "params": "Head / Director / Lead Analytics · 8+ yrs · India · Remote OK", "links": [
+      {"label": "Analytics lead, India", "url": "https://wellfound.com/jobs?q=head%20of%20analytics&location=india"}]},
+    {"id": "cutshort", "name": "Cutshort", "cadence": "Monthly", "cadence_days": 30, "why": "Analytics, BI and data leadership roles", "params": "Senior Manager / Director / VP Analytics · 8+ yrs", "links": [
+      {"label": "Analytics lead", "url": "https://cutshort.io/jobs/analytics-manager-jobs"}]}
   ],
   "schedule": {"cron_utc": "30 */4 * * *", "label": "Every 4 hours", "hour_ist": null, "minute_ist": 30}
 }

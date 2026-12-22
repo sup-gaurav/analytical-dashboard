@@ -1,13 +1,17 @@
 {
- "version": "2.0",
- "note": "Analytical roles scoring configuration: prioritizes SAS (highest boost), Python, SQL, and Advanced Excel, and penalizes non-core coding languages.",
+ "version": "2.1",
+ "note": "Senior analytical roles scoring configuration: requires 8+ years of experience, strongly prioritizes VP/Director/Head/AVP/Senior Manager designations, prioritizes SAS (highest boost), Python, SQL, and Advanced Excel, and penalizes non-core coding languages.",
  "weights": {
-  "role": 35,
+  "role": 28,
   "skills": 25,
-  "employer": 15,
-  "seniority": 10,
+  "employer": 12,
+  "seniority": 20,
   "location": 5,
   "freshness": 10
+ },
+ "experience": {
+  "min_years": 8,
+  "max_plausible_years": 25
  },
  "bands": [
   {
@@ -39,9 +43,22 @@
  },
  "role": {
   "core": {
-   "points": 35,
+   "points": 28,
    "label": "Core analytical title",
    "patterns": [
+    "head of analytics",
+    "head of data",
+    "head of bi",
+    "director.{0,15}analytics",
+    "analytics director",
+    "vp.{0,15}analytics",
+    "vice president.{0,15}analytics",
+    "avp.{0,15}analytics",
+    "analytics manager",
+    "analytics lead",
+    "business intelligence director",
+    "chief analytics",
+    "chief data",
     "data analyst",
     "business analyst",
     "analytics consultant",
@@ -73,7 +90,7 @@
    "cap": 100
   },
   "strong": {
-   "points": 30,
+   "points": 24,
    "label": "BI / Analytics / Decision Science title",
    "patterns": [
     "business intelligence",
@@ -94,9 +111,9 @@
    "cap": 100
   },
   "adjacent": {
-   "points": 20,
+   "points": 16,
    "label": "Adjacent analytical title",
-   "boost_points": 27,
+   "boost_points": 22,
    "boost_core_hits": 2,
    "patterns": [
     "risk analyst",
@@ -118,7 +135,7 @@
    "context_title": "analy|data|bi|insight|report|sas|sql"
   },
   "weak": {
-   "points": 8,
+   "points": 6,
    "label": "Loosely related title",
    "patterns": [
     "\\bdata\\b",
@@ -130,7 +147,7 @@
   },
   "generic": {
    "label": "Generic grade title, classified from the description",
-   "points": 30,
+   "points": 24,
    "cap": 100,
    "min_core_hits": 2,
    "max_words": 5
@@ -192,28 +209,28 @@
  },
  "employer": {
   "tier_points": {
-   "A1": 15,
-   "A2": 14,
-   "A3": 14,
-   "B1": 13,
-   "B2": 11,
-   "B3": 12,
-   "B4": 11,
-   "B5": 11,
-   "C1": 13,
-   "C2": 12,
-   "D1": 13,
-   "D2": 15,
-   "E1": 11,
-   "F1": 13,
-   "F2": 13,
-   "G1": 11,
-   "G2": 10,
-   "G3": 8,
-   "H": 10
+   "A1": 12,
+   "A2": 11,
+   "A3": 11,
+   "B1": 10,
+   "B2": 9,
+   "B3": 9,
+   "B4": 9,
+   "B5": 9,
+   "C1": 10,
+   "C2": 9,
+   "D1": 10,
+   "D2": 12,
+   "E1": 9,
+   "F1": 10,
+   "F2": 10,
+   "G1": 9,
+   "G2": 8,
+   "G3": 7,
+   "H": 8
   },
-  "non_target_financial": 7,
-  "non_target_other": 6,
+  "non_target_financial": 6,
+  "non_target_other": 5,
   "financial_hint": "bank|financ|capital|credit|lending|nbfc|insur|securit|invest|asset|wealth|fintech|payments?|loans?|ratings?|bureau|analytics|consult|advisory",
   "top_tier_ids": [
    "jpmorgan-chase",
@@ -232,49 +249,58 @@
  "seniority": {
   "levels": [
    {
-    "label": "VP / AVP / Director",
-    "points": 10,
-    "pattern": "\\bsvp\\b|\\bevp\\b|\\bavp\\b|\\bvp\\b|vice president|\\bdirector\\b|\\bhead\\b|\\bprincipal\\b|\\bpartner\\b|\\bchief\\b|managing director|\\bmd\\b",
+    "label": "VP / Director / Head",
+    "points": 20,
+    "pattern": "\\bsvp\\b|\\bevp\\b|\\bvp\\b|vice president|\\bdirector\\b|\\bhead\\b|\\bprincipal\\b|\\bpartner\\b|\\bchief\\b|managing director|\\bmd\\b|general manager|\\bgm\\b",
+    "cap": 100
+   },
+   {
+    "label": "AVP / Associate Director",
+    "points": 17,
+    "pattern": "\\bavp\\b|assistant vice president|associate vice president|associate director|deputy vice president|\\bdvp\\b|\\bdgm\\b|deputy general manager",
     "cap": 100
    },
    {
     "label": "Senior Manager / Lead",
-    "points": 9,
-    "pattern": "senior manager|sr\\.? manager|\\blead\\b|associate director|deputy general manager|\\bdgm\\b|\\bagm\\b|chief manager|deputy vice president|\\bdvp\\b|senior principal|engagement manager|staff data scien",
-    "cap": 100
+    "points": 14,
+    "pattern": "senior manager|sr\\.? manager|\\blead\\b|\\bagm\\b|chief manager|senior principal|engagement manager|staff data scien|group manager",
+    "cap": 89
    },
    {
     "label": "Manager / Senior Consultant",
-    "points": 9,
+    "points": 10,
     "pattern": "\\bmanager\\b|senior consultant|sr\\.? consultant|senior data scien|sr\\.? data scien|\\bspecialist\\b|\\bexpert\\b|team lead",
-    "cap": 100
+    "cap": 84
    },
    {
     "label": "Senior Analyst / Consultant",
-    "points": 8,
-    "tier1_points": 9,
+    "points": 5,
+    "tier1_points": 6,
     "pattern": "senior (\\w+ ){0,3}analyst|sr\\.? (\\w+ ){0,3}analyst|senior (\\w+ ){0,3}associate|sr\\.? (\\w+ ){0,3}associate|\\bconsultant\\b|assistant manager|deputy manager|data scien|\\bquant",
-    "cap": 100,
-    "tier1_cap": 100
+    "cap": 74,
+    "tier1_cap": 74,
+    "require_min_exp": true
    },
    {
     "label": "Analyst / Associate",
-    "points": 7,
-    "top_tier_points": 8,
+    "points": 2,
+    "top_tier_points": 3,
     "pattern": "\\banalyst\\b|\\bassociate\\b|\\bexecutive\\b|\\bofficer\\b",
-    "cap": 100
+    "cap": 74,
+    "require_min_exp": true
    }
   ],
-  "unknown_points": 6,
-  "unknown_cap": 100,
+  "unknown_points": 8,
+  "unknown_cap": 79,
+  "unknown_require_min_exp": true,
   "overrides": [
    {
-    "pattern": "assistant manager|deputy manager|associate manager",
-    "level": 3
+    "pattern": "assistant vice president|associate vice president|\\bavp\\b|associate director|deputy vice president|\\bdvp\\b",
+    "level": 1
    },
    {
-    "pattern": "associate director|deputy vice president|\\bdvp\\b",
-    "level": 1
+    "pattern": "assistant manager|deputy manager|associate manager",
+    "level": 4
    }
   ]
  },
@@ -361,6 +387,16 @@
    "unless_title": "\\bvp\\b|vice president",
    "unless_top_tier_only": true,
    "kept_when": "A “Junior VP” title is kept at GS, JPM, MS and MBB, capped at Tier 3."
+  },
+  {
+   "id": "low_experience",
+   "label": "Required experience below 8 years",
+   "kept_when": "Only roles requiring 8+ years of experience are approved."
+  },
+  {
+   "id": "analyst_level",
+   "label": "Analyst or Associate level without 8+ years stated",
+   "kept_when": "Analyst, Senior Analyst, Associate, and ungraded roles are approved only when the posting explicitly requires 8+ years of experience."
   },
   {
    "id": "engineering",

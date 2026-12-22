@@ -293,6 +293,7 @@ class Scan:
                 combined = job["title"] + "\n" + desc
                 job["skill_hits"] = self.scorer.skills(combined)[1]
                 job["penalized_hits"] = self.scorer.penalties(combined)[1]
+                job["exp_years"] = self.scorer.extract_experience(combined)
                 job["desc_chars"], job["excerpt"] = len(desc), desc[:700]
                 del job["description"]
 
@@ -340,9 +341,9 @@ class Scan:
             if probe["excluded"] == "pending_description":
                 candidates.append((stale, -40, key, li["job_id"]))
                 continue
-            if not probe["score"] or probe["excluded"] in ("non_india", "junior", "other_risk", "engineering", "operations", "non_analytical", "junior_grade", "irrelevant"):
+            if not probe["score"] or probe["excluded"] in ("non_india", "junior", "low_experience", "analyst_level", "other_risk", "engineering", "operations", "non_analytical", "junior_grade", "irrelevant"):
                 continue
-            if probe["score"]["role"] < 20:
+            if probe["score"]["role"] < 16:
                 continue
             candidates.append((stale, -probe["score"]["base"], key, li["job_id"]))
         candidates.sort()
@@ -385,7 +386,7 @@ class Scan:
             if not scored["score"]:
                 dropped += 1
                 continue
-            if scored["excluded"] and scored["score"]["role"] < 30:
+            if scored["excluded"] and scored["score"]["role"] < 28:
                 dropped += 1
                 continue
             platforms = sorted({s["platform"] for s in job["sources"].values()})
@@ -411,7 +412,7 @@ class Scan:
                 "badge": job.get("badge"), "seniority_level": job.get("seniority_level"), "employment_type": job.get("employment_type"),
                 "closed": bool(job.get("closed")), "excerpt": job.get("excerpt") or (job.get("description") or "")[:700],
                 "desc_chars": job.get("desc_chars") or len(job.get("description") or ""),
-                "score": scored["score"], "matched": scored["matched"], "penalized": scored.get("penalized", []), "excluded": scored["excluded"], "band": scored["band"],
+                "score": scored["score"], "matched": scored["matched"], "penalized": scored.get("penalized", []), "exp_years": scored.get("exp_years"), "excluded": scored["excluded"], "band": scored["band"],
             })
         out.sort(key=lambda j: (j["excluded"] is not None, -(j["score"]["total"]), j["posted_at"] or ""))
         primary, secondary = self.windows["primary_hours"], self.windows["secondary_hours"]
