@@ -3021,7 +3021,13 @@
     "Nasdaq"
    ],
    "careers_url": "https://www.nasdaq.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "nasdaq.wd1.myworkdayjobs.com",
+    "site": "Global_External_Site",
+    "india_search": true,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -3615,7 +3621,13 @@
     "GE Vernova Finance"
    ],
    "careers_url": "https://jobs.gecareers.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "geaerospace.wd5.myworkdayjobs.com",
+    "site": "GE_ExternalSite",
+    "india_search": true,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"

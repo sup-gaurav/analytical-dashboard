@@ -376,6 +376,54 @@ class AtsTests(unittest.TestCase):
         self.assertEqual(common.Http._pace_key("db.wd3.myworkdayjobs.com"), "wd3.myworkdayjobs.com")
         self.assertEqual(common.Http._pace_key("boards-api.greenhouse.io"), "boards-api.greenhouse.io")
 
+    def test_workday_country_facet_and_india_search_modes(self):
+        seen_bodies = []
+
+        class FakeHttp:
+            requests = 0
+
+            def post(self, url, **kw):
+                seen_bodies.append(kw["json"])
+                return AtsTests.FakeResp({"total": 0, "jobPostings": []})
+
+            def get(self, url, **kw):
+                return AtsTests.FakeResp({})
+
+        emp_cf = {"name": "HP Inc.", "ats": {"type": "workday", "host": "hp.wd5.myworkdayjobs.com", "site": "ExternalCareerSite", "country_facet": "Location_Country"}}
+        _, st_cf = ats.scan_employer(FakeHttp(), emp_cf, [], {"workday_terms": ["analyst"], "max_pages": 1}, common.Budget(60))
+        self.assertEqual(st_cf["state"], "ok")
+        self.assertEqual(seen_bodies[0]["appliedFacets"], {"Location_Country": [ats.WORKDAY_INDIA]})
+        self.assertEqual(seen_bodies[0]["searchText"], "analyst")
+
+        seen_bodies.clear()
+        emp_is = {"name": "Cisco", "ats": {"type": "workday", "host": "cisco.wd5.myworkdayjobs.com", "site": "Cisco_Careers", "india_search": True}}
+        _, st_is = ats.scan_employer(FakeHttp(), emp_is, [], {"workday_terms": ["analyst"], "max_pages": 1}, common.Budget(60))
+        self.assertEqual(st_is["state"], "ok")
+        self.assertEqual(seen_bodies[0]["appliedFacets"], {})
+        self.assertEqual(seen_bodies[0]["searchText"], "analyst India")
+
+    def test_is_india_rejects_us_indiana(self):
+        for bad in ("Indianapolis, IN", "IN - Gary", "Indian Head, MD", "Fort Wayne, Indiana"):
+            with self.subTest(bad=bad):
+                self.assertFalse(ats._is_india(bad))
+        for good in ("Bangalore, IN", "IN - Hyderabad", "IND-Pune", "Bengaluru, Karnataka, India"):
+            with self.subTest(good=good):
+                self.assertTrue(ats._is_india(good))
+
+    def test_workday_config_has_no_duplicates(self):
+        emp_doc = common.load_json(common.CONFIG / "gcc_employers.json")
+        src_doc = common.load_json(common.CONFIG / "gcc_listing_sources.json")
+        self.assertEqual(len(emp_doc["employers"]), 200)
+        ids = [e["id"].lower() for e in emp_doc["employers"]] + [s["id"].lower() for s in src_doc]
+        self.assertEqual(len(ids), len(set(ids)))
+        wd_pairs = [
+            (x["ats"]["host"].lower(), x["ats"]["site"].lower())
+            for x in list(emp_doc["employers"]) + list(src_doc)
+            if (x.get("ats") or {}).get("type") == "workday" and not x.get("same_as")
+        ]
+        self.assertEqual(len(wd_pairs), len(set(wd_pairs)))
+        self.assertGreaterEqual(len(wd_pairs), 155)
+
     def test_failed_portal_is_a_gap_not_zero(self):
         class Boom:
             def post(self, *a, **k):

@@ -154,8 +154,14 @@ class Http:
                 self.failures += 1
                 if self.retry_throttled and attempt < retries:
                     retry_after = resp.headers.get("Retry-After")
-                    delay = float(retry_after) if retry_after and retry_after.isdigit() else (3 + attempt * 5)
-                    time.sleep(min(15.0, max(2.0, delay)))
+                    delay = float(retry_after) if retry_after and retry_after.isdigit() else (6 + attempt * 8)
+                    delay = min(25.0, max(4.0, delay))
+                    key = self._pace_key(host)
+                    with self._guard:
+                        lock = self._locks.setdefault(key, threading.Lock())
+                    with lock:
+                        self._next[key] = max(self._next.get(key, 0), time.monotonic() + delay)
+                    time.sleep(delay)
                     continue
                 raise Throttled(f"HTTP {resp.status_code}")
             if resp.status_code >= 500 and attempt < retries:

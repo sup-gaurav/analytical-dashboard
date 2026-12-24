@@ -21,6 +21,32 @@ RELEVANT = re.compile(
     re.I,
 )
 WORKDAY_INDIA = "c4f78be1a8f14da0ab49ce1162348a5e"
+_NOT_INDIA = re.compile(
+    r"indiana|indianapolis|indian head|,\s*IN\b|^IN\s*-\s*(?!Hyderabad|Bengaluru|Bangalore|Mumbai|Pune|Chennai|Gurugram|Gurgaon|Noida|Delhi|Kolkata)",
+    re.I,
+)
+_INDIA_EXPLICIT = re.compile(
+    r"\bindia\b|mumbai|bengaluru|bangalore|pune|gurugram|gurgaon|delhi|noida|hyderabad|chennai|kolkata|"
+    r"ahmedabad|gandhinagar|gift city|jaipur|kochi|coimbatore|indore|chandigarh|thane|powai|trivandrum|"
+    r"thiruvananthapuram|visakhapatnam|vadodara|nagpur|bhubaneswar|mysuru|mysore|mangalore|navi mumbai|\bIND\b",
+    re.I,
+)
+_LEADERSHIP = re.compile(
+    r"\b(vp|vice president|svp|evp|avp|director|head|chief|principal|senior manager|sr\.?\s*manager|manager|lead|partner)\b",
+    re.I,
+)
+_SKIP_DETAIL = re.compile(
+    r"\b(intern|internship|trainee|apprentice|fresher|campus|software engineer|backend engineer|frontend engineer|full[\s-]*stack|devops|sre)\b",
+    re.I,
+)
+
+
+def _is_india(text: str) -> bool:
+    if not text:
+        return False
+    if _NOT_INDIA.search(text) and not _INDIA_EXPLICIT.search(text):
+        return False
+    return bool(INDIA.search(text))
 
 
 def _row(company, title, location, url, job_id, platform, **extra):
@@ -50,20 +76,24 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
     }
     search_terms = settings.get("workday_terms") or terms
     seen_paths, rows = {}, []
-    india_only = cfg.get("india_only")
-    facet_ok = not india_only
+    india_only = bool(cfg.get("india_only"))
+    india_search = bool(cfg.get("india_search"))
+    country_facet = cfg.get("country_facet") or "locationCountry"
+    facet_ok = not india_only and not india_search
     for term in search_terms:
         for page in range(settings.get("max_pages", 2)):
             if budget.spent:
                 return rows, "budget_exhausted"
-            body = {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term}
+            query_text = f"{term} India" if (india_search or (not facet_ok and not india_only)) else term
+            body = {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": query_text}
             if facet_ok:
-                body["appliedFacets"] = {"locationCountry": [WORKDAY_INDIA]}
-            resp = http.post(root + "/jobs", json=body, headers=wd_headers)
+                body["appliedFacets"] = {country_facet: [WORKDAY_INDIA]}
+            resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
             if resp.status_code in (400, 422) and facet_ok:
                 facet_ok = False  # this tenant names its country facet differently
                 body["appliedFacets"] = {}
-                resp = http.post(root + "/jobs", json=body, headers=wd_headers)
+                body["searchText"] = f"{term} India"
+                resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
             if resp.status_code != 200:
                 return rows, f"http_{resp.status_code}"
             data = resp.json()
@@ -71,7 +101,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
             if not isinstance(postings, list):
                 return rows, "unexpected_response"
             def evidence(post):
-                return bool(INDIA.search(post.get("locationsText") or "") or INDIA.search((post.get("externalPath") or "").replace("-", " ")))
+                return _is_india(post.get("locationsText") or "") or _is_india((post.get("externalPath") or "").replace("-", " ").replace("_", " "))
 
             # Trust the country facet only when most of what came back visibly is in India;
             # some tenants ignore an unknown facet and return every country.
@@ -86,13 +116,17 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
                 if not in_india or not RELEVANT.search(post.get("title") or ""):
                     continue
                 rows.append(
-                    _row(emp["name"], post.get("title"), location if INDIA.search(location) else (location + ", India").strip(", "),
+                    _row(emp["name"], post.get("title"), location if _is_india(location) else (location + ", India").strip(", "),
                          f"https://{host}/{site}{path}", (post.get("bulletFields") or [path.rsplit('_', 1)[-1]])[0],
                          "workday", posted_text=post.get("postedOn"), _detail=root + path)
                 )
             if len(postings) < 20:
                 break
-    for row in rows[: settings.get("max_details_per_employer", 12)]:
+    detail_rows = sorted(
+        (r for r in rows if not _SKIP_DETAIL.search(r["title"])),
+        key=lambda r: not bool(_LEADERSHIP.search(r["title"])),
+    )
+    for row in detail_rows[: settings.get("max_details_per_employer", 12)]:
         if budget.spent:
             break
         try:
@@ -103,7 +137,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
         row["start_date"] = info.get("startDate")
         if info.get("externalUrl"):
             row["url"] = info["externalUrl"]
-        if info.get("location") and INDIA.search(info["location"]):
+        if info.get("location") and _is_india(info["location"]):
             row["location"] = info["location"]
     for row in rows:
         row.pop("_detail", None)
