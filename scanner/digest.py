@@ -26,7 +26,17 @@ def write_digest(jobs, status, scoring, now):
     if len(primary) < windows["secondary_trigger_below"]:
         extra = [j for j in live if windows["primary_hours"] < j["_age"] <= windows["secondary_hours"]]
         picks, window = primary + extra, windows["secondary_hours"]
-    picks = sorted(picks, key=lambda j: (-j["score"]["total"], j["_age"]))[:10]
+    ranked = sorted(picks, key=lambda j: (bool(j.get("reposted")), -j["score"]["total"], j["_age"]))
+    deduped, seen_roles = [], set()
+    for j in ranked:
+        rk = j.get("role_key") or j["id"]
+        if rk in seen_roles:
+            continue
+        seen_roles.add(rk)
+        deduped.append(j)
+        if len(deduped) >= 10:
+            break
+    picks = deduped
     stamp = now.astimezone(IST).strftime("%d %b %Y, %H:%M IST")
     lines = [f"# Top {len(picks)} analytical roles", "", f"Scan finished {stamp}. Window: last {window} hours. "
              f"{len(primary)} roles cleared the threshold in the last {windows['primary_hours']} hours.", ""]

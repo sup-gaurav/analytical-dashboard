@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Skip persistence and fresh-first UX regression</title>
+<body>
+<a id="skip-link" href="#main">Skip</a>
+<div id="scan-state"></div><button id="btn-refresh"><span></span><span>Refresh</span></button>
+<button id="btn-theme"></button><nav id="tabs"></nav><main id="main"></main>
+<dialog id="drawer"></dialog><dialog id="modal"></dialog><div id="toast"></div>
+<pre id="test-result">RUNNING</pre>
+<script>
+// Serve the repository root: python -m http.server 8765 --bind 127.0.0.1
+// Open http://127.0.0.1:8765/tests/fixtures/skip_persistence.html in a browser.
+// Runs two phases across a real location.reload() to verify localStorage persistence.
+(async () => {
+  const output = document.querySelector('#test-result');
+  const PHASE_KEY = 'crjs.test.skip_phase';
+  const BACKUP_KEY = 'crjs.test.skip_backup';
+  const restore = () => {
+    const raw = sessionStorage.getItem(BACKUP_KEY);
+    if (raw) {
+      const b = JSON.parse(raw);
+      b.marks == null ? localStorage.removeItem('crjs.marks') : localStorage.setItem('crjs.marks', b.marks);
+      b.fps == null ? localStorage.removeItem('crjs.mark_fps') : localStorage.setItem('crjs.mark_fps', b.fps);
+      sessionStorage.removeItem(BACKUP_KEY);
+    }
+    sessionStorage.removeItem(PHASE_KEY);
+  };
+  window.addEventListener('error', e => { output.textContent = 'FAIL: ' + e.message; restore(); });
+
+  const now = Date.now();
+  const isoAgo = h => new Date(now - h * 3600e3).toISOString();
+  const makeJob = overrides => ({
+    id: 'j', role_key: 'rk', alt_ids: [],
+    title: 'VP - Data Analytics', company: 'Barclays', employer_id: 'barclays', category: 'A', tier: 'A1',
+    location: 'Mumbai, India', locations: ['Mumbai, India'], city: 'Mumbai', cities: ['Mumbai'], city_group: 'primary',
+    posted_at: isoAgo(3), original_posted_at: isoAgo(3), precision: 'hour', posted_source: 'linkedin', posted_text: '3 hours ago',
+    first_seen: isoAgo(3), last_seen: isoAgo(0.1), in_latest_scan: true, platforms: ['linkedin'], ats_only: false, reposted: false,
+    sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/1', posted_text: '3 hours ago', via: []}],
+    score: {total: 90, base: 80, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    matched: {sas: ['SAS'], core_stack: ['Python', 'SQL', 'Advanced Excel'], bi_domain: []}, penalized: [],
+    excluded: null, band: 'Tier 1', closed: false, excerpt: 'Lead analytics teams with SAS, Python, SQL.', desc_chars: 250,
+    ...overrides,
+  });
+
+  const SHARED_URL = 'https://careers.example.com/shared-portal';
+  const scan1Jobs = [
+    makeJob({
+      id: 'job-role-v1', role_key: 'barclays|vp data analytics',
+      title: 'VP - Data Analytics', company: 'Barclays',
+      posted_at: isoAgo(1), first_seen: isoAgo(1),
+      location: 'Mumbai, India', locations: ['Mumbai, India', 'Pune, India', 'Bengaluru, India'],
+      cities: ['Mumbai', 'Pune', 'Bengaluru'],
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/1001?trk=a', posted_text: '1 hour ago', via: []}],
+      score: {total: 95, base: 85, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    makeJob({
+      id: 'job-alt-v1', role_key: 'citi|director analytics',
+      title: 'Director - Analytics', company: 'Citi', employer_id: 'citi',
+      posted_at: isoAgo(4), first_seen: isoAgo(4),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/1002', posted_text: '4 hours ago', via: []}],
+      score: {total: 88, base: 78, cap: 100, role: 28, skills: 20, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    makeJob({
+      id: 'job-url-v1', role_key: 'hsbc|avp insights',
+      title: 'AVP - Insights', company: 'HSBC', employer_id: 'hsbc',
+      posted_at: isoAgo(6), first_seen: isoAgo(6),
+      sources: [{platform: 'workday', url: 'https://hsbc.example.com/job/555?utm_source=feed&refId=xyz#frag', posted_text: 'Posted Today', via: []}],
+      score: {total: 84, base: 74, cap: 100, role: 28, skills: 16, employer: 11, seniority: 17, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'AVP / Associate Director', title_only: false},
+    }),
+    makeJob({
+      id: 'job-fresh-keep', role_key: 'db|head of bi',
+      title: 'Head of BI', company: 'Deutsche Bank', employer_id: 'deutsche-bank',
+      posted_at: isoAgo(8), first_seen: isoAgo(8),
+      sources: [{platform: 'linkedin', url: SHARED_URL, posted_text: '8 hours ago', via: []}],
+      score: {total: 82, base: 72, cap: 100, role: 28, skills: 15, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    makeJob({
+      id: 'job-shared-other', role_key: 'ubs|vp bi',
+      title: 'VP - BI Strategy', company: 'UBS', employer_id: 'ubs',
+      posted_at: isoAgo(36), first_seen: isoAgo(36),
+      sources: [{platform: 'linkedin', url: SHARED_URL, posted_text: '2 days ago', via: []}],
+      score: {total: 80, base: 70, cap: 100, role: 28, skills: 15, employer: 11, seniority: 20, location: 5, fresh: 6, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    makeJob({
+      id: 'job-repost', role_key: 'jpm|director reporting',
+      title: 'Director - Reporting', company: 'JPMorgan Chase', employer_id: 'jpmorgan-chase',
+      posted_at: isoAgo(2), original_posted_at: isoAgo(24 * 25), first_seen: isoAgo(2), reposted: true,
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/1009', posted_text: '2 hours ago', via: []}],
+      score: {total: 92, base: 82, cap: 100, role: 28, skills: 20, employer: 12, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+  ];
+
+  const scan2Jobs = [
+    // Renamed ID matching skipped role_key
+    makeJob({
+      id: 'job-role-v2', role_key: 'barclays|vp data analytics',
+      title: 'VP - Data Analytics', company: 'Barclays',
+      posted_at: isoAgo(1), first_seen: isoAgo(1),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/2001', posted_text: '1 hour ago', via: []}],
+    }),
+    // Renamed ID matching skipped alt_ids
+    makeJob({
+      id: 'job-alt-v2', alt_ids: ['job-alt-v1'], role_key: 'citi|director analytics renamed',
+      title: 'Director - Analytics (Updated)', company: 'Citi', employer_id: 'citi',
+      posted_at: isoAgo(2), first_seen: isoAgo(2),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/2002', posted_text: '2 hours ago', via: []}],
+    }),
+    // Renamed ID matching skipped normalized URL (different tracking params/fragment)
+    makeJob({
+      id: 'job-url-v2', role_key: 'hsbc|avp insights v2',
+      title: 'AVP - Insights & Analytics', company: 'HSBC', employer_id: 'hsbc',
+      posted_at: isoAgo(3), first_seen: isoAgo(3),
+      sources: [{platform: 'workday', url: 'https://hsbc.example.com/job/555?utm_medium=email&position=9#apply', posted_text: 'Posted Today', via: []}],
+    }),
+    // Must stay visible (shared URL must NOT cross-contaminate)
+    scan1Jobs[3],
+    scan1Jobs[4],
+    scan1Jobs[5],
+  ];
+
+  try {
+    const phase = sessionStorage.getItem(PHASE_KEY) || '1';
+    if (phase === '1') {
+      sessionStorage.setItem(BACKUP_KEY, JSON.stringify({
+        marks: localStorage.getItem('crjs.marks'),
+        fps: localStorage.getItem('crjs.mark_fps'),
+      }));
+      localStorage.removeItem('crjs.marks');
+      localStorage.removeItem('crjs.mark_fps');
+    }
+    const cfg = await (await fetch('../../site/data/config.json')).json();
+    const status = {state: 'complete', finished: new Date().toISOString(), sources: {}, funnel: {}};
+    const activeJobs = phase === '1' ? scan1Jobs : scan2Jobs;
+    window.fetch = async url => ({ok: true, json: async () => String(url).includes('config.json') ? cfg : String(url).includes('status.json') ? status : String(url).includes('jobs.json') ? {jobs: activeJobs} : {workflow_runs: []}});
+    const app = document.createElement('script'); app.src = '../../site/app.js';
+    await new Promise((resolve, reject) => { app.onload = resolve; app.onerror = reject; document.body.appendChild(app); });
+    for (let i = 0; i < 100 && !document.querySelector('[data-testid="table-roles"]'); i++) await new Promise(r => setTimeout(r, 10));
+
+    const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+    let count = Number(sessionStorage.getItem('crjs.test.skip_count') || 0);
+    const assert = (val, msg) => { if (!val) throw Error(`[phase ${phase}] ${msg}`); count++; };
+
+    if (phase === '1') {
+      // Default sort is Posted desc
+      assert($('[data-testid="sort-posted"]').textContent.includes('↓'), 'default sort must be Posted ↓');
+      // Default hideReposts hides reposted job from Top-10, KPIs, tab count, and table
+      assert($('[data-testid="toggle-hide-reposts"]').checked, 'hideReposts defaults to true');
+      assert(!$('[data-testid="row-role-job-repost"]'), 'reposted row hidden by default');
+      assert($('[data-testid="tab-shortlist"] .n').textContent === '4', 'tab count excludes reposted job');
+      assert($('[data-testid="kpi-0"] .v').textContent === '4', 'KPI 0 excludes reposted job');
+
+      // Multi-city +N badge in row and drawer
+      const mc = $('[data-testid="row-role-job-role-v1"] [data-testid="badge-multicity"]');
+      assert(mc && mc.textContent === '+2' && mc.title.includes('Pune') && mc.title.includes('Bengaluru'), 'multi-city +2 badge with tooltip');
+      $('[data-testid="button-open-pick-1"]').click();
+      assert($('[data-testid="drawer-locations"]').textContent.includes('Bengaluru'), 'drawer lists all merged locations');
+      $('[data-testid="button-close-drawer"]').click();
+
+      // New badge & New in 24h filter
+      assert(!!$('[data-testid="row-role-job-role-v1"] [data-testid="badge-new"]'), 'New badge shown for first_seen <= 24h');
+      $('[data-testid="filter-window-0"]').click();
+      assert(!!$('[data-testid="row-role-job-shared-other"]'), '36h job visible under All window');
+      $('[data-testid="toggle-only-new"]').click();
+      assert(!$('[data-testid="row-role-job-shared-other"]'), 'New in 24h hides older job');
+      $('[data-testid="toggle-only-new"]').click();
+
+      // Toggle hideReposts OFF shows Repost badge with original_posted_at tooltip
+      $('[data-testid="toggle-hide-reposts"]').click();
+      const rp = $('[data-testid="row-role-job-repost"] [data-testid="badge-repost"]');
+      assert(rp && rp.title.includes('Originally posted'), 'Repost badge shows original_posted_at tooltip');
+      $('[data-testid="toggle-hide-reposts"]').click();
+      $('[data-testid="filter-window-30"]').click();
+
+      // Quick Skip on Top-10 pick #1 (job-role-v1)
+      $('[data-testid="button-skip-pick-1"]').click();
+      assert(!$('[data-testid="row-role-job-role-v1"]'), 'quick Skip hides role immediately');
+      assert($('[data-testid="tab-shortlist"] .n').textContent === '3', 'tab count drops after quick Skip');
+      assert($('[data-testid="kpi-0"] .v').textContent === '3', 'KPI 0 drops after quick Skip');
+
+      // Dropdown Skip on job-alt-v1 and job-url-v1
+      const selAlt = $('[data-testid="select-mark-job-alt-v1"]');
+      selAlt.value = 'skip'; selAlt.dispatchEvent(new Event('change', {bubbles: true}));
+      const selUrl = $('[data-testid="select-mark-job-url-v1"]');
+      selUrl.value = 'skip'; selUrl.dispatchEvent(new Event('change', {bubbles: true}));
+
+      // Hidden skipped count displayed
+      assert($('[data-testid="text-hidden-done"]').textContent.includes('3 skipped/applied hidden'), 'hidden done counter shows 3');
+      // Shared URL job untouched
+      assert(!!$('[data-testid="row-role-job-fresh-keep"]'), 'shared URL job stays visible');
+
+      // Persist count and reload into Phase 2 with changed IDs
+      sessionStorage.setItem('crjs.test.skip_count', String(count));
+      sessionStorage.setItem(PHASE_KEY, '2');
+      location.reload();
+      return;
+    }
+
+    // Phase 2: post-reload with brand-new IDs matching via role_key, alt_ids, and normalized URL
+    assert(!$('[data-testid="row-role-job-role-v2"]'), 'skipped job stays hidden after ID change via role_key');
+    assert(!$('[data-testid="row-role-job-alt-v2"]'), 'skipped job stays hidden after ID change via alt_ids');
+    assert(!$('[data-testid="row-role-job-url-v2"]'), 'skipped job stays hidden after ID change via normalized URL');
+    assert(!!$('[data-testid="row-role-job-fresh-keep"]'), 'fresh job with shared URL still visible after reload');
+    assert($('[data-testid="text-hidden-done"]').textContent.includes('3 skipped/applied hidden'), 'hidden done count persisted across reload');
+    assert($('[data-testid="tab-shortlist"] .n').textContent === '1', 'Shortlist tab count excludes all 3 persisted skips and repost');
+
+    // Clear filters MUST keep hideDone: true
+    $('#q').value = 'zzzz-no-match-xyz';
+    $('#q').dispatchEvent(new Event('input', {bubbles: true}));
+    await new Promise(r => setTimeout(r, 160));
+    $('[data-testid="button-clear"]').click();
+    assert($('[data-testid="toggle-hide-done"]').checked, 'Clear filters preserves hideDone=true');
+    assert(!$('[data-testid="row-role-job-role-v2"]'), 'Clear filters does not resurface skipped role_key job');
+    assert(!$('[data-testid="row-role-job-alt-v2"]'), 'Clear filters does not resurface skipped alt_ids job');
+    assert(!$('[data-testid="row-role-job-url-v2"]'), 'Clear filters does not resurface skipped URL job');
+
+    // Resetting a skipped job to New removes id, alt_ids, and all fingerprints from both maps
+    $('[data-testid="toggle-hide-done"]').click();
+    const selReset = $('[data-testid="select-mark-job-alt-v2"]');
+    selReset.value = ''; selReset.dispatchEvent(new Event('change', {bubbles: true}));
+    const marks = JSON.parse(localStorage.getItem('crjs.marks') || '{}');
+    const fps = JSON.parse(localStorage.getItem('crjs.mark_fps') || '{}');
+    assert(!marks['job-alt-v2'] && !marks['job-alt-v1'], 'reset clears id and alt_ids from crjs.marks');
+    assert(!fps['id:job-alt-v2'] && !fps['id:job-alt-v1'] && !fps['role:citi|director analytics renamed'] && !fps['url:https://www.linkedin.com/jobs/view/2002'], 'reset clears all fingerprints from crjs.mark_fps');
+
+    sessionStorage.removeItem('crjs.test.skip_count');
+    restore();
+    output.textContent = `PASS: ${count} skip persistence and fresh-first UX browser assertions`;
+  } catch (error) {
+    output.textContent = 'FAIL: ' + error.stack;
+    sessionStorage.removeItem('crjs.test.skip_count');
+    restore();
+  }
+})();
+</script>
+</body>
+</html>

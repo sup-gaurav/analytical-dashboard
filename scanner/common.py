@@ -10,6 +10,7 @@ import threading
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 
@@ -217,6 +218,31 @@ def clean_text(value: str) -> str:
 
 def stable_id(*parts: str) -> str:
     return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:14]
+
+
+_TRACKING_PARAMS = {"trk", "refid", "trackingid", "position", "pagenum", "currentpage", "source"}
+
+
+def norm_url(url: str) -> str:
+    if not url or not str(url).strip():
+        return ""
+    raw = str(url).strip()
+    try:
+        parts = urlsplit(raw)
+    except ValueError:
+        return raw
+    scheme = (parts.scheme or "https").lower()
+    netloc = parts.netloc.lower()
+    path = parts.path.rstrip("/") or "/"
+    if "linkedin.com" in netloc and "/jobs/view/" in path.lower():
+        query = ""
+    else:
+        kept = [
+            (k, v) for k, v in parse_qsl(parts.query, keep_blank_values=False)
+            if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_PARAMS
+        ]
+        query = urlencode(sorted(kept))
+    return urlunsplit((scheme, netloc, path, query, ""))
 
 
 # ---------------------------------------------------------------- time

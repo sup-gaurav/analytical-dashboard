@@ -145,8 +145,11 @@ class Scorer:
         return None
 
     # ------------------------------------------------------------ location
-    def locate(self, location: str, assume_india: bool):
-        text = location or ""
+    def locate(self, location, assume_india: bool):
+        if isinstance(location, str):
+            text = location
+        else:
+            text = " ; ".join(str(x) for x in (location or []) if x)
         found = [(city, group, pts) for city, group, pts, rx in self.cities if rx.search(text)]
         if found:
             best = max(found, key=lambda f: f[2])
@@ -220,7 +223,7 @@ class Scorer:
         emp = self.match_employer(job.get("company", ""))
         title = job.get("title", "")
         desc = job.get("description") or ""
-        place = self.locate(job.get("location", ""), job.get("assume_india", False))
+        place = self.locate(job.get("locations") or job.get("location", ""), job.get("assume_india", False))
         job.update(
             employer_id=emp["id"] if emp else None, category=emp["category"] if emp else None,
             tier=emp["tier"] if emp else None, city=place["city"], cities=place["cities"], city_group=place["group"],

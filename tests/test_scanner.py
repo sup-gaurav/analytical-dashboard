@@ -714,6 +714,206 @@ class PipelineTests(unittest.TestCase):
         digest = json.loads((Path(os.environ["CRJS_DATA_DIR"]) / "digest.json").read_text())
         self.assertEqual(digest["ids"], [])
 
+    def test_norm_url_strips_tracking_and_linkedin_query(self):
+        self.assertEqual(
+            common.norm_url("https://www.linkedin.com/jobs/view/4496050643/?trk=public_jobs&refId=abc&position=3&pageNum=1#details"),
+            "https://www.linkedin.com/jobs/view/4496050643",
+        )
+        self.assertEqual(
+            common.norm_url("https://www.mongodb.com/careers/job/?utm_source=li&gh_jid=8328780&currentPage=2#top"),
+            "https://www.mongodb.com/careers/job?gh_jid=8328780",
+        )
+        self.assertEqual(common.norm_url(""), "")
+
+    def test_multi_city_and_duplicate_url_dedup_preserves_alt_ids(self):
+        def make_scan():
+            s = pipeline.Scan(argparse.Namespace(
+                init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+                linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
+                employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+                linkedin_shard_out=None, linkedin_shards_in=None,
+            ))
+            return s
+
+        import argparse
+        scan = make_scan()
+        scan.archive["jobs"] = {
+            "id-older": {
+                "id": "id-older", "title": "VP - Data Analytics", "company": "Barclays",
+                "location": "Hyderabad, Telangana, India", "first_seen": "2026-12-20T01:00:00Z",
+                "last_seen": "2026-12-20T01:00:00Z", "assume_india": True,
+                "excerpt": "Short excerpt", "desc_chars": 100,
+                "skill_hits": {"sas": ["SAS"], "core_stack": ["SQL"], "bi_domain": []},
+                "sources": {"linkedin:100": {"platform": "linkedin", "job_id": "100", "url": "https://www.linkedin.com/jobs/view/100/?trk=a", "posted_at": "2026-12-20T00:00:00Z", "precision": "hour", "via": ["S01"]}},
+            },
+            "id-city2": {
+                "id": "id-city2", "title": "VP - Data Analytics", "company": "Barclays",
+                "location": "Mumbai, Maharashtra, India", "first_seen": "2026-12-21T01:00:00Z",
+                "last_seen": "2026-12-21T01:00:00Z", "assume_india": True,
+                "excerpt": "Much longer description covering Python and Advanced Excel dashboards and KPI modeling for executive leadership." * 3,
+                "desc_chars": 500,
+                "skill_hits": {"sas": [], "core_stack": ["Python", "Advanced Excel"], "bi_domain": ["Tableau"]},
+                "sources": {"linkedin:101": {"platform": "linkedin", "job_id": "101", "url": "https://www.linkedin.com/jobs/view/101", "posted_at": "2026-12-20T06:00:00Z", "precision": "hour", "via": ["S02"]}},
+            },
+            "id-dupurl": {
+                "id": "id-dupurl", "title": "VP Data Analytics - India", "company": "Barclays",
+                "location": "Bengaluru, Karnataka, India", "first_seen": "2026-12-22T01:00:00Z",
+                "last_seen": "2026-12-22T01:00:00Z", "assume_india": True,
+                "sources": {"linkedin:100-alt": {"platform": "linkedin", "job_id": "100-alt", "url": "https://www.linkedin.com/jobs/view/100?utm_source=x#top", "posted_at": "2026-12-20T00:00:00Z", "precision": "hour", "via": ["C06"]}},
+            },
+        }
+        scan.touched = {"id-city2", "id-dupurl"}
+        scan.dedup_archive()
+        self.assertEqual(list(scan.archive["jobs"].keys()), ["id-older"])
+        merged = scan.archive["jobs"]["id-older"]
+        self.assertEqual(set(merged["alt_ids"]), {"id-city2", "id-dupurl"})
+        self.assertEqual(scan.touched, {"id-older"})
+        self.assertEqual(set(merged["skill_hits"]["core_stack"]), {"SQL", "Python", "Advanced Excel"})
+        self.assertEqual(merged["skill_hits"]["sas"], ["SAS"])
+        self.assertEqual(merged["desc_chars"], 500)
+        place = scan.scorer.locate(merged["locations"], True)
+        self.assertEqual(set(place["cities"]), {"Mumbai", "Bengaluru", "Hyderabad"})
+        self.assertIn(place["city"], {"Mumbai", "Bengaluru"})
+
+    def test_generic_title_dedup_collapses_identical_desc_keeps_distinct(self):
+        import argparse
+        scan = pipeline.Scan(argparse.Namespace(
+            init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+            linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
+            employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+            linkedin_shard_out=None, linkedin_shards_in=None,
+        ))
+        same_desc = "Lead enterprise analytics and regulatory reporting teams across global banking divisions using SAS, Python, SQL, and Advanced Excel."
+        diff_desc = "Manage consumer card acquisitions modeling and marketing attribution dashboards with SQL, Tableau, and Power Query across India hubs."
+        scan.archive["jobs"] = {
+            "g1": {
+                "id": "g1", "title": "Manager", "company": "Barclays", "generic_candidate": True,
+                "location": "Mumbai, India", "first_seen": "2026-12-20T01:00:00Z", "last_seen": "2026-12-20T01:00:00Z",
+                "excerpt": same_desc, "desc_chars": len(same_desc),
+                "sources": {"linkedin:g1": {"platform": "linkedin", "job_id": "g1", "url": "https://www.linkedin.com/jobs/view/9001", "posted_at": "2026-12-20T00:00:00Z", "precision": "hour", "via": []}},
+            },
+            "g2": {
+                "id": "g2", "title": "Manager", "company": "Barclays", "generic_candidate": True,
+                "location": "Pune, India", "first_seen": "2026-12-21T01:00:00Z", "last_seen": "2026-12-21T01:00:00Z",
+                "excerpt": same_desc, "desc_chars": len(same_desc),
+                "sources": {"linkedin:g2": {"platform": "linkedin", "job_id": "g2", "url": "https://www.linkedin.com/jobs/view/9002", "posted_at": "2026-12-21T00:00:00Z", "precision": "hour", "via": []}},
+            },
+            "g3": {
+                "id": "g3", "title": "Manager", "company": "Barclays", "generic_candidate": True,
+                "location": "Chennai, India", "first_seen": "2026-12-21T02:00:00Z", "last_seen": "2026-12-21T02:00:00Z",
+                "excerpt": diff_desc, "desc_chars": len(diff_desc),
+                "sources": {"linkedin:g3": {"platform": "linkedin", "job_id": "g3", "url": "https://www.linkedin.com/jobs/view/9003", "posted_at": "2026-12-21T02:00:00Z", "precision": "hour", "via": []}},
+            },
+            "g4": {
+                "id": "g4", "title": "Manager", "company": "Barclays", "generic_candidate": True,
+                "location": "Hyderabad, India", "first_seen": "2026-12-21T03:00:00Z", "last_seen": "2026-12-21T03:00:00Z",
+                "excerpt": "", "desc_chars": 0,
+                "sources": {"linkedin:g4": {"platform": "linkedin", "job_id": "g4", "url": "https://www.linkedin.com/jobs/view/9004", "posted_at": "2026-12-21T03:00:00Z", "precision": "hour", "via": []}},
+            },
+            "g5": {
+                "id": "g5", "title": "Manager", "company": "Barclays", "generic_candidate": True,
+                "location": "Noida, India", "first_seen": "2026-12-21T04:00:00Z", "last_seen": "2026-12-21T04:00:00Z",
+                "excerpt": "", "desc_chars": 0,
+                "sources": {"linkedin:g5": {"platform": "linkedin", "job_id": "g5", "url": "https://www.linkedin.com/jobs/view/9005", "posted_at": "2026-12-21T04:00:00Z", "precision": "hour", "via": []}},
+            },
+        }
+        scan.dedup_archive()
+        self.assertEqual(set(scan.archive["jobs"].keys()), {"g1", "g3", "g4", "g5"})
+        self.assertEqual(scan.archive["jobs"]["g1"]["alt_ids"], ["g2"])
+
+    def test_boilerplate_and_specific_titles_do_not_falsely_merge(self):
+        import argparse
+        scan = pipeline.Scan(argparse.Namespace(
+            init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+            linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
+            employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+            linkedin_shard_out=None, linkedin_shards_in=None,
+        ))
+        bp = ("About Us: At Example Bank we are guided by a common purpose to help make financial lives better through the power of every connection and responsible growth across global teams every day. " * 2)
+        scan.archive["jobs"] = {
+            "hs1": {
+                "id": "hs1", "title": "GFO - ALCM Manager", "company": "HSBC", "generic_candidate": True,
+                "location": "Chennai, India", "first_seen": "2026-12-20T01:00:00Z", "last_seen": "2026-12-20T01:00:00Z",
+                "excerpt": bp, "desc_chars": len(bp),
+                "sources": {"linkedin:hs1": {"platform": "linkedin", "job_id": "hs1", "url": "https://www.linkedin.com/jobs/view/8001", "posted_at": "2026-12-20T00:00:00Z", "precision": "hour", "via": []}},
+            },
+            "hs2": {
+                "id": "hs2", "title": "Payment Transparency Assurance Test Analyst", "company": "HSBC", "generic_candidate": True,
+                "location": "Hyderabad, India", "first_seen": "2026-12-20T02:00:00Z", "last_seen": "2026-12-20T02:00:00Z",
+                "excerpt": bp, "desc_chars": len(bp),
+                "sources": {"linkedin:hs2": {"platform": "linkedin", "job_id": "hs2", "url": "https://www.linkedin.com/jobs/view/8002", "posted_at": "2026-12-20T02:00:00Z", "precision": "hour", "via": []}},
+            },
+            "boa1": {
+                "id": "boa1", "title": "Manager", "company": "Bank of America", "generic_candidate": True,
+                "location": "Mumbai, India", "first_seen": "2026-12-20T01:00:00Z", "last_seen": "2026-12-20T01:00:00Z",
+                "excerpt": bp, "desc_chars": len(bp),
+                "sources": {"linkedin:b1": {"platform": "linkedin", "job_id": "b1", "url": "https://www.linkedin.com/jobs/view/8011", "posted_at": "2026-12-20T00:00:00Z", "precision": "hour", "via": []}},
+            },
+            "boa2": {
+                "id": "boa2", "title": "Manager", "company": "Bank of America", "generic_candidate": True,
+                "location": "Chennai, India", "first_seen": "2026-12-20T02:00:00Z", "last_seen": "2026-12-20T02:00:00Z",
+                "excerpt": bp, "desc_chars": len(bp),
+                "sources": {"linkedin:b2": {"platform": "linkedin", "job_id": "b2", "url": "https://www.linkedin.com/jobs/view/8012", "posted_at": "2026-12-20T02:00:00Z", "precision": "hour", "via": []}},
+            },
+            "boa3": {
+                "id": "boa3", "title": "Senior Manager", "company": "Bank of America", "generic_candidate": True,
+                "location": "Hyderabad, India", "first_seen": "2026-12-20T03:00:00Z", "last_seen": "2026-12-20T03:00:00Z",
+                "excerpt": bp, "desc_chars": len(bp),
+                "sources": {"linkedin:b3": {"platform": "linkedin", "job_id": "b3", "url": "https://www.linkedin.com/jobs/view/8013", "posted_at": "2026-12-20T03:00:00Z", "precision": "hour", "via": []}},
+            },
+        }
+        scan.dedup_archive()
+        self.assertEqual(set(scan.archive["jobs"].keys()), {"hs1", "hs2", "boa1", "boa2", "boa3"})
+
+    def test_linkedin_repost_keeps_earliest_date_and_flags_reposted(self):
+        # Old posting (60h ago) reposted recently (2h ago) -> earliest LinkedIn date must win
+        old = self.card("r1", "VP - Data Analytics", "Barclays", "Mumbai, India", "60 hours ago")
+        new = self.card("r2", "VP - Data Analytics", "Barclays", "Pune, India", "2 hours ago")
+        jobs, status = self.run_scan({"id:Barclays": [old, new]}, argv=("--max-details", "20", "--no-secondary"))
+        self.assertEqual(len(jobs), 1)
+        j = jobs[0]
+        self.assertTrue(j["reposted"])
+        self.assertEqual(j["posted_source"], "linkedin")
+        self.assertEqual(j["original_posted_at"], j["posted_at"])
+        self.assertGreater(common.age_hours(common.parse_iso(j["posted_at"])), 50)
+        self.assertEqual(status["funnel"]["qualified_primary"], 0)
+        self.assertIn("Mumbai", j["cities"])
+        self.assertIn("Pune", j["cities"])
+
+    def test_old_ats_reposted_on_linkedin_flagged_with_original_posted_at(self):
+        from scanner import digest
+        old_ats_iso = common.iso(common.now_utc() - timedelta(days=20))
+        fresh_li = self.card("li-new", "VP - Data Analytics", "Barclays", "Bengaluru, India", "3 hours ago")
+        jobs, _ = self.run_scan(
+            {"id:Barclays": [fresh_li]},
+            ats_rows={"barclays": [{
+                "company": "Barclays", "title": "VP - Data Analytics", "location": "Bengaluru",
+                "url": "https://barclays.wd3.myworkdayjobs.com/job/1", "job_id": "WD1",
+                "platform": "workday", "posted_iso": old_ats_iso, "description": RICH,
+            }]},
+            argv=("--max-details", "20", "--no-secondary"),
+        )
+        self.assertEqual(len(jobs), 1)
+        j = jobs[0]
+        self.assertTrue(j["reposted"])
+        self.assertEqual(j["original_posted_at"], old_ats_iso)
+
+        # Verify digest deduplicates by role_key and ranks non-reposted ahead of reposted
+        now = common.now_utc()
+        fresh_iso = common.iso(now - timedelta(hours=2))
+        sample_jobs = [
+            {**j, "id": "repost-hi", "role_key": "barclays|vp data analytics", "reposted": True, "posted_at": fresh_iso,
+             "score": {"total": 98}, "excluded": None, "closed": False},
+            {**j, "id": "fresh-mid", "role_key": "citi|director analytics", "reposted": False, "posted_at": fresh_iso,
+             "score": {"total": 82}, "excluded": None, "closed": False},
+            {**j, "id": "fresh-dup", "role_key": "citi|director analytics", "reposted": False, "posted_at": fresh_iso,
+             "score": {"total": 80}, "excluded": None, "closed": False},
+        ]
+        st = {"finished": common.iso(now), "sources": {"linkedin": {}, "ats": {}, "naukri": {}}}
+        digest.write_digest(sample_jobs, st, SCORING, now)
+        dig = json.loads((Path(os.environ["CRJS_DATA_DIR"]) / "digest.json").read_text())
+        self.assertEqual(dig["ids"], ["fresh-mid", "repost-hi"])
+
 
 if __name__ == "__main__":
     unittest.main()

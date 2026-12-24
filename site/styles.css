@@ -118,7 +118,7 @@ main:focus { outline: none; }
 .pick .t:hover { color: var(--accent); }
 .pick .m { font-size: var(--text-sm); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
 .pick .m b { color: var(--text); font-weight: 500; }
-.pick .side { display: flex; align-items: center; gap: var(--s3); }
+.pick .side { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; justify-content: flex-end; }
 
 /* ---------- score + tags */
 .score { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: var(--r-md); font-weight: 700; font-size: var(--text-base); line-height: 1; background: var(--surface-2); color: var(--text); flex: none; }
