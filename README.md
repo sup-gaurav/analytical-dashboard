@@ -14,7 +14,7 @@ Each scan follows a six-phase pipeline:
 | 2 | 15 analytical skill & role queries across core analytical roles, priority tech stack, and specialized analytics, India, last 30 hours, up to 8 pages | LinkedIn public job search |
 | 2b | Phases 1 and 2 again over 72 hours, only when fewer than 10 roles cleared the threshold in 30 hours after their descriptions were read | LinkedIn public job search |
 | 3 | One probe. Naukri asks automated clients for an interactive check, so the scanner records that and stops; the dashboard provides one-click "posted today" searches instead | Naukri.com |
-| 4 | Public job feeds for employers that expose one, searched for analytical terms and filtered to India | Workday, Oracle HCM, Greenhouse, Lever, SmartRecruiters, Ashby |
+| 4 | Public job feeds for employers that expose one, searched for analytical terms and filtered to India | Workday, Oracle HCM, Greenhouse, Lever, SmartRecruiters, Ashby, Eightfold, Phenom, SuccessFactors, Amazon Jobs |
 | 5 | Cross-platform deduplication on employer + normalised title + city; LinkedIn is the source of truth for posting time. Descriptions, applicant counts and apply links are read for the most promising unread roles | LinkedIn job pages |
 | 6 | Scoring, tiering, top-10 digest, publication | — |
 

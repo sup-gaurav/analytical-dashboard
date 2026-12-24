@@ -69,7 +69,13 @@
     "Goldman Sachs"
    ],
    "careers_url": "https://www.goldmansachs.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://hdpc.fa.us2.oraclecloud.com",
+    "site": "Lateral",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -305,7 +311,13 @@
     "HSBC Technology India"
    ],
    "careers_url": "https://mycareer.hsbc.com/",
-   "ats": null,
+   "ats": {
+    "type": "eightfold",
+    "host": "hsbc.eightfold.ai",
+    "domain": "hsbc.com",
+    "api": "v2",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -589,7 +601,13 @@
     "Westpac Group"
    ],
    "careers_url": "https://www.westpac.com.au/about-westpac/careers/",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://ebuu.fa.ap1.oraclecloud.com",
+    "site": "CX",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -701,7 +719,13 @@
     "Emirates Islamic"
    ],
    "careers_url": "https://www.emiratesnbd.com/en/careers",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://fa-evlo-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "GCC bank"
@@ -1208,7 +1232,11 @@
     "EY India"
    ],
    "careers_url": "https://careers.ey.com/",
-   "ats": null,
+   "ats": {
+    "type": "successfactors",
+    "host": "careers.ey.com",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1298,7 +1326,14 @@
     "BCG X"
    ],
    "careers_url": "https://careers.bcg.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.bcg.com",
+    "prefix": "/global/en",
+    "country": "global",
+    "lang": "en_global",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1410,7 +1445,13 @@
     "Protiviti"
    ],
    "careers_url": "https://www.protiviti.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "roberthalf.wd1.myworkdayjobs.com",
+    "site": "ProtivitiNA",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1736,7 +1777,14 @@
     "MasterCard"
    ],
    "careers_url": "https://careers.mastercard.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.mastercard.com",
+    "prefix": "/us/en",
+    "country": "us",
+    "lang": "en_us",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1808,7 +1856,13 @@
     "Capital One"
    ],
    "careers_url": "https://www.capitalonecareers.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "capitalone.wd12.myworkdayjobs.com",
+    "site": "Capital_One",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1847,7 +1901,13 @@
     "PayPal India"
    ],
    "careers_url": "https://careers.pypl.com/",
-   "ats": null,
+   "ats": {
+    "type": "eightfold",
+    "host": "paypal.eightfold.ai",
+    "domain": "paypal.com",
+    "api": "pcsx",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -1865,7 +1925,14 @@
     "Adobe India"
    ],
    "careers_url": "https://careers.adobe.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.adobe.com",
+    "prefix": "/us/en",
+    "country": "us",
+    "lang": "en_us",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Corporate GCC"
@@ -2025,7 +2092,11 @@
     "Monzo"
    ],
    "careers_url": "https://monzo.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "greenhouse",
+    "board": "monzo",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2083,7 +2154,13 @@
     "Vanguard"
    ],
    "careers_url": "https://www.vanguardjobs.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "vanguard.wd5.myworkdayjobs.com",
+    "site": "vanguard_external",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2127,7 +2204,13 @@
     "T Rowe Price"
    ],
    "careers_url": "https://troweprice.jobs/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "troweprice.wd5.myworkdayjobs.com",
+    "site": "TRowePrice",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2161,7 +2244,13 @@
     "Invesco"
    ],
    "careers_url": "https://careers.invesco.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "invesco.wd1.myworkdayjobs.com",
+    "site": "IVZ",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2178,7 +2267,14 @@
     "Franklin Templeton"
    ],
    "careers_url": "https://careers.franklintempleton.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.franklintempleton.com",
+    "prefix": "/us/en",
+    "country": "us",
+    "lang": "en_us",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2195,7 +2291,13 @@
     "Schroders"
    ],
    "careers_url": "https://www.schroders.com/en/careers/",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://ekbq.fa.em2.oraclecloud.com",
+    "site": "CX_2",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2213,7 +2315,14 @@
     "Allianz Technology"
    ],
    "careers_url": "https://careers.allianz.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.allianz.com",
+    "prefix": "/global/en",
+    "country": "global",
+    "lang": "en_global",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2231,7 +2340,11 @@
     "Zurich Insurance"
    ],
    "careers_url": "https://careers.zurich.com/",
-   "ats": null,
+   "ats": {
+    "type": "successfactors",
+    "host": "www.careers.zurich.com",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2267,7 +2380,13 @@
     "Prudential plc"
    ],
    "careers_url": "https://www.prudentialplc.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "prudential.wd3.myworkdayjobs.com",
+    "site": "Prudential",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2284,7 +2403,13 @@
     "Aviva"
    ],
    "careers_url": "https://careers.aviva.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "aviva.wd1.myworkdayjobs.com",
+    "site": "External",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2319,7 +2444,13 @@
     "American International Group"
    ],
    "careers_url": "https://www.aig.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "aig.wd1.myworkdayjobs.com",
+    "site": "aig",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2336,7 +2467,13 @@
     "Chubb"
    ],
    "careers_url": "https://careers.chubb.com/",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_2001",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2356,7 +2493,14 @@
     "Oliver Wyman"
    ],
    "careers_url": "https://careers.marshmclennan.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "careers.marsh.com",
+    "prefix": "/global/en",
+    "country": "global",
+    "lang": "en_global",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2428,7 +2572,13 @@
     "BNY Mellon"
    ],
    "careers_url": "https://www.bny.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://eofe.fa.us2.oraclecloud.com",
+    "site": "CX_1001",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2497,7 +2647,13 @@
     "BB&T"
    ],
    "careers_url": "https://careers.truist.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "truist.wd1.myworkdayjobs.com",
+    "site": "Careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2515,7 +2671,13 @@
     "Regions Financial"
    ],
    "careers_url": "https://careers.regions.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "regions.wd5.myworkdayjobs.com",
+    "site": "Regions_Careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2533,7 +2695,13 @@
     "Fifth Third Bank"
    ],
    "careers_url": "https://careers.53.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "fifththird.wd5.myworkdayjobs.com",
+    "site": "53careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2609,7 +2777,13 @@
     "BBVA"
    ],
    "careers_url": "https://careers.bbva.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "bbva.wd3.myworkdayjobs.com",
+    "site": "BBVA",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2688,7 +2862,11 @@
     "SwissRe"
    ],
    "careers_url": "https://careers.swissre.com/",
-   "ats": null,
+   "ats": {
+    "type": "successfactors",
+    "host": "careers.swissre.com",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2742,7 +2920,13 @@
     "SCOR SE"
    ],
    "careers_url": "https://www.scor.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_2001",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2761,7 +2945,13 @@
     "Refinitiv"
    ],
    "careers_url": "https://www.lseg.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "lseg.wd3.myworkdayjobs.com",
+    "site": "Careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2919,7 +3109,11 @@
     "Palantir Technologies"
    ],
    "careers_url": "https://www.palantir.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "lever",
+    "company": "palantir",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -2959,7 +3153,10 @@
     "Amazon Finance Risk"
    ],
    "careers_url": "https://www.amazon.jobs/",
-   "ats": null,
+   "ats": {
+    "type": "amazon",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3052,7 +3249,13 @@
     "NVIDIA India"
    ],
    "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
-   "ats": null,
+   "ats": {
+    "type": "eightfold",
+    "host": "nvidia.eightfold.ai",
+    "domain": "nvidia.com",
+    "api": "pcsx",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3070,7 +3273,13 @@
     "Intel India"
    ],
    "careers_url": "https://jobs.intel.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "intel.wd1.myworkdayjobs.com",
+    "site": "External",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3107,7 +3316,13 @@
     "Oracle India"
    ],
    "careers_url": "https://careers.oracle.com/",
-   "ats": null,
+   "ats": {
+    "type": "oracle",
+    "host": "https://eeho.fa.us2.oraclecloud.com",
+    "site": "jobsexperience",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3143,7 +3358,13 @@
     "Salesforce India"
    ],
    "careers_url": "https://careers.salesforce.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "salesforce.wd12.myworkdayjobs.com",
+    "site": "External_Career_Site",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3221,7 +3442,13 @@
     "Expedia Group"
    ],
    "careers_url": "https://lifeatexpediagroup.com/jobs",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "expedia.wd108.myworkdayjobs.com",
+    "site": "search",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3258,7 +3485,13 @@
     "Target Finance"
    ],
    "careers_url": "https://corporate.target.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "target.wd5.myworkdayjobs.com",
+    "site": "targetcareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3314,7 +3547,13 @@
     "Shell Energy"
    ],
    "careers_url": "https://www.shell.com/careers.html",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "shell.wd3.myworkdayjobs.com",
+    "site": "ShellCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3333,7 +3572,13 @@
     "BP Global"
    ],
    "careers_url": "https://www.bp.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "bpinternational.wd3.myworkdayjobs.com",
+    "site": "bpCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3428,7 +3673,13 @@
     "Unilever India"
    ],
    "careers_url": "https://careers.unilever.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "unilever.wd3.myworkdayjobs.com",
+    "site": "Unilever_Experienced_Professionals",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3446,7 +3697,11 @@
     "Nestle India"
    ],
    "careers_url": "https://www.nestle.com/jobs",
-   "ats": null,
+   "ats": {
+    "type": "successfactors",
+    "host": "jobdetails.nestle.com",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3464,7 +3719,13 @@
     "Coca-Cola India"
    ],
    "careers_url": "https://careers.coca-colacompany.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "coke.wd1.myworkdayjobs.com",
+    "site": "coca-cola-careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3482,7 +3743,14 @@
     "Procter & Gamble India"
    ],
    "careers_url": "https://www.pgcareers.com/",
-   "ats": null,
+   "ats": {
+    "type": "phenom",
+    "host": "www.pgcareers.com",
+    "prefix": "/in/en",
+    "country": "in",
+    "lang": "en_global",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3500,7 +3768,13 @@
     "Pfizer India"
    ],
    "careers_url": "https://www.pfizer.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "pfizer.wd1.myworkdayjobs.com",
+    "site": "PfizerCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3518,7 +3792,13 @@
     "J&J India"
    ],
    "careers_url": "https://careers.jnj.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "jj.wd5.myworkdayjobs.com",
+    "site": "JJ",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3536,7 +3816,13 @@
     "Novartis India"
    ],
    "careers_url": "https://www.novartis.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "novartis.wd3.myworkdayjobs.com",
+    "site": "Novartis_Careers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3554,7 +3840,13 @@
     "GSK India"
    ],
    "careers_url": "https://www.gsk.com/en-gb/careers/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "gsk.wd5.myworkdayjobs.com",
+    "site": "GSKCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3572,7 +3864,13 @@
     "Sanofi India"
    ],
    "careers_url": "https://careers.sanofi.com/",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "sanofi.wd3.myworkdayjobs.com",
+    "site": "SanofiCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3590,7 +3888,13 @@
     "AstraZeneca India"
    ],
    "careers_url": "https://careers.astrazeneca.com/",
-   "ats": null,
+   "ats": {
+    "type": "eightfold",
+    "host": "astrazeneca.eightfold.ai",
+    "domain": "astrazeneca.com",
+    "api": "pcsx",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": "Foreign in-house GCC"
@@ -3609,7 +3913,13 @@
     "Accenture Middle East"
    ],
    "careers_url": "https://www.accenture.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "workday",
+    "host": "accenture.wd103.myworkdayjobs.com",
+    "site": "AccentureCareers",
+    "india_only": false,
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""
@@ -3628,7 +3938,11 @@
     "Capgemini Financial Services"
    ],
    "careers_url": "https://www.capgemini.com/careers",
-   "ats": null,
+   "ats": {
+    "type": "successfactors",
+    "host": "careers.capgemini.com",
+    "verified": true
+   },
    "conditional": false,
    "points": null,
    "note": ""

@@ -1,9 +1,9 @@
 # Top 10 analytical roles
 
-Scan finished 24 Dec 2026, 06:47 IST. Window: last 30 hours. 38 roles cleared the threshold in the last 30 hours.
+Scan finished 24 Dec 2026, 07:13 IST. Window: last 30 hours. 38 roles cleared the threshold in the last 30 hours.
 
 1. **Principal Engineer, Data Analytics Engineering** · Western Digital · Bengaluru
-   Score 80 (Tier 2) · 20h ago · fresh, single source
+   Score 80 (Tier 2) · 21h ago · fresh, single source
    [Apply](https://jobs.smartrecruiters.com/WesternDigital/744000168678599) · [Listing](https://jobs.smartrecruiters.com/WesternDigital/744000168678599)
 2. **Risk Management Reporting Analyst, AVP (Hybrid)** · Citi · Mumbai
    Score 78 (Tier 2) · 8h ago · verified fresh · Be among the first 25 applicants

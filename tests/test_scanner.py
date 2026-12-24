@@ -275,6 +275,102 @@ class AtsTests(unittest.TestCase):
         self.assertEqual(rows[0]["platform"], "ashby")
         self.assertEqual(ats.posted_from_row(rows[0], T0)[3], "hour")
 
+    def test_eightfold_pcsx_and_v2(self):
+        pcsx_payload = {"data": {"positions": [
+            {"id": 101, "name": "Director, Quantitative Analytics", "locations": ["Bengaluru, India"],
+             "postedTs": 1797292800, "positionUrl": "/careers/job/101"},
+            {"id": 102, "name": "Director, Analytics", "locations": ["Austin, USA"],
+             "postedTs": 1797292800, "positionUrl": "/careers/job/102"},
+            {"id": 103, "name": "Receptionist", "locations": ["Mumbai, India"],
+             "postedTs": 1797292800, "positionUrl": "/careers/job/103"},
+        ]}}
+        v2_payload = {"positions": [
+            {"id": 201, "name": "VP, Data Analytics", "location": "Hyderabad, India", "locations": ["Hyderabad, India"],
+             "t_create": 1795024449, "canonicalPositionUrl": "https://portal.example/job/201", "job_description": "<p>SAS Python SQL</p>"},
+        ]}
+
+        class FakeHttp:
+            def __init__(self, payload):
+                self.payload = payload
+
+            def get(self, url, **kw):
+                return AtsTests.FakeResp(self.payload)
+
+        emp_p = {"name": "PayPal", "ats": {"type": "eightfold", "host": "paypal.eightfold.ai", "domain": "paypal.com", "api": "pcsx"}}
+        rows_p, st_p = ats.scan_employer(FakeHttp(pcsx_payload), emp_p, [], {"workday_terms": ["analytics"]}, common.Budget(60))
+        self.assertEqual(st_p["state"], "ok")
+        self.assertEqual([r["title"] for r in rows_p], ["Director, Quantitative Analytics"])
+        self.assertEqual(rows_p[0]["url"], "https://paypal.eightfold.ai/careers/job/101")
+        self.assertEqual(ats.posted_from_row(rows_p[0], T0)[3], "hour")
+
+        emp_v = {"name": "HSBC", "ats": {"type": "eightfold", "host": "hsbc.eightfold.ai", "domain": "hsbc.com", "api": "v2"}}
+        rows_v, st_v = ats.scan_employer(FakeHttp(v2_payload), emp_v, [], {"workday_terms": ["analytics"]}, common.Budget(60))
+        self.assertEqual(st_v["state"], "ok")
+        self.assertEqual([r["title"] for r in rows_v], ["VP, Data Analytics"])
+        self.assertIn("SAS Python SQL", rows_v[0]["description"])
+
+    def test_phenom_filters_india_and_relevance(self):
+        payload = {"refineSearch": {"data": {"jobs": [
+            {"jobId": "PH1", "title": "Lead - Pricing Analytics", "location": "Hyderabad, India",
+             "applyUrl": "https://example.wd1.myworkdayjobs.com/j1", "postedDate": "2026-12-20T00:00:00.000+0000",
+             "descriptionTeaser": "Lead analytics with SAS and SQL."},
+            {"jobId": "PH2", "title": "Analytics Manager", "location": "London, UK"},
+            {"jobId": "PH3", "title": "Facility Coordinator", "location": "Pune, India"},
+        ]}}}
+
+        class FakeHttp:
+            def post(self, url, **kw):
+                return AtsTests.FakeResp(payload)
+
+        emp = {"name": "Marsh", "ats": {"type": "phenom", "host": "careers.marsh.com", "prefix": "/global/en"}}
+        rows, status = ats.scan_employer(FakeHttp(), emp, [], {"workday_terms": ["analytics"]}, common.Budget(60))
+        self.assertEqual(status["state"], "ok")
+        self.assertEqual([r["title"] for r in rows], ["Lead - Pricing Analytics"])
+        self.assertEqual(rows[0]["posted_date"], "2026-12-20")
+        self.assertEqual(rows[0]["platform"], "phenom")
+
+    def test_successfactors_parses_rows(self):
+        html_doc = '''<table>
+        <tr class="data-row"><td><a class="jobTitle-link" href="/job/Bangalore-Pricing-Data-Analyst-KA/1460121833/">Pricing Data Analyst</a></td>
+        <td class="jobLocation">Bangalore, IN</td><td class="jobDate">Dec 20, 2026</td></tr>
+        <tr class="data-row"><td><a class="jobTitle-link" href="/job/Zurich-Data-Analyst/1460121999/">Data Analyst</a></td>
+        <td class="jobLocation">Zurich, CH</td><td class="jobDate">Dec 20, 2026</td></tr>
+        </table>'''
+
+        class FakeResp:
+            status_code = 200
+            text = html_doc
+
+        class FakeHttp:
+            def get(self, url, **kw):
+                return FakeResp()
+
+        emp = {"name": "Swiss Re", "ats": {"type": "successfactors", "host": "careers.swissre.com"}}
+        rows, status = ats.scan_employer(FakeHttp(), emp, [], {"workday_terms": ["analytics"]}, common.Budget(60))
+        self.assertEqual(status["state"], "ok")
+        self.assertEqual([r["title"] for r in rows], ["Pricing Data Analyst"])
+        self.assertEqual(rows[0]["job_id"], "1460121833")
+        self.assertEqual(rows[0]["posted_date"], "2026-12-20")
+
+    def test_amazon_parses_jobs(self):
+        payload = {"jobs": [
+            {"id_icims": "10636041", "title": "Principal Business Intelligence Engineer", "normalized_location": "Hyderabad, Telangana, IND",
+             "posted_date": "December 22, 2026", "job_path": "/en/jobs/10636041/bi", "description": "SQL Python", "basic_qualifications": "10+ years"},
+            {"id_icims": "10636042", "title": "Warehouse Associate", "normalized_location": "Mumbai, India",
+             "posted_date": "December 22, 2026", "job_path": "/en/jobs/10636042/wh"},
+        ]}
+
+        class FakeHttp:
+            def get(self, url, **kw):
+                return AtsTests.FakeResp(payload)
+
+        emp = {"name": "Amazon", "ats": {"type": "amazon"}}
+        rows, status = ats.scan_employer(FakeHttp(), emp, [], {"workday_terms": ["analytics"]}, common.Budget(60))
+        self.assertEqual(status["state"], "ok")
+        self.assertEqual([r["title"] for r in rows], ["Principal Business Intelligence Engineer"])
+        self.assertEqual(rows[0]["posted_date"], "2026-12-22")
+        self.assertEqual(rows[0]["platform"], "amazon")
+
     def test_workday_cluster_pace_key(self):
         self.assertEqual(common.Http._pace_key("barclays.wd3.myworkdayjobs.com"), "wd3.myworkdayjobs.com")
         self.assertEqual(common.Http._pace_key("db.wd3.myworkdayjobs.com"), "wd3.myworkdayjobs.com")
@@ -303,6 +399,20 @@ class NaukriTests(unittest.TestCase):
                 return Resp()
         rows, status = naukri.canary(FakeHttp())
         self.assertEqual((rows, status["state"]), ([], "interaction_required"))
+
+    def test_scan_stops_on_captcha(self):
+        calls = []
+
+        class Resp:
+            status_code, text = 406, '{"message":"recaptcha required"}'
+
+        class FakeHttp:
+            def get(self, *a, **k):
+                calls.append(a[0])
+                return Resp()
+
+        rows, status = naukri.scan(FakeHttp(), [{"k": "vp analytics", "experience": 10}, {"k": "director analytics", "experience": 10}])
+        self.assertEqual((rows, status["state"], len(calls)), ([], "interaction_required", 1))
 
 
 class PipelineTests(unittest.TestCase):
@@ -346,7 +456,7 @@ class PipelineTests(unittest.TestCase):
         linkedin.search, linkedin.fetch_detail, ats.scan_employer = fake_search, fake_detail, fake_ats
         # every employer resolves to a fake company id equal to its query term, except UBS (keyword fallback)
         linkedin.resolve_company_ids = lambda http, names, accept: [] if names[0] == "UBS" else [{"id": "id:" + names[0], "name": names[0]}]
-        naukri.canary = lambda http: ([], {"state": "interaction_required"})
+        naukri.canary = lambda http, *a, **k: ([], {"state": "interaction_required"})
         sys.argv = ["pipeline", *argv]
         # Mocked portal scenarios need explicit portal targets, not the production source catalog.
         test_portals = {e["id"]: e["ats"] for e in LEGACY_EMPLOYERS["employers"]

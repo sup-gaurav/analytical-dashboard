@@ -28,13 +28,17 @@ def search_url(k: str, l: str | None = None, experience: int | None = None, ctc=
     return url + f"&jobAge={job_age}"
 
 
-def canary(http: Http, keyword="data analyst"):
-    """Try one search. Returns (rows, status)."""
+def canary(http: Http, keyword="analytics director", experience: int | None = 8, seo_key: str | None = None):
+    """Try one search. Returns (rows, status). Never attempts to bypass reCAPTCHA."""
+    slug = seo_key or ("-".join(keyword.lower().replace("&", "and").replace("'", "").split()) + "-jobs")
+    params = {"noOfResults": 50, "urlType": "search_by_keyword", "searchType": "adv", "keyword": keyword,
+              "k": keyword, "pageNo": 1, "jobAge": 1, "seoKey": slug, "src": "jobsearchDesk"}
+    if experience is not None:
+        params["experience"] = experience
     try:
         resp = http.get(
             API,
-            params={"noOfResults": 50, "urlType": "search_by_keyword", "searchType": "adv", "keyword": keyword,
-                    "k": keyword, "pageNo": 1, "jobAge": 1, "seoKey": "data-analyst-jobs", "src": "jobsearchDesk"},
+            params=params,
             headers={"appid": "109", "systemid": "Naukri", "Accept": "application/json"},
             retries=0,
         )
@@ -60,3 +64,27 @@ def canary(http: Http, keyword="data analyst"):
             "_bounds": relative_bounds(job.get("footerPlaceholderLabel", "")),
         })
     return rows, {"state": "ok", "returned": len(rows)}
+
+
+def scan(http: Http, searches: list[dict] | None = None):
+    """Run the first configured search as a canary; continue only if Naukri answers without reCAPTCHA."""
+    if not searches:
+        return canary(http)
+    first = searches[0]
+    rows, status = canary(http, first.get("k", "analytics director"), first.get("experience", 8))
+    if status["state"] != "ok":
+        return rows, status
+    seen = {r["job_id"] for r in rows}
+    ok_queries = 1
+    for q in searches[1:]:
+        more, st = canary(http, q.get("k", ""), q.get("experience", 8))
+        if st["state"] != "ok":
+            status.update(state="partial", stopped_reason=st["state"], queries_ok=ok_queries, queries_total=len(searches))
+            break
+        ok_queries += 1
+        for r in more:
+            if r["job_id"] not in seen:
+                seen.add(r["job_id"])
+                rows.append(r)
+    status.update(returned=len(rows), queries_ok=ok_queries, queries_total=len(searches))
+    return rows, status

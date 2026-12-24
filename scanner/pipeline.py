@@ -601,7 +601,7 @@ class Scan:
                        **self.search_counts(len(skill) + len(company)))
 
         p3 = self.phase(3, "Naukri.com")
-        rows, nk = naukri.canary(Http(min_gap=1, max_gap=2))
+        rows, nk = naukri.scan(Http(min_gap=1, max_gap=2), self.search.get("naukri", {}).get("skill_searches"))
         seen_at = now_utc()
         for row in rows:
             bounds = row.pop("_bounds", None)
@@ -646,7 +646,7 @@ def main():
     parser.add_argument("--no-secondary", action="store_true")
     parser.add_argument("--linkedin-minutes", type=float, default=float(os.environ.get("LINKEDIN_MINUTES", 40)))
     parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 15)))
-    parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 10)))
+    parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 12)))
     for kind in ("employer", "skill"):
         parser.add_argument(f"--{kind}-start", type=int, default=0, help="inclusive index")
         parser.add_argument(f"--{kind}-end", type=int, default=None, help="exclusive index")
