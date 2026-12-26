@@ -53,14 +53,12 @@ def company_keywords(term: str, skill_terms: list[str]) -> str:
     return f'"{term}" AND ({ors})'
 
 
-def public_search_url(keywords: str, location: str = "India", seconds: int = 86400, levels: str = "4,5", company_ids=None, workplace_type=None) -> str:
+def public_search_url(keywords: str, location: str = "India", seconds: int = 86400, levels: str = "4,5", company_ids=None) -> str:
     params = {"keywords": keywords, "location": location, "f_TPR": f"r{seconds}", "sortBy": "DD"}
     if company_ids:
         params["f_C"] = ",".join(company_ids)
     if levels:
         params["f_E"] = levels
-    if workplace_type:
-        params["f_WT"] = str(workplace_type)
     return PUBLIC_SEARCH + "?" + urlencode(params, quote_via=quote)
 
 
@@ -104,7 +102,7 @@ def looks_blocked(markup: str) -> bool:
     return "authwall" in low or "sign in to linkedin" in low or "captcha" in low
 
 
-def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None, workplace_type=None):
+def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None):
     """Run one query. Returns (cards, status) where status records coverage honestly."""
     cards, seen, pages = [], set(), 0
     status = {"state": "ok", "pages": 0, "returned": 0, "capped": False}
@@ -116,8 +114,6 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
         params = {"keywords": keywords, "location": location, "f_TPR": f"r{seconds}", "sortBy": "DD", "start": start}
         if company_ids:
             params["f_C"] = ",".join(company_ids)
-        if workplace_type:
-            params["f_WT"] = str(workplace_type)
         resp = http.get(SEARCH_API, params=params)
         pages += 1
         if resp.status_code == 400 and start > 0:

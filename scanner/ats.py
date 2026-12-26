@@ -17,24 +17,7 @@ INDIA = re.compile(
     re.I,
 )
 RELEVANT = re.compile(
-    r"analyst|analytics|business intelligence|\bbi\b|insights|reporting|decision scien|data scien|"
-    r"head of data|chief data|director.{0,15}data|vp.{0,15}data|vice president.{0,15}data|"
-    r"consult|specialist|strateg|quantitative|forecast|\bmis\b",
-    re.I,
-)
-REMOTE_OPEN = re.compile(
-    r"\b(remote|anywhere|worldwide|global|apac|asia|distributed|work from home|wfh)\b",
-    re.I,
-)
-REMOTE_RESTRICTED = re.compile(
-    r"\b(us|u\.s\.|usa|united states|north america|americas|canada|ontario|quebec|british columbia|alberta|"
-    r"toronto|vancouver|montreal|uk|united kingdom|london|europe|\beu\b|emea(?!.*apac)|latam|latin america|"
-    r"brazil|mexico|argentina|colombia|chile|peru|costa rica|australia|sydney|melbourne|new zealand|"
-    r"germany|berlin|munich|france|paris|spain|madrid|barcelona|italy|netherlands|amsterdam|poland|"
-    r"ireland|dublin|singapore|japan|tokyo|korea|china|hong kong|philippines|israel|south africa|"
-    r"switzerland|zurich|sweden|austria|belgium|denmark|norway|finland|portugal|czech|romania|"
-    r"new york|san francisco|seattle|austin|chicago|boston)\b|"
-    r",\s*(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b",
+    r"analyst|analytics|business intelligence|\bbi\b|insights|reporting|decision scien|data scien|consult|specialist|strateg|quantitative|forecast|\bmis\b",
     re.I,
 )
 WORKDAY_INDIA = "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -64,16 +47,6 @@ def _is_india(text: str) -> bool:
     if _NOT_INDIA.search(text) and not _INDIA_EXPLICIT.search(text):
         return False
     return bool(INDIA.search(text))
-
-
-def is_india_or_global_remote(text: str) -> str | None:
-    if not text:
-        return None
-    if _is_india(text):
-        return "india"
-    if REMOTE_OPEN.search(text) and not REMOTE_RESTRICTED.search(text):
-        return "remote_global"
-    return None
 
 
 def _row(company, title, location, url, job_id, platform, **extra):
@@ -123,10 +96,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
                 resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
             if resp.status_code != 200:
                 return rows, f"http_{resp.status_code}"
-            try:
-                data = resp.json()
-            except ValueError:
-                return rows, "throttled"
+            data = resp.json()
             postings = data.get("jobPostings")
             if not isinstance(postings, list):
                 return rows, "unexpected_response"
@@ -182,16 +152,12 @@ def greenhouse(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget
     for job in resp.json().get("jobs", []):
         location = (job.get("location") or {}).get("name", "")
         offices = " ".join(o.get("name", "") + " " + (o.get("location") or "") for o in job.get("offices") or [])
-        loc_text = f"{location} {offices}".strip()
-        loc_kind = is_india_or_global_remote(loc_text)
-        if not RELEVANT.search(job.get("title", "")) or not loc_kind:
+        if not RELEVANT.search(job.get("title", "")) or not INDIA.search(location + " " + offices):
             continue
-        wm = "remote" if (loc_kind == "remote_global" or REMOTE_OPEN.search(loc_text)) else None
-        out_loc = location if loc_kind == "india" or re.search(r"remote", location, re.I) else f"{location} (Global Remote)".strip()
         rows.append(
-            _row(emp["name"], job.get("title"), out_loc, job.get("absolute_url"), job.get("id"), "greenhouse",
+            _row(emp["name"], job.get("title"), location, job.get("absolute_url"), job.get("id"), "greenhouse",
                  description=clean_text(clean_text(job.get("content", ""))),
-                 posted_iso=job.get("first_published"), updated_iso=job.get("updated_at"), work_mode=wm)
+                 posted_iso=job.get("first_published"), updated_iso=job.get("updated_at"))
         )
     return rows, "ok"
 
@@ -205,28 +171,23 @@ def lever(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
         cats = job.get("categories") or {}
         location = cats.get("location") or ""
         every = " ".join(cats.get("allLocations") or []) + " " + location + " " + (job.get("country") or "")
-        loc_kind = is_india_or_global_remote(every)
-        if not RELEVANT.search(job.get("text", "")) or not loc_kind:
+        if not RELEVANT.search(job.get("text", "")) or not INDIA.search(every):
             continue
-        wm = "remote" if (loc_kind == "remote_global" or REMOTE_OPEN.search(every) or (job.get("workplaceType") or "").lower() == "remote") else None
-        out_loc = location if loc_kind == "india" or re.search(r"remote", location, re.I) else f"{location} (Global Remote)".strip()
         created = job.get("createdAt")
         rows.append(
-            _row(emp["name"], job.get("text"), out_loc, job.get("hostedUrl"), job.get("id"), "lever",
+            _row(emp["name"], job.get("text"), location, job.get("hostedUrl"), job.get("id"), "lever",
                  description=clean_text((job.get("descriptionPlain") or "") + "\n" + (job.get("additionalPlain") or "")
                                         + "\n" + " ".join(clean_text(l.get("content", "")) for l in job.get("lists") or [])),
                  posted_iso=iso(datetime.fromtimestamp(created / 1000, timezone.utc)) if created else None,
-                 apply_url=job.get("applyUrl"), work_mode=wm)
+                 apply_url=job.get("applyUrl"))
         )
     return rows, "ok"
 
 
 def smartrecruiters(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     rows, seen = [], set()
-    sr_terms = settings.get("ats_terms") or settings.get("workday_terms") or terms[:2]
+    sr_terms = settings.get("workday_terms") or terms[:2]
     for term in sr_terms:
-        if budget.spent:
-            return rows, "budget_exhausted"
         resp = http.get(f"https://api.smartrecruiters.com/v1/companies/{cfg['company']}/postings",
                         params={"country": "in", "q": term, "limit": 100})
         if resp.status_code != 200:
@@ -237,30 +198,9 @@ def smartrecruiters(http: Http, emp: dict, cfg: dict, terms, settings, budget: B
             seen.add(job.get("id"))
             loc = job.get("location") or {}
             place = ", ".join(x for x in [loc.get("city"), loc.get("region"), "India"] if x)
-            is_rem = bool(loc.get("remote"))
-            rows.append(_row(emp["name"], job.get("name"), place + (" (Remote)" if is_rem else ""),
+            rows.append(_row(emp["name"], job.get("name"), place + (" (Remote)" if loc.get("remote") else ""),
                              f"https://jobs.smartrecruiters.com/{cfg['company']}/{job.get('id')}", job.get("id"),
-                             "smartrecruiters", posted_iso=job.get("releasedDate"),
-                             work_mode="remote" if is_rem else None))
-    detail_rows = sorted(
-        (r for r in rows if not _SKIP_DETAIL.search(r["title"])),
-        key=lambda r: not bool(_LEADERSHIP.search(r["title"])),
-    )
-    for row in detail_rows[: settings.get("max_details_per_employer", 5)]:
-        if budget.spent:
-            break
-        try:
-            detail = http.get(
-                f"https://api.smartrecruiters.com/v1/companies/{cfg['company']}/postings/{row['job_id']}",
-                headers={"Accept": "application/json"},
-            ).json()
-            secs = ((detail.get("jobAd") or {}).get("sections") or {})
-            parts = [clean_text((secs.get(k) or {}).get("text") or "") for k in ("jobDescription", "qualifications", "additionalInformation")]
-            desc = "\n".join(p for p in parts if p)
-            if desc:
-                row["description"] = desc
-        except Exception:
-            continue
+                             "smartrecruiters", posted_iso=job.get("releasedDate")))
     return rows, "ok"
 
 
@@ -272,17 +212,13 @@ def ashby(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     for job in resp.json().get("jobs", []):
         secs = " ".join((s.get("location") or "") for s in (job.get("secondaryLocations") or []))
         location = job.get("location") or ""
-        loc_text = f"{location} {secs}".strip()
-        loc_kind = is_india_or_global_remote(loc_text)
-        if not RELEVANT.search(job.get("title", "")) or not loc_kind:
+        if not RELEVANT.search(job.get("title", "")) or not INDIA.search(location + " " + secs):
             continue
-        wm = "remote" if (loc_kind == "remote_global" or job.get("isRemote") or REMOTE_OPEN.search(loc_text)) else None
-        out_loc = (location or secs) if loc_kind == "india" or re.search(r"remote", location, re.I) else f"{location or secs} (Global Remote)".strip()
         rows.append(
-            _row(emp["name"], job.get("title"), out_loc, job.get("jobUrl"),
+            _row(emp["name"], job.get("title"), location or secs, job.get("jobUrl"),
                  job.get("id") or job.get("jobUrl"), "ashby",
                  description=clean_text(job.get("descriptionPlain") or job.get("descriptionHtml") or ""),
-                 posted_iso=job.get("publishedAt"), apply_url=job.get("applyUrl"), work_mode=wm)
+                 posted_iso=job.get("publishedAt"), apply_url=job.get("applyUrl"))
         )
     return rows, "ok"
 
@@ -290,7 +226,7 @@ def ashby(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
 def eightfold(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     host, domain = cfg["host"].rstrip("/"), cfg["domain"]
     api = cfg.get("api", "pcsx")
-    ef_terms = settings.get("ats_terms") or settings.get("workday_terms") or ["analyst", "analytics"]
+    ef_terms = settings.get("workday_terms") or ["analyst", "analytics"]
     rows, seen = [], set()
     for term in ef_terms:
         if budget.spent:
@@ -315,7 +251,7 @@ def eightfold(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget)
             location = "; ".join(x for x in locs if isinstance(x, str)) if isinstance(locs, list) else str(locs)
             if not location:
                 location = pos.get("location") or ""
-            if not jid or jid in seen or not RELEVANT.search(title) or not _is_india(location):
+            if not jid or jid in seen or not RELEVANT.search(title) or not INDIA.search(location):
                 continue
             seen.add(jid)
             link = pos.get("canonicalPositionUrl") or pos.get("positionUrl") or f"/careers/job/{jid}"
@@ -324,27 +260,7 @@ def eightfold(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget)
             ts = pos.get("postedTs") if api != "v2" else pos.get("t_create")
             posted_iso = iso(datetime.fromtimestamp(ts, timezone.utc)) if isinstance(ts, (int, float)) and ts > 0 else None
             desc = clean_text(pos.get("job_description") or "") if api == "v2" else ""
-            wm = "remote" if REMOTE_OPEN.search(location) else None
-            rows.append(_row(emp["name"], title, location, link, jid, "eightfold", posted_iso=posted_iso, description=desc, work_mode=wm))
-    if api != "v2":
-        detail_rows = sorted(
-            (r for r in rows if not r.get("description") and not _SKIP_DETAIL.search(r["title"])),
-            key=lambda r: not bool(_LEADERSHIP.search(r["title"])),
-        )
-        for row in detail_rows[: settings.get("max_details_per_employer", 5)]:
-            if budget.spent:
-                break
-            try:
-                d = http.get(
-                    f"https://{host}/api/pcsx/position_details",
-                    params={"position_id": row["job_id"], "domain": domain},
-                    headers={"Accept": "application/json"},
-                ).json()
-                desc = clean_text(((d.get("data") or {}).get("jobDescription") or (d.get("data") or {}).get("job_description") or ""))
-                if desc:
-                    row["description"] = desc
-            except Exception:
-                continue
+            rows.append(_row(emp["name"], title, location, link, jid, "eightfold", posted_iso=posted_iso, description=desc))
     return rows, "ok"
 
 
@@ -353,7 +269,7 @@ def phenom(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     prefix = cfg.get("prefix", "/us/en")
     country = cfg.get("country", "us")
     lang = cfg.get("lang", "en_us")
-    ph_terms = settings.get("ats_terms") or settings.get("workday_terms") or ["analyst", "analytics"]
+    ph_terms = settings.get("workday_terms") or ["analyst", "analytics"]
     rows, seen = [], set()
     headers = {
         "Content-Type": "application/json",
@@ -398,7 +314,7 @@ def successfactors(http: Http, emp: dict, cfg: dict, terms, settings, budget: Bu
 
     host = cfg["host"].rstrip("/")
     path = cfg.get("path", "/search/")
-    sf_terms = settings.get("ats_terms") or settings.get("workday_terms") or ["analyst", "analytics"]
+    sf_terms = settings.get("workday_terms") or ["analyst", "analytics"]
     rows, seen = [], set()
     for term in sf_terms:
         if budget.spent:
@@ -435,7 +351,7 @@ def successfactors(http: Http, emp: dict, cfg: dict, terms, settings, budget: Bu
 
 
 def amazon(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
-    amz_terms = settings.get("ats_terms") or settings.get("workday_terms") or ["analyst", "analytics"]
+    amz_terms = settings.get("workday_terms") or ["analyst", "analytics"]
     rows, seen = [], set()
     for term in amz_terms:
         if budget.spent:
@@ -474,7 +390,7 @@ def amazon(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
 def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     host, site = cfg["host"].rstrip("/"), cfg["site"]
     rows, seen = [], set()
-    ora_terms = settings.get("ats_terms") or settings.get("workday_terms") or terms
+    ora_terms = settings.get("workday_terms") or terms
     for term in ora_terms:
         if budget.spent:
             return rows, "budget_exhausted"
@@ -500,14 +416,10 @@ def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     return rows, "ok"
 
 
-from . import remote_feeds as _remote_feeds
-
 ADAPTERS = {
     "workday": workday, "greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters,
     "oracle": oracle, "ashby": ashby, "eightfold": eightfold, "phenom": phenom,
     "successfactors": successfactors, "amazon": amazon,
-    "himalayas": _remote_feeds.himalayas, "jobicy": _remote_feeds.jobicy,
-    "weworkremotely": _remote_feeds.weworkremotely, "remoteok": _remote_feeds.remoteok,
 }
 
 

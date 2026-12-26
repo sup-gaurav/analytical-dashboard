@@ -2023,11 +2023,7 @@
     "Affirm"
    ],
    "careers_url": "https://www.affirm.com/careers",
-   "ats": {
-    "type": "greenhouse",
-    "board": "affirm",
-    "verified": true
-   },
+   "ats": null,
    "conditional": false,
    "points": null,
    "note": ""

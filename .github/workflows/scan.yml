@@ -29,80 +29,30 @@ jobs:
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
-      bounds: '0 50 0 6'
+      bounds: '0 35 0 15'
   shard2:
     needs: shard1
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '2'
-      bounds: '50 100 6 12'
+      bounds: '35 90 15 15'
       prior_guard: ${{ needs.shard1.outputs.guard }}
   shard3:
     needs: shard2
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
-      bounds: '100 150 12 18'
+      bounds: '90 145 15 15'
       prior_guard: ${{ needs.shard2.outputs.guard }}
   shard4:
     needs: shard3
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
-      bounds: '150 200 18 23'
+      bounds: '145 200 15 15'
       prior_guard: ${{ needs.shard3.outputs.guard }}
-  ats_nonwd:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/ats-shard.yml
-    with:
-      slice: 'nonwd'
-      mode: 'non_workday'
-      start: 0
-      end: 500
-  ats_wd1:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/ats-shard.yml
-    with:
-      slice: 'wd1'
-      mode: 'workday'
-      start: 0
-      end: 42
-  ats_wd2:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/ats-shard.yml
-    with:
-      slice: 'wd2'
-      mode: 'workday'
-      start: 42
-      end: 84
-  ats_wd3:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/ats-shard.yml
-    with:
-      slice: 'wd3'
-      mode: 'workday'
-      start: 84
-      end: 126
-  ats_wd4:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
-    uses: ./.github/workflows/ats-shard.yml
-    with:
-      slice: 'wd4'
-      mode: 'workday'
-      start: 126
-      end: 200
   scan:
-    needs: [shard1, shard2, shard3, shard4, ats_nonwd, ats_wd1, ats_wd2, ats_wd3, ats_wd4]
+    needs: [shard1, shard2, shard3, shard4]
     if: >-
       always() && !cancelled() && (github.event_name != 'issues' ||
       (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
@@ -142,17 +92,11 @@ jobs:
           path: linkedin-shards
           merge-multiple: true
 
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: ats-shard-*
-          path: ats-shards
-          merge-multiple: true
-
       - name: Aggregate primary searches and finish scan
         env:
           LINKEDIN_MINUTES: ${{ github.event_name == 'workflow_dispatch' && '120' || '40' }}
           SCAN_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || github.event_name == 'issues' && 'dashboard request' || 'manual' }}
-        run: python -m scanner.pipeline --linkedin-shards-in 'linkedin-shards/*.json' --ats-shards-in 'ats-shards/*.json'
+        run: python -m scanner.pipeline --linkedin-shards-in 'linkedin-shards/*.json'
 
       - name: Commit results
         run: |

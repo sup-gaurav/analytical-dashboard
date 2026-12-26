@@ -486,7 +486,7 @@ class PipelineTests(unittest.TestCase):
         (linkedin.search, linkedin.fetch_detail, ats.scan_employer, naukri.canary, pipeline.now_utc, linkedin.resolve_company_ids) = self.orig
 
     def run_scan(self, cards_by_query, ats_rows=None, argv=("--max-details", "20"), warm_cache=True):
-        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None, workplace_type=None):
+        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None):
             haystack = keywords + " | " + " ".join(company_ids or [])
             for needle, cards in cards_by_query.items():
                 if needle in haystack:
@@ -913,131 +913,6 @@ class PipelineTests(unittest.TestCase):
         digest.write_digest(sample_jobs, st, SCORING, now)
         dig = json.loads((Path(os.environ["CRJS_DATA_DIR"]) / "digest.json").read_text())
         self.assertEqual(dig["ids"], ["fresh-mid", "repost-hi"])
-
-    def test_is_india_or_global_remote_accepts_global_rejects_us_uk_eu(self):
-        for good in ("Remote - Global", "Remote - APAC", "Anywhere in the World", "Bengaluru, India", "India - Remote", "Distributed"):
-            with self.subTest(good=good):
-                self.assertIn(ats.is_india_or_global_remote(good), ("india", "remote_global"))
-        for bad in ("Remote - US", "Ontario - Remote", "London, UK (Remote)", "Remote - EMEA", "San Francisco, CA", "Germany (Remote)"):
-            with self.subTest(bad=bad):
-                self.assertIsNone(ats.is_india_or_global_remote(bad))
-
-    def test_remote_feeds_himalayas_and_wwr_parsing(self):
-        from scanner import remote_feeds
-
-        hi_payload = {"jobs": [
-            {"guid": "h1", "title": "Insights & Analytics Manager", "companyName": "Maker Lab",
-             "locationRestrictions": ["India"], "pubDate": 1798000000,
-             "applicationLink": "https://himalayas.app/jobs/h1", "seniority": ["Manager"],
-             "description": "<p>8+ years experience with SAS, Python, SQL, and Advanced Excel.</p>"},
-            {"guid": "h2", "title": "Director of Data Analytics", "companyName": "GlobalCo",
-             "locationRestrictions": [], "pubDate": 1798000000,
-             "applicationLink": "https://himalayas.app/jobs/h2", "seniority": ["Director"],
-             "description": "<p>10+ years leading analytics.</p>"},
-            {"guid": "h3", "title": "Director of Data Analytics", "companyName": "USOnlyCo",
-             "locationRestrictions": ["United States"], "pubDate": 1798000000,
-             "applicationLink": "https://himalayas.app/jobs/h3", "description": "<p>US only</p>"},
-        ]}
-        wwr_xml = """<rss><channel>
-          <item><title>Acme: Head of Analytics</title><region>Anywhere in the World</region>
-          <link>https://weworkremotely.com/j/1</link><pubDate>Thu, 24 Dec 2026 08:00:00 +0000</pubDate>
-          <description>&lt;p&gt;10+ years Python SQL SAS Excel&lt;/p&gt;</description></item>
-          <item><title>USCorp: Head of Analytics</title><region>USA Only</region>
-          <link>https://weworkremotely.com/j/2</link><pubDate>Thu, 24 Dec 2026 08:00:00 +0000</pubDate>
-          <description>&lt;p&gt;US only&lt;/p&gt;</description></item>
-        </channel></rss>"""
-
-        class FakeHttp:
-            def get(self, url, **kw):
-                if "himalayas" in url:
-                    return AtsTests.FakeResp(hi_payload)
-                r = AtsTests.FakeResp({}, 200)
-                r.text = wwr_xml
-                return r
-
-        hi_rows, hi_st = remote_feeds.himalayas(FakeHttp(), {"name": "Himalayas"}, {"queries": [{"q": "analytics"}], "pages": 1}, [], {}, common.Budget(30))
-        self.assertEqual(hi_st, "ok")
-        self.assertEqual([r["company"] for r in hi_rows], ["Maker Lab", "GlobalCo"])
-        self.assertTrue(all(r["work_mode"] == "remote" for r in hi_rows))
-        self.assertIn("SAS", hi_rows[0]["description"])
-
-        wwr_rows, wwr_st = remote_feeds.weworkremotely(FakeHttp(), {"name": "WWR"}, {}, [], {}, common.Budget(30))
-        self.assertEqual(wwr_st, "ok")
-        self.assertEqual([r["company"] for r in wwr_rows], ["Acme"])
-        self.assertEqual(wwr_rows[0]["work_mode"], "remote")
-
-    def test_workday_html_waf_does_not_crash_json(self):
-        class HtmlResp:
-            status_code = 200
-            def json(self):
-                raise ValueError("Expecting value: line 1 column 1")
-
-        class FakeHttp:
-            def post(self, *a, **k):
-                return HtmlResp()
-
-        emp = {"name": "WafCo", "ats": {"type": "workday", "host": "waf.wd5.myworkdayjobs.com", "site": "Ext"}}
-        rows, st = ats.scan_employer(FakeHttp(), emp, ["analyst"], {"max_pages": 1}, common.Budget(30))
-        self.assertEqual((rows, st["state"]), ([], "throttled"))
-
-    def test_enrich_reads_unread_analyst_level_roles(self):
-        import argparse
-        scan = pipeline.Scan(argparse.Namespace(
-            init=False, rescore=False, max_queries=0, max_details=10, no_secondary=True,
-            linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
-            employer_start=0, employer_end=None, skill_start=0, skill_end=None,
-            ats_mode="all", ats_start=0, ats_end=None, ats_shard_out=None, ats_shards_in=None,
-            linkedin_shard_out=None, linkedin_shards_in=None,
-        ))
-        now_iso = common.iso(common.now_utc())
-        scan.archive["jobs"]["sda1"] = {
-            "id": "sda1", "title": "Senior Data Analyst", "company": "Barclays",
-            "location": "Bengaluru, India", "assume_india": True, "first_seen": now_iso, "last_seen": now_iso,
-            "sources": {"linkedin:500": {"platform": "linkedin", "job_id": "500", "url": "https://www.linkedin.com/jobs/view/500", "posted_at": now_iso, "precision": "hour", "via": ["S01"]}},
-        }
-        scan.touched = {"sda1"}
-        orig_fetch = linkedin.fetch_detail
-        linkedin.fetch_detail = lambda http, jid: {"description": RICH, "applicants_n": 10}
-        try:
-            detail = scan.enrich(common.Budget(30))
-        finally:
-            linkedin.fetch_detail = orig_fetch
-        self.assertEqual(detail["read"], 1)
-        sc = scan.scorer.score(dict(scan.archive["jobs"]["sda1"]), 1)
-        self.assertIsNone(sc["excluded"])
-        self.assertEqual(sc["exp_years"]["min"], 10)
-
-    def test_ats_shard_roundtrip(self):
-        import argparse
-        with tempfile.TemporaryDirectory() as tmp:
-            shard_path = Path(tmp) / "ats-shard-1.json"
-            s1 = pipeline.Scan(argparse.Namespace(
-                init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
-                linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
-                employer_start=0, employer_end=None, skill_start=0, skill_end=None,
-                ats_mode="non_workday", ats_start=0, ats_end=1, ats_shard_out=shard_path, ats_shards_in=None,
-                linkedin_shard_out=None, linkedin_shards_in=None,
-            ))
-            now_dt = common.now_utc()
-            s1.ats_status["remote-himalayas"] = {"state": "ok", "returned": 1, "name": "Himalayas (Remote)", "type": "himalayas"}
-            s1.observe(
-                {"company": "GlobalCo", "title": "Director, Data Analytics", "location": "Remote - Worldwide",
-                 "url": "https://himalayas.app/jobs/g1", "job_id": "g1", "platform": "himalayas", "description": RICH},
-                now_dt, (now_dt, now_dt, now_dt, "hour"), "ats:remote-himalayas", assume_india=True, work_mode="remote",
-            )
-            s1.write_ats_shard(shard_path)
-
-            s2 = pipeline.Scan(argparse.Namespace(
-                init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
-                linkedin_minutes=1, detail_minutes=1, ats_minutes=1,
-                employer_start=0, employer_end=None, skill_start=0, skill_end=None,
-                ats_mode="all", ats_start=0, ats_end=None, ats_shard_out=None, ats_shards_in=tmp,
-                linkedin_shard_out=None, linkedin_shards_in=None,
-            ))
-            s2.read_ats_shards(tmp)
-            self.assertEqual(s2.ats_status["remote-himalayas"]["state"], "ok")
-            self.assertEqual(len(s2.observations), 1)
-            self.assertEqual(s2.observations[0]["work_mode"], "remote")
 
 
 if __name__ == "__main__":

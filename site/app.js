@@ -43,8 +43,8 @@ const store = (() => {
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
-  f: {window: 168, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', target: false, verified: false, remoteOnly: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: ''},
-  sort: {key: 'posted', dir: -1}, pageSize: 50, limit: 50,
+  f: {window: 30, bands: new Set(), category: '', city: '', platform: '', target: false, verified: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: ''},
+  sort: {key: 'posted', dir: -1}, limit: 50,
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
   empF: {category: '', hiring: false},
@@ -180,7 +180,7 @@ function live(j) {
 const bandCls = b => b === 'Tier 1' ? 't1' : b === 'Tier 2' ? 't2' : b === 'Tier 3' ? 't3' : 'x';
 const scoreBox = (j, L) => `<span class="score ${bandCls(L.band)}" title="${esc(L.band || 'Filtered out')}">${L.total}<small>${L.band ? L.band.replace('Tier ', 'T') : 'OUT'}</small></span>`;
 const applyUrl = j => safeUrl(j.apply_url) || safeUrl((j.sources.find(s => s.platform === 'linkedin') || j.sources[0] || {}).url);
-const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM', ashby: 'Ashby', eightfold: 'Eightfold', phenom: 'Phenom', successfactors: 'SuccessFactors', amazon: 'Amazon Jobs', himalayas: 'Himalayas', jobicy: 'Jobicy', weworkremotely: 'WeWorkRemotely', remoteok: 'RemoteOK'};
+const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM', ashby: 'Ashby', eightfold: 'Eightfold', phenom: 'Phenom', successfactors: 'SuccessFactors', amazon: 'Amazon Jobs'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => id === 'irrelevant' ? 'Not relevant' : ((S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id);
 const emp = id => S.cfg.employers.find(e => e.id === id);
@@ -211,7 +211,7 @@ async function load(quiet) {
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     S.cfg = cfg; S.status = status; S.jobs = jobs.jobs || []; S.loadError = null; S.loaded = true;
     syncMarks(true);
-    if (!quiet && S.status.secondary_window_used && !S._windowSet && S.f.window < 72) { S.f.window = 72; }
+    if (!quiet && S.status.secondary_window_used && !S._windowSet) { S.f.window = 72; }
     S._windowSet = true;
     return changed;
   } catch (e) {
@@ -274,30 +274,6 @@ const firstSeenAge = j => j.first_seen ? Math.max(0, (Date.now() - Date.parse(j.
 const isNew24h = j => !j.reposted && firstSeenAge(j) != null && firstSeenAge(j) <= 24;
 const newTag = j => isNew24h(j) ? `<span class="tag good" data-testid="badge-new" title="First seen ${esc(fmtIST(j.first_seen))}">New</span>` : '';
 const repostTag = j => j.reposted ? `<span class="tag warn" data-testid="badge-repost" title="${esc(j.original_posted_at ? 'Originally posted ' + fmtIST(j.original_posted_at) : 'Reposted listing')}">Repost</span>` : '';
-const isRemoteOrHybrid = j => j.work_mode === 'remote' || j.work_mode === 'hybrid' || j.city_group === 'remote';
-const workModeTag = j => j.work_mode === 'remote' || j.city_group === 'remote'
-  ? '<span class="tag info" data-testid="badge-workmode" title="Remote or worldwide India-eligible role">Remote</span>'
-  : j.work_mode === 'hybrid'
-    ? '<span class="tag" data-testid="badge-workmode" title="Hybrid role">Hybrid</span>'
-    : '';
-const jobCoreSkills = j => new Set([...(j.matched?.sas || []), ...(j.matched?.core_stack || [])]);
-const stackRank = j => (j.matched?.sas?.length || 0) * 10 + (j.matched?.core_stack?.length || 0) * 5 + (j.score?.skills || 0);
-const SORT_OPTIONS = [
-  ['posted:-1', 'Newest first (Posted ↓)'],
-  ['score:-1', 'Highest score (Score ↓)'],
-  ['seniority:-1', 'Seniority (VP / Director first)'],
-  ['skills:-1', 'Priority stack (SAS + Python/SQL/Excel)'],
-  ['experience:-1', 'Experience required (Years ↓)'],
-  ['company:1', 'Company (A → Z)'],
-  ['applicants:-1', 'Fewest applicants'],
-];
-const SENIORITY_OPTIONS = [
-  'VP / Director / Head',
-  'AVP / Associate Director',
-  'Senior Manager / Lead',
-  'Manager / Senior Consultant',
-  'Senior Analyst / Consultant',
-];
 function cityBadge(j) {
   const cs = (j.cities && j.cities.length > 1) ? j.cities : ((j.locations && j.locations.length > 1) ? j.locations : [j.city].filter(Boolean));
   if (cs.length <= 1) return esc(j.city);
@@ -311,34 +287,20 @@ function filtered(opts = {}) {
     if (!f.excluded && L.excluded) return false;
     if (f.window && (L.age == null || L.age > f.window)) return false;
     if (f.bands.size && !f.bands.has(L.band)) return false;
-    if (f.seniority && (j.score?.seniority_label || '') !== f.seniority) return false;
-    if (f.skills.size) {
-      const sk = jobCoreSkills(j);
-      for (const req of f.skills) if (!sk.has(req)) return false;
-    }
     if (f.category && j.category !== f.category) return false;
     if (f.city && !(j.cities || []).includes(f.city) && j.city !== f.city) return false;
     if (f.platform && !j.platforms.includes(f.platform)) return false;
     if (f.target && !j.employer_id) return false;
     if (f.verified && L.fs.k !== 'verified') return false;
-    if (f.remoteOnly && !isRemoteOrHybrid(j)) return false;
     if (f.onlyNew && !isNew24h(j)) return false;
     if (f.hideReposts && j.reposted) return false;
     if (!opts.ignoreHideDone && f.hideDone && isDone(j)) return false;
-    if (q && !(`${j.title} ${j.company} ${j.location} ${(j.locations || []).join(' ')} ${(j.cities || []).join(' ')} ${j.work_mode || ''} ${j.score?.seniority_label || ''} ${Object.values(j.matched || {}).flat().join(' ')} ${(j.penalized || []).join(' ')}`.toLowerCase().includes(q))) return false;
+    if (q && !(`${j.title} ${j.company} ${j.location} ${(j.locations || []).join(' ')} ${(j.cities || []).join(' ')} ${Object.values(j.matched || {}).flat().join(' ')} ${(j.penalized || []).join(' ')}`.toLowerCase().includes(q))) return false;
     return true;
   });
   const {key, dir} = S.sort;
-  const val = {
-    score: r => r.L.total,
-    posted: r => -(r.L.age ?? 1e9),
-    seniority: r => r.j.score?.seniority ?? 0,
-    skills: r => stackRank(r.j),
-    experience: r => r.j.exp_years?.min ?? -1,
-    company: r => r.j.company.toLowerCase(),
-    applicants: r => -(r.j.applicants_n ?? 1e9),
-  }[key] || (r => r.L.total);
-  rows.sort((a, b) => (a.L.excluded ? 1 : 0) - (b.L.excluded ? 1 : 0) || (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * dir || (key === 'posted' ? b.L.total - a.L.total : b.L.total - a.L.total || (a.L.age ?? 1e9) - (b.L.age ?? 1e9)));
+  const val = {score: r => r.L.total, posted: r => -(r.L.age ?? 1e9), company: r => r.j.company.toLowerCase(), applicants: r => -(r.j.applicants_n ?? 1e9)}[key];
+  rows.sort((a, b) => (a.L.excluded ? 1 : 0) - (b.L.excluded ? 1 : 0) || (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * dir || (key === 'posted' ? b.L.total - a.L.total : (a.L.age ?? 1e9) - (b.L.age ?? 1e9)));
   return rows;
 }
 const freshTag = L => `<span class="tag ${L.fs.cls}" title="${esc(L.fs.why)}">${ico(L.fs.icon)}${esc(L.fs.label)}</span>`;
@@ -396,16 +358,14 @@ function viewShortlist() {
   const f = S.f;
   const base = shortlistBase().filter(x => !x.L.excluded && !isDone(x.j) && (!f.hideReposts || !x.j.reposted));
   const in30 = base.filter(x => x.L.age != null && x.L.age <= w.primary_hours), in72 = base.filter(x => x.L.age != null && x.L.age <= w.secondary_hours);
-  const in7d = base.filter(x => x.L.age != null && x.L.age <= 168);
-  const remoteActive = base.filter(x => isRemoteOrHybrid(x.j)).length;
   const li = st.sources?.linkedin || {}, at = st.sources?.ats || {};
   const kpis = [
-    ['lead', in30.length, `Fresh roles, last ${w.primary_hours}h`, `${in7d.length} in 7d · ${base.length} active total`],
-    ['', in30.filter(x => x.L.fs.k === 'verified').length, 'Verified fresh', `${in72.length} within ${w.secondary_hours}h`],
-    ['', remoteActive, 'Remote / Hybrid', 'India & worldwide eligible'],
-    ['', base.filter(x => x.L.band === 'Tier 1' || x.L.band === 'Tier 2').length, 'Tier 1–2 active', `${in30.filter(x => x.L.band === 'Tier 1').length} T1 · ${in30.filter(x => x.L.band === 'Tier 2').length} T2 in ${w.primary_hours}h`],
-    ['', new Set(in7d.map(x => x.j.employer_id).filter(Boolean)).size, 'Target employers hiring', `of ${S.cfg.employers.filter(e => !e.same_as).length} tracked, 7d`],
-    ['', `${li.ok ?? 0}/${li.queries ?? 0}`, 'LinkedIn queries answered', `${at.ok ?? 0}/${at.configured ?? 0} career & remote feeds`],
+    ['lead', in30.length, `Fresh roles, last ${w.primary_hours}h`, `${in72.length} within ${w.secondary_hours}h`],
+    ['', in30.filter(x => x.L.fs.k === 'verified').length, 'Verified fresh', '2+ platforms or under 12h'],
+    ['', in30.filter(x => x.L.band === 'Tier 1').length, 'Tier 1', 'Score 90+'],
+    ['', in30.filter(x => x.L.band === 'Tier 2').length, 'Tier 2', 'Score 75–89'],
+    ['', new Set(in72.map(x => x.j.employer_id).filter(Boolean)).size, 'Target employers hiring', `of ${S.cfg.employers.filter(e => !e.same_as).length} tracked, ${w.secondary_hours}h`],
+    ['', `${li.ok ?? 0}/${li.queries ?? 0}`, 'LinkedIn queries answered', `${at.ok ?? 0}/${at.configured ?? 0} career portals`],
   ];
   const rows = filtered();
   const hiddenDone = f.hideDone ? Math.max(0, filtered({ignoreHideDone: true}).length - rows.length) : 0;
@@ -427,27 +387,23 @@ function viewShortlist() {
   const plats = [...new Set(S.jobs.flatMap(j => j.platforms))].sort();
   const sortBtn = (k, label) => `<button data-sort="${k}" data-testid="sort-${k}">${label}${S.sort.key === k ? (S.sort.dir < 0 ? ' ↓' : ' ↑') : ''}</button>`;
   const shown = rows.slice(0, S.limit);
-  const sortVal = `${S.sort.key}:${S.sort.dir}`;
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
   ${notes.join('')}
-  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? Math.round(f.window / 24) + ' days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness${f.hideReposts ? ' · reposts hidden' : ''}</span></div>
+  <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${f.window ? `Last ${f.window >= 168 ? '7 days' : f.window + 'h'}` : 'All dates'}, ranked by score then freshness${f.hideReposts ? ' · reposts hidden' : ''}</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
       <span class="rank">${i + 1}</span>
-      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
+      <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}<button class="btn sm ghost" data-quick-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" title="Skip this role">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}</span><select data-sort-select="1" data-testid="select-sort" aria-label="Sort roles">${SORT_OPTIONS.map(([v, l]) => `<option value="${v}"${sortVal === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><select data-page-size="1" data-testid="select-page-size" aria-label="Rows per page">${[[50, '50 / page'], [100, '100 / page'], [200, '200 / page'], [9999, 'Show all']].map(([v, l]) => `<option value="${v}"${S.pageSize === v ? ' selected' : ''}>${l}</option>`).join('')}</select><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   <div class="filters" role="group" aria-label="Filters">
-    <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Posting window">${[[30, '30h'], [72, '72h'], [168, '7d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Tier">${sc.bands.map(b => `<button class="chip" aria-pressed="${f.bands.has(b.label)}" data-band="${esc(b.label)}" data-testid="filter-${b.label.replace(' ', '').toLowerCase()}">${esc(b.label)}</button>`).join('')}</div>
-    <div class="chips" role="group" aria-label="Priority stack">${['SAS', 'Python', 'SQL', 'Advanced Excel'].map(sk => `<button class="chip" aria-pressed="${f.skills.has(sk)}" data-skill="${esc(sk)}" data-testid="filter-skill-${sk.toLowerCase().replace(/\s+/g, '-')}">${esc(sk)}</button>`).join('')}</div>
-    <select data-f="seniority" data-testid="filter-seniority" aria-label="Seniority"><option value="">All levels</option>${SENIORITY_OPTIONS.map(s => `<option value="${esc(s)}"${f.seniority === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
     <select data-f="category" data-testid="filter-category" aria-label="Employer category"><option value="">All categories</option>${Object.entries(S.cfg.categories).map(([k, v]) => `<option value="${k}"${f.category === k ? ' selected' : ''}>${k} · ${esc(v)}</option>`).join('')}</select>
     <select data-f="city" data-testid="filter-city" aria-label="City"><option value="">All cities</option>${cities.map(c => `<option${f.city === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select data-f="platform" data-testid="filter-platform" aria-label="Platform"><option value="">All platforms</option>${plats.map(p => `<option value="${esc(p)}"${f.platform === p ? ' selected' : ''}>${esc(pname(p))}</option>`).join('')}</select>
     <div class="grow"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill" value="${esc(f.q)}"></div>
-    <label class="check"><input type="checkbox" data-t="remoteOnly" data-testid="toggle-remote"${f.remoteOnly ? ' checked' : ''}>Remote / Hybrid</label>
     <label class="check"><input type="checkbox" data-t="target" data-testid="toggle-target"${f.target ? ' checked' : ''}>Target employers</label>
     <label class="check"><input type="checkbox" data-t="verified" data-testid="toggle-verified"${f.verified ? ' checked' : ''}>Verified fresh</label>
     <label class="check"><input type="checkbox" data-t="onlyNew" data-testid="toggle-only-new"${f.onlyNew ? ' checked' : ''}>New in 24h</label>
@@ -465,18 +421,18 @@ function viewShortlist() {
     <button class="btn sm ghost" data-act="clear-selection" disabled>Clear selection</button>
     <span class="sub bulk-scope">Select all includes matching jobs behind “Show more”, not jobs outside your filters.</span>
   </div>
-  ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>${sortBtn('company', 'Role / Company')}</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
+  ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>Role</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}</div></td>
+      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${senExpTags(j)}${toolTags(j)}</div></td>
       <td>${cityBadge(j)}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div class="tags" style="margin-top:4px">${newTag(j)}${repostTag(j)}${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
       <td><div class="tags">${srcTags(j)}</div></td>
       <td>${markSel(j)}</td>
       <td>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}</td></tr>`).join('')}
-    </tbody></table></div>${rows.length > shown.length ? `<div class="more links"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(S.pageSize, rows.length - shown.length)} more</button><button class="btn ghost" data-act="show-all" data-testid="button-show-all">Show all ${rows.length}</button></div>` : ''}`
+    </tbody></table></div>${rows.length > shown.length ? `<div class="more"><button class="btn" data-act="more" data-testid="button-more">Show ${Math.min(50, rows.length - shown.length)} more</button></div>` : ''}`
     : `<div class="panel empty" data-testid="empty-roles"><h3>No roles match these filters</h3><p>Try a wider window or clear a filter.</p><button class="btn" data-act="clear" data-testid="button-clear">Clear filters</button></div>`}
   </section>`;
 }
@@ -498,7 +454,7 @@ function openDrawer(id) {
     <div><h3 class="h3">Score ${L.total} of 100${s.base + L.fresh > s.cap ? ` · capped at ${s.cap}` : ''}</h3>
       <div class="bars" style="margin-top:12px">${parts.map(([n, v, m, note]) => `<span>${n}</span><div><div class="bar"><i style="width:${Math.round(100 * v / m)}%"></i></div>${note ? `<div class="sub" style="font-size:12px;margin-top:2px">${esc(note)}</div>` : ''}</div><span class="nowrap"><b>${v}</b> / ${m}</span>`).join('')}</div></div>
     <div><h3 class="h3">Freshness evidence</h3><dl class="kv" style="margin-top:12px">
-      <dt>Status</dt><dd>${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)} <span class="sub">${esc(L.fs.why)}</span></dd>
+      <dt>Status</dt><dd>${newTag(j)}${repostTag(j)}${freshTag(L)} <span class="sub">${esc(L.fs.why)}</span></dd>
       <dt>Posted</dt><dd>${j.posted_at ? `${esc(fmtIST(j.posted_at))} <span class="sub">(${j.precision === 'hour' ? 'to the hour' : j.precision === 'day' ? 'day-level estimate' : 'coarse estimate'}, from ${esc(pname(j.posted_source))}: “${esc(j.posted_text || '')}”)</span>` : 'Unknown'}</dd>
       ${j.original_posted_at && j.original_posted_at !== j.posted_at ? `<dt>Original posted</dt><dd>${esc(fmtIST(j.original_posted_at))}</dd>` : ''}
       <dt>First seen</dt><dd>${esc(fmtIST(j.first_seen))} by this scanner${j.in_latest_scan ? '' : ' · not returned by the latest scan'}</dd>
@@ -731,7 +687,7 @@ function render(keepFocus) {
 function setTheme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); $('#btn-theme').innerHTML = ico(t === 'dark' ? 'sun' : 'moon'); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],#btn-refresh,#btn-theme');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-sort],[data-ecat],[data-check],[data-goto],#btn-refresh,#btn-theme');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,label')) return;
@@ -743,18 +699,16 @@ document.addEventListener('click', async e => {
   if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
   if (d.goto) { e.preventDefault(); S.tab = d.goto; render(); window.scrollTo(0, 0); return; }
   if (d.open) return openDrawer(d.open);
-  if (d.window != null) { S.f.window = +d.window; S.limit = S.pageSize; return render(); }
-  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.limit = S.pageSize; return render(); }
-  if (d.skill) { S.f.skills.has(d.skill) ? S.f.skills.delete(d.skill) : S.f.skills.add(d.skill); S.limit = S.pageSize; return render(); }
+  if (d.window != null) { S.f.window = +d.window; S.limit = 50; return render(); }
+  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.limit = 50; return render(); }
   if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: d.sort === 'company' ? 1 : -1}; return render(); }
   if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
   if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
   switch (d.act) {
     case 'refresh': return openRefresh();
-    case 'more': S.limit += S.pageSize; return render();
-    case 'show-all': S.limit = 9999; return render();
+    case 'more': S.limit += 50; return render();
     case 'clear-selection': S.selected.clear(); return syncSelection();
-    case 'clear': S.f = {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', target: false, verified: false, remoteOnly: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: ''}; S.limit = S.pageSize; return render();
+    case 'clear': S.f = {window: 0, bands: new Set(), category: '', city: '', platform: '', target: false, verified: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: ''}; S.limit = 50; return render();
     case 'csv': return csv();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();
@@ -768,10 +722,8 @@ document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (t.id === 'select-all-jobs') { S.selected = t.checked ? new Set(filtered().map(({j}) => j.id)) : new Set(); syncSelection(); }
   else if (d.selectJob != null) { t.checked ? S.selected.add(d.selectJob) : S.selected.delete(d.selectJob); syncSelection(); }
-  else if (d.sortSelect) { const [key, dir] = t.value.split(':'); S.sort = {key, dir: +dir}; render(); }
-  else if (d.pageSize) { S.pageSize = +t.value; S.limit = S.pageSize; render(); }
-  else if (d.f) { S.f[d.f] = t.value; S.limit = S.pageSize; render(); }
-  else if (d.t) { S.f[d.t] = t.checked; S.limit = S.pageSize; render(); }
+  else if (d.f) { S.f[d.f] = t.value; S.limit = 50; render(); }
+  else if (d.t) { S.f[d.t] = t.checked; S.limit = 50; render(); }
   else if (d.et) { S.empF[d.et] = t.checked; render(); }
   else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); }
 });
