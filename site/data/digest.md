@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 26 Dec 2026, 01:55 IST. Window: last 30 hours. 22 roles cleared the threshold in the last 30 hours.
+Scan finished 26 Dec 2026, 07:11 IST. Window: last 30 hours. 15 roles cleared the threshold in the last 30 hours.
 
-1. **Principal Data Analyst** · Ingram Micro · Chennai
-   Score 78 (Tier 2) · 27h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4444291110) · [Listing](https://www.linkedin.com/jobs/view/4444291110)
-2. **Director Business Analytics, AI & Decision Intelligence** · Amber · Pune
-   Score 77 (Tier 2) · 12h ago · verified fresh · Over 200 applicants
+1. **Director Business Analytics, AI & Decision Intelligence** · Amber · Pune
+   Score 76 (Tier 2) · 17h ago · fresh, single source · Over 200 applicants
    [Apply](https://www.linkedin.com/jobs/view/4495280095) · [Listing](https://www.linkedin.com/jobs/view/4495280095)
-3. **Risk & Quantitative Strats, Public Markets , Vice President** · BlackRock · Mumbai
-   Score 77 (Tier 2) · 27h ago · verified fresh
-   [Apply](https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Mumbai-India/Risk---Quantitative-Strats--Public-Markets---Associate_R267275) · [Listing](https://www.linkedin.com/jobs/view/4498135228)
-4. **Manager** · Bank of America · Delhi NCR
-   Score 75 (Tier 2) · 11h ago · verified fresh · Over 200 applicants
+2. **Manager** · Bank of America · Delhi NCR
+   Score 74 (Tier 3) · 16h ago · fresh, single source · Over 200 applicants
    [Apply](https://www.linkedin.com/jobs/view/4455207320) · [Listing](https://www.linkedin.com/jobs/view/4455207320)
-5. **Assistant Vice President - IADS** · BNP Paribas · Other India
-   Score 73 (Tier 3) · 10h ago · verified fresh · 48 applicants
+3. **Assistant Vice President - IADS** · BNP Paribas · Other India
+   Score 72 (Tier 3) · 15h ago · fresh, single source · 48 applicants
    [Apply](https://www.linkedin.com/jobs/view/4489974411) · [Listing](https://www.linkedin.com/jobs/view/4489974411)
-6. **Team Leader - Data Analytics** · WSP in India · Bengaluru
-   Score 71 (Tier 3) · 28h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4463001424) · [Listing](https://www.linkedin.com/jobs/view/4463001424)
-7. **Vice President Portfolio Analytics (formally Risk & Transparency)** · The Citco Group Limited · Other India
-   Score 70 (Tier 3) · 26h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4504230210) · [Listing](https://www.linkedin.com/jobs/view/4504230210)
-8. **Investments Performance Analytics - Data Operations - Assistant Vice President** · KKR · Delhi NCR
-   Score 70 (Tier 3) · 29h ago · fresh, single source · Over 200 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4452581610) · [Listing](https://www.linkedin.com/jobs/view/4452581610)
-9. **Senior/Principal Product Analyst - WREF** · GSK · Hyderabad
-   Score 66 (Tier 3) · 16h ago · fresh, single source · Be among the first 25 applicants
+4. **Senior/Principal Product Analyst - WREF** · GSK · Hyderabad
+   Score 66 (Tier 3) · 21h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4504253225) · [Listing](https://www.linkedin.com/jobs/view/4504253225)
-10. **Senior/Principal Product Analyst - Workplace Experience** · GSK · Hyderabad
-   Score 66 (Tier 3) · 16h ago · fresh, single source · Be among the first 25 applicants
+5. **Senior/Principal Product Analyst - Workplace Experience** · GSK · Hyderabad
+   Score 66 (Tier 3) · 21h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4504251436) · [Listing](https://www.linkedin.com/jobs/view/4504251436)
+6. **BI Lab Manager** · Ecolab · Pune
+   Score 65 (Tier 3) · 11h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4455749883) · [Listing](https://www.linkedin.com/jobs/view/4455749883)
+7. **Head of Analytics - APAC AML & Risk** · Wise · Hyderabad
+   Score 65 (Tier 3) · 11h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4489015468) · [Listing](https://www.linkedin.com/jobs/view/4489015468)
+8. **Senior Data Scientist - AI in Operations** · Barclays · Delhi NCR
+   Score 65 (Tier 3) · 20h ago · verified fresh · 54 applicants
+   [Apply](https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays/job/Gurugram-DLF-Downtown/Senior-Data-Scientist---AI-in-Operations_JR-0000140024) · [Listing](https://www.linkedin.com/jobs/view/4504257169)
+9. **Manager, Data Science** · WD · Bengaluru
+   Score 63 (Tier 3) · 16h ago · fresh, single source · 28 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4495481308) · [Listing](https://www.linkedin.com/jobs/view/4495481308)
+10. **Lead - Data Sciences & Analytics** · Adani Realty · Mumbai
+   Score 62 (Tier 3) · 8h ago · verified fresh · Over 200 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4481673608) · [Listing](https://www.linkedin.com/jobs/view/4481673608)
 
-Coverage: LinkedIn 205/215 queries answered, career portals 222/266, Naukri interaction_required.
+Coverage: LinkedIn 209/215 queries answered, career portals 135/266, Naukri interaction_required.

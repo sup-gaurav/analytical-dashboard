@@ -1,52 +1,52 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-25T20:01:18Z",
- "finished": "2026-12-25T20:25:41Z",
- "duration_seconds": 1463,
+ "started": "2026-12-26T01:19:19Z",
+ "finished": "2026-12-26T01:41:50Z",
+ "duration_seconds": 1351,
  "trigger": "schedule",
- "run_id": "51832506312",
- "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/51832506312",
+ "run_id": "51870467880",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/51870467880",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
    "state": "partial",
-   "started": "2026-12-25T20:01:18Z",
+   "started": "2026-12-26T01:19:19Z",
    "seconds": 0.0,
    "queries": 15,
-   "completed": 10,
+   "completed": 12,
    "window_hours": 30,
    "attempted": 15,
    "outcomes": {
-    "throttled": 5,
-    "ok": 10
+    "throttled": 3,
+    "ok": 12
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
    "state": "partial",
-   "started": "2026-12-25T20:01:18Z",
+   "started": "2026-12-26T01:19:19Z",
    "seconds": 0.0,
    "queries": 200,
-   "completed": 195,
+   "completed": 197,
    "window_hours": 30,
    "company_filter": 130,
    "keyword_fallback": 70,
    "attempted": 200,
    "outcomes": {
-    "ok": 195,
-    "throttled": 5
+    "ok": 197,
+    "throttled": 3
    }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-25T20:04:31Z",
-   "seconds": 0.5,
+   "started": "2026-12-26T01:19:22Z",
+   "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -55,20 +55,20 @@
    "id": 4,
    "name": "Career-portal (ATS) checks",
    "state": "partial",
-   "started": "2026-12-25T20:04:31Z",
-   "seconds": 1268.8,
+   "started": "2026-12-26T01:19:22Z",
+   "seconds": 1346.2,
    "portals": 266,
-   "responded": 222
+   "responded": 135
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "ok",
-   "started": "2026-12-25T20:25:40Z",
+   "started": "2026-12-26T01:41:49Z",
    "seconds": 1.3,
-   "unique_roles": 754,
+   "unique_roles": 517,
    "descriptions": {
-    "read": 18,
+    "read": 2,
     "failed": 0,
     "unread": 0
    }
@@ -77,7 +77,7 @@
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-25T20:25:41Z",
+   "started": "2026-12-26T01:41:50Z",
    "seconds": 0.0
   }
  ],
@@ -89,7 +89,7 @@
   },
   "linkedin": {
    "details": {
-    "read": 18,
+    "read": 2,
     "failed": 0,
     "unread": 0
    },
@@ -98,32 +98,32 @@
     "refreshed": 0
    },
    "queries": 215,
-   "ok": 205,
-   "capped": 82,
-   "throttle_events": 79,
+   "ok": 209,
+   "capped": 84,
+   "throttle_events": 63,
    "aborted": false,
-   "requests": 474,
+   "requests": 427,
    "state": "partial"
   },
   "ats": {
    "configured": 266,
-   "ok": 222,
+   "ok": 135,
    "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 1525,
-  "qualified_primary_before_supplement": 22,
-  "observations": 3296,
-  "roles_in_archive": 2858,
-  "published": 1156,
-  "dropped_low_relevance": 1702,
+  "irrelevant_titles": 1331,
+  "qualified_primary_before_supplement": 15,
+  "observations": 2820,
+  "roles_in_archive": 2875,
+  "published": 1160,
+  "dropped_low_relevance": 1715,
   "qualified_total": 258,
-  "qualified_primary": 22,
-  "qualified_secondary": 69,
+  "qualified_primary": 15,
+  "qualified_secondary": 68,
   "tier1_primary": 1,
-  "tier2_primary": 4,
-  "tier3_primary": 17
+  "tier2_primary": 1,
+  "tier3_primary": 13
  },
  "queries": [
   {
@@ -161,10 +161,8 @@
    "employer_id": null,
    "set": "Leadership analytics",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S04",
@@ -175,8 +173,10 @@
    "employer_id": null,
    "set": "Leadership analytics",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S05",
@@ -201,8 +201,10 @@
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S07",
@@ -241,10 +243,8 @@
    "employer_id": null,
    "set": "Priority tech stack",
    "window_hours": 30,
-   "state": "ok",
-   "pages": 4,
-   "returned": 40,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "S10",
@@ -297,8 +297,10 @@
    "employer_id": null,
    "set": "Specialized leadership",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "S14",
@@ -323,8 +325,10 @@
    "employer_id": null,
    "set": "Specialized leadership",
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 4,
+   "returned": 40,
+   "capped": true
   },
   {
    "id": "C01",
@@ -431,8 +435,8 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 20,
-   "capped": true
+   "returned": 10,
+   "capped": false
   },
   {
    "id": "C06",
@@ -448,10 +452,8 @@
    "employer_id": "barclays",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 3,
-   "capped": false
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C07",
@@ -556,8 +558,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 2,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -590,7 +592,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 4,
+   "returned": 1,
    "capped": false
   },
   {
@@ -634,7 +636,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 2,
+   "returned": 1,
    "capped": false
   },
   {
@@ -656,7 +658,7 @@
    "window_hours": 30,
    "state": "ok",
    "pages": 2,
-   "returned": 5,
+   "returned": 1,
    "capped": false
   },
   {
@@ -1622,8 +1624,10 @@
    "employer_id": "alvarez-marsal",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
   },
   {
    "id": "C68",
@@ -1834,8 +1838,10 @@
    "employer_id": "sp-global",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C79",
@@ -1911,8 +1917,10 @@
    "employer_id": "experian",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
   },
   {
    "id": "C83",
@@ -2224,8 +2232,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 1,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -2295,8 +2303,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 1,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -2397,8 +2405,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 1,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -2695,8 +2703,8 @@
    "set": null,
    "window_hours": 30,
    "state": "ok",
-   "pages": 2,
-   "returned": 1,
+   "pages": 1,
+   "returned": 0,
    "capped": false
   },
   {
@@ -3248,10 +3256,8 @@
    "employer_id": "nvidia-finance-gcc",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C157",
@@ -3428,8 +3434,10 @@
    "employer_id": "best-buy-india",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C169",
@@ -3501,8 +3509,10 @@
    "employer_id": "ge-finance-gcc",
    "set": null,
    "window_hours": 30,
-   "state": "throttled",
-   "returned": 0
+   "state": "ok",
+   "pages": 2,
+   "returned": 20,
+   "capped": true
   },
   {
    "id": "C174",
@@ -3559,10 +3569,8 @@
    "employer_id": "nestle-finance-gcc",
    "set": null,
    "window_hours": 30,
-   "state": "ok",
-   "pages": 2,
-   "returned": 20,
-   "capped": true
+   "state": "throttled",
+   "returned": 0
   },
   {
    "id": "C178",
@@ -3937,7 +3945,7 @@
   "goldman-sachs": {
    "state": "ok",
    "returned": 14,
-   "seconds": 1.8,
+   "seconds": 1.7,
    "name": "Goldman Sachs",
    "type": "oracle",
    "requests": 2,
@@ -3952,19 +3960,21 @@
    "previously_verified": true
   },
   "bank-of-america": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 0,
+   "seconds": 96.7,
    "name": "Bank of America",
    "type": "workday",
-   "requests": 4,
+   "requests": 6,
    "previously_verified": true
   },
   "citi": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 26,
+   "seconds": 69.0,
    "name": "Citi",
    "type": "workday",
-   "requests": 4,
+   "requests": 7,
    "previously_verified": true
   },
   "barclays": {
@@ -3986,19 +3996,18 @@
   "hsbc": {
    "state": "ok",
    "returned": 6,
-   "seconds": 1.0,
+   "seconds": 0.7,
    "name": "HSBC",
    "type": "eightfold",
    "requests": 2,
    "previously_verified": true
   },
   "wells-fargo": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 100.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Wells Fargo",
    "type": "workday",
-   "requests": 6,
+   "requests": 4,
    "previously_verified": true
   },
   "state-street": {
@@ -4010,12 +4019,11 @@
    "previously_verified": true
   },
   "northern-trust": {
-   "state": "ok",
-   "returned": 13,
-   "seconds": 134.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Northern Trust",
    "type": "workday",
-   "requests": 7,
+   "requests": 4,
    "previously_verified": true
   },
   "mufg": {
@@ -4039,7 +4047,7 @@
    "error": "Throttled: HTTP 429",
    "name": "National Australia Bank",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "commonwealth-bank": {
@@ -4053,7 +4061,7 @@
   "westpac": {
    "state": "ok",
    "returned": 0,
-   "seconds": 1.4,
+   "seconds": 1.1,
    "name": "Westpac",
    "type": "oracle",
    "requests": 2,
@@ -4072,7 +4080,7 @@
    "error": "Throttled: HTTP 429",
    "name": "TD Bank",
    "type": "workday",
-   "requests": 6,
+   "requests": 4,
    "previously_verified": true
   },
   "bmo": {
@@ -4095,7 +4103,7 @@
   "ey": {
    "state": "ok",
    "returned": 45,
-   "seconds": 1.8,
+   "seconds": 1.3,
    "name": "EY",
    "type": "successfactors",
    "requests": 2,
@@ -4104,7 +4112,7 @@
   "kpmg": {
    "state": "ok",
    "returned": 34,
-   "seconds": 1.9,
+   "seconds": 1.7,
    "name": "KPMG",
    "type": "oracle",
    "requests": 2,
@@ -4128,27 +4136,25 @@
    "previously_verified": true
   },
   "oliver-wyman": {
-   "state": "ok",
-   "returned": 16,
-   "seconds": 175.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Oliver Wyman",
    "type": "workday",
-   "requests": 9,
+   "requests": 4,
    "previously_verified": true
   },
   "protiviti": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 88.3,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Protiviti",
    "type": "workday",
-   "requests": 4,
+   "requests": 11,
    "previously_verified": true
   },
   "genpact": {
    "state": "ok",
    "returned": 19,
-   "seconds": 7.6,
+   "seconds": 8.3,
    "name": "Genpact",
    "type": "workday",
    "requests": 5,
@@ -4157,25 +4163,24 @@
   "fractal": {
    "state": "ok",
    "returned": 7,
-   "seconds": 148.2,
+   "seconds": 89.7,
    "name": "Fractal Analytics",
    "type": "workday",
-   "requests": 9,
+   "requests": 5,
    "previously_verified": true
   },
   "sp-global": {
    "state": "ok",
    "returned": 11,
-   "seconds": 97.8,
+   "seconds": 130.0,
    "name": "S&P Global",
    "type": "workday",
-   "requests": 11,
+   "requests": 10,
    "previously_verified": true
   },
   "transunion": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 57.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "TransUnion",
    "type": "workday",
    "requests": 7,
@@ -4184,7 +4189,7 @@
   "experian": {
    "state": "ok",
    "returned": 10,
-   "seconds": 0.9,
+   "seconds": 0.5,
    "name": "Experian",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4193,16 +4198,16 @@
   "equifax": {
    "state": "ok",
    "returned": 7,
-   "seconds": 56.9,
+   "seconds": 290.1,
    "name": "Equifax",
    "type": "workday",
-   "requests": 6,
+   "requests": 13,
    "previously_verified": true
   },
   "mastercard": {
    "state": "ok",
    "returned": 15,
-   "seconds": 0.8,
+   "seconds": 0.4,
    "name": "Mastercard",
    "type": "phenom",
    "requests": 2,
@@ -4211,7 +4216,7 @@
   "capital-one": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.4,
+   "seconds": 1.8,
    "name": "Capital One",
    "type": "workday",
    "requests": 2,
@@ -4220,7 +4225,7 @@
   "stripe": {
    "state": "ok",
    "returned": 14,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "name": "Stripe",
    "type": "greenhouse",
    "requests": 1,
@@ -4247,7 +4252,7 @@
   "block": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "name": "Block",
    "type": "greenhouse",
    "requests": 1,
@@ -4265,43 +4270,39 @@
   "blackrock": {
    "state": "ok",
    "returned": 4,
-   "seconds": 180.4,
+   "seconds": 42.7,
    "name": "BlackRock",
    "type": "workday",
-   "requests": 9,
+   "requests": 4,
    "previously_verified": true
   },
   "vanguard": {
-   "state": "ok",
-   "returned": 17,
-   "seconds": 100.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Vanguard",
    "type": "workday",
-   "requests": 10,
+   "requests": 4,
    "previously_verified": true
   },
   "fidelity": {
-   "state": "ok",
-   "returned": 3,
-   "seconds": 134.9,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Fidelity Investments",
    "type": "workday",
-   "requests": 7,
+   "requests": 8,
    "previously_verified": true
   },
   "troweprice": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 41.1,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "T. Rowe Price",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "invesco": {
-   "state": "ok",
-   "returned": 10,
-   "seconds": 54.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Invesco",
    "type": "workday",
    "requests": 4,
@@ -4310,7 +4311,7 @@
   "franklin-templeton": {
    "state": "ok",
    "returned": 18,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "name": "Franklin Templeton",
    "type": "phenom",
    "requests": 2,
@@ -4319,7 +4320,7 @@
   "schroders": {
    "state": "ok",
    "returned": 0,
-   "seconds": 1.3,
+   "seconds": 1.1,
    "name": "Schroders",
    "type": "oracle",
    "requests": 2,
@@ -4328,7 +4329,7 @@
   "allianz": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "name": "Allianz",
    "type": "phenom",
    "requests": 2,
@@ -4337,7 +4338,7 @@
   "zurich": {
    "state": "ok",
    "returned": 2,
-   "seconds": 1.6,
+   "seconds": 0.9,
    "name": "Zurich Insurance",
    "type": "successfactors",
    "requests": 2,
@@ -4354,25 +4355,25 @@
   "aviva": {
    "state": "ok",
    "returned": 0,
-   "seconds": 34.4,
+   "seconds": 277.9,
    "name": "Aviva",
    "type": "workday",
-   "requests": 3,
+   "requests": 7,
    "previously_verified": true
   },
   "aig": {
    "state": "ok",
    "returned": 0,
-   "seconds": 85.3,
+   "seconds": 237.7,
    "name": "AIG",
    "type": "workday",
-   "requests": 4,
+   "requests": 5,
    "previously_verified": true
   },
   "chubb": {
    "state": "ok",
    "returned": 4,
-   "seconds": 2.5,
+   "seconds": 2.1,
    "name": "Chubb",
    "type": "oracle",
    "requests": 2,
@@ -4381,7 +4382,7 @@
   "marsh-mclennan": {
    "state": "ok",
    "returned": 18,
-   "seconds": 0.7,
+   "seconds": 0.4,
    "name": "Marsh McLennan",
    "type": "phenom",
    "requests": 2,
@@ -4390,7 +4391,7 @@
   "bny": {
    "state": "ok",
    "returned": 8,
-   "seconds": 1.8,
+   "seconds": 2.6,
    "name": "BNY",
    "type": "oracle",
    "requests": 2,
@@ -4399,46 +4400,45 @@
   "us-bank": {
    "state": "ok",
    "returned": 13,
-   "seconds": 108.0,
+   "seconds": 394.9,
    "name": "U.S. Bank",
    "type": "workday",
-   "requests": 6,
+   "requests": 10,
    "previously_verified": true
   },
   "pnc": {
    "state": "ok",
    "returned": 0,
-   "seconds": 32.1,
+   "seconds": 119.9,
    "name": "PNC Financial Services",
    "type": "workday",
-   "requests": 4,
+   "requests": 5,
    "previously_verified": true
   },
   "truist": {
    "state": "ok",
    "returned": 0,
-   "seconds": 38.2,
+   "seconds": 242.7,
    "name": "Truist",
    "type": "workday",
-   "requests": 3,
+   "requests": 6,
    "previously_verified": true
   },
   "regions-bank": {
    "state": "ok",
    "returned": 0,
-   "seconds": 19.0,
+   "seconds": 67.0,
    "name": "Regions Bank",
    "type": "workday",
    "requests": 3,
    "previously_verified": true
   },
   "fifth-third": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 19.3,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Fifth Third Bank",
    "type": "workday",
-   "requests": 3,
+   "requests": 8,
    "previously_verified": true
   },
   "ing": {
@@ -4462,13 +4462,13 @@
    "error": "Throttled: HTTP 429",
    "name": "Santander",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "swiss-re": {
    "state": "ok",
    "returned": 6,
-   "seconds": 1.7,
+   "seconds": 1.2,
    "name": "Swiss Re",
    "type": "successfactors",
    "requests": 2,
@@ -4477,7 +4477,7 @@
   "scor": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.3,
+   "seconds": 2.0,
    "name": "SCOR",
    "type": "oracle",
    "requests": 2,
@@ -4494,7 +4494,7 @@
   "nasdaq": {
    "state": "ok",
    "returned": 1,
-   "seconds": 49.5,
+   "seconds": 96.7,
    "name": "Nasdaq",
    "type": "workday",
    "requests": 3,
@@ -4503,7 +4503,7 @@
   "palantir": {
    "state": "ok",
    "returned": 0,
-   "seconds": 15.4,
+   "seconds": 0.7,
    "name": "Palantir",
    "type": "lever",
    "requests": 1,
@@ -4512,7 +4512,7 @@
   "databricks": {
    "state": "ok",
    "returned": 7,
-   "seconds": 0.6,
+   "seconds": 0.3,
    "name": "Databricks",
    "type": "greenhouse",
    "requests": 1,
@@ -4521,7 +4521,7 @@
   "amazon-finance-gcc": {
    "state": "ok",
    "returned": 28,
-   "seconds": 0.9,
+   "seconds": 0.7,
    "name": "Amazon Finance and Risk GCC",
    "type": "amazon",
    "requests": 2,
@@ -4530,16 +4530,15 @@
   "nvidia-finance-gcc": {
    "state": "ok",
    "returned": 9,
-   "seconds": 0.9,
+   "seconds": 0.6,
    "name": "NVIDIA Finance GCC",
    "type": "eightfold",
    "requests": 2,
    "previously_verified": true
   },
   "intel-finance-gcc": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 78.2,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Intel Finance GCC",
    "type": "workday",
    "requests": 6,
@@ -4548,7 +4547,7 @@
   "oracle-finance-gcc": {
    "state": "ok",
    "returned": 6,
-   "seconds": 2.8,
+   "seconds": 3.1,
    "name": "Oracle Financials GCC",
    "type": "oracle",
    "requests": 2,
@@ -4557,7 +4556,7 @@
   "salesforce-finance-gcc": {
    "state": "ok",
    "returned": 1,
-   "seconds": 5.9,
+   "seconds": 5.8,
    "name": "Salesforce Finance Risk GCC",
    "type": "workday",
    "requests": 4,
@@ -4566,7 +4565,7 @@
   "airbnb-risk-gcc": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "name": "Airbnb Risk Analytics GCC",
    "type": "greenhouse",
    "requests": 1,
@@ -4575,7 +4574,7 @@
   "expedia-risk-gcc": {
    "state": "ok",
    "returned": 0,
-   "seconds": 2.6,
+   "seconds": 2.2,
    "name": "Expedia Risk Analytics GCC",
    "type": "workday",
    "requests": 2,
@@ -4584,19 +4583,18 @@
   "target-india": {
    "state": "ok",
    "returned": 14,
-   "seconds": 9.2,
+   "seconds": 106.5,
    "name": "Target India Finance Analytics",
    "type": "workday",
-   "requests": 5,
+   "requests": 7,
    "previously_verified": true
   },
   "shell-india-finance": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 577.4,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Shell India Finance and Risk",
    "type": "workday",
-   "requests": 11,
+   "requests": 4,
    "previously_verified": true
   },
   "bp-finance-gcc": {
@@ -4608,17 +4606,18 @@
    "previously_verified": true
   },
   "ge-finance-gcc": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 0,
+   "seconds": 25.7,
    "name": "GE Corporate Finance GCC",
    "type": "workday",
-   "requests": 5,
+   "requests": 2,
    "previously_verified": true
   },
   "bosch-finance-gcc": {
    "state": "ok",
    "returned": 25,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "name": "Bosch Finance GCC",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4635,7 +4634,7 @@
   "nestle-finance-gcc": {
    "state": "ok",
    "returned": 3,
-   "seconds": 1.3,
+   "seconds": 1.0,
    "name": "Nestlé Finance GCC",
    "type": "successfactors",
    "requests": 2,
@@ -4644,16 +4643,16 @@
   "coca-cola-finance-gcc": {
    "state": "ok",
    "returned": 1,
-   "seconds": 28.8,
+   "seconds": 241.3,
    "name": "Coca-Cola Finance GCC",
    "type": "workday",
-   "requests": 3,
+   "requests": 7,
    "previously_verified": true
   },
   "procter-gamble-gcc": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.7,
+   "seconds": 0.5,
    "name": "P&G Finance GCC",
    "type": "phenom",
    "requests": 2,
@@ -4662,28 +4661,27 @@
   "pfizer-finance-gcc": {
    "state": "ok",
    "returned": 0,
-   "seconds": 26.5,
+   "seconds": 239.9,
    "name": "Pfizer Finance GCC",
    "type": "workday",
-   "requests": 3,
+   "requests": 7,
    "previously_verified": true
   },
   "johnson-johnson-gcc": {
    "state": "ok",
    "returned": 3,
-   "seconds": 22.9,
+   "seconds": 89.0,
    "name": "Johnson & Johnson Finance GCC",
    "type": "workday",
-   "requests": 4,
+   "requests": 7,
    "previously_verified": true
   },
   "novartis-finance-gcc": {
-   "state": "ok",
-   "returned": 9,
-   "seconds": 395.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Novartis Finance GCC",
    "type": "workday",
-   "requests": 7,
+   "requests": 4,
    "previously_verified": true
   },
   "gsk-finance-gcc": {
@@ -4691,39 +4689,39 @@
    "error": "Throttled: HTTP 429",
    "name": "GSK Finance GCC",
    "type": "workday",
-   "requests": 4,
+   "requests": 7,
    "previously_verified": true
   },
   "sanofi-finance-gcc": {
-   "state": "ok",
-   "returned": 19,
-   "seconds": 544.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Sanofi Finance GCC",
    "type": "workday",
-   "requests": 12,
+   "requests": 4,
    "previously_verified": true
   },
   "astrazeneca-finance-gcc": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "name": "AstraZeneca Finance GCC",
    "type": "eightfold",
    "requests": 2,
    "previously_verified": true
   },
   "accenture": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "ok",
+   "returned": 40,
+   "seconds": 68.2,
    "name": "Accenture",
    "type": "workday",
-   "requests": 4,
+   "requests": 10,
    "previously_verified": true
   },
   "capgemini": {
    "state": "ok",
    "returned": 4,
-   "seconds": 1.7,
+   "seconds": 0.8,
    "name": "Capgemini",
    "type": "successfactors",
    "requests": 2,
@@ -4794,7 +4792,7 @@
   "eurofins": {
    "state": "ok",
    "returned": 39,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "name": "Eurofins",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4803,7 +4801,7 @@
   "sigmoid": {
    "state": "ok",
    "returned": 14,
-   "seconds": 0.3,
+   "seconds": 0.1,
    "name": "Sigmoid",
    "type": "greenhouse",
    "requests": 1,
@@ -4821,7 +4819,7 @@
   "zscaler": {
    "state": "ok",
    "returned": 11,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "name": "Zscaler",
    "type": "greenhouse",
    "requests": 1,
@@ -4830,7 +4828,7 @@
   "paytm": {
    "state": "ok",
    "returned": 11,
-   "seconds": 10.1,
+   "seconds": 0.7,
    "name": "Paytm",
    "type": "lever",
    "requests": 1,
@@ -4839,7 +4837,7 @@
   "mongodb": {
    "state": "ok",
    "returned": 12,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "name": "MongoDB",
    "type": "greenhouse",
    "requests": 1,
@@ -4857,7 +4855,7 @@
   "rubrik": {
    "state": "ok",
    "returned": 13,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "name": "Rubrik",
    "type": "greenhouse",
    "requests": 1,
@@ -4866,7 +4864,7 @@
   "roblox": {
    "state": "ok",
    "returned": 11,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "name": "Roblox",
    "type": "greenhouse",
    "requests": 1,
@@ -4875,7 +4873,7 @@
   "cloudflare": {
    "state": "ok",
    "returned": 12,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "name": "Cloudflare",
    "type": "greenhouse",
    "requests": 1,
@@ -4884,7 +4882,7 @@
   "meesho-lv": {
    "state": "ok",
    "returned": 8,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "name": "Meesho",
    "type": "lever",
    "requests": 1,
@@ -4902,7 +4900,7 @@
   "sutherland": {
    "state": "ok",
    "returned": 6,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "name": "Sutherland",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4911,7 +4909,7 @@
   "point72": {
    "state": "ok",
    "returned": 7,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "name": "Point72",
    "type": "greenhouse",
    "requests": 1,
@@ -4929,7 +4927,7 @@
   "purestorage": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "name": "Pure Storage",
    "type": "greenhouse",
    "requests": 1,
@@ -4938,7 +4936,7 @@
   "imc": {
    "state": "ok",
    "returned": 6,
-   "seconds": 0.2,
+   "seconds": 0.5,
    "name": "IMC Trading",
    "type": "greenhouse",
    "requests": 1,
@@ -4947,7 +4945,7 @@
   "continental": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "name": "Continental",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4956,7 +4954,7 @@
   "abbvie": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 0.9,
    "name": "AbbVie",
    "type": "smartrecruiters",
    "requests": 2,
@@ -4965,7 +4963,7 @@
   "inmobi": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "name": "InMobi",
    "type": "greenhouse",
    "requests": 1,
@@ -4983,7 +4981,7 @@
   "appian": {
    "state": "ok",
    "returned": 4,
-   "seconds": 0.5,
+   "seconds": 0.2,
    "name": "Appian",
    "type": "greenhouse",
    "requests": 1,
@@ -4992,7 +4990,7 @@
   "western-digital": {
    "state": "ok",
    "returned": 5,
-   "seconds": 0.8,
+   "seconds": 1.0,
    "name": "Western Digital",
    "type": "smartrecruiters",
    "requests": 2,
@@ -5001,7 +4999,7 @@
   "elevenlabs": {
    "state": "ok",
    "returned": 4,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "name": "ElevenLabs",
    "type": "ashby",
    "requests": 1,
@@ -5010,7 +5008,7 @@
   "gitlab": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "name": "GitLab",
    "type": "greenhouse",
    "requests": 1,
@@ -5019,7 +5017,7 @@
   "commvault": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.2,
+   "seconds": 0.5,
    "name": "Commvault",
    "type": "greenhouse",
    "requests": 1,
@@ -5028,7 +5026,7 @@
   "elastic": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "name": "Elastic",
    "type": "greenhouse",
    "requests": 1,
@@ -5037,7 +5035,7 @@
   "hevo": {
    "state": "ok",
    "returned": 2,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "name": "Hevo Data",
    "type": "lever",
    "requests": 1,
@@ -5046,7 +5044,7 @@
   "fivetran": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "name": "Fivetran",
    "type": "greenhouse",
    "requests": 1,
@@ -5055,7 +5053,7 @@
   "cred": {
    "state": "ok",
    "returned": 2,
-   "seconds": 1.9,
+   "seconds": 0.5,
    "name": "CRED",
    "type": "lever",
    "requests": 1,
@@ -5064,7 +5062,7 @@
   "groww": {
    "state": "ok",
    "returned": 2,
-   "seconds": 0.1,
+   "seconds": 0.3,
    "name": "Groww",
    "type": "greenhouse",
    "requests": 1,
@@ -5073,7 +5071,7 @@
   "6sense": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "name": "6sense",
    "type": "greenhouse",
    "requests": 1,
@@ -5082,7 +5080,7 @@
   "datadog": {
    "state": "ok",
    "returned": 2,
-   "seconds": 0.4,
+   "seconds": 0.8,
    "name": "Datadog",
    "type": "greenhouse",
    "requests": 1,
@@ -5091,7 +5089,7 @@
   "agoda": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.5,
+   "seconds": 1.0,
    "name": "Agoda",
    "type": "greenhouse",
    "requests": 1,
@@ -5100,7 +5098,7 @@
   "avery-dennison": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "name": "Avery Dennison",
    "type": "smartrecruiters",
    "requests": 2,
@@ -5109,7 +5107,7 @@
   "razorpay": {
    "state": "ok",
    "returned": 3,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "name": "Razorpay",
    "type": "greenhouse",
    "requests": 1,
@@ -5127,7 +5125,7 @@
   "toast": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "name": "Toast",
    "type": "greenhouse",
    "requests": 1,
@@ -5136,7 +5134,7 @@
   "snowflake-ash": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "name": "Snowflake",
    "type": "ashby",
    "requests": 1,
@@ -5145,7 +5143,7 @@
   "twilio": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.2,
+   "seconds": 0.5,
    "name": "Twilio",
    "type": "greenhouse",
    "requests": 1,
@@ -5154,7 +5152,7 @@
   "newrelic": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.4,
+   "seconds": 0.9,
    "name": "New Relic",
    "type": "greenhouse",
    "requests": 1,
@@ -5163,7 +5161,7 @@
   "druva": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.2,
+   "seconds": 0.7,
    "name": "Druva",
    "type": "greenhouse",
    "requests": 1,
@@ -5172,7 +5170,7 @@
   "braze": {
    "state": "ok",
    "returned": 2,
-   "seconds": 0.5,
+   "seconds": 1.0,
    "name": "Braze",
    "type": "greenhouse",
    "requests": 1,
@@ -5181,7 +5179,7 @@
   "figma": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.2,
+   "seconds": 1.0,
    "name": "Figma",
    "type": "greenhouse",
    "requests": 1,
@@ -5190,7 +5188,7 @@
   "notion": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.3,
+   "seconds": 0.1,
    "name": "Notion",
    "type": "ashby",
    "requests": 1,
@@ -5199,7 +5197,7 @@
   "openai": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.7,
    "name": "OpenAI",
    "type": "ashby",
    "requests": 1,
@@ -5208,7 +5206,7 @@
   "sumologic": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.1,
+   "seconds": 0.3,
    "name": "Sumo Logic",
    "type": "greenhouse",
    "requests": 1,
@@ -5217,7 +5215,7 @@
   "clickhouse": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.2,
+   "seconds": 0.6,
    "name": "ClickHouse",
    "type": "ashby",
    "requests": 1,
@@ -5226,7 +5224,7 @@
   "flexport": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "name": "Flexport",
    "type": "greenhouse",
    "requests": 1,
@@ -5235,7 +5233,7 @@
   "harvey": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.4,
+   "seconds": 0.8,
    "name": "Harvey",
    "type": "ashby",
    "requests": 1,
@@ -5244,7 +5242,7 @@
   "samsara": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "name": "Samsara",
    "type": "greenhouse",
    "requests": 1,
@@ -5253,7 +5251,7 @@
   "atlan-ash": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.1,
+   "seconds": 0.7,
    "name": "Atlan",
    "type": "ashby",
    "requests": 1,
@@ -5262,7 +5260,7 @@
   "coinbase": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "name": "Coinbase",
    "type": "greenhouse",
    "requests": 1,
@@ -5271,7 +5269,7 @@
   "hackerone": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.2,
+   "seconds": 0.8,
    "name": "HackerOne",
    "type": "ashby",
    "requests": 1,
@@ -5280,7 +5278,7 @@
   "mixpanel": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.2,
+   "seconds": 0.4,
    "name": "Mixpanel",
    "type": "greenhouse",
    "requests": 1,
@@ -5289,7 +5287,7 @@
   "launchdarkly": {
    "state": "ok",
    "returned": 1,
-   "seconds": 0.3,
+   "seconds": 0.7,
    "name": "LaunchDarkly",
    "type": "greenhouse",
    "requests": 1,
@@ -5298,7 +5296,7 @@
   "neo4j": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 0.8,
    "name": "Neo4j",
    "type": "greenhouse",
    "requests": 1,
@@ -5307,7 +5305,7 @@
   "adyen": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 1.0,
    "name": "Adyen",
    "type": "greenhouse",
    "requests": 1,
@@ -5316,7 +5314,7 @@
   "duolingo": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.6,
+   "seconds": 1.1,
    "name": "Duolingo",
    "type": "greenhouse",
    "requests": 1,
@@ -5334,7 +5332,7 @@
   "pingidentity": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.3,
+   "seconds": 0.7,
    "name": "Ping Identity",
    "type": "greenhouse",
    "requests": 1,
@@ -5343,7 +5341,7 @@
   "zapier": {
    "state": "ok",
    "returned": 0,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "name": "Zapier",
    "type": "ashby",
    "requests": 1,
@@ -5366,9 +5364,8 @@
    "previously_verified": true
   },
   "alcon": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 21.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Alcon",
    "type": "workday",
    "requests": 4,
@@ -5377,7 +5374,7 @@
   "analog-devices": {
    "state": "ok",
    "returned": 7,
-   "seconds": 6.0,
+   "seconds": 90.4,
    "name": "Analog Devices",
    "type": "workday",
    "requests": 4,
@@ -5386,61 +5383,59 @@
   "autodesk": {
    "state": "ok",
    "returned": 0,
-   "seconds": 6.3,
+   "seconds": 196.7,
    "name": "Autodesk",
    "type": "workday",
-   "requests": 2,
+   "requests": 5,
    "previously_verified": true
   },
   "danaher": {
    "state": "ok",
    "returned": 13,
-   "seconds": 66.4,
+   "seconds": 394.4,
    "name": "Danaher",
    "type": "workday",
-   "requests": 8,
+   "requests": 9,
    "previously_verified": true
   },
   "f5": {
    "state": "ok",
    "returned": 1,
-   "seconds": 4.5,
+   "seconds": 45.2,
    "name": "F5",
    "type": "workday",
-   "requests": 3,
+   "requests": 4,
    "previously_verified": true
   },
   "fortrea": {
-   "state": "ok",
-   "returned": 3,
-   "seconds": 64.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Fortrea",
    "type": "workday",
-   "requests": 8,
+   "requests": 6,
    "previously_verified": true
   },
   "gartner": {
    "state": "ok",
    "returned": 13,
-   "seconds": 18.4,
+   "seconds": 16.7,
    "name": "Gartner",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "guidewire-software": {
    "state": "ok",
    "returned": 13,
-   "seconds": 51.4,
+   "seconds": 118.3,
    "name": "Guidewire Software",
    "type": "workday",
-   "requests": 7,
+   "requests": 9,
    "previously_verified": true
   },
   "jll": {
-   "state": "ok",
-   "returned": 19,
-   "seconds": 6.7,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "JLL",
    "type": "workday",
    "requests": 4,
@@ -5449,10 +5444,10 @@
   "logitech": {
    "state": "ok",
    "returned": 2,
-   "seconds": 81.8,
+   "seconds": 137.2,
    "name": "Logitech",
    "type": "workday",
-   "requests": 7,
+   "requests": 9,
    "previously_verified": true
   },
   "lonza": {
@@ -5464,9 +5459,8 @@
    "previously_verified": true
   },
   "medtronic": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 6.1,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Medtronic",
    "type": "workday",
    "requests": 4,
@@ -5483,25 +5477,23 @@
   "motorola-solutions": {
    "state": "ok",
    "returned": 2,
-   "seconds": 146.4,
+   "seconds": 343.9,
    "name": "Motorola Solutions",
    "type": "workday",
-   "requests": 9,
+   "requests": 11,
    "previously_verified": true
   },
   "parexel": {
-   "state": "ok",
-   "returned": 9,
-   "seconds": 62.8,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Parexel",
    "type": "workday",
-   "requests": 9,
+   "requests": 4,
    "previously_verified": true
   },
   "proofpoint": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 58.7,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Proofpoint",
    "type": "workday",
    "requests": 4,
@@ -5516,39 +5508,35 @@
    "previously_verified": true
   },
   "sabre": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 27.2,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Sabre",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "sprinklr": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 32.8,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Sprinklr",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "the-hartford": {
-   "state": "ok",
-   "returned": 6,
-   "seconds": 78.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "The Hartford",
    "type": "workday",
-   "requests": 6,
+   "requests": 4,
    "previously_verified": true
   },
   "wex": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 16.3,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "WEX",
    "type": "workday",
-   "requests": 2,
+   "requests": 5,
    "previously_verified": true
   },
   "wolters-kluwer": {
@@ -5560,72 +5548,65 @@
    "previously_verified": true
   },
   "xylem": {
-   "state": "ok",
-   "returned": 19,
-   "seconds": 53.9,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Xylem",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "abbott": {
-   "state": "ok",
-   "returned": 5,
-   "seconds": 103.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Abbott",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "borgwarner": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "BorgWarner",
    "type": "workday",
    "requests": 6,
    "previously_verified": true
   },
-  "borgwarner": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 106.7,
-   "name": "BorgWarner",
-   "type": "workday",
-   "requests": 5,
-   "previously_verified": true
-  },
   "broadridge": {
-   "state": "ok",
-   "returned": 3,
-   "seconds": 330.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Broadridge",
    "type": "workday",
-   "requests": 11,
+   "requests": 7,
    "previously_verified": true
   },
   "cadence-design-systems": {
    "state": "ok",
    "returned": 1,
-   "seconds": 4.9,
+   "seconds": 426.1,
    "name": "Cadence Design Systems",
    "type": "workday",
-   "requests": 3,
+   "requests": 8,
    "previously_verified": true
   },
   "ciena": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 85.8,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Ciena",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "cigna-evernorth": {
-   "state": "ok",
-   "returned": 27,
-   "seconds": 161.7,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Cigna / Evernorth",
    "type": "workday",
-   "requests": 7,
+   "requests": 4,
    "previously_verified": true
   },
   "cushman-wakefield": {
-   "state": "ok",
-   "returned": 9,
-   "seconds": 6.1,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Cushman & Wakefield",
    "type": "workday",
    "requests": 4,
@@ -5640,81 +5621,73 @@
    "previously_verified": true
   },
   "dow": {
-   "state": "ok",
-   "returned": 12,
-   "seconds": 9.0,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Dow",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "equinix": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Equinix",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
-  "equinix": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 3.8,
-   "name": "Equinix",
-   "type": "workday",
-   "requests": 2,
-   "previously_verified": true
-  },
   "flex": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 6.4,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Flex",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "general-motors": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 22.2,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "General Motors",
    "type": "workday",
-   "requests": 2,
+   "requests": 4,
    "previously_verified": true
   },
   "hp-inc": {
-   "state": "ok",
-   "returned": 15,
-   "seconds": 46.2,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "HP Inc.",
    "type": "workday",
-   "requests": 4,
+   "requests": 5,
    "previously_verified": true
   },
   "iqvia": {
    "state": "ok",
    "returned": 5,
-   "seconds": 5.9,
+   "seconds": 410.8,
    "name": "IQVIA",
    "type": "workday",
-   "requests": 4,
+   "requests": 8,
    "previously_verified": true
   },
   "kraft-heinz": {
-   "state": "ok",
-   "returned": 30,
-   "seconds": 49.9,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Kraft Heinz",
    "type": "workday",
-   "requests": 7,
+   "requests": 8,
    "previously_verified": true
   },
   "levi-strauss": {
-   "state": "ok",
-   "returned": 13,
-   "seconds": 381.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Levi Strauss & Co.",
    "type": "workday",
-   "requests": 10,
+   "requests": 6,
    "previously_verified": true
   },
   "stryker": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 16.9,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Stryker",
    "type": "workday",
    "requests": 4,
@@ -5723,594 +5696,584 @@
   "thomson-reuters": {
    "state": "ok",
    "returned": 5,
-   "seconds": 66.1,
+   "seconds": 250.9,
    "name": "Thomson Reuters",
    "type": "workday",
-   "requests": 4,
+   "requests": 6,
    "previously_verified": true
   },
   "workday": {
    "state": "ok",
    "returned": 0,
-   "seconds": 66.0,
+   "seconds": 75.9,
    "name": "Workday",
    "type": "workday",
-   "requests": 3,
+   "requests": 2,
    "previously_verified": true
   },
   "becton-dickinson": {
    "state": "ok",
    "returned": 2,
-   "seconds": 34.0,
+   "seconds": 265.7,
    "name": "BD (Becton Dickinson)",
-   "type": "workday",
-   "requests": 4,
-   "previously_verified": true
-  },
-  "3m": {
-   "state": "ok",
-   "returned": 14,
-   "seconds": 49.5,
-   "name": "3M",
    "type": "workday",
    "requests": 5,
    "previously_verified": true
   },
+  "3m": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "3M",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
   "allstate": {
-   "state": "ok",
-   "returned": 0,
-   "seconds": 53.6,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Allstate",
    "type": "workday",
-   "requests": 2,
+   "requests": 4,
    "previously_verified": true
   },
   "amgen": {
-   "state": "ok",
-   "returned": 37,
-   "seconds": 30.5,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Amgen",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "applied-materials": {
-   "state": "ok",
-   "returned": 5,
-   "seconds": 39.1,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Applied Materials",
    "type": "workday",
-   "requests": 5,
+   "requests": 4,
    "previously_verified": true
   },
   "aptiv": {
-   "state": "ok",
-   "returned": 3,
-   "seconds": 329.2,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Aptiv",
    "type": "workday",
-   "requests": 8,
+   "requests": 4,
    "previously_verified": true
   },
   "att": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 27.1,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "AT&T",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "baker-hughes": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 6,
-   "seconds": 79.0,
+   "seconds": 121.7,
    "name": "Baker Hughes",
    "type": "workday",
    "requests": 4,
    "previously_verified": true
   },
   "blue-yonder": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 6,
-   "seconds": 325.6,
+   "seconds": 88.6,
    "name": "Blue Yonder",
    "type": "workday",
-   "requests": 8,
+   "requests": 3,
    "previously_verified": true
   },
   "boeing": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 16.9,
+   "state": "error",
+   "error": "Throttled: HTTP 429",
    "name": "Boeing",
    "type": "workday",
-   "requests": 3,
+   "requests": 4,
    "previously_verified": true
   },
   "bristol-myers-squibb": {
    "state": "ok",
    "returned": 7,
-   "seconds": 76.7,
+   "seconds": 47.5,
    "name": "Bristol Myers Squibb",
    "type": "workday",
-   "requests": 4,
+   "requests": 2,
    "previously_verified": true
   },
   "carrier": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 213.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Carrier",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "cencora": {
-   "state": "ok",
-   "returned": 14,
-   "seconds": 360.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Cencora",
    "type": "workday",
-   "requests": 9,
+   "requests": 0,
    "previously_verified": true
   },
   "chevron": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 211.8,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Chevron",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "cisco": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Cisco",
    "type": "workday",
-   "requests": 5,
+   "requests": 0,
    "previously_verified": true
   },
   "clarivate": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Clarivate",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "crowdstrike": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "CrowdStrike",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "disney": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 96.4,
+   "seconds": 0.0,
    "name": "Disney",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "dupont": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 63.6,
+   "seconds": 0.0,
    "name": "DuPont",
    "type": "workday",
-   "requests": 2,
+   "requests": 0,
    "previously_verified": true
   },
   "dxc-technology": {
-   "state": "ok",
-   "returned": 21,
-   "seconds": 6.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "DXC Technology",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "ebay": {
-   "state": "ok",
-   "returned": 19,
-   "seconds": 135.9,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "eBay",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "ecolab": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 8.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Ecolab",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "edwards-lifesciences": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 135.0,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Edwards Lifesciences",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "fico": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 4.4,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "FICO",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "fis": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 156.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "FIS",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "fiserv": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 187.9,
+   "seconds": 0.0,
    "name": "Fiserv",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "ge-healthcare": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 118.9,
+   "seconds": 0.0,
    "name": "GE HealthCare",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "ge-vernova": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 116.1,
+   "seconds": 0.0,
    "name": "GE Vernova",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "genesys": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 6.1,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Genesys",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "gilead-sciences": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 5.7,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Gilead Sciences",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "globalfoundries": {
-   "state": "ok",
-   "returned": 13,
-   "seconds": 8.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "GlobalFoundries",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "guidehouse": {
-   "state": "ok",
-   "returned": 15,
-   "seconds": 8.3,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Guidehouse",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "hpe": {
-   "state": "ok",
-   "returned": 9,
-   "seconds": 312.9,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Hewlett Packard Enterprise",
    "type": "workday",
-   "requests": 8,
+   "requests": 0,
    "previously_verified": true
   },
   "huron-consulting": {
-   "state": "ok",
-   "returned": 20,
-   "seconds": 7.8,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Huron Consulting",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "illumina": {
-   "state": "ok",
-   "returned": 15,
-   "seconds": 7.1,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Illumina",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "jabil": {
-   "state": "ok",
-   "returned": 6,
-   "seconds": 294.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Jabil",
    "type": "workday",
-   "requests": 8,
+   "requests": 0,
    "previously_verified": true
   },
   "kantar": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 90.4,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Kantar",
    "type": "workday",
-   "requests": 7,
+   "requests": 0,
    "previously_verified": true
   },
   "kla": {
-   "state": "ok",
-   "returned": 15,
-   "seconds": 8.8,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "KLA",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "kone": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "KONE",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "labcorp": {
-   "state": "ok",
-   "returned": 2,
-   "seconds": 79.7,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Labcorp",
    "type": "workday",
-   "requests": 9,
+   "requests": 0,
    "previously_verified": true
   },
   "maersk": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 104.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Maersk",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "manhattan-associates": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 235.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Manhattan Associates",
    "type": "workday",
-   "requests": 7,
+   "requests": 0,
    "previously_verified": true
   },
   "mars": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 122.3,
+   "seconds": 0.0,
    "name": "Mars",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "marvell-technology": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 16.3,
+   "seconds": 0.0,
    "name": "Marvell Technology",
    "type": "workday",
-   "requests": 2,
+   "requests": 0,
    "previously_verified": true
   },
   "merck-msd": {
-   "state": "ok",
-   "returned": 17,
-   "seconds": 196.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Merck (MSD)",
    "type": "workday",
-   "requests": 6,
+   "requests": 0,
    "previously_verified": true
   },
   "micron-technology": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 77.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Micron Technology",
    "type": "workday",
-   "requests": 7,
+   "requests": 0,
    "previously_verified": true
   },
   "nike": {
-   "state": "ok",
-   "returned": 6,
-   "seconds": 35.0,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Nike",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "nissan": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Nissan",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "philips": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Philips",
    "type": "workday",
-   "requests": 7,
+   "requests": 0,
    "previously_verified": true
   },
   "ptc": {
-   "state": "ok",
-   "returned": 13,
-   "seconds": 30.1,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "PTC",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "pvh-corp": {
-   "state": "ok",
-   "returned": 6,
-   "seconds": 134.5,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "PVH Corp.",
    "type": "workday",
-   "requests": 8,
+   "requests": 0,
    "previously_verified": true
   },
   "rackspace-technology": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Rackspace Technology",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "red-hat": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 47.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Red Hat",
    "type": "workday",
-   "requests": 2,
+   "requests": 0,
    "previously_verified": true
   },
   "roche": {
-   "state": "ok",
-   "returned": 8,
-   "seconds": 192.2,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Roche",
    "type": "workday",
-   "requests": 7,
+   "requests": 0,
    "previously_verified": true
   },
   "rockwell-automation": {
-   "state": "ok",
-   "returned": 7,
-   "seconds": 61.6,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Rockwell Automation",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "rolls-royce": {
-   "state": "error",
-   "error": "Throttled: HTTP 429",
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Rolls-Royce",
    "type": "workday",
-   "requests": 4,
+   "requests": 0,
    "previously_verified": true
   },
   "rsm": {
-   "state": "ok",
-   "returned": 3,
-   "seconds": 103.5,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "RSM",
    "type": "workday",
-   "requests": 5,
+   "requests": 0,
    "previously_verified": true
   },
   "sailpoint": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 32.9,
+   "seconds": 0.0,
    "name": "SailPoint",
    "type": "workday",
-   "requests": 2,
+   "requests": 0,
    "previously_verified": true
   },
   "thermo-fisher-scientific": {
-   "state": "ok",
-   "returned": 4,
-   "seconds": 121.7,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Thermo Fisher Scientific",
    "type": "workday",
-   "requests": 5,
+   "requests": 0,
    "previously_verified": true
   },
   "trimble": {
-   "state": "ok",
-   "returned": 1,
-   "seconds": 56.4,
+   "state": "budget_exhausted",
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Trimble",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "unisys": {
    "state": "budget_exhausted",
-   "returned": 10,
-   "seconds": 94.9,
+   "returned": 0,
+   "seconds": 0.0,
    "name": "Unisys",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   },
   "verizon": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 2.4,
+   "seconds": 0.0,
    "name": "Verizon",
    "type": "workday",
-   "requests": 2,
+   "requests": 0,
    "previously_verified": true
   },
   "zoom": {
-   "state": "ok",
+   "state": "budget_exhausted",
    "returned": 0,
-   "seconds": 73.4,
+   "seconds": 0.0,
    "name": "Zoom",
    "type": "workday",
-   "requests": 3,
+   "requests": 0,
    "previously_verified": true
   }
  },
  "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
  "history": [
-  {
-   "started": "2026-12-07T09:00:47Z",
-   "duration_seconds": 921,
-   "trigger": "schedule",
-   "qualified_primary": 37,
-   "qualified_secondary": 189,
-   "linkedin_ok": 0,
-   "linkedin_queries": 430,
-   "ats_ok": 5,
-   "observations": 148
-  },
   {
    "started": "2026-12-08T02:46:58Z",
    "duration_seconds": 913,
@@ -6794,6 +6757,17 @@
    "linkedin_queries": 215,
    "ats_ok": 222,
    "observations": 3296
+  },
+  {
+   "started": "2026-12-26T01:19:19Z",
+   "duration_seconds": 1351,
+   "trigger": "schedule",
+   "qualified_primary": 15,
+   "qualified_secondary": 68,
+   "linkedin_ok": 209,
+   "linkedin_queries": 215,
+   "ats_ok": 135,
+   "observations": 2820
   }
  ]
 }
