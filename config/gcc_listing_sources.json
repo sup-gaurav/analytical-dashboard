@@ -4,9 +4,9 @@
     "name": "Lloyds Banking Group",
     "careers_url": "https://www.lloydstechnologycentre.com/",
     "ats": {
-      "type": "public_listings",
-      "format": "workday_sitemap",
-      "url": "https://lbg.wd3.myworkdayjobs.com/Lloyds_Technology_Centre/siteMap.xml"
+      "type": "workday",
+      "host": "lbg.wd3.myworkdayjobs.com",
+      "site": "Lloyds_Technology_Centre"
     }
   },
   {
@@ -14,9 +14,9 @@
     "name": "Sun Life Financial",
     "careers_url": "https://www.sunlife.com/slgs/en/careers/",
     "ats": {
-      "type": "public_listings",
-      "format": "workday_sitemap",
-      "url": "https://sunlife.wd3.myworkdayjobs.com/Experienced-Jobs/siteMap.xml"
+      "type": "workday",
+      "host": "sunlife.wd3.myworkdayjobs.com",
+      "site": "Experienced-Jobs"
     }
   },
   {
@@ -24,9 +24,9 @@
     "name": "Ameriprise Financial",
     "careers_url": "https://www.ameriprise.com/careers/india-jobs",
     "ats": {
-      "type": "public_listings",
-      "format": "workday_sitemap",
-      "url": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise/siteMap.xml"
+      "type": "workday",
+      "host": "ameriprise.wd5.myworkdayjobs.com",
+      "site": "Ameriprise"
     }
   },
   {

@@ -151,20 +151,23 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
         "Referer": f"https://{host}/{site}",
     }
     search_terms = settings.get("workday_terms") or terms
-    seen_paths, rows = {}, []
+    # A refused portal is tried again later in the same scan; `_progress` lets it continue instead of starting over.
+    progress = settings.get("_progress")
+    progress = {} if progress is None else progress
+    seen_paths, rows, done = progress.setdefault("seen", {}), progress.setdefault("rows", []), progress.setdefault("done", set())
 
     def finish(state):
-        for row in rows:
-            row.pop("_detail", None)
-        return rows, state
+        return [{k: v for k, v in row.items() if k != "_detail"} for row in rows], state
 
     india_only = bool(cfg.get("india_only"))
     gulf_only = bool(cfg.get("gulf_only"))
     india_search = bool(cfg.get("india_search"))
     country_facet = cfg.get("country_facet") or "locationCountry"
-    facet_ok = not india_only and not india_search and not gulf_only
+    facet_ok = progress.get("facet_ok", not india_only and not india_search and not gulf_only)
     for term in search_terms:
         for page in range(settings.get("max_pages", 2)):
+            if (term, page) in done:
+                continue
             if budget.spent:
                 return finish("budget_exhausted")
             query_text = f"{term} India" if (india_search or (not facet_ok and not india_only and not gulf_only)) else term
@@ -174,7 +177,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
             try:
                 resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
                 if resp.status_code in (400, 422) and facet_ok:
-                    facet_ok = False  # this tenant names its country facet differently
+                    facet_ok = progress["facet_ok"] = False  # this tenant names its country facet differently
                     body["appliedFacets"] = {}
                     body["searchText"] = f"{term} India"
                     resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
@@ -219,7 +222,9 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
                          "workday", posted_text=post.get("postedOn"),
                          work_mode=_detect_work_mode(title, loc_out), _detail=root + path)
                 )
+            done.add((term, page))
             if len(postings) < 20:
+                done.update((term, p) for p in range(page, settings.get("max_pages", 2)))
                 break
     for row in _prioritize_details(rows, settings):
         if budget.spent:

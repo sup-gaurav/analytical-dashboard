@@ -17,6 +17,9 @@ on:
       rotate:
         type: string
         default: '0'
+      minutes:
+        type: number
+        default: 22
 
 permissions:
   contents: read
@@ -24,7 +27,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: ${{ inputs.minutes + 13 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,9 +43,10 @@ jobs:
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
           ROTATE: ${{ inputs.rotate }}
+          MINUTES: ${{ inputs.minutes }}
           SHARD: ats-shard-${{ inputs.slice }}.json
         run: |
-          ARGS=(--ats-mode "$MODE" --ats-start "$START" --ats-shard-out "$SHARD" --ats-minutes 22 --workday-rotate "$ROTATE")
+          ARGS=(--ats-mode "$MODE" --ats-start "$START" --ats-shard-out "$SHARD" --ats-minutes "$MINUTES" --workday-rotate "$ROTATE")
           if [ -n "$END" ]; then
             ARGS+=(--ats-end "$END")
           fi

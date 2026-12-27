@@ -285,7 +285,10 @@ class Scan:
         return count
 
     # ------------------------------------------------------------ ATS
-    CLUSTER_PAUSES = (120, 240, 300)  # seconds to leave a Workday cluster alone after each refusal in a row
+    # Measured from GitHub's servers (27 Dec 2026): after about three minutes Workday lets one to three
+    # requests through, then refuses again. So: one request, wait, continue where the portal stopped.
+    CLUSTER_PAUSE = 170
+    CLUSTER_MAX_REFUSALS = 12  # in a row; then the cluster is left alone for the rest of the scan
     READ_STATES = ("ok", "capped")  # "capped": the portal was read, but it lists only part of its postings
     WORKDAY_REREAD_HOURS = 12
 
@@ -364,13 +367,17 @@ class Scan:
                 elif source.get("detail_try"):
                     settings["_tried_ids"].add(sid)
 
+        progress: dict[str, dict] = {}
+        if getattr(self.args, "workday_rotate", 0):
+            settings["max_details_per_employer"] = 2  # where requests are scarce, reading more portals comes first
+
         def work(emp):
             is_wd = self._is_workday_target(emp)
             # A refused Workday request is not repeated here: read_cluster() waits for the whole cluster instead.
             http = Http(min_gap=1.5 if is_wd else 0.25, max_gap=2.3 if is_wd else 0.55, timeout=20,
                         retry_throttled=not is_wd, shared_pace=shared_pace)
             seen_at = now_utc()
-            rows, status = ats.scan_employer(http, emp, terms, settings, budget)
+            rows, status = ats.scan_employer(http, emp, terms, {**settings, "_progress": progress.setdefault(emp["id"], {})}, budget)
             return emp, rows, status, seen_at, http.requests
 
         groups: dict[str, list[dict]] = {}
@@ -392,22 +399,24 @@ class Scan:
 
     def read_cluster(self, emps: list[dict], work, budget) -> list[tuple]:
         """Read one Workday cluster in turn. The limit is shared by the whole cluster, so after a refusal
-        nothing more is sent to it until a pause has passed, and it is left alone once every pause is used."""
-        queue, results, refusals = list(emps), {}, 0
+        nothing more is sent to it until a pause has passed. A portal that is partly read keeps its turn;
+        one that gave nothing goes to the back."""
+        queue, results, refusals, made = list(emps), {}, 0, Counter()
         while queue:
             emp = queue.pop(0)
             result = work(emp)
-            results[emp["id"]] = result
+            made[emp["id"]] += result[4]
+            results[emp["id"]] = (*result[:4], made[emp["id"]])
             status = result[2]
             if "429" not in f"{status.get('state')} {status.get('error')}" and status.get("state") != "throttled":
                 refusals = 0
                 continue
-            if not result[1]:
-                queue.append(emp)  # nothing was read: try it again later in this scan
-            if refusals >= len(self.CLUSTER_PAUSES) or budget.left < self.CLUSTER_PAUSES[refusals] + 30:
+            answered = result[4] > 1 and emp["ats"]["type"] == "workday"  # only this reader can continue where it stopped
+            queue.insert(0 if answered else len(queue), emp)
+            refusals = 1 if answered else refusals + 1
+            if refusals >= self.CLUSTER_MAX_REFUSALS or budget.left < self.CLUSTER_PAUSE + 30:
                 break
-            time.sleep(self.CLUSTER_PAUSES[refusals])
-            refusals += 1
+            time.sleep(self.CLUSTER_PAUSE)
         for emp in queue:
             results.setdefault(emp["id"], (emp, [], {"state": "throttled", "error": "cluster_limit_reached", "returned": 0}, now_utc(), 0))
         return list(results.values())

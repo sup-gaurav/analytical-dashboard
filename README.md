@@ -54,7 +54,7 @@ python -m http.server --directory site      # view the dashboard
 
 ## Workday portals from your own computer
 
-Workday rate-limits GitHub's shared servers, so each GitHub scan tries only the 40 portals that have waited longest. To read all of them, run this once a day from the `main` branch:
+Workday rate-limits GitHub's shared servers, so each GitHub scan sends requests slowly for up to 75 minutes to the 40 portals that have waited longest, and usually reads only some of them. To read all of them, run this once a day from the `main` branch:
 
 ```bash
 python -m scanner.workday_local

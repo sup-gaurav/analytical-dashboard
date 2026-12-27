@@ -71,6 +71,7 @@ jobs:
       slice: 'wd'
       mode: 'workday'
       rotate: '40'
+      minutes: 75  # a slow trickle; the LinkedIn batches running alongside take longer than this
   scan:
     needs: [shard1, shard2, shard3, shard4, ats_nonwd, ats_wd]
     if: >-

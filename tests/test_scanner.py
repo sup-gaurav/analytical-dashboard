@@ -1332,11 +1332,12 @@ class CoverageRecoveryTests(unittest.TestCase):
 
     def test_workday_cluster_waits_after_a_refusal_then_continues(self):
         states, order, pauses = self.read_cluster(["ok", "429", "ok", "ok", "ok"])
-        self.assertEqual((set(states.values()), order, pauses), ({"ok"}, "abcdb", [pipeline.Scan.CLUSTER_PAUSES[0]]))
+        self.assertEqual((set(states.values()), order, pauses), ({"ok"}, "abcdb", [pipeline.Scan.CLUSTER_PAUSE]))
 
-    def test_workday_cluster_is_left_alone_after_every_pause_is_used(self):
-        states, order, pauses = self.read_cluster(["429"] * 9)
-        self.assertEqual((order, pauses), ("abcd", list(pipeline.Scan.CLUSTER_PAUSES)))
+    def test_workday_cluster_is_left_alone_after_too_many_refusals(self):
+        limit = pipeline.Scan.CLUSTER_MAX_REFUSALS
+        states, order, pauses = self.read_cluster(["429"] * 99)
+        self.assertEqual((order, len(pauses)), (("abcd" * limit)[:limit], limit - 1))
         self.assertEqual(set(states), set("abcd"))
         states, order, pauses = self.read_cluster(["429"] * 9, seconds=60)  # no time left for a pause
         self.assertEqual((order, pauses, states["d"]), ("a", [], "throttled"))
@@ -1361,6 +1362,36 @@ class CoverageRecoveryTests(unittest.TestCase):
         rows, status = ats.scan_employer(WdHttp(), self.portal("a"), ["x"], {"workday_terms": ["analytics", "analyst"]}, common.Budget(30))
         self.assertEqual((len(rows), status["state"]), (3, "throttled"))
         self.assertNotIn("_detail", rows[0])
+
+    def test_refused_workday_portal_continues_where_it_stopped(self):
+        """The whole run: two requests are answered per pause, and no answered request is repeated."""
+        asked = []
+
+        class Trickle:
+            def __init__(self, **kw):
+                self.requests = 0
+
+            def post(self, url, json=None, **kw):
+                self.requests += 1
+                if Trickle.left == 0:
+                    raise common.Throttled("HTTP 429")
+                Trickle.left -= 1
+                asked.append((url.split(".")[0], json["searchText"], json["offset"]))
+                n = len(asked)
+                posts = [{"title": "Analytics Manager", "externalPath": f"/job/Pune/x_{n}-{i}", "locationsText": "Pune, India"} for i in range(20)]
+                return type("Resp", (), {"status_code": 200, "json": lambda self: {"jobPostings": posts}})()
+
+            def get(self, url, **kw):
+                raise ValueError("no description")
+            _pace_key = staticmethod(common.Http._pace_key)
+        Trickle.left = 2
+        scan = make_scan(ats_mode="workday", workday_rotate=2)
+        scan.ats_targets = lambda: [self.portal("a"), self.portal("b")]
+        with patch.object(pipeline, "Http", Trickle), patch("time.sleep", side_effect=lambda s: setattr(Trickle, "left", 2)):
+            scan.run_ats(common.Budget(3600))
+        self.assertEqual({k: v["state"] for k, v in scan.ats_status.items()}, {"a": "ok", "b": "ok"})
+        self.assertEqual((len(asked), len(set(asked))), (12, 12))  # 2 portals x 3 terms x 2 pages
+        self.assertEqual(len({(o["via"], o["job_id"]) for o in scan.observations}), 240)
 
     def test_oracle_outage_is_named(self):
         class Down:
