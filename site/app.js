@@ -49,13 +49,16 @@ const UX = () => window.ADUX || null;
 const TL = () => window.ADTools || null;
 const PT = () => window.ADPortability || null;
 
+const VALID_TABS = new Set(['shortlist', 'pipeline', 'insights', 'employers', 'launcher', 'coverage', 'logic']);
+const DEFAULT_FILTERS = () => ({
+  window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '',
+  remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: '',
+  minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
+});
+
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
-  f: {
-    window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '',
-    remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: '',
-    minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
-  },
+  f: DEFAULT_FILTERS(),
   sort: {key: 'posted', dir: -1}, limit: 50, page: 1, pageSize: 50,
   ui: { showAdv: false, showSearchHelp: false, showViewMenu: false, activePresetId: '', compareIds: [], kbdIdx: -1, drawerId: null, triageQueue: [], triageIdx: 0, dataTab: 'backup', syncCode: '', mobileFiltersOpen: false },
   offlineCachedAt: null,
@@ -64,20 +67,80 @@ const S = {
   empF: {category: '', hiring: false, q: '', ats: '', watched: false},
   covF: {q: '', state: '', ats: ''},
   sim: {roleClass: 'core', tier: 'A', seniority: 'VP / Director / Head', expYears: '10', loc: 'primary', penCount: 0, ageHours: 12, applicants: 15, sas: true, python: true, sql: true, excel: true, biDomain: false},
+  _viewRestored: false,
 };
+
+function serializeViewState() {
+  return {
+    tab: S.tab,
+    f: { ...S.f, bands: [...S.f.bands], skills: [...S.f.skills] },
+    sort: { ...S.sort },
+    pageSize: S.pageSize,
+    activePresetId: S.ui.activePresetId || '',
+    showAdv: !!S.ui.showAdv,
+    empF: { ...S.empF },
+    covF: { ...S.covF },
+  };
+}
+function saveViewState() {
+  store.set('view_state', serializeViewState());
+}
+function restoreViewState() {
+  const saved = store.get('view_state', null);
+  if (!saved || typeof saved !== 'object') return false;
+  if (saved.tab && VALID_TABS.has(saved.tab)) S.tab = saved.tab;
+  if (saved.f && typeof saved.f === 'object') {
+    const base = DEFAULT_FILTERS();
+    const sf = saved.f;
+    S.f = {
+      ...base,
+      ...sf,
+      window: sf.window !== undefined && Number.isFinite(+sf.window) ? +sf.window : base.window,
+      bands: new Set(Array.isArray(sf.bands) ? sf.bands : []),
+      skills: new Set(Array.isArray(sf.skills) ? sf.skills : []),
+      minScore: Number.isFinite(+sf.minScore) ? +sf.minScore : 0,
+      minExp: Number.isFinite(+sf.minExp) ? +sf.minExp : 0,
+      maxApplicants: Number.isFinite(+sf.maxApplicants) ? +sf.maxApplicants : 0,
+    };
+  }
+  if (saved.sort && typeof saved.sort === 'object' && saved.sort.key) {
+    S.sort = { key: saved.sort.key, dir: saved.sort.dir === 1 ? 1 : -1 };
+  }
+  if (saved.pageSize !== undefined && Number.isFinite(+saved.pageSize)) {
+    S.pageSize = +saved.pageSize;
+    S.limit = S.pageSize || 50;
+  }
+  if (saved.activePresetId !== undefined) S.ui.activePresetId = String(saved.activePresetId || '');
+  if (saved.showAdv !== undefined) S.ui.showAdv = !!saved.showAdv;
+  if (saved.empF && typeof saved.empF === 'object') S.empF = { ...S.empF, ...saved.empF };
+  if (saved.covF && typeof saved.covF === 'object') S.covF = { ...S.covF, ...saved.covF };
+  S._viewRestored = true;
+  return true;
+}
+restoreViewState();
 if (ST()) ST().initVisit();
 
 /* ---------------------------------------------------------------- cross-scan mark fingerprints */
 const TRACKING_PARAMS = new Set(['trk', 'refid', 'trackingid', 'position', 'pagenum', 'currentpage', 'source']);
+function linkedinJobId(u) {
+  if (!u || !String(u).trim()) return '';
+  try {
+    const p = new URL(String(u).trim());
+    if (!/(^|\.)linkedin\.com$/i.test(p.hostname)) return '';
+    const m = /\/jobs\/view\/(?:[^/?#]*-)?(\d{6,})(?:[/?#]|$)/i.exec(p.pathname);
+    return m ? m[1] : '';
+  } catch (e) { return ''; }
+}
 function normUrl(u) {
   if (!u || !String(u).trim()) return '';
   try {
     const p = new URL(String(u).trim());
     if (!/^https?:$/i.test(p.protocol)) return '';
-    const host = p.host.toLowerCase();
+    let host = p.host.toLowerCase();
+    if (/(^|\.)linkedin\.com$/i.test(p.hostname)) host = 'www.linkedin.com';
     const path = p.pathname.replace(/\/+$/, '') || '/';
     let query = '';
-    if (!(host.includes('linkedin.com') && path.toLowerCase().includes('/jobs/view/'))) {
+    if (!(host === 'www.linkedin.com' && path.toLowerCase().includes('/jobs/view/'))) {
       const kept = [];
       p.searchParams.forEach((v, k) => {
         const kl = k.toLowerCase();
@@ -89,14 +152,20 @@ function normUrl(u) {
     return `${p.protocol.toLowerCase()}//${host}${path}${query}`;
   } catch (e) { return ''; }
 }
+function jobRawUrls(j) {
+  return [j.apply_url, ...(j.sources || []).map(s => s.url)].filter(Boolean);
+}
 function jobUrls(j) {
-  const raw = [j.apply_url, ...(j.sources || []).map(s => s.url)];
-  return [...new Set(raw.map(normUrl).filter(Boolean))];
+  return [...new Set(jobRawUrls(j).map(normUrl).filter(Boolean))];
+}
+function jobLinkedInIds(j) {
+  return [...new Set(jobRawUrls(j).map(linkedinJobId).filter(Boolean))];
 }
 function computeSharedUrls(jobs) {
   const counts = new Map();
   jobs.forEach(j => {
     jobUrls(j).forEach(u => counts.set(u, (counts.get(u) || 0) + 1));
+    jobLinkedInIds(j).forEach(lid => { const k = `li:${lid}`; counts.set(k, (counts.get(k) || 0) + 1); });
   });
   const shared = new Set();
   counts.forEach((n, u) => { if (n > 1) shared.add(u); });
@@ -107,7 +176,16 @@ function jobFingerprints(j) {
   (j.alt_ids || []).forEach(aid => { if (aid) fps.add(`id:${aid}`); });
   if (j.role_key) fps.add(`role:${j.role_key}`);
   jobUrls(j).forEach(u => { if (!S.sharedUrls.has(u)) fps.add(`url:${u}`); });
+  jobLinkedInIds(j).forEach(lid => { const k = `li:${lid}`; if (!S.sharedUrls.has(k)) fps.add(k); });
   return [...fps];
+}
+function markOf(j) {
+  if (!j) return '';
+  if (S.marks[j.id]) return S.marks[j.id];
+  const altHit = (j.alt_ids || []).find(a => S.marks[a]);
+  if (altHit) return S.marks[altHit];
+  const fpHit = jobFingerprints(j).find(fp => S.markFps[fp]);
+  return fpHit ? S.markFps[fpHit] : '';
 }
 function persistMarks() {
   store.set('marks', S.marks);
@@ -145,14 +223,22 @@ function setJobMark(id, value, skipPersist = false) {
   if (value) {
     S.marks[id] = value;
     fps.forEach(fp => { S.markFps[fp] = value; });
+    if (value === 'skip') {
+      S.ui.compareIds = S.ui.compareIds.filter(x => x !== id);
+      if (j && ST()) {
+        const key = ST().keyOf(j);
+        const pIdx = ST().data.pins.indexOf(key);
+        if (pIdx >= 0) { ST().data.pins.splice(pIdx, 1); ST().saveKey('pins'); }
+      }
+    }
   } else {
     delete S.marks[id];
     (j?.alt_ids || []).forEach(aid => { delete S.marks[aid]; });
     fps.forEach(fp => { delete S.markFps[fp]; });
   }
-  if (!skipPersist) { persistMarks(); if (ST()) ST().logActivity(`Mark ${value || 'New'}`, j ? `${j.company} · ${j.title}` : id); }
+  if (!skipPersist) { syncMarks(false); persistMarks(); if (ST()) ST().logActivity(`Mark ${value || 'New'}`, j ? `${j.company} · ${j.title}` : id); }
 }
-const isDone = j => ['applied', 'skip'].includes(S.marks[j.id]);
+const isDone = j => ['applied', 'skip'].includes(markOf(j));
 
 /* ---------------------------------------------------------------- time + scoring (mirrors scanner/scoring.py) */
 const HOUR = 3600e3;
@@ -233,9 +319,10 @@ async function load(quiet) {
     if (!quiet && !S._hashApplied) {
       S._hashApplied = true;
       const hadHash = applyHashState();
-      if (!hadHash) applyStartupPrefs();
+      if (!hadHash && !S._viewRestored) applyStartupPrefs();
+      else applyErgonomicPrefs();
     }
-    if (!quiet && S.status.secondary_window_used && !S._windowSet && S.f.window === 30) { S.f.window = 72; }
+    if (!quiet && S.status.secondary_window_used && !S._windowSet && !S._viewRestored && S.f.window === 30) { S.f.window = 72; }
     S._windowSet = true;
     return changed;
   } catch (e) {
@@ -295,8 +382,9 @@ function renderScanState() {
   b.classList.toggle('spin', !!running);
   b.lastElementChild.textContent = running ? 'Scanning' : 'Refresh';
 }
+const isHiddenFromFront = j => isDone(j) || !!(SR() && SR().isMuted(j, ST())) || !!(WF() && WF().isSnoozed(j, ST()));
 function renderTabs() {
-  const fresh = S.loaded && S.cfg ? shortlistBase().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded && !isDone(x.j) && (!S.f.hideReposts || !x.j.reposted)).length : null;
+  const fresh = S.loaded && S.cfg ? shortlistBase().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded && !isHiddenFromFront(x.j) && (!S.f.hideReposts || !x.j.reposted)).length : null;
   const pipeCount = (WF() && ST()) ? S.jobs.filter(j => WF().colOf(j, S.marks, ST()) && WF().colOf(j, S.marks, ST()) !== 'closed').length : null;
   const tabs = [['shortlist', 'Shortlist', fresh], ...(WF() ? [['pipeline', 'Pipeline', pipeCount]] : []), ...(IN() ? [['insights', 'Insights']] : []), ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
   $('#tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
@@ -436,7 +524,7 @@ const toolTags = j => {
   return tools.map(t => `<span class="tag good">${esc(t)}</span>`).join('')
     + pen.map(l => `<span class="tag bad" title="Penalized coding language">−${esc(l)}</span>`).join('');
 };
-const markSel = j => `<select class="mark" data-mark="${esc(j.id)}" data-testid="select-mark-${esc(j.id)}" aria-label="Tracking status for ${esc(j.title)}">${[['', 'New'], ['saved', 'Saved'], ['applied', 'Applied'], ['skip', 'Skip']].map(([v, l]) => `<option value="${v}"${(S.marks[j.id] || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+const markSel = j => `<select class="mark" data-mark="${esc(j.id)}" data-testid="select-mark-${esc(j.id)}" aria-label="Tracking status for ${esc(j.title)}">${[['', 'New'], ['saved', 'Saved'], ['applied', 'Applied'], ['skip', 'Skip']].map(([v, l]) => `<option value="${v}"${(markOf(j) || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 
 function syncSelection() {
   const ids = new Set(filtered().map(({j}) => j.id));
@@ -463,6 +551,7 @@ function bulkMark(value) {
   const ids = filtered().map(({j}) => j.id).filter(id => S.selected.has(id));
   if (!ids.length) return;
   ids.forEach(id => setJobMark(id, value, true));
+  syncMarks(false);
   persistMarks();
   S.selected.clear();
   render();
@@ -475,7 +564,7 @@ function viewShortlist() {
     return `<section class="view"><div class="panel empty" data-testid="empty-never-run"><h3>No scan has run yet</h3><p>The first scan runs at 9:00 AM IST, or start one now. It takes about 15 to 40 minutes.</p><button class="btn primary" data-act="refresh" data-testid="button-first-scan">${ico('refresh')} Run first scan</button></div></section>`;
   }
   const f = S.f;
-  const base = shortlistBase().filter(x => !x.L.excluded && !isDone(x.j) && (!f.hideReposts || !x.j.reposted));
+  const base = shortlistBase().filter(x => !x.L.excluded && !isHiddenFromFront(x.j) && (!f.hideReposts || !x.j.reposted));
   const in30 = base.filter(x => x.L.age != null && x.L.age <= w.primary_hours);
   const in7d = base.filter(x => x.L.age != null && x.L.age <= 168);
   const remoteCount = base.filter(x => workModeOf(x.j) === 'remote').length;
@@ -498,7 +587,7 @@ function viewShortlist() {
   const advCount = SR() ? SR().activeAdvCount(f) : 0;
   const penLangs = Object.keys(sc.penalties?.languages || {}).sort();
   const win = f.window || 1e9;
-  const topCandidates = shortlistBase().filter(x => !x.L.excluded && (win >= 1e9 || (x.L.age != null && x.L.age <= win)) && !isDone(x.j) && (!f.hideReposts || !x.j.reposted))
+  const topCandidates = shortlistBase().filter(x => !x.L.excluded && (win >= 1e9 || (x.L.age != null && x.L.age <= win)) && !isHiddenFromFront(x.j) && (!f.hideReposts || !x.j.reposted))
     .sort((a, b) => (a.j.reposted ? 1 : 0) - (b.j.reposted ? 1 : 0) || b.L.total - a.L.total || (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
   const top = [], seenTopRoles = new Set();
   for (const x of topCandidates) {
@@ -581,7 +670,7 @@ function viewShortlist() {
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
   <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span><button class="btn sm mobile-filter-toggle" data-act="toggle-mobile-filters" data-testid="button-mobile-filters">${S.ui.mobileFiltersOpen ? 'Hide filters' : 'Filters'}</button>${UX() ? `<button class="btn sm" data-act="toggle-view-menu" data-testid="button-view-menu">View</button><button class="btn sm ghost" data-act="open-recent" data-testid="button-recent">Recent</button><button class="btn sm ghost" data-act="copy-link" data-testid="button-copy-link" title="Copy shareable view URL">Link</button><button class="btn sm" data-act="start-triage" data-testid="button-start-triage">Focus Triage</button><button class="btn sm ghost" data-act="open-shortcuts" data-testid="button-shortcuts" title="Keyboard shortcuts (?)">?</button>` : ''}<button class="btn sm ghost" data-act="print-report" data-testid="button-print" title="Print / Save PDF">Print</button><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   ${UX() && S.ui.showViewMenu ? UX().renderViewMenu(prefs) : ''}
-  ${UX() ? UX().renderQuickDock(S.jobs, ST()) : ''}
+  ${UX() ? UX().renderQuickDock(S.jobs.filter(j => !isDone(j)), ST()) : ''}
   ${SR() ? SR().renderPresetBar(ST(), S.ui.activePresetId) : ''}
   <div class="filters${S.ui.mobileFiltersOpen ? '' : ' mob-collapsed'}" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
@@ -663,7 +752,7 @@ function openDrawer(id) {
     ${(kw.length || pen.length) ? `<div><h3 class="h3">Matched in the posting</h3><div class="tags" style="margin-top:12px">${kw.map(k => `<span class="tag good">${esc(k)}</span>`).join('')}${pen.map(p => `<span class="tag bad">${esc(p)} (downgraded)</span>`).join('')}</div></div>` : ''}
     ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${esc(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
     ${WF() ? WF().renderDrawerSections(j, ST(), fmtIST, applyUrl(j)) : ''}
-    ${UX() ? UX().renderSimilarSection(j, S.jobs) : ''}
+    ${UX() ? UX().renderSimilarSection(j, S.jobs.filter(x => !isDone(x))) : ''}
   </div>`;
   if (!d.open) d.showModal();
 }
@@ -988,6 +1077,7 @@ function applyPresetObj(p) {
   S.ui.activePresetId = p.id || '';
   S.page = 1;
   S.limit = S.pageSize || 50;
+  saveViewState();
   render();
 }
 function openMutesModal() {
@@ -1035,10 +1125,10 @@ function openPalette(query = '') {
 function runPaletteAct(act) {
   $('#palette')?.close();
   if (!act) return;
-  if (act.startsWith('tab:')) { S.tab = act.slice(4); render(); window.scrollTo(0, 0); return; }
+  if (act.startsWith('tab:')) { S.tab = act.slice(4); saveViewState(); render(); window.scrollTo(0, 0); return; }
   if (act.startsWith('preset:') && SR()) { const pr = SR().allPresets(ST()).find(x => x.id === act.slice(7)); if (pr) applyPresetObj(pr); return; }
   if (act.startsWith('open:')) return openDrawer(act.slice(5));
-  if (act.startsWith('emp:')) { S.tab = 'employers'; S.empF.q = (S.cfg?.employers.find(e => e.id === act.slice(4)) || {}).name || ''; render(); return; }
+  if (act.startsWith('emp:')) { S.tab = 'employers'; S.empF.q = (S.cfg?.employers.find(e => e.id === act.slice(4)) || {}).name || ''; saveViewState(); render(); return; }
   switch (act) {
     case 'triage': return startTriage();
     case 'reminders': return openRemindersModal();
@@ -1139,15 +1229,20 @@ function openDataModal(section = null) {
   m.innerHTML = PT().renderDataModal(ST(), getLegacyState(), { section: S.ui.dataTab, syncCode: S.ui.syncCode });
   if (!m.open) m.showModal();
 }
+function applyErgonomicPrefs() {
+  if (!ST()) return;
+  const p = ST().data.prefs || {};
+  document.documentElement.classList.toggle('reduced-motion', !!p.reducedMotion);
+  restartAutoRefresh();
+}
 function applyStartupPrefs() {
   if (!ST()) return;
   const p = ST().data.prefs || {};
-  if (p.defaultTab && ['shortlist', 'pipeline', 'insights', 'employers', 'launcher', 'coverage', 'logic'].includes(p.defaultTab)) S.tab = p.defaultTab;
+  if (p.defaultTab && VALID_TABS.has(p.defaultTab)) S.tab = p.defaultTab;
   if (p.defaultWindow !== undefined) S.f.window = +p.defaultWindow;
   if (p.defaultSort) S.sort = { key: p.defaultSort, dir: p.defaultSort === 'company' ? 1 : -1 };
   if (p.defaultPageSize !== undefined) { S.pageSize = +p.defaultPageSize; S.limit = S.pageSize || 50; }
-  document.documentElement.classList.toggle('reduced-motion', !!p.reducedMotion);
-  restartAutoRefresh();
+  applyErgonomicPrefs();
 }
 function restartAutoRefresh() {
   if (S._refreshTimer) { clearInterval(S._refreshTimer); S._refreshTimer = null; }
@@ -1215,7 +1310,7 @@ document.addEventListener('click', async e => {
   }
   if (d.dataTab) return openDataModal(d.dataTab);
   if (d.resetSec && ST()) {
-    ST().resetSection(d.resetSec, () => { S.marks = {}; S.markFps = {}; persistMarks(); });
+    ST().resetSection(d.resetSec, () => { S.marks = {}; S.markFps = {}; persistMarks(); if (d.resetSec === 'factory') store.del('view_state'); });
     render(); openDataModal('storage');
     toast(`Reset completed: ${d.resetSec}.`);
     return;
@@ -1276,7 +1371,7 @@ document.addEventListener('click', async e => {
     if (d.drillMode === 'remote') S.f.remoteOnly = true;
     if (d.drillSeniority) S.f.seniority = d.drillSeniority;
     if (d.drillPlatform) S.f.platform = d.drillPlatform;
-    S.tab = 'shortlist'; S.page = 1; S.limit = S.pageSize || 50; render(); window.scrollTo(0, 0); return;
+    S.tab = 'shortlist'; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); render(); window.scrollTo(0, 0); return;
   }
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
   if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.', true); return; }
@@ -1348,14 +1443,14 @@ document.addEventListener('click', async e => {
   if (t.id === 'btn-data') return openDataModal();
   if (t.id === 'btn-reminders') return openRemindersModal();
   if (t.id === 'btn-theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
-  if (d.goto) { e.preventDefault(); S.tab = d.goto; render(); window.scrollTo(0, 0); return; }
+  if (d.tab) { S.tab = d.tab; saveViewState(); render(); window.scrollTo(0, 0); return; }
+  if (d.goto) { e.preventDefault(); S.tab = d.goto; saveViewState(); render(); window.scrollTo(0, 0); return; }
   if (d.open) return openDrawer(d.open);
-  if (d.window != null) { S.f.window = +d.window; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
-  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
-  if (d.skill) { S.f.skills.has(d.skill) ? S.f.skills.delete(d.skill) : S.f.skills.add(d.skill); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
-  if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: d.sort === 'company' ? 1 : -1}; S.page = 1; return render(); }
-  if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
+  if (d.window != null) { S.f.window = +d.window; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); return render(); }
+  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); return render(); }
+  if (d.skill) { S.f.skills.has(d.skill) ? S.f.skills.delete(d.skill) : S.f.skills.add(d.skill); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); return render(); }
+  if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: d.sort === 'company' ? 1 : -1}; S.page = 1; saveViewState(); return render(); }
+  if (d.ecat != null) { S.empF.category = d.ecat; saveViewState(); return render(); }
   if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
   switch (d.act) {
     case 'refresh': return openRefresh();
@@ -1365,8 +1460,8 @@ document.addEventListener('click', async e => {
     case 'undo': return doUndo();
     case 'redo': return doRedo();
     case 'toggle-mobile-filters': S.ui.mobileFiltersOpen = !S.ui.mobileFiltersOpen; return render();
-    case 'toggle-delta': S.f.sinceLastVisit = !S.f.sinceLastVisit; S.page = 1; return render();
-    case 'dismiss-delta': if (ST()) { ST().data.deltaDismissedAt = ST().data.prevVisitAt; ST().saveKey('deltaDismissedAt'); S.f.sinceLastVisit = false; render(); } return;
+    case 'toggle-delta': S.f.sinceLastVisit = !S.f.sinceLastVisit; S.page = 1; saveViewState(); return render();
+    case 'dismiss-delta': if (ST()) { ST().data.deltaDismissedAt = ST().data.prevVisitAt; ST().saveKey('deltaDismissedAt'); S.f.sinceLastVisit = false; saveViewState(); render(); } return;
     case 'toggle-view-menu': S.ui.showViewMenu = !S.ui.showViewMenu; return render();
     case 'open-recent': return openRecentModal();
     case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
@@ -1412,7 +1507,7 @@ document.addEventListener('click', async e => {
       toast('Custom link saved.');
       return;
     }
-    case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; return render();
+    case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; saveViewState(); return render();
     case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
     case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
     case 'open-mutes': return openMutesModal();
@@ -1425,11 +1520,11 @@ document.addEventListener('click', async e => {
     case 'add-mute-company': { const v = $('#mute-company-input')?.value.trim(); if (v && SR()) { SR().addMuteCompany(v, ST()); openMutesModal(); render(); toast(`Muted ${v}.`); } return; }
     case 'add-mute-keyword': { const v = $('#mute-keyword-input')?.value.trim(); if (v && SR()) { SR().addMuteKeyword(v, ST()); openMutesModal(); render(); toast(`Muted keyword “${v}”.`); } return; }
     case 'more': S.limit += (S.pageSize || 50); S.page = 1; return render();
-    case 'show-all': S.pageSize = 0; S.page = 1; return render();
+    case 'show-all': S.pageSize = 0; S.page = 1; saveViewState(); return render();
     case 'page-prev': if (S.page > 1) { S.page -= 1; render(); window.scrollTo(0, 0); } return;
     case 'page-next': S.page += 1; render(); window.scrollTo(0, 0); return;
     case 'clear-selection': S.selected.clear(); return syncSelection();
-    case 'clear': S.f = {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: '', minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false}; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render();
+    case 'clear': S.f = { ...DEFAULT_FILTERS(), hideReposts: false, hideDone: true }; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); return render();
     case 'csv': return csv();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': $('#modal').classList.remove('cmp-modal'); return $('#modal').close();
@@ -1443,8 +1538,8 @@ document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (t.id === 'select-all-jobs') { S.selected = t.checked ? new Set(filtered().map(({j}) => j.id)) : new Set(); syncSelection(); }
   else if (d.selectJob != null) { t.checked ? S.selected.add(d.selectJob) : S.selected.delete(d.selectJob); syncSelection(); }
-  else if (d.sortSelect) { S.sort = {key: t.value, dir: t.value === 'company' ? 1 : -1}; S.page = 1; render(); }
-  else if (d.pagesize) { S.pageSize = +t.value; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (d.sortSelect) { S.sort = {key: t.value, dir: t.value === 'company' ? 1 : -1}; S.page = 1; saveViewState(); render(); }
+  else if (d.pagesize) { S.pageSize = +t.value; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); render(); }
   else if (t.id === 'import-json-file' && t.files?.[0]) {
     const reader = new FileReader();
     reader.onload = () => { const ta = $('#import-json-text'); if (ta) ta.value = String(reader.result || ''); toast('JSON file loaded into preview.'); };
@@ -1466,12 +1561,12 @@ document.addEventListener('change', e => {
   }
   else if (d.prefDensity && ST()) { ST().data.prefs.density = t.value; ST().saveKey('prefs'); render(); }
   else if (d.prefCol && ST()) { ST().data.prefs.columns = ST().data.prefs.columns || {}; ST().data.prefs.columns[d.prefCol] = t.checked; ST().saveKey('prefs'); render(); }
-  else if (d.adv) { const k = d.adv; S.f[k] = (k === 'minScore' || k === 'minExp' || k === 'maxApplicants') ? +t.value : t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
-  else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
-  else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
-  else if (d.et) { S.empF[d.et] = t.checked; render(); }
-  else if (d.ef) { S.empF[d.ef] = t.value; render(); }
-  else if (d.cf) { S.covF[d.cf] = t.value; render(); }
+  else if (d.adv) { const k = d.adv; S.f[k] = (k === 'minScore' || k === 'minExp' || k === 'maxApplicants') ? +t.value : t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); render(); }
+  else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); render(); }
+  else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); render(); }
+  else if (d.et) { S.empF[d.et] = t.checked; saveViewState(); render(); }
+  else if (d.ef) { S.empF[d.ef] = t.value; saveViewState(); render(); }
+  else if (d.cf) { S.covF[d.cf] = t.value; saveViewState(); render(); }
   else if (d.sim) { S.sim[d.sim] = t.value; render(); }
   else if (d.simBool) { S.sim[d.simBool] = t.checked; render(); }
   else if (d.tplJob && WF()) {
@@ -1486,13 +1581,16 @@ window.addEventListener('storage', e => {
   if (e.key === 'crjs.marks' || e.key === 'crjs.mark_fps') {
     syncMarks(true);
     render();
+  } else if (e.key === 'crjs.view_state') {
+    restoreViewState();
+    render();
   }
 });
 window.addEventListener('hashchange', () => { if (applyHashState()) render(); });
 document.addEventListener('input', e => {
-  if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
-  else if (e.target.id === 'emp-q') { S.empF.q = e.target.value; clearTimeout(S._eq); S._eq = setTimeout(() => render(true), 120); }
-  else if (e.target.id === 'cov-q') { S.covF.q = e.target.value; clearTimeout(S._cq); S._cq = setTimeout(() => render(true), 120); }
+  if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; saveViewState(); clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
+  else if (e.target.id === 'emp-q') { S.empF.q = e.target.value; saveViewState(); clearTimeout(S._eq); S._eq = setTimeout(() => render(true), 120); }
+  else if (e.target.id === 'cov-q') { S.covF.q = e.target.value; saveViewState(); clearTimeout(S._cq); S._cq = setTimeout(() => render(true), 120); }
   else if (e.target.id === 'palette-q' && UX()) {
     const items = S._paletteItems || [];
     const listEl = $('#palette-list');

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>View state persistence and LinkedIn ID skip regression</title>
+<body>
+<a id="skip-link" href="#main">Skip</a>
+<div id="scan-state"></div><button id="btn-refresh"><span></span><span>Refresh</span></button>
+<button id="btn-theme"></button><nav id="tabs"></nav><main id="main"></main>
+<dialog id="drawer"></dialog><dialog id="modal"></dialog><div id="toast"></div>
+<pre id="test-result">RUNNING</pre>
+<script>
+(async () => {
+  const output = document.querySelector('#test-result');
+  const PHASE_KEY = 'crjs.test.vp_phase';
+  const BACKUP_KEY = 'crjs.test.vp_backup';
+  const COUNT_KEY = 'crjs.test.vp_count';
+  const KEYS = ['crjs.marks', 'crjs.mark_fps', 'crjs.view_state'];
+  const restore = () => {
+    const raw = sessionStorage.getItem(BACKUP_KEY);
+    if (raw) {
+      const b = JSON.parse(raw);
+      KEYS.forEach(k => b[k] == null ? localStorage.removeItem(k) : localStorage.setItem(k, b[k]));
+      sessionStorage.removeItem(BACKUP_KEY);
+    }
+    sessionStorage.removeItem(PHASE_KEY);
+    sessionStorage.removeItem(COUNT_KEY);
+  };
+  window.addEventListener('error', e => { output.textContent = 'FAIL: ' + e.message; restore(); });
+
+  const now = Date.now();
+  const isoAgo = h => new Date(now - h * 3600e3).toISOString();
+  const mkJob = ov => ({
+    id: 'j', role_key: 'rk', alt_ids: [],
+    title: 'VP - Analytics', company: 'Barclays', employer_id: 'barclays', category: 'A', tier: 'A1',
+    location: 'Mumbai, India', locations: ['Mumbai, India'], city: 'Mumbai', cities: ['Mumbai'], city_group: 'primary',
+    posted_at: isoAgo(3), original_posted_at: isoAgo(3), precision: 'hour', posted_source: 'linkedin', posted_text: '3 hours ago',
+    first_seen: isoAgo(3), last_seen: isoAgo(0.1), in_latest_scan: true, platforms: ['linkedin'], ats_only: false, reposted: false,
+    sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/11111111', posted_text: '3 hours ago', via: []}],
+    score: {total: 92, base: 82, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    matched: {sas: ['SAS'], core_stack: ['Python', 'SQL', 'Advanced Excel'], bi_domain: []}, penalized: [],
+    excluded: null, band: 'Tier 1', closed: false, excerpt: 'Lead analytics with SAS, Python, SQL.', desc_chars: 250,
+    ...ov,
+  });
+
+  const scan1Jobs = [
+    mkJob({
+      id: 'vp-li-v1', role_key: 'barclays|vp analytics v1',
+      title: 'VP - Analytics', company: 'Barclays',
+      posted_at: isoAgo(2), first_seen: isoAgo(2),
+      sources: [{platform: 'linkedin', url: 'https://in.linkedin.com/jobs/view/vp-analytics-at-barclays-9876543210?trk=foo', posted_text: '2 hours ago', via: []}],
+      score: {total: 95, base: 85, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    mkJob({
+      id: 'vp-keep-24h', role_key: 'citi|head sas',
+      title: 'Head of SAS Analytics', company: 'Citi', employer_id: 'citi',
+      posted_at: isoAgo(5), first_seen: isoAgo(5),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/22222222', posted_text: '5 hours ago', via: []}],
+      score: {total: 88, base: 78, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    mkJob({
+      id: 'vp-older-50h', role_key: 'hsbc|dir analytics',
+      title: 'Director - Analytics', company: 'HSBC', employer_id: 'hsbc',
+      posted_at: isoAgo(50), first_seen: isoAgo(50),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/33333333', posted_text: '2 days ago', via: []}],
+      score: {total: 82, base: 72, cap: 100, role: 28, skills: 20, employer: 11, seniority: 20, location: 5, fresh: 6, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+  ];
+
+  // Phase 2 changes id, role_key, subdomain, and removes slug — only numeric LinkedIn job ID matches!
+  const scan2Jobs = [
+    mkJob({
+      id: 'vp-li-v2-completely-new', role_key: 'barclays|analytics vp renamed',
+      title: 'Analytics VP', company: 'Barclays',
+      posted_at: isoAgo(1), first_seen: isoAgo(1),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/9876543210', posted_text: '1 hour ago', via: []}],
+      score: {total: 96, base: 86, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
+    }),
+    scan1Jobs[1],
+    scan1Jobs[2],
+  ];
+
+  try {
+    const phase = sessionStorage.getItem(PHASE_KEY) || '1';
+    if (phase === '1') {
+      const b = {};
+      KEYS.forEach(k => { b[k] = localStorage.getItem(k); localStorage.removeItem(k); });
+      sessionStorage.setItem(BACKUP_KEY, JSON.stringify(b));
+    }
+
+    const cfg = await (await fetch('../../site/data/config.json')).json();
+    const status = {state: 'complete', secondary_window_used: true, finished: new Date().toISOString(), sources: {}, funnel: {}};
+    const activeJobs = phase === '1' ? scan1Jobs : scan2Jobs;
+    window.fetch = async url => ({ok: true, json: async () => String(url).includes('config.json') ? cfg : String(url).includes('status.json') ? status : String(url).includes('jobs.json') ? {jobs: activeJobs} : {workflow_runs: []}});
+    const app = document.createElement('script'); app.src = '../../site/app.js';
+    await new Promise((resolve, reject) => { app.onload = resolve; app.onerror = reject; document.body.appendChild(app); });
+    for (let i = 0; i < 100 && !document.querySelector('#tabs button'); i++) await new Promise(r => setTimeout(r, 10));
+
+    const $ = q => document.querySelector(q);
+    let count = Number(sessionStorage.getItem(COUNT_KEY) || 0);
+    const assert = (v, m) => { if (!v) throw Error(`[phase ${phase}] ${m}`); count++; };
+
+    if (phase === '1') {
+      // Wait for Shortlist table
+      for (let i = 0; i < 100 && !$('[data-testid="table-roles"]'); i++) await new Promise(r => setTimeout(r, 10));
+      // Choose 24h, SAS, sort=score
+      $('[data-testid="filter-window-24"]').click();
+      $('[data-testid="filter-skill-sas"]').click();
+      const sSel = $('[data-testid="select-sort"]');
+      sSel.value = 'score'; sSel.dispatchEvent(new Event('change', {bubbles: true}));
+      assert($('[data-testid="filter-window-24"]').getAttribute('aria-pressed') === 'true', '24h pressed');
+      // Skip Top-10 pick #1 (vp-li-v1)
+      $('[data-testid="button-skip-pick-1"]').click();
+      assert(!$('[data-testid="row-role-vp-li-v1"]'), 'skipped LinkedIn role hidden immediately');
+      assert(!$('[data-testid="pick-1"]')?.textContent.includes('Barclays'), 'skipped LinkedIn role removed from Top-10');
+      // Switch to 30h and verify secondary_window_used will NOT clobber it to 72h on reload
+      $('[data-testid="filter-window-30"]').click();
+      assert($('[data-testid="filter-window-30"]').getAttribute('aria-pressed') === 'true', '30h pressed before reload');
+
+      sessionStorage.setItem(COUNT_KEY, String(count));
+      sessionStorage.setItem(PHASE_KEY, '2');
+      location.reload();
+      return;
+    }
+
+    if (phase === '2') {
+      for (let i = 0; i < 100 && !$('[data-testid="table-roles"]'); i++) await new Promise(r => setTimeout(r, 10));
+      // Assert filters persisted cleanly across real reload (and secondary_window_used did not overwrite 30h -> 72h)
+      assert($('[data-testid="filter-window-30"]').getAttribute('aria-pressed') === 'true', '30h window persisted across reload');
+      assert($('[data-testid="filter-skill-sas"]').getAttribute('aria-pressed') === 'true', 'SAS skill filter persisted across reload');
+      assert($('[data-testid="select-sort"]').value === 'score', 'sort=score persisted across reload');
+      // Assert skipped LinkedIn job stays hidden even with new id, new role_key, different subdomain, and no slug
+      assert(!$('[data-testid="row-role-vp-li-v2-completely-new"]'), 'skipped LinkedIn role hidden via numeric li:<id> fingerprint');
+      assert($('[data-testid="tab-shortlist"] .n').textContent === '1', 'Shortlist tab count excludes skipped LinkedIn role');
+      assert($('[data-testid="kpi-0"] .v').textContent === '1', 'KPI 0 excludes skipped LinkedIn role');
+      assert(!!$('[data-testid="row-role-vp-keep-24h"]'), 'non-skipped 5h job visible inside 30h window');
+      assert(!$('[data-testid="row-role-vp-older-50h"]'), '50h job excluded by persisted 30h window');
+
+      // Switch to Employers tab, enter search query, and reload again
+      $('[data-testid="tab-employers"]').click();
+      const eq = $('#emp-q');
+      eq.value = 'Barclays'; eq.dispatchEvent(new Event('input', {bubbles: true}));
+      await new Promise(r => setTimeout(r, 160));
+      assert($('[data-testid="tab-employers"]').getAttribute('aria-selected') === 'true', 'Employers tab active before reload');
+
+      sessionStorage.setItem(COUNT_KEY, String(count));
+      sessionStorage.setItem(PHASE_KEY, '3');
+      location.reload();
+      return;
+    }
+
+    // Phase 3: Employers tab and search persisted across reload
+    for (let i = 0; i < 100 && !$('#emp-q'); i++) await new Promise(r => setTimeout(r, 10));
+    assert($('[data-testid="tab-employers"]').getAttribute('aria-selected') === 'true', 'Employers tab persisted across reload');
+    assert($('#emp-q').value === 'Barclays', 'Employer search persisted across reload');
+
+    restore();
+    output.textContent = `PASS: ${count} view persistence & skip hiding browser assertions`;
+  } catch (err) {
+    output.textContent = 'FAIL: ' + err.stack;
+    restore();
+  }
+})();
+</script>
+</body>
+</html>
