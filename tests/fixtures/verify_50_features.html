@@ -280,8 +280,48 @@
     assert($('[data-testid="triage-progress"]').textContent !== prog1, 'F30: Speed-Triage advances queue');
     $('[data-act="close-modal"]').click();
 
+    // ===== BATCH 7 (Features 31–35) =====
+    // F31: Table vs Card Grid toggle
+    $('[data-testid="button-view-menu"]').click();
+    assert(!!$('[data-testid="panel-view-menu"]'), 'F31: View menu opens');
+    $('[data-testid="view-mode-cards"]').click();
+    assert(!!$('[data-testid="grid-roles"]'), 'F31: Card grid renders');
+    assert($$('[data-testid^="card-role-"]').length > 0, 'F31: Role cards populated');
+    $('[data-testid="view-mode-table"]').click();
+    assert(!!$('[data-testid="table-roles"]'), 'F31: Switched back to table view');
+
+    // F32: Density selector
+    const densSel = $('[data-testid="select-density"]');
+    densSel.value = 'compact'; densSel.dispatchEvent(new Event('change', { bubbles: true }));
+    assert($('[data-testid="table-roles"]').classList.contains('density-compact'), 'F32: Compact density class applied');
+    densSel.value = 'comfortable'; densSel.dispatchEvent(new Event('change', { bubbles: true }));
+
+    // F33: Column visibility customizer
+    const locColChk = $('[data-testid="col-toggle-location"]');
+    const thBefore = $$('[data-testid="table-roles"] thead th').length;
+    locColChk.checked = false; locColChk.dispatchEvent(new Event('change', { bubbles: true }));
+    assert($$('[data-testid="table-roles"] thead th').length === thBefore - 1, 'F33: Hiding location removes column');
+    $('[data-act="reset-cols"]').click();
+    assert($$('[data-testid="table-roles"] thead th').length === thBefore, 'F33: Reset restores columns');
+    $('[data-testid="button-view-menu"]').click();
+
+    // F34: Pinned roles quick-dock & Recent modal
+    const pinId = $$('tbody tr')[0].getAttribute('data-open');
+    $('[data-testid="button-pin-' + pinId + '"]').click();
+    assert(!!$('[data-testid="panel-quick-dock"]'), 'F34: Quick dock shows pinned role');
+    $('[data-testid="button-recent"]').click();
+    assert(!!$('[data-testid="modal-recent"]'), 'F34: Recent modal opens');
+    $('[data-act="close-modal"]').click();
+    $('[data-testid="button-pin-' + pinId + '"]').click();
+
+    // F35: Shareable URL hash deep-linking
+    $('[data-testid="button-copy-link"]').click();
+    const enc = window.ADUX.encodeHash('insights', { window: 72, q: 'SAS', city: 'Mumbai', bands: new Set(['Tier 1']), skills: new Set(['SAS']), remoteOnly: true }, { key: 'score' });
+    const dec = window.ADUX.decodeHash(enc);
+    assert(dec && dec.tab === 'insights' && dec.f.window === 72 && dec.f.city === 'Mumbai' && dec.f.q === 'SAS' && dec.sort === 'score', 'F35: Hash encode/decode round-trips cleanly');
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–6 (Features 1–30)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–7 (Features 1–35)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

@@ -224,6 +224,7 @@ async function load(quiet) {
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     S.cfg = cfg; S.status = status; S.jobs = jobs.jobs || []; S.loadError = null; S.loaded = true;
     syncMarks(true);
+    if (!quiet && !S._hashApplied) { S._hashApplied = true; applyHashState(); }
     if (!quiet && S.status.secondary_window_used && !S._windowSet && S.f.window === 30) { S.f.window = 72; }
     S._windowSet = true;
     return changed;
@@ -426,7 +427,8 @@ function syncSelection() {
   if (count) count.textContent = `${S.selected.size} of ${ids.size} matching jobs selected`;
   document.querySelectorAll('[data-select-job]').forEach(input => {
     input.checked = S.selected.has(input.dataset.selectJob);
-    input.closest('tr').classList.toggle('selected', input.checked);
+    const host = input.closest('tr, .rcard');
+    if (host) host.classList.toggle('selected', input.checked);
   });
   document.querySelectorAll('[data-bulk-mark],[data-act="clear-selection"]').forEach(button => { button.disabled = !S.selected.size; });
 }
@@ -497,6 +499,37 @@ function viewShortlist() {
   const pageStart = usePaged ? (S.page - 1) * S.pageSize : 0;
   const shown = S.pageSize === 0 ? rows : rows.slice(pageStart, usePaged ? pageStart + S.pageSize : effSize);
   const showingRange = rows.length ? `${pageStart + 1}–${Math.min(rows.length, pageStart + shown.length)} of ${rows.length}` : '0';
+  const prefs = ST()?.data?.prefs || { viewMode: 'table', density: 'comfortable', columns: {} };
+  const cols = prefs.columns || {};
+  const showCol = k => cols[k] !== false;
+  const densityCls = prefs.density === 'compact' ? 'density-compact' : prefs.density === 'spacious' ? 'density-spacious' : '';
+  const isCards = prefs.viewMode === 'cards';
+  const pinBtn = j => (UX() && ST()) ? `<button class="mini-x" data-pin-toggle="${esc(j.id)}" data-testid="button-pin-${esc(j.id)}" title="${UX().isPinned(j, ST()) ? 'Unpin role' : 'Pin role'}" aria-label="${UX().isPinned(j, ST()) ? 'Unpin role' : 'Pin role'}">${UX().isPinned(j, ST()) ? '★' : '☆'}</button>` : '';
+  const listHtml = isCards
+    ? `<div class="card-grid ${densityCls}" data-testid="grid-roles">${shown.map(({j, L}) => `<article class="rcard${L.excluded ? ' dim' : ''}" data-open="${esc(j.id)}" data-testid="card-role-${esc(j.id)}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}">${scoreBox(j, L)}</div>
+          <div class="links" style="gap:4px">${pinBtn(j)}${markSel(j)}</div>
+        </div>
+        <div><div class="t" style="font-weight:700">${hl(j.title)}</div><div class="c sub">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}</div></div>
+        <div class="tags">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}${WF() ? WF().rowBadges(j, ST()) : ''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px" class="sub">
+          <span>${showCol('location') ? cityBadge(j) : ''}${showCol('posted') ? ` · ${esc(fmtAge(L.age, j.precision))}` : ''}${showCol('applicants') && (j.applicants_text || j.badge) ? ` · ${esc(j.applicants_text || j.badge)}` : ''}</span>
+          ${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}
+        </div>
+      </article>`).join('')}</div>`
+    : `<div class="tablewrap"><table class="${densityCls}" data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>${sortBtn('company', 'Role / Company')}</th>${showCol('location') ? '<th>Location</th>' : ''}${showCol('posted') ? `<th>${sortBtn('posted', 'Posted')}</th>` : ''}${showCol('applicants') ? `<th>${sortBtn('applicants', 'Applicants')}</th>` : ''}${showCol('platforms') ? '<th>Found on</th>' : ''}${showCol('track') ? '<th>Track</th>' : ''}<th><span class="sr">Apply</span></th></tr></thead><tbody>
+    ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
+      <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
+      <td>${scoreBox(j, L)}</td>
+      <td class="role"><div class="t">${pinBtn(j)} ${hl(j.title)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}${WF() ? WF().rowBadges(j, ST()) : ''}</div></td>
+      ${showCol('location') ? `<td>${cityBadge(j)}</td>` : ''}
+      ${showCol('posted') ? `<td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div class="tags" style="margin-top:4px">${newTag(j)}${repostTag(j)}${freshTag(L)}</div></td>` : ''}
+      ${showCol('applicants') ? `<td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>` : ''}
+      ${showCol('platforms') ? `<td><div class="tags">${srcTags(j)}</div></td>` : ''}
+      ${showCol('track') ? `<td>${markSel(j)}</td>` : ''}
+      <td>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}</td></tr>`).join('')}
+    </tbody></table></div>`;
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
   ${WF() ? WF().renderDueBanner(S.jobs, ST()) : ''}
@@ -507,7 +540,9 @@ function viewShortlist() {
       <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}<button class="btn sm ghost" data-quick-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" title="Skip this role">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span>${UX() ? `<button class="btn sm" data-act="start-triage" data-testid="button-start-triage">Focus Triage</button><button class="btn sm ghost" data-act="open-shortcuts" data-testid="button-shortcuts" title="Keyboard shortcuts (?)">?</button>` : ''}<button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span>${UX() ? `<button class="btn sm" data-act="toggle-view-menu" data-testid="button-view-menu">View</button><button class="btn sm ghost" data-act="open-recent" data-testid="button-recent">Recent</button><button class="btn sm ghost" data-act="copy-link" data-testid="button-copy-link" title="Copy shareable view URL">Link</button><button class="btn sm" data-act="start-triage" data-testid="button-start-triage">Focus Triage</button><button class="btn sm ghost" data-act="open-shortcuts" data-testid="button-shortcuts" title="Keyboard shortcuts (?)">?</button>` : ''}<button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  ${UX() && S.ui.showViewMenu ? UX().renderViewMenu(prefs) : ''}
+  ${UX() ? UX().renderQuickDock(S.jobs, ST()) : ''}
   ${SR() ? SR().renderPresetBar(ST(), S.ui.activePresetId) : ''}
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
@@ -541,18 +576,7 @@ function viewShortlist() {
     ${WF() ? `<button class="btn sm" data-act="open-compare" data-testid="button-open-compare">Compare (${S.ui.compareIds.length}/4)</button>` : ''}
     <span class="sub bulk-scope">Select all includes matching jobs across all pages, not jobs outside your filters.</span>
   </div>
-  ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>${sortBtn('company', 'Role / Company')}</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
-    ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
-      <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
-      <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${hl(j.title)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}${WF() ? WF().rowBadges(j, ST()) : ''}</div></td>
-      <td>${cityBadge(j)}</td>
-      <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div class="tags" style="margin-top:4px">${newTag(j)}${repostTag(j)}${freshTag(L)}</div></td>
-      <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
-      <td><div class="tags">${srcTags(j)}</div></td>
-      <td>${markSel(j)}</td>
-      <td>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm', `link-apply-${esc(j.id)}`)}</td></tr>`).join('')}
-    </tbody></table></div>
+  ${rows.length ? `${listHtml}
     <div class="more pager" role="navigation" aria-label="Pagination">
       <span class="sub" data-testid="text-showing">Showing ${showingRange}</span>
       <select data-pagesize="1" data-testid="select-pagesize" aria-label="Rows per page">${[[50, '50 / page'], [100, '100 / page'], [200, '200 / page'], [0, 'All rows']].map(([v, l]) => `<option value="${v}"${S.pageSize === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
@@ -580,7 +604,7 @@ function openDrawer(id) {
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}${allLocs.length > 1 ? ` <span class="tag" data-testid="badge-drawer-multicity">+${allLocs.length - 1}</span>` : ''}</div></div><div class="links" style="margin-left:auto;flex:none">${prevId ? `<button class="btn sm ghost" data-open="${esc(prevId)}" data-testid="drawer-prev" title="Previous role (←)">←</button>` : ''}${nextId ? `<button class="btn sm ghost" data-open="${esc(nextId)}" data-testid="drawer-next" title="Next role (→)">→</button>` : ''}<button class="btn ghost icon x" data-act="close-drawer" data-testid="button-close-drawer" aria-label="Close">${ico('x')}</button></div></div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${WF() ? `<button class="btn sm" data-cmp-toggle="${esc(j.id)}" data-testid="button-cmp-drawer">${S.ui.compareIds.includes(j.id) ? 'In compare' : '+ Compare'}</button>` : ''}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${UX() && ST() ? `<button class="btn sm" data-pin-toggle="${esc(j.id)}" data-testid="button-pin-drawer">${UX().isPinned(j, ST()) ? '★ Pinned' : '☆ Pin'}</button>` : ''}${WF() ? `<button class="btn sm" data-cmp-toggle="${esc(j.id)}" data-testid="button-cmp-drawer">${S.ui.compareIds.includes(j.id) ? 'In compare' : '+ Compare'}</button>` : ''}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span>Filtered out: ${esc(exLabel(L.excluded))}.</span></div>` : ''}
     ${s.penalty ? `<div class="note warn">${ico('alert')}<span>Language penalty: −${s.penalty} points (${esc(pen.join(', '))}).</span></div>` : ''}
     <div><h3 class="h3">Score ${L.total} of 100${s.base + L.fresh > s.cap ? ` · capped at ${s.cap}` : ''}</h3>
@@ -919,6 +943,9 @@ function runPaletteAct(act) {
     case 'theme': return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     case 'undo': return doUndo();
     case 'redo': return doRedo();
+    case 'toggle-view-menu': S.ui.showViewMenu = !S.ui.showViewMenu; return render();
+    case 'open-recent': return openRecentModal();
+    case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
     case 'data-sync': return window.ADPortability ? openDataModal() : toast('Data module loading.');
     case 'print': return window.print();
@@ -959,6 +986,32 @@ function doRedo() {
   const lbl = ST().redo(() => ({ marks: S.marks, markFps: S.markFps }), applyLegacySnap);
   if (lbl) { render(); toast(`Redid: ${lbl}`); } else toast('Nothing to redo.');
 }
+function openRecentModal() {
+  if (!UX() || !ST()) return;
+  const m = $('#modal'); m.classList.remove('cmp-modal');
+  m.innerHTML = UX().renderRecentModal(ST());
+  if (!m.open) m.showModal();
+}
+function applyHashState() {
+  if (!UX()) return false;
+  const dec = UX().decodeHash(location.hash);
+  if (!dec) return false;
+  if (dec.tab && ['shortlist', 'pipeline', 'insights', 'employers', 'launcher', 'coverage', 'logic'].includes(dec.tab)) S.tab = dec.tab;
+  const df = dec.f || {};
+  if (df.window !== undefined) S.f.window = df.window;
+  if (df.q !== undefined) S.f.q = df.q;
+  if (df.city !== undefined) S.f.city = df.city;
+  if (df.platform !== undefined) S.f.platform = df.platform;
+  if (df.category !== undefined) S.f.category = df.category;
+  if (df.seniority !== undefined) S.f.seniority = df.seniority;
+  if (df.remoteOnly !== undefined) S.f.remoteOnly = df.remoteOnly;
+  if (df.bands) S.f.bands = new Set(df.bands);
+  if (df.skills) S.f.skills = new Set(df.skills);
+  if (df.minScore !== undefined) S.f.minScore = df.minScore;
+  if (df.minExp !== undefined) S.f.minExp = df.minExp;
+  if (dec.sort) S.sort = { key: dec.sort, dir: dec.sort === 'company' ? 1 : -1 };
+  return true;
+}
 function copyViewLink() {
   if (!UX()) return;
   const h = UX().encodeHash(S.tab, S.f, S.sort);
@@ -969,11 +1022,28 @@ function copyViewLink() {
 }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],[data-pin-toggle],[data-pref-view],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
+  if (d.pinToggle && UX() && ST()) {
+    const j = S.jobs.find(x => x.id === d.pinToggle);
+    if (j) {
+      const on = UX().togglePin(j, ST());
+      render();
+      if ($('#drawer').open) openDrawer(j.id);
+      toast(on ? 'Role pinned.' : 'Role unpinned.');
+    }
+    return;
+  }
+  if (d.prefView && ST()) {
+    ST().data.prefs.viewMode = d.prefView;
+    ST().saveKey('prefs');
+    render();
+    return;
+  }
+  if (d.closeModal) $('#modal')?.close();
   if (d.paletteAct) return runPaletteAct(d.paletteAct);
   if (d.triageAct && UX()) {
     const id = d.triageId;
@@ -1083,6 +1153,9 @@ document.addEventListener('click', async e => {
     case 'start-triage': return startTriage();
     case 'undo': return doUndo();
     case 'redo': return doRedo();
+    case 'toggle-view-menu': S.ui.showViewMenu = !S.ui.showViewMenu; return render();
+    case 'open-recent': return openRecentModal();
+    case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
     case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; return render();
     case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
@@ -1117,6 +1190,8 @@ document.addEventListener('change', e => {
   else if (d.selectJob != null) { t.checked ? S.selected.add(d.selectJob) : S.selected.delete(d.selectJob); syncSelection(); }
   else if (d.sortSelect) { S.sort = {key: t.value, dir: t.value === 'company' ? 1 : -1}; S.page = 1; render(); }
   else if (d.pagesize) { S.pageSize = +t.value; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (d.prefDensity && ST()) { ST().data.prefs.density = t.value; ST().saveKey('prefs'); render(); }
+  else if (d.prefCol && ST()) { ST().data.prefs.columns = ST().data.prefs.columns || {}; ST().data.prefs.columns[d.prefCol] = t.checked; ST().saveKey('prefs'); render(); }
   else if (d.adv) { const k = d.adv; S.f[k] = (k === 'minScore' || k === 'minExp' || k === 'maxApplicants') ? +t.value : t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
@@ -1135,6 +1210,7 @@ window.addEventListener('storage', e => {
     render();
   }
 });
+window.addEventListener('hashchange', () => { if (applyHashState()) render(); });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
   else if (e.target.id === 'palette-q' && UX()) {
