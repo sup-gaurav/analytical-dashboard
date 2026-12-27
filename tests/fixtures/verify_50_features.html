@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>50-Feature Verification Suite</title>
+<link rel="stylesheet" href="../../site/styles.css">
+<body>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
+<header class="top">
+  <div class="top-row">
+    <div class="brand"><h1>Analytical Dashboard</h1><span class="ver">v2.0</span></div>
+    <div class="scan-state" id="scan-state" data-testid="status-scan"></div>
+    <div class="top-actions" id="top-actions">
+      <button class="btn ghost icon" id="btn-theme" data-testid="button-theme" aria-label="Theme"></button>
+      <button class="btn primary" id="btn-refresh" data-testid="button-refresh"><span class="ico" data-ico="refresh"></span><span>Refresh</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<dialog id="drawer" class="drawer"></dialog>
+<dialog id="modal" class="modal"></dialog>
+<dialog id="palette" class="modal palette-modal"></dialog>
+<div class="toast" id="toast"></div>
+<pre id="test-result" style="padding:16px">RUNNING</pre>
+<script>
+(async () => {
+  const out = document.querySelector('#test-result');
+  const errs = [];
+  window.addEventListener('error', e => errs.push(e.message));
+  try {
+    // Clean v2 state for deterministic tests
+    Object.keys(localStorage).filter(k => k.startsWith('crjs.')).forEach(k => localStorage.removeItem(k));
+    // Rewrite data fetch to real ../../site/data/*
+    const origFetch = window.fetch.bind(window);
+    window.fetch = (url, opts) => {
+      const s = String(url);
+      if (s.startsWith('data/')) return origFetch('../../site/' + s, opts);
+      if (s.includes('api.github.com')) return Promise.resolve({ ok: true, json: async () => ({ workflow_runs: [] }) });
+      return origFetch(url, opts);
+    };
+
+    const loadScript = src => new Promise((res, rej) => {
+      const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = () => rej(Error('Failed ' + src)); document.body.appendChild(el);
+    });
+    for (const src of [
+      '../../site/modules/state.js',
+      '../../site/modules/search.js',
+      '../../site/app.js',
+    ]) await loadScript(src);
+
+    for (let i = 0; i < 150 && !document.querySelector('[data-testid="table-roles"]'); i++) {
+      await new Promise(r => setTimeout(r, 20));
+    }
+
+    const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+    let n = 0;
+    const assert = (v, m) => { if (!v) throw Error(m); n++; };
+    const wait = (ms = 180) => new Promise(r => setTimeout(r, ms));
+    const setSearch = async v => {
+      const q = $('#q'); q.value = v;
+      q.dispatchEvent(new Event('input', { bubbles: true }));
+      await wait(200);
+    };
+    const countShown = () => Number((($('[data-testid="text-count"]')?.textContent || '').match(/^(\d+)\s+shown/) || [])[1] || 0);
+
+    const totalBase = countShown();
+    assert(totalBase >= 200, `Expected >=200 live jobs, got ${totalBase}`);
+
+    // ===== BATCH 1 (Features 1–5) =====
+    // F1: Boolean, phrase, exclusion, field & regex search + help popover
+    $('[data-testid="button-search-help"]').click();
+    assert(!!$('[data-testid="popover-search-help"]'), 'F1: search syntax help popover opens');
+    $('[data-testid="button-search-help"]').click();
+
+    await setSearch('score>=75');
+    const s75 = countShown();
+    assert(s75 > 0 && s75 < totalBase, `F1: score>=75 narrows results (${s75} of ${totalBase})`);
+
+    await setSearch('SAS OR "Machine Learning"');
+    const orCnt = countShown();
+    assert(orCnt > 0, `F1: OR + phrase search returns matches (${orCnt})`);
+
+    await setSearch('analytics -director');
+    const negCnt = countShown();
+    assert(negCnt > 0 && negCnt < totalBase, `F1: negation search filters out director (${negCnt})`);
+
+    await setSearch('/^vp|vice president/i');
+    const rxCnt = countShown();
+    assert(rxCnt > 0, `F1: regex search returns VP matches (${rxCnt})`);
+
+    // F2: Search term highlighting (<mark class="hl">)
+    await setSearch('Analytics');
+    assert($$('tbody mark.hl').length > 0, 'F2: search term highlighted with mark.hl');
+    await setSearch('');
+
+    // F3: Saved filter presets (built-in + custom save/load/delete)
+    assert(!!$('[data-testid="bar-presets"]'), 'F3: preset bar visible');
+    $('[data-testid="preset-builtin-sas-leadership"]').click();
+    const sasPresetCnt = countShown();
+    assert(sasPresetCnt > 0 && sasPresetCnt < totalBase, `F3: built-in SAS Leadership preset applies (${sasPresetCnt})`);
+    const savedP = window.ADSearch.savePreset('Test View B1', { bands: new Set(), skills: new Set(['SQL']), window: 0 }, { key: 'score', dir: -1 }, window.ADState);
+    assert(savedP && window.ADState.data.presets.length === 1, 'F3: custom preset saved in ADState');
+    window.ADSearch.deletePreset(savedP.id, window.ADState);
+    assert(window.ADState.data.presets.length === 0, 'F3: custom preset deleted');
+
+    // F4: Collapsible Advanced Filters drawer
+    $('[data-testid="button-toggle-adv"]').click();
+    assert(!!$('[data-testid="panel-adv-filters"]'), 'F4: advanced filters panel expands');
+    let ms = $('[data-testid="filter-min-score"]');
+    ms.value = '70'; ms.dispatchEvent(new Event('change', { bubbles: true }));
+    const ms70 = countShown();
+    assert(ms70 < totalBase, `F4: minScore=70 reduces results (${ms70})`);
+    $('[data-testid="toggle-no-penalty"]').click();
+    assert($('[data-testid="button-toggle-adv"]').textContent.includes('('), 'F4: active count badge updates');
+    $('[data-testid="button-toggle-adv"]').click();
+    assert(!$('[data-testid="panel-adv-filters"]'), 'F4: advanced filters collapses');
+
+    // F5: Company & keyword mute manager
+    const firstCo = $('tbody tr .c')?.childNodes[0]?.textContent?.trim();
+    assert(firstCo, 'F5: found first row company');
+    window.ADSearch.addMuteCompany(firstCo, window.ADState);
+    $('[data-testid="filter-window-0"]').click();
+    assert(!!$('[data-testid="text-hidden-muted"]'), 'F5: muted counter shown');
+    $('[data-testid="button-toggle-adv"]').click();
+    $('[data-testid="button-open-mutes"]').click();
+    assert(!!$('[data-testid="modal-mutes"]'), 'F5: mutes modal opens');
+    window.ADSearch.removeMute('companies', firstCo, window.ADState);
+    $('[data-act="close-modal"]')?.click();
+    $('[data-testid="button-toggle-adv"]').click();
+    assert(!$('[data-testid="text-hidden-muted"]'), 'F5: unmuting removes hidden muted counter');
+
+    assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
+    out.textContent = `PASS: ${n} assertions across Batch 1 (Features 1–5)`;
+  } catch (e) {
+    out.textContent = 'FAIL: ' + (e.stack || e.message);
+  }
+})();
+</script>
+</body>
+</html>

@@ -41,14 +41,23 @@ const store = (() => {
   };
 })();
 
+const ST = () => window.ADState || null;
+const SR = () => window.ADSearch || null;
+
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
-  f: {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: ''},
+  f: {
+    window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '',
+    remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: true, hideDone: true, excluded: false, q: '',
+    minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
+  },
   sort: {key: 'posted', dir: -1}, limit: 50, page: 1, pageSize: 50,
+  ui: { showAdv: false, showSearchHelp: false, activePresetId: '' },
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
-  empF: {category: '', hiring: false},
+  empF: {category: '', hiring: false, q: '', ats: '', watched: false},
 };
+if (ST()) ST().initVisit();
 
 /* ---------------------------------------------------------------- cross-scan mark fingerprints */
 const TRACKING_PARAMS = new Set(['trk', 'refid', 'trackingid', 'position', 'pagenum', 'currentpage', 'source']);
@@ -321,7 +330,9 @@ function cityBadge(j) {
 }
 function shortlistBase() { return S.jobs.filter(j => !j.closed).map(j => ({j, L: live(j)})); }
 function filtered(opts = {}) {
-  const f = S.f, q = f.q.trim().toLowerCase();
+  const f = S.f, sr = SR(), st = ST();
+  const parsedQ = sr ? sr.parseQuery(f.q) : null;
+  const qPlain = f.q.trim().toLowerCase();
   let rows = shortlistBase().filter(({j, L}) => {
     if (!f.excluded && L.excluded) return false;
     if (f.window && (L.age == null || L.age > f.window)) return false;
@@ -340,7 +351,20 @@ function filtered(opts = {}) {
     if (f.onlyNew && !isNew24h(j)) return false;
     if (f.hideReposts && j.reposted) return false;
     if (!opts.ignoreHideDone && f.hideDone && isDone(j)) return false;
-    if (q && !(`${j.title || ''} ${j.company || ''} ${j.location || ''} ${(j.locations || []).join(' ')} ${(j.cities || []).join(' ')} ${Object.values(j.matched || {}).flat().join(' ')} ${(j.penalized || []).join(' ')} ${j.score?.seniority_label || ''} ${workModeOf(j)}`.toLowerCase().includes(q))) return false;
+    if (!opts.ignoreMutes && sr && sr.isMuted(j, st)) return false;
+    if ((f.minScore || 0) > 0 && L.total < f.minScore) return false;
+    if ((f.minExp || 0) > 0 && ((j.exp_years?.min ?? 0) < f.minExp)) return false;
+    if ((f.maxApplicants || 0) > 0 && (j.applicants_n == null || j.applicants_n > f.maxApplicants)) return false;
+    if (f.noPenalty && (j.penalized?.length || 0) > 0) return false;
+    if (f.excludeLang && (j.penalized || []).includes(f.excludeLang)) return false;
+    if (f.hideTitleOnly && j.score?.title_only) return false;
+    if (f.atsOnly && !j.ats_only) return false;
+    if (f.multiCityOnly && !((j.cities && j.cities.length > 1) || (j.locations && j.locations.length > 1))) return false;
+    if (f.tagFilter && st && !(st.data.tags[st.keyOf(j)] || []).includes(f.tagFilter)) return false;
+    if (f.watchedOnly && st && !(j.employer_id && st.data.watchlist.includes(j.employer_id))) return false;
+    if (sr && parsedQ) {
+      if (!sr.matchesParsed(parsedQ, j, L, st, workModeOf(j))) return false;
+    } else if (qPlain && !(`${j.title || ''} ${j.company || ''} ${j.location || ''} ${(j.locations || []).join(' ')} ${(j.cities || []).join(' ')} ${Object.values(j.matched || {}).flat().join(' ')} ${(j.penalized || []).join(' ')} ${j.score?.seniority_label || ''} ${workModeOf(j)}`.toLowerCase().includes(qPlain))) return false;
     return true;
   });
   const {key, dir} = S.sort;
@@ -425,6 +449,11 @@ function viewShortlist() {
   ];
   const rows = filtered();
   const hiddenDone = f.hideDone ? Math.max(0, filtered({ignoreHideDone: true}).length - rows.length) : 0;
+  const hiddenMuted = SR() ? Math.max(0, filtered({ignoreMutes: true}).length - rows.length) : 0;
+  const hlTerms = SR() ? SR().parseQuery(f.q).highlightTerms : [];
+  const hl = txt => SR() ? SR().highlight(txt, hlTerms) : esc(txt);
+  const advCount = SR() ? SR().activeAdvCount(f) : 0;
+  const penLangs = Object.keys(sc.penalties?.languages || {}).sort();
   const win = f.window || 1e9;
   const topCandidates = shortlistBase().filter(x => !x.L.excluded && (win >= 1e9 || (x.L.age != null && x.L.age <= win)) && !isDone(x.j) && (!f.hideReposts || !x.j.reposted))
     .sort((a, b) => (a.j.reposted ? 1 : 0) - (b.j.reposted ? 1 : 0) || b.L.total - a.L.total || (a.L.age ?? 1e9) - (b.L.age ?? 1e9));
@@ -460,7 +489,8 @@ function viewShortlist() {
       <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}<button class="btn sm ghost" data-quick-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" title="Skip this role">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  ${SR() ? SR().renderPresetBar(ST(), S.ui.activePresetId) : ''}
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Tier">${sc.bands.map(b => `<button class="chip" aria-pressed="${f.bands.has(b.label)}" data-band="${esc(b.label)}" data-testid="filter-${b.label.replace(' ', '').toLowerCase()}">${esc(b.label)}</button>`).join('')}</div>
@@ -470,7 +500,7 @@ function viewShortlist() {
     <select data-f="city" data-testid="filter-city" aria-label="City"><option value="">All cities</option>${cities.map(c => `<option${f.city === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select data-f="platform" data-testid="filter-platform" aria-label="Platform"><option value="">All platforms</option>${plats.map(p => `<option value="${esc(p)}"${f.platform === p ? ' selected' : ''}>${esc(pname(p))}</option>`).join('')}</select>
     <select data-sort-select="1" data-testid="select-sort" aria-label="Sort by">${SORT_OPTIONS.map(([k, l]) => `<option value="${k}"${S.sort.key === k ? ' selected' : ''}>Sort: ${esc(l)}</option>`).join('')}</select>
-    <div class="grow"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill, city" value="${esc(f.q)}"></div>
+    <div class="grow search-wrap"><label class="sr" for="q">Search roles</label><input type="search" id="q" data-testid="input-search" placeholder="Search title, company, skill, -exclude, score>=75, /regex/" value="${esc(f.q)}">${SR() ? `<button class="btn sm ghost" data-act="toggle-search-help" data-testid="button-search-help" title="Search syntax help" aria-label="Search syntax help">?</button>` : ''}</div>
     <label class="check"><input type="checkbox" data-t="remoteOnly" data-testid="toggle-remote"${f.remoteOnly ? ' checked' : ''}>Remote / Hybrid</label>
     <label class="check"><input type="checkbox" data-t="target" data-testid="toggle-target"${f.target ? ' checked' : ''}>Target employers</label>
     <label class="check"><input type="checkbox" data-t="verified" data-testid="toggle-verified"${f.verified ? ' checked' : ''}>Verified fresh</label>
@@ -478,7 +508,10 @@ function viewShortlist() {
     <label class="check"><input type="checkbox" data-t="hideReposts" data-testid="toggle-hide-reposts"${f.hideReposts ? ' checked' : ''}>Hide reposts</label>
     <label class="check"><input type="checkbox" data-t="hideDone" data-testid="toggle-hide-done"${f.hideDone ? ' checked' : ''}>Hide applied and skipped</label>
     <label class="check"><input type="checkbox" data-t="excluded" data-testid="toggle-excluded"${f.excluded ? ' checked' : ''}>Show filtered-out</label>
+    ${SR() ? `<button class="btn sm" data-act="toggle-adv" data-testid="button-toggle-adv">${S.ui.showAdv ? 'Hide' : 'More'} filters${advCount ? ` (${advCount})` : ''}</button>` : ''}
   </div>
+  ${SR() && S.ui.showSearchHelp ? SR().renderSyntaxHelp() : ''}
+  ${SR() && S.ui.showAdv ? SR().renderAdvFilters(f, ST(), penLangs) : ''}
   <div class="bulk-actions" role="group" aria-label="Bulk job tracking">
     <label class="check"><input type="checkbox" id="select-all-jobs" data-testid="select-all-jobs">Select all matching jobs</label>
     <span id="selection-count" class="sub" role="status" aria-live="polite"></span>
@@ -493,7 +526,7 @@ function viewShortlist() {
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${esc(j.title)}</div><div class="c">${esc(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}</div></td>
+      <td class="role"><div class="t">${hl(j.title)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}</div></td>
       <td>${cityBadge(j)}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div class="tags" style="margin-top:4px">${newTag(j)}${repostTag(j)}${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
@@ -522,7 +555,7 @@ function openDrawer(id) {
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}${allLocs.length > 1 ? ` <span class="tag" data-testid="badge-drawer-multicity">+${allLocs.length - 1}</span>` : ''}</div></div><button class="btn ghost icon x" data-act="close-drawer" data-testid="button-close-drawer" aria-label="Close">${ico('x')}</button></div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span>Filtered out: ${esc(exLabel(L.excluded))}.</span></div>` : ''}
     ${s.penalty ? `<div class="note warn">${ico('alert')}<span>Language penalty: −${s.penalty} points (${esc(pen.join(', '))}).</span></div>` : ''}
     <div><h3 class="h3">Score ${L.total} of 100${s.base + L.fresh > s.cap ? ` · capped at ${s.cap}` : ''}</h3>
@@ -760,33 +793,88 @@ function render(keepFocus) {
 }
 function setTheme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); $('#btn-theme').innerHTML = ico(t === 'dark' ? 'sun' : 'moon'); }
 
+function applyPresetObj(p) {
+  if (!p) return;
+  const pf = p.f || {};
+  S.f = {
+    window: pf.window ?? 0,
+    bands: new Set(pf.bands || []),
+    skills: new Set(pf.skills || []),
+    seniority: pf.seniority || '',
+    category: pf.category || '',
+    city: pf.city || '',
+    platform: pf.platform || '',
+    remoteOnly: !!pf.remoteOnly,
+    target: !!pf.target,
+    verified: !!pf.verified,
+    onlyNew: !!pf.onlyNew,
+    hideReposts: pf.hideReposts !== undefined ? !!pf.hideReposts : true,
+    hideDone: true,
+    excluded: !!pf.excluded,
+    q: pf.q || '',
+    minScore: pf.minScore || 0,
+    minExp: pf.minExp || 0,
+    maxApplicants: pf.maxApplicants || 0,
+    noPenalty: !!pf.noPenalty,
+    excludeLang: pf.excludeLang || '',
+    hideTitleOnly: !!pf.hideTitleOnly,
+    atsOnly: !!pf.atsOnly,
+    multiCityOnly: !!pf.multiCityOnly,
+    tagFilter: pf.tagFilter || '',
+    watchedOnly: !!pf.watchedOnly,
+    sinceLastVisit: !!pf.sinceLastVisit,
+  };
+  if (p.sort) S.sort = { ...p.sort };
+  S.ui.activePresetId = p.id || '';
+  S.page = 1;
+  S.limit = S.pageSize || 50;
+  render();
+}
+function openMutesModal() {
+  if (!SR() || !ST()) return;
+  const m = $('#modal');
+  m.innerHTML = SR().renderMutesModal(ST());
+  if (!m.open) m.showModal();
+}
+
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],#btn-refresh,#btn-theme');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],#btn-refresh,#btn-theme');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,label')) return;
   const d = t.dataset;
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
   if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.'); return; }
+  if (d.preset && SR()) { const p = SR().allPresets(ST()).find(x => x.id === d.preset); if (p) { applyPresetObj(p); toast(`View: ${p.name}`); } return; }
+  if (d.presetDel && SR()) { SR().deletePreset(d.presetDel, ST()); if (S.ui.activePresetId === d.presetDel) S.ui.activePresetId = ''; render(); return; }
+  if (d.presetRename && SR()) { const cur = (ST()?.data.presets || []).find(x => x.id === d.presetRename); const nm = prompt('Rename view:', cur?.name || ''); if (nm) { SR().renamePreset(d.presetRename, nm, ST()); render(); } return; }
+  if (d.muteCompany && SR()) { SR().addMuteCompany(d.muteCompany, ST()); $('#drawer').open && $('#drawer').close(); render(); toast(`Muted ${d.muteCompany}.`); return; }
+  if (d.unmuteKind && SR()) { SR().removeMute(d.unmuteKind, d.unmuteVal, ST()); openMutesModal(); render(); return; }
   if (t.id === 'btn-refresh') return openRefresh();
   if (t.id === 'btn-theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
   if (d.goto) { e.preventDefault(); S.tab = d.goto; render(); window.scrollTo(0, 0); return; }
   if (d.open) return openDrawer(d.open);
-  if (d.window != null) { S.f.window = +d.window; S.page = 1; S.limit = S.pageSize || 50; return render(); }
-  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.page = 1; S.limit = S.pageSize || 50; return render(); }
-  if (d.skill) { S.f.skills.has(d.skill) ? S.f.skills.delete(d.skill) : S.f.skills.add(d.skill); S.page = 1; S.limit = S.pageSize || 50; return render(); }
+  if (d.window != null) { S.f.window = +d.window; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
+  if (d.band) { S.f.bands.has(d.band) ? S.f.bands.delete(d.band) : S.f.bands.add(d.band); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
+  if (d.skill) { S.f.skills.has(d.skill) ? S.f.skills.delete(d.skill) : S.f.skills.add(d.skill); S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render(); }
   if (d.sort) { S.sort = S.sort.key === d.sort ? {key: d.sort, dir: -S.sort.dir} : {key: d.sort, dir: d.sort === 'company' ? 1 : -1}; S.page = 1; return render(); }
   if (d.ecat != null) { S.empF.category = d.ecat; return render(); }
   if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
   switch (d.act) {
     case 'refresh': return openRefresh();
+    case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; return render();
+    case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
+    case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
+    case 'open-mutes': return openMutesModal();
+    case 'add-mute-company': { const v = $('#mute-company-input')?.value.trim(); if (v && SR()) { SR().addMuteCompany(v, ST()); openMutesModal(); render(); toast(`Muted ${v}.`); } return; }
+    case 'add-mute-keyword': { const v = $('#mute-keyword-input')?.value.trim(); if (v && SR()) { SR().addMuteKeyword(v, ST()); openMutesModal(); render(); toast(`Muted keyword “${v}”.`); } return; }
     case 'more': S.limit += (S.pageSize || 50); S.page = 1; return render();
     case 'show-all': S.pageSize = 0; S.page = 1; return render();
     case 'page-prev': if (S.page > 1) { S.page -= 1; render(); window.scrollTo(0, 0); } return;
     case 'page-next': S.page += 1; render(); window.scrollTo(0, 0); return;
     case 'clear-selection': S.selected.clear(); return syncSelection();
-    case 'clear': S.f = {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: ''}; S.page = 1; S.limit = S.pageSize || 50; return render();
+    case 'clear': S.f = {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: '', minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false}; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render();
     case 'csv': return csv();
     case 'close-drawer': return $('#drawer').close();
     case 'close-modal': return $('#modal').close();
@@ -802,8 +890,9 @@ document.addEventListener('change', e => {
   else if (d.selectJob != null) { t.checked ? S.selected.add(d.selectJob) : S.selected.delete(d.selectJob); syncSelection(); }
   else if (d.sortSelect) { S.sort = {key: t.value, dir: t.value === 'company' ? 1 : -1}; S.page = 1; render(); }
   else if (d.pagesize) { S.pageSize = +t.value; S.page = 1; S.limit = S.pageSize || 50; render(); }
-  else if (d.f) { S.f[d.f] = t.value; S.page = 1; S.limit = S.pageSize || 50; render(); }
-  else if (d.t) { S.f[d.t] = t.checked; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (d.adv) { const k = d.adv; S.f[k] = (k === 'minScore' || k === 'minExp' || k === 'maxApplicants') ? +t.value : t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.et) { S.empF[d.et] = t.checked; render(); }
   else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); }
 });
@@ -813,7 +902,10 @@ window.addEventListener('storage', e => {
     render();
   }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { S.f.q = e.target.value; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
+  else if (e.target.dataset?.adv === 'minScore') { const lbl = $('#adv-score-val'); if (lbl) lbl.textContent = e.target.value; }
+});
 document.addEventListener('keydown', e => { const r = e.target.closest?.('tr[data-open]'); if (r && e.target === r && e.key === 'Enter') openDrawer(r.dataset.open); });
 for (const id of ['drawer', 'modal']) $('#' + id).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 $('#skip-link').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
