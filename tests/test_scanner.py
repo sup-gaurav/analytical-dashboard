@@ -1310,8 +1310,78 @@ class CoverageRecoveryTests(unittest.TestCase):
             scan.local_workday = scan.load_ats_shard(path)
         self.assertEqual((scan.add_local_workday(), scan.add_local_workday(), len(scan.observations)), (1, 0, 1))
         self.assertEqual(set(scan.ats_status), {"barclays"})
+        scan.archive["sources"]["ats:micron-technology"] = {"last_ok": common.iso(scan.started)}
         scan.list_unscanned_portals()
-        self.assertEqual((scan.ats_status["citi"]["state"], scan.ats_status["barclays"]["state"]), ("not_due", "ok"))
+        self.assertEqual([scan.ats_status[i]["state"] for i in ("citi", "micron-technology", "barclays")], ["waiting", "not_due", "ok"])
+
+    @staticmethod
+    def portal(i):
+        return {"id": i, "name": i, "ats": {"type": "workday", "host": f"{i}.wd5.myworkdayjobs.com", "site": "x"}}
+
+    def read_cluster(self, answers, ids="abcd", seconds=3600):
+        """Runs read_cluster against scripted answers; returns ({id: state}, order contacted, pauses)."""
+        calls, script = [], iter(answers)
+
+        def work(emp):
+            calls.append(emp["id"])
+            state = next(script)
+            return emp, [], {"state": "error", "error": "Throttled: HTTP 429"} if state == "429" else {"state": state}, common.now_utc(), 1
+        with patch("time.sleep") as sleep:
+            out = make_scan().read_cluster([self.portal(i) for i in ids], work, common.Budget(seconds))
+        return {r[0]["id"]: r[2]["state"] for r in out}, "".join(calls), [c.args[0] for c in sleep.call_args_list]
+
+    def test_workday_cluster_waits_after_a_refusal_then_continues(self):
+        states, order, pauses = self.read_cluster(["ok", "429", "ok", "ok", "ok"])
+        self.assertEqual((set(states.values()), order, pauses), ({"ok"}, "abcdb", [pipeline.Scan.CLUSTER_PAUSES[0]]))
+
+    def test_workday_cluster_is_left_alone_after_every_pause_is_used(self):
+        states, order, pauses = self.read_cluster(["429"] * 9)
+        self.assertEqual((order, pauses), ("abcd", list(pipeline.Scan.CLUSTER_PAUSES)))
+        self.assertEqual(set(states), set("abcd"))
+        states, order, pauses = self.read_cluster(["429"] * 9, seconds=60)  # no time left for a pause
+        self.assertEqual((order, pauses, states["d"]), ("a", [], "throttled"))
+
+    def test_untouched_portals_keep_their_place_in_the_rotation(self):
+        scan = make_scan()
+        for made, state in ((1, "error"), (0, "throttled")):
+            scan.record_portal(self.portal(f"p{made}"), [], {"state": state}, scan.started, made)
+        self.assertIn("last_try", scan.archive["sources"]["ats:p1"])
+        self.assertNotIn("last_try", scan.archive["sources"]["ats:p0"])
+
+    def test_workday_keeps_postings_read_before_a_refusal(self):
+        class WdHttp:
+            calls = 0
+
+            def post(self, url, **kw):
+                WdHttp.calls += 1
+                if WdHttp.calls > 1:
+                    raise common.Throttled("HTTP 429")
+                posts = [{"title": "Analytics Manager", "externalPath": f"/job/Pune/x_{i}", "locationsText": "Pune, India"} for i in range(3)]
+                return type("Resp", (), {"status_code": 200, "json": lambda self: {"jobPostings": posts}})()
+        rows, status = ats.scan_employer(WdHttp(), self.portal("a"), ["x"], {"workday_terms": ["analytics", "analyst"]}, common.Budget(30))
+        self.assertEqual((len(rows), status["state"]), (3, "throttled"))
+        self.assertNotIn("_detail", rows[0])
+
+    def test_oracle_outage_is_named(self):
+        class Down:
+            def get(self, url, **kw):
+                assert kw["allow_redirects"] is False
+                return type("Resp", (), {"status_code": 302, "headers": {"x-oracle-rats-data": "unplanned-outage"}})()
+        emp = {"id": "j", "name": "J", "ats": {"type": "oracle", "host": "https://j.example", "site": "CX"}}
+        self.assertEqual(ats.scan_employer(Down(), emp, [], {"ats_terms": ["analytics"]}, common.Budget(30))[1]["state"], "site_down")
+
+    def test_portal_counts_separate_not_due_from_failed(self):
+        scan = make_scan()
+        scan.ats_status = {str(i): {"state": s} for i, s in enumerate(["ok", "capped", "not_due", "not_due"])}
+        self.assertEqual(scan.portal_counts(), {"tried": 2, "ok": 2, "not_due": 2, "state": "ok"})
+        scan.ats_status["9"] = {"state": "site_down"}
+        self.assertEqual(scan.portal_counts(), {"tried": 3, "ok": 2, "not_due": 2, "state": "partial"})
+
+    def test_description_slots_skip_titles_the_scorer_discards(self):
+        rows = [{"platform": "oracle", "job_id": str(i), "title": t} for i, t in enumerate(("Tax Analyst", "VP Analytics"))]
+        scan = make_scan()
+        settings = {"max_details_per_employer": 1, "_wanted": lambda t: bool(scan.scorer.role_fit(t)[0])}
+        self.assertEqual([r["job_id"] for r in ats._prioritize_details(rows, settings)], ["1"])
 
 
 if __name__ == "__main__":

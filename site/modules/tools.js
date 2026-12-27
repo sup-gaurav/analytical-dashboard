@@ -60,7 +60,7 @@
       }
     });
     Object.entries(status?.ats || {}).forEach(([id, a]) => {
-      if (a.state !== 'ok') {
+      if (a.state !== 'ok' && a.state !== 'not_due') {
         rows.push(['ATS Portal', id, a.name || id, a.type || '', a.state, 'no', a.returned ?? 0, '', a.error || a.coverage_limit || '']);
       }
     });

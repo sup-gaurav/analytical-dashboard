@@ -576,7 +576,7 @@ function viewShortlist() {
     ['', remoteCount + hybridCount, 'Remote / Hybrid', `${remoteCount} remote · ${hybridCount} hybrid`],
     ['', base.filter(x => x.L.band === 'Tier 1').length, 'Tier 1 (active)', `${base.filter(x => x.L.band === 'Tier 2').length} Tier 2 (75–89)`],
     ['', new Set(base.map(x => x.j.employer_id).filter(Boolean)).size, 'Target employers hiring', `of ${S.cfg.employers.filter(e => !e.same_as).length} tracked (active)`],
-    ['', `${li.ok ?? 0}/${li.queries ?? 0}`, 'LinkedIn queries answered', `${at.ok ?? 0}/${at.configured ?? 0} career portals`],
+    ['', `${li.ok ?? 0}/${li.queries ?? 0}`, 'LinkedIn queries answered', `${at.read_24h ?? at.ok ?? 0}/${at.configured ?? 0} career portals read in 24h`],
   ];
   const rows = filtered();
   const hiddenDone = f.hideDone ? Math.max(0, filtered({ignoreHideDone: true}).length - rows.length) : 0;
@@ -785,6 +785,7 @@ function viewEmployers() {
     if (!e.ats_type) return '<span class="tag" title="No public job feed configured; use the careers link">Manual</span>';
     const a = ats[e.id];
     if (!a) return `<span class="tag">${esc(pname(e.ats_type))} · pending</span>`;
+    if (a.state === 'not_due' || a.state === 'waiting') return `<span class="tag" title="${esc(a.coverage_limit || '')}">${esc(pname(e.ats_type))} · ${a.state === 'waiting' ? 'waiting for its turn' : 'read earlier'}</span>`;
     return a.state === 'ok' ? `<span class="tag good" title="${esc(pname(e.ats_type))} feed answered">${ico('check')}${a.returned} relevant</span>` : `<span class="tag warn" title="${esc(a.error || a.state)}">${ico('alert')}No answer</span>`;
   };
   let body = '';
@@ -850,7 +851,7 @@ function viewLauncher() {
 }
 
 /* ---------------------------------------------------------------- coverage */
-const stateTag = s => { const good = s === 'ok', warn = ['partial', 'manual', 'running', 'budget_exhausted', 'skipped_budget', 'not_due'].includes(s); return `<span class="tag ${good ? 'good' : warn ? 'warn' : 'bad'}">${ico(good ? 'check' : 'alert')}${esc(String(s).replace(/_/g, ' '))}</span>`; };
+const stateTag = s => { const good = s === 'ok', warn = ['partial', 'manual', 'running', 'budget_exhausted', 'skipped_budget', 'not_due', 'waiting'].includes(s); return `<span class="tag ${good ? 'good' : warn ? 'warn' : 'bad'}">${ico(good ? 'check' : 'alert')}${esc(String(s).replace(/_/g, ' '))}</span>`; };
 function viewCoverage() {
   const st = S.status;
   if (st.state === 'never_run') return `<section class="view"><div class="panel empty"><h3>No scan has run yet</h3><p>Coverage appears after the first scan.</p></div></section>`;
@@ -862,7 +863,7 @@ function viewCoverage() {
   const matchCovState = (state, capped) => {
     if (!cf.state) return true;
     if (cf.state === 'ok') return state === 'ok';
-    if (cf.state === 'gap') return state !== 'ok';
+    if (cf.state === 'gap') return state !== 'ok' && state !== 'not_due';
     if (cf.state === 'capped') return !!capped;
     if (cf.state === 'throttled') return /rate|throttl|429/i.test(String(state || ''));
     return true;
@@ -881,7 +882,7 @@ function viewCoverage() {
     <div class="kpis">
       <div class="kpi"><div class="v">${li.ok ?? 0}/${li.queries ?? 0}</div><div class="l">LinkedIn queries</div><div class="d">${li.throttle_events || 0} rate-limit event${li.throttle_events === 1 ? '' : 's'}${li.aborted ? ', stopped early' : ''}</div></div>
       <div class="kpi"><div class="v">${d.read ?? 0}</div><div class="l">Descriptions read</div><div class="d">${d.unread ?? 0} promising roles unread</div></div>
-      <div class="kpi"><div class="v">${at.ok ?? 0}/${at.configured ?? 0}</div><div class="l">Career portals</div><div class="d">Answered this scan${at.read_24h != null ? ` · ${at.read_24h} read in 24h` : ''}</div></div>
+      <div class="kpi"><div class="v">${at.read_24h ?? at.ok ?? 0}/${at.configured ?? 0}</div><div class="l">Career portals read in 24h</div><div class="d">This scan: ${at.ok ?? 0} answered${at.tried != null ? ` of ${at.tried} contacted · ${at.not_due ?? 0} already up to date` : ''}</div></div>
       <div class="kpi"><div class="v">${nk.state === 'ok' ? nk.returned : 'Manual'}</div><div class="l">Naukri.com</div><div class="d">${nk.state === 'ok' ? 'Listings read' : 'Interactive check required'}</div></div>
       <div class="kpi"><div class="v">${fn.observations ?? 0}</div><div class="l">Listings seen</div><div class="d">Before deduplication</div></div>
       <div class="kpi"><div class="v">${fn.qualified_primary ?? 0}</div><div class="l">Cleared threshold, ${S.cfg.scoring.windows.primary_hours}h</div><div class="d">${fn.qualified_secondary ?? 0} within ${S.cfg.scoring.windows.secondary_hours}h</div></div>

@@ -60,7 +60,7 @@ Workday rate-limits GitHub's shared servers, so each GitHub scan tries only the 
 python -m scanner.workday_local
 ```
 
-It scans every Workday portal, commits only `state/workday_local.json.gz` and pushes it to `main`. The next scheduled scan merges and scores those roles, and skips portals read in the last 20 hours. Nothing is published if fewer than 20 portals answer.
+It scans every Workday portal, commits only `state/workday_local.json.gz` and pushes it to `main`. The next scheduled scan merges and scores those roles, and skips portals read in the last 12 hours. Nothing is published if fewer than 20 portals answer.
 
 To run it daily on Windows, create a scheduled task (change the folder and time):
 

@@ -285,6 +285,10 @@ class Scan:
         return count
 
     # ------------------------------------------------------------ ATS
+    CLUSTER_PAUSES = (120, 240, 300)  # seconds to leave a Workday cluster alone after each refusal in a row
+    READ_STATES = ("ok", "capped")  # "capped": the portal was read, but it lists only part of its postings
+    WORKDAY_REREAD_HOURS = 12
+
     @staticmethod
     def _is_workday_target(emp: dict) -> bool:
         a = emp.get("ats") or {}
@@ -316,6 +320,10 @@ class Scan:
         known = [self.archive["sources"].get(key) or {}, ((self.local_workday or {}).get("sources") or {}).get(key) or {}]
         return {f: max(filter(None, (s.get(f) for s in known)), default=None) for f in ("last_ok", "last_try")}
 
+    def recently_read(self, emp: dict) -> bool:
+        last = parse_iso(self.ats_source(emp["id"])["last_ok"])
+        return bool(last) and age_hours(last, self.started) <= self.WORKDAY_REREAD_HOURS
+
     def ats_targets(self) -> list[dict]:
         targets = [e for e in self.employers["employers"] if e.get("ats") and not e.get("same_as")]
         # Discovery only: new sources must not change employer scoring or LinkedIn queries.
@@ -325,8 +333,7 @@ class Scan:
             targets = [e for e in targets if self._is_workday_target(e)]
             rotate = getattr(self.args, "workday_rotate", 0) or 0
             if rotate:
-                fresh = self.started - timedelta(hours=20)
-                targets = [e for e in targets if not (last := parse_iso(self.ats_source(e["id"]).get("last_ok"))) or last < fresh]
+                targets = [e for e in targets if not self.recently_read(e)]
                 targets.sort(key=lambda e: self.ats_source(e["id"]).get("last_try") or "")
                 targets = targets[:rotate]
             targets = self._round_robin_workday(targets)
@@ -347,37 +354,7 @@ class Scan:
         settings = dict(self.search["ats"])
         terms = settings["search_terms"]
         shared_pace = ({}, {}, threading.Lock())
-        breaker_lock = threading.Lock()
-        consec_throttled: dict[str, int] = {}
-        open_clusters: set[str] = set()
-        BREAKER_LIMIT = 4
-
-        def is_breaker_open(host: str) -> bool:
-            key = Http._pace_key(host)
-            if not key.endswith(".myworkdayjobs.com"):
-                return False
-            with breaker_lock:
-                return key in open_clusters
-
-        def record_cluster_outcome(emp: dict, status: dict):
-            if not self._is_workday_target(emp):
-                return
-            host = (emp.get("ats") or {}).get("host") or urlsplit((emp.get("ats") or {}).get("url") or "").netloc
-            key = Http._pace_key(host)
-            if not key.endswith(".myworkdayjobs.com"):
-                return
-            err = str(status.get("error") or "").lower()
-            st = status.get("state")
-            is_throttled = st in ("throttled", "http_429") or "429" in err or "throttled" in err
-            with breaker_lock:
-                if is_throttled:
-                    consec_throttled[key] = consec_throttled.get(key, 0) + 1
-                    if consec_throttled[key] >= BREAKER_LIMIT:
-                        open_clusters.add(key)
-                elif st == "ok":
-                    consec_throttled[key] = 0
-
-        settings["_cluster_breaker"] = is_breaker_open
+        settings["_wanted"] = lambda title: bool(self.scorer.role_fit(title)[0]) and not self.scorer.title_exclusion(title, None)
         settings["_read_ids"], settings["_tried_ids"] = set(), set()
         for job in self.archive["jobs"].values():
             read = bool(job.get("skill_hits")) or (job.get("desc_chars") or 0) >= 200
@@ -389,37 +366,74 @@ class Scan:
 
         def work(emp):
             is_wd = self._is_workday_target(emp)
-            if is_wd:
-                host = (emp.get("ats") or {}).get("host") or urlsplit((emp.get("ats") or {}).get("url") or "").netloc
-                if is_breaker_open(host):
-                    return emp, [], {"state": "throttled", "error": "cluster_circuit_open", "returned": 0}, now_utc(), 0
-            http = Http(
-                min_gap=1.5 if is_wd else 0.25,
-                max_gap=2.3 if is_wd else 0.55,
-                timeout=20,
-                retry_throttled=True,
-                shared_pace=shared_pace,
-            )
+            # A refused Workday request is not repeated here: read_cluster() waits for the whole cluster instead.
+            http = Http(min_gap=1.5 if is_wd else 0.25, max_gap=2.3 if is_wd else 0.55, timeout=20,
+                        retry_throttled=not is_wd, shared_pace=shared_pace)
             seen_at = now_utc()
             rows, status = ats.scan_employer(http, emp, terms, settings, budget)
-            record_cluster_outcome(emp, status)
             return emp, rows, status, seen_at, http.requests
 
-        with ThreadPoolExecutor(max_workers=16) as pool:
-            for emp, rows, status, seen_at, requests_made in pool.map(work, targets):
-                status.update(name=emp["name"], type=emp["ats"]["type"], requests=requests_made,
-                              previously_verified=bool(emp["ats"].get("verified")))
-                self.ats_status[emp["id"]] = status
-                key = "ats:" + emp["id"]
-                src = self.archive["sources"].setdefault(key, {})
-                if status.get("error") != "cluster_circuit_open":
-                    src["last_try"] = iso(seen_at)
-                if status["state"] == "ok":
-                    src.setdefault("first_ok", iso(seen_at))
-                    src["last_ok"] = iso(seen_at)
-                for row in rows:
-                    self.observe(row, seen_at, ats.posted_from_row(row, seen_at), key, assume_india=True)
-                print(f"   {emp['name'][:30]:30} {emp['ats']['type']:15} {status['state']} {status.get('returned', '')} {status.get('error', '')}", flush=True)
+        groups: dict[str, list[dict]] = {}
+        for emp in targets:
+            if self._is_workday_target(emp):
+                groups.setdefault(Http._pace_key(self._ats_host(emp)), []).append(emp)
+        with ThreadPoolExecutor(max_workers=16 + len(groups)) as pool:
+            clusters = [pool.submit(self.read_cluster, group, work, budget) for group in groups.values()]
+            for result in pool.map(work, [e for e in targets if not self._is_workday_target(e)]):
+                self.record_portal(*result)
+            for future in clusters:
+                for result in future.result():
+                    self.record_portal(*result)
+
+    @staticmethod
+    def _ats_host(emp: dict) -> str:
+        a = emp.get("ats") or {}
+        return a.get("host") or urlsplit(a.get("url") or "").netloc
+
+    def read_cluster(self, emps: list[dict], work, budget) -> list[tuple]:
+        """Read one Workday cluster in turn. The limit is shared by the whole cluster, so after a refusal
+        nothing more is sent to it until a pause has passed, and it is left alone once every pause is used."""
+        queue, results, refusals = list(emps), {}, 0
+        while queue:
+            emp = queue.pop(0)
+            result = work(emp)
+            results[emp["id"]] = result
+            status = result[2]
+            if "429" not in f"{status.get('state')} {status.get('error')}" and status.get("state") != "throttled":
+                refusals = 0
+                continue
+            if not result[1]:
+                queue.append(emp)  # nothing was read: try it again later in this scan
+            if refusals >= len(self.CLUSTER_PAUSES) or budget.left < self.CLUSTER_PAUSES[refusals] + 30:
+                break
+            time.sleep(self.CLUSTER_PAUSES[refusals])
+            refusals += 1
+        for emp in queue:
+            results.setdefault(emp["id"], (emp, [], {"state": "throttled", "error": "cluster_limit_reached", "returned": 0}, now_utc(), 0))
+        return list(results.values())
+
+    def record_portal(self, emp, rows, status, seen_at, requests_made):
+        status.update(name=emp["name"], type=emp["ats"]["type"], requests=requests_made,
+                      previously_verified=bool(emp["ats"].get("verified")))
+        self.ats_status[emp["id"]] = status
+        key = "ats:" + emp["id"]
+        src = self.archive["sources"].setdefault(key, {})
+        if requests_made:
+            src["last_try"] = iso(seen_at)
+        if status["state"] in self.READ_STATES:
+            src.setdefault("first_ok", iso(seen_at))
+            src["last_ok"] = iso(seen_at)
+        for row in rows:
+            self.observe(row, seen_at, ats.posted_from_row(row, seen_at), key, assume_india=True)
+        print(f"   {emp['name'][:30]:30} {emp['ats']['type']:15} {status['state']} {status.get('returned', '')} {status.get('error', '')}", flush=True)
+
+    def portal_counts(self) -> dict:
+        """Portals contacted in this scan and how many answered; portals that were not due are not failures."""
+        tried = [s for s in self.ats_status.values() if s["state"] not in ("not_due", "waiting", "skipped_missing_shard")]
+        ok = sum(1 for s in tried if s["state"] in self.READ_STATES)
+        missing = any(s["state"] in ("waiting", "skipped_missing_shard") for s in self.ats_status.values())
+        return {"tried": len(tried), "ok": ok, "not_due": sum(1 for s in self.ats_status.values() if s["state"] == "not_due"),
+                "state": "not_run" if not self.ats_status else "failed" if not ok else "partial" if ok < len(tried) or missing else "ok"}
 
     def write_ats_shard(self, path: Path):
         payload = {
@@ -468,7 +482,7 @@ class Scan:
         shard, started = self.local_workday, parse_iso((self.local_workday or {}).get("started"))
         if not started or self.archive.get("workday_local") == shard["started"] or age_hours(started, self.started) > 48:
             return 0
-        read = {k: v for k, v in (shard.get("ats_status") or {}).items() if v.get("state") == "ok"}
+        read = {k: v for k, v in (shard.get("ats_status") or {}).items() if v.get("state") in self.READ_STATES}
         self.add_ats_shard({**shard, "ats_status": read}, set())
         self.archive["workday_local"] = shard["started"]
         return len(read)
@@ -480,8 +494,10 @@ class Scan:
             if emp["id"] in self.ats_status:
                 continue
             last = self.ats_source(emp["id"])["last_ok"]
+            state = ("skipped_missing_shard" if not self._is_workday_target(emp)
+                     else "not_due" if self.recently_read(emp) else "waiting")  # waiting: due, but this scan had no place for it
             self.ats_status[emp["id"]] = {
-                "state": "not_due" if self._is_workday_target(emp) else "skipped_missing_shard",
+                "state": state,
                 "name": emp["name"], "type": emp["ats"]["type"],
                 "coverage_limit": f"not in this scan's rotation; last read {last}" if last else "not in this scan's rotation; not read yet",
             }
@@ -1088,7 +1104,8 @@ class Scan:
         )
         li_queries = [q for q in self.queries if q["kind"] in ("company", "skill")]
         li_ok = sum(1 for q in li_queries if q.get("state") == "ok")
-        ats_ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
+        portals = self.portal_counts()
+        ats_ok = portals["ok"]
         if finished:  # an offline rescore must preserve the original source counters
             self.sources.setdefault("linkedin", {}).update(
                 queries=len(li_queries), ok=li_ok, capped=sum(1 for q in li_queries if q.get("capped")),
@@ -1096,9 +1113,9 @@ class Scan:
                 state="not_run" if not li_queries else "ok" if li_ok == len(li_queries) else "partial" if li_ok else "failed",
             )
         day_ago = iso(now - timedelta(hours=24))
-        self.sources["ats"] = {"configured": len(self.ats_status), "ok": ats_ok,
+        self.sources["ats"] = {"configured": len(self.ats_status), "ok": ats_ok, "tried": portals["tried"], "not_due": portals["not_due"],
                                "read_24h": sum(1 for k in self.ats_status if (self.archive["sources"].get("ats:" + k, {}).get("last_ok") or "") >= day_ago),
-                               "state": "not_run" if not self.ats_status else "ok" if ats_ok == len(self.ats_status) else "partial" if ats_ok else "failed"}
+                               "state": portals["state"]}
         run_id = os.environ.get("GITHUB_RUN_ID")
         repo = os.environ.get("GITHUB_REPOSITORY")
         status = {
@@ -1272,14 +1289,13 @@ class Scan:
             shards_loaded = self.read_ats_shards(args.ats_shards_in)
             local_read = self.add_local_workday()
             self.list_unscanned_portals()
-            ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
-            self.close(p4, "ok" if self.ats_status and ok == len(self.ats_status) else "partial" if ok else "failed",
-                       portals=len(self.ats_status), responded=ok, shards=shards_loaded, local_workday=local_read)
+            counts = self.portal_counts()
+            self.close(p4, counts["state"], portals=len(self.ats_status), contacted=counts["tried"], responded=counts["ok"], shards=shards_loaded, local_workday=local_read)
         else:
             with Budget(args.ats_minutes * 60) as ats_budget:
                 self.run_ats(ats_budget)
-            ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
-            self.close(p4, "ok" if ok == len(self.ats_status) else "partial" if ok else "failed", portals=len(self.ats_status), responded=ok)
+            counts = self.portal_counts()
+            self.close(p4, counts["state"], portals=len(self.ats_status), contacted=counts["tried"], responded=counts["ok"])
 
         p5 = self.phase(5, "Deduplication, enrichment and ranking")
         touched = self.merge()

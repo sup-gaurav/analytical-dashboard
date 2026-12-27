@@ -297,7 +297,7 @@
         <div class="kpi"><div class="v">${sasCnt}</div><div class="l">SAS priority roles</div><div class="d">${Math.round(100 * sasCnt / Math.max(1, qualRows.length))}% of qualified</div></div>
         <div class="kpi"><div class="v">${remCnt}</div><div class="l">Remote / Hybrid</div><div class="d">India &amp; global eligible</div></div>
         <div class="kpi"><div class="v">${lowComp}</div><div class="l">Low competition</div><div class="d">≤ 25 applicants</div></div>
-        <div class="kpi"><div class="v">${status?.sources?.ats?.ok ?? 0}/${status?.sources?.ats?.configured ?? 0}</div><div class="l">Portals online</div><div class="d">Direct ATS + remote feeds</div></div>
+        <div class="kpi"><div class="v">${status?.sources?.ats?.read_24h ?? status?.sources?.ats?.ok ?? 0}/${status?.sources?.ats?.configured ?? 0}</div><div class="l">Portals read in 24h</div><div class="d">Direct ATS + remote feeds</div></div>
       </div>
       <div class="grid2">
         ${renderScoreHistogram(allRows)}

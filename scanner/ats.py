@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta, timezone
 
-from .common import Budget, Http, clean_text, iso, now_utc, parse_iso, relative_bounds
+from .common import Budget, Http, Throttled, clean_text, iso, now_utc, parse_iso, relative_bounds
 
 INDIA = re.compile(
     r"india|mumbai|bengaluru|bangalore|pune|gurugram|gurgaon|delhi|noida|hyderabad|chennai|kolkata|"
@@ -105,7 +105,10 @@ def _prioritize_details(rows: list[dict], settings: dict) -> list[dict]:
 
     `_read_ids` holds postings read on earlier scans and `_tried_ids` those attempted without success,
     so the per-employer limit moves through the backlog instead of re-reading the same postings.
+    `_wanted` rejects titles the scorer would discard: they are never archived, so they would take
+    the same slots on every scan.
     """
+    wanted = settings.get("_wanted") or (lambda title: True)
     read, tried = settings.get("_read_ids") or (), settings.get("_tried_ids") or ()
 
     def sid(r):
@@ -115,7 +118,7 @@ def _prioritize_details(rows: list[dict], settings: dict) -> list[dict]:
         t = r.get("title") or ""
         grade = 0 if _LEADERSHIP.search(t) else 1 if _SR_ANALYST.search(t) else 2
         return sid(r) in tried, grade
-    eligible = [r for r in rows if not _SKIP_DETAIL.search(r.get("title") or "") and sid(r) not in read]
+    eligible = [r for r in rows if not _SKIP_DETAIL.search(r.get("title") or "") and sid(r) not in read and wanted(r.get("title") or "")]
     picked = sorted(eligible, key=key)[:settings.get("max_details_per_employer", 12)]
     for r in picked:
         r["detail_tried"] = True
@@ -141,9 +144,6 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
     host, site = cfg["host"], cfg["site"]
     tenant = host.split(".")[0]
     root = f"https://{host}/wday/cxs/{tenant}/{site}"
-    breaker = settings.get("_cluster_breaker")
-    if callable(breaker) and breaker(host):
-        return [], "throttled"
     wd_headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
@@ -152,6 +152,12 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
     }
     search_terms = settings.get("workday_terms") or terms
     seen_paths, rows = {}, []
+
+    def finish(state):
+        for row in rows:
+            row.pop("_detail", None)
+        return rows, state
+
     india_only = bool(cfg.get("india_only"))
     gulf_only = bool(cfg.get("gulf_only"))
     india_search = bool(cfg.get("india_search"))
@@ -160,28 +166,29 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
     for term in search_terms:
         for page in range(settings.get("max_pages", 2)):
             if budget.spent:
-                return rows, "budget_exhausted"
-            if callable(breaker) and breaker(host):
-                return rows, "throttled"
+                return finish("budget_exhausted")
             query_text = f"{term} India" if (india_search or (not facet_ok and not india_only and not gulf_only)) else term
             body = {"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": query_text}
             if facet_ok:
                 body["appliedFacets"] = {country_facet: [WORKDAY_INDIA]}
-            resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
-            if resp.status_code in (400, 422) and facet_ok:
-                facet_ok = False  # this tenant names its country facet differently
-                body["appliedFacets"] = {}
-                body["searchText"] = f"{term} India"
+            try:
                 resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
+                if resp.status_code in (400, 422) and facet_ok:
+                    facet_ok = False  # this tenant names its country facet differently
+                    body["appliedFacets"] = {}
+                    body["searchText"] = f"{term} India"
+                    resp = http.post(root + "/jobs", json=body, headers=wd_headers, retries=3)
+            except Throttled:
+                return finish("throttled")  # keep the postings already read
             if resp.status_code != 200:
-                return rows, f"http_{resp.status_code}"
+                return finish(f"http_{resp.status_code}")
             try:
                 data = resp.json()
             except ValueError:
-                return rows, "throttled"
+                return finish("throttled")
             postings = data.get("jobPostings")
             if not isinstance(postings, list):
-                return rows, "unexpected_response"
+                return finish("unexpected_response")
             def evidence(post):
                 loc_t = post.get("locationsText") or ""
                 path_t = (post.get("externalPath") or "").replace("-", " ").replace("_", " ")
@@ -219,6 +226,8 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
             break
         try:
             info = http.get(row["_detail"], headers={"Accept": "application/json"}).json().get("jobPostingInfo", {})
+        except Throttled:
+            break  # the list itself was read; the remaining descriptions wait for a later scan
         except Exception:  # detail is an enrichment; the listing itself stands
             continue
         row["description"] = clean_text(info.get("jobDescription", ""))
@@ -227,9 +236,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
             row["url"] = info["externalUrl"]
         if info.get("location") and is_target_location(info["location"]):
             row["location"] = info["location"]
-    for row in rows:
-        row.pop("_detail", None)
-    return rows, "ok"
+    return finish("ok")
 
 
 def greenhouse(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
@@ -597,8 +604,11 @@ def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
             if cfg.get("location_id"):
                 finder += f",locationId={cfg['location_id']}"
             resp = http.get(f"{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
-                            params={"onlyData": "true", "expand": "requisitionList.secondaryLocations", "finder": finder})
+                            params={"onlyData": "true", "expand": "requisitionList.secondaryLocations", "finder": finder},
+                            allow_redirects=False)
             if resp.status_code != 200:
+                if "outage" in (resp.headers.get("x-oracle-rats-data") or "").lower():
+                    return rows, "site_down"  # Oracle's own notice that this employer's site is unavailable
                 return rows, f"http_{resp.status_code}"
             items = resp.json().get("items") or []
             reqs = (items[0].get("requisitionList") if items else []) or []
