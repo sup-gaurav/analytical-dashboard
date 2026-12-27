@@ -11,6 +11,7 @@
     <div class="scan-state" id="scan-state" data-testid="status-scan"></div>
     <div class="top-actions" id="top-actions">
       <button class="btn ghost icon" id="btn-palette" data-testid="button-palette" style="display:none">⌘K</button>
+      <button class="btn ghost icon" id="btn-data" data-testid="button-data" style="display:none">DB</button>
       <button class="btn ghost icon" id="btn-reminders" data-testid="button-reminders" style="position:relative;display:none"></button>
       <button class="btn ghost icon" id="btn-theme" data-testid="button-theme" aria-label="Theme"></button>
       <button class="btn primary" id="btn-refresh" data-testid="button-refresh"><span class="ico" data-ico="refresh"></span><span>Refresh</span></button>
@@ -51,6 +52,7 @@
       '../../site/modules/insights.js',
       '../../site/modules/ux.js',
       '../../site/modules/tools.js',
+      '../../site/modules/portability.js',
       '../../site/app.js',
     ]) await loadScript(src);
 
@@ -372,8 +374,43 @@
 
     $('[data-testid="tab-shortlist"]').click();
 
+    // ===== BATCH 9 (Features 41–45) =====
+    // F41: Backup & conflict-safe restore
+    $('[data-testid="button-data"]').click();
+    assert(!!$('[data-testid="modal-data"]'), 'F41: Data, Sync & Preferences modal opens');
+    const expPayload = window.ADState.exportWorkspace({ marks: {}, markFps: {}, checks: {} });
+    expPayload.v2.mutes.keywords = ['TestBackupKw'];
+    $('#import-json-text').value = JSON.stringify(expPayload);
+    $('[data-testid="button-import-merge"]').click();
+    assert(window.ADState.data.mutes.keywords.includes('TestBackupKw'), 'F41: JSON merge import restored muted keyword');
+
+    // F42: Multi-format export helpers
+    const enRows = window.ADPortability.buildEnrichedRows([{ j: { id: 'x', title: 'VP Analytics', company: 'TestCo', city: 'Mumbai', platforms: ['linkedin'], matched: { sas: ['SAS'], core_stack: ['Python'] }, penalized: [] }, L: { total: 92, band: 'Tier 1', age: 4, fs: { label: 'Verified fresh' }, excluded: null } }], window.ADState, {}, () => 'https://example.com', s => s, s => s);
+    const md = window.ADPortability.buildMarkdownDigest(enRows);
+    assert(md.includes('VP Analytics') && md.includes('SAS, Python'), 'F42: Markdown digest includes role and matched tools');
+
+    // F43: Portable base64 UTF-8 Sync Code round-trip
+    $('[data-testid="data-tab-sync"]').click();
+    $('[data-testid="button-gen-sync"]').click();
+    const syncCode = $('#sync-code-box').value;
+    assert(syncCode.startsWith('AD2:'), 'F43: Sync code generated with AD2 prefix');
+    const decodedSync = window.ADPortability.parseSyncCode(syncCode);
+    assert(decodedSync.app === 'analytical-dashboard', 'F43: Sync code parses back to workspace object');
+
+    // F44: Offline snapshot & stale banner helpers
+    assert(window.ADPortability.renderOfflineBanner(new Date().toISOString()).includes('Offline cache active'), 'F44: Offline fallback banner renders');
+    assert(window.ADPortability.renderStaleBanner(new Date(Date.now() - 12 * 3600e3).toISOString(), 8).includes('Scan may be stale'), 'F44: Stale-scan guard triggers > 8h');
+
+    // F45: Storage quota monitor & Activity audit log
+    $('[data-testid="data-tab-storage"]').click();
+    assert(!!$('[data-testid="panel-storage"]'), 'F45: Storage monitor & audit log render');
+    assert(window.ADState.data.activity.length > 0, 'F45: Activity audit log recorded actions');
+    $('[data-testid="button-reset-mutes"]').click();
+    assert(!window.ADState.data.mutes.keywords.includes('TestBackupKw'), 'F45: Selective reset cleared mutes');
+    $('[data-act="close-modal"]').click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–8 (Features 1–40)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–9 (Features 1–45)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

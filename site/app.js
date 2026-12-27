@@ -47,6 +47,7 @@ const WF = () => window.ADWorkflow || null;
 const IN = () => window.ADInsights || null;
 const UX = () => window.ADUX || null;
 const TL = () => window.ADTools || null;
+const PT = () => window.ADPortability || null;
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -56,7 +57,8 @@ const S = {
     minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
   },
   sort: {key: 'posted', dir: -1}, limit: 50, page: 1, pageSize: 50,
-  ui: { showAdv: false, showSearchHelp: false, showViewMenu: false, activePresetId: '', compareIds: [], kbdIdx: -1, drawerId: null, triageQueue: [], triageIdx: 0 },
+  ui: { showAdv: false, showSearchHelp: false, showViewMenu: false, activePresetId: '', compareIds: [], kbdIdx: -1, drawerId: null, triageQueue: [], triageIdx: 0, dataTab: 'backup', syncCode: '' },
+  offlineCachedAt: null,
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
   empF: {category: '', hiring: false, q: '', ats: '', watched: false},
@@ -225,13 +227,22 @@ async function load(quiet) {
   try {
     const [cfg, status, jobs] = await Promise.all([getJSON('config.json'), getJSON('status.json'), getJSON('jobs.json')]);
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
-    S.cfg = cfg; S.status = status; S.jobs = jobs.jobs || []; S.loadError = null; S.loaded = true;
+    S.cfg = cfg; S.status = status; S.jobs = jobs.jobs || []; S.loadError = null; S.offlineCachedAt = null; S.loaded = true;
+    if (PT()) PT().saveSnapshot({ cfg, status, jobs });
     syncMarks(true);
     if (!quiet && !S._hashApplied) { S._hashApplied = true; applyHashState(); }
     if (!quiet && S.status.secondary_window_used && !S._windowSet && S.f.window === 30) { S.f.window = 72; }
     S._windowSet = true;
     return changed;
   } catch (e) {
+    if (PT()) {
+      const snap = await PT().loadSnapshot();
+      if (snap && snap.cfg && snap.status && snap.jobs) {
+        S.cfg = snap.cfg; S.status = snap.status; S.jobs = snap.jobs.jobs || []; S.offlineCachedAt = snap.cachedAt || new Date().toISOString(); S.loadError = null; S.loaded = true;
+        syncMarks(true);
+        return false;
+      }
+    }
     S.loadError = e.message; S.loaded = true; return false;
   }
 }
@@ -295,6 +306,8 @@ function renderTabs() {
   }
   const pal = $('#btn-palette');
   if (pal && UX()) pal.style.display = 'inline-flex';
+  const dbBtn = $('#btn-data');
+  if (dbBtn && PT() && ST()) dbBtn.style.display = 'inline-flex';
 }
 
 /* ---------------------------------------------------------------- shortlist */
@@ -535,6 +548,8 @@ function viewShortlist() {
     </tbody></table></div>`;
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
+  ${PT() && S.offlineCachedAt ? PT().renderOfflineBanner(S.offlineCachedAt) : ''}
+  ${PT() && !S.offlineCachedAt ? PT().renderStaleBanner(st.finished, 8) : ''}
   ${WF() ? WF().renderDueBanner(S.jobs, ST()) : ''}
   ${notes.join('')}
   <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${esc(winLabel)}, ranked by score then freshness${f.hideReposts ? ' · reposts hidden' : ''}</span></div>
@@ -996,22 +1011,7 @@ function runPaletteAct(act) {
     case 'theme': return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     case 'undo': return doUndo();
     case 'redo': return doRedo();
-    case 'toggle-view-menu': S.ui.showViewMenu = !S.ui.showViewMenu; return render();
-    case 'open-recent': return openRecentModal();
-    case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
-    case 'export-gaps-csv': if (TL()) { const n = TL().exportCoverageGapsCSV(S.status); toast(`Exported ${n} coverage gap row${n === 1 ? '' : 's'}.`); } return;
-    case 'cl-add': {
-      if (!ST()) return;
-      const name = $('#cl-name')?.value.trim(), url = $('#cl-url')?.value.trim();
-      if (!name || !safeUrl(url)) return toast('Enter a name and valid http(s) URL.');
-      ST().data.customLinks.unshift({ id: 'cl-' + Date.now(), name, url, category: $('#cl-cat')?.value.trim() || 'Custom', notes: $('#cl-notes')?.value.trim() || '' });
-      ST().saveKey('customLinks');
-      ST().logActivity('Add custom link', name);
-      render();
-      toast('Custom link saved.');
-      return;
-    }
     case 'data-sync': return window.ADPortability ? openDataModal() : toast('Data module loading.');
     case 'print': return window.print();
   }
@@ -1077,6 +1077,31 @@ function applyHashState() {
   if (dec.sort) S.sort = { key: dec.sort, dir: dec.sort === 'company' ? 1 : -1 };
   return true;
 }
+function getLegacyState() {
+  return { marks: S.marks, markFps: S.markFps, checks: S.checks, theme: store.get('theme', null) };
+}
+function applyLegacyImport(legacy, mode) {
+  if (!legacy) return;
+  if (mode === 'replace') {
+    S.marks = legacy.marks || {};
+    S.markFps = legacy.markFps || {};
+    S.checks = legacy.checks || {};
+  } else {
+    S.marks = { ...S.marks, ...(legacy.marks || {}) };
+    S.markFps = { ...S.markFps, ...(legacy.markFps || {}) };
+    S.checks = { ...S.checks, ...(legacy.checks || {}) };
+  }
+  persistMarks();
+  store.set('checks', S.checks);
+  if (legacy.theme) setTheme(legacy.theme);
+}
+function openDataModal(section = null) {
+  if (!PT() || !ST()) return;
+  if (section) S.ui.dataTab = section;
+  const m = $('#modal'); m.classList.add('cmp-modal');
+  m.innerHTML = PT().renderDataModal(ST(), getLegacyState(), { section: S.ui.dataTab, syncCode: S.ui.syncCode });
+  if (!m.open) m.showModal();
+}
 function copyViewLink() {
   if (!UX()) return;
   const h = UX().encodeHash(S.tab, S.f, S.sort);
@@ -1087,11 +1112,18 @@ function copyViewLink() {
 }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],[data-pin-toggle],[data-pref-view],[data-emp-watch],[data-emp-open],[data-emp-note-save],[data-cl-del],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],[data-pin-toggle],[data-pref-view],[data-emp-watch],[data-emp-open],[data-emp-note-save],[data-cl-del],[data-data-tab],[data-reset-sec],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette,#btn-data');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
+  if (d.dataTab) return openDataModal(d.dataTab);
+  if (d.resetSec && ST()) {
+    ST().resetSection(d.resetSec, () => { S.marks = {}; S.markFps = {}; persistMarks(); });
+    render(); openDataModal('storage');
+    toast(`Reset completed: ${d.resetSec}.`);
+    return;
+  }
   if (d.empWatch) { const on = toggleEmpWatch(d.empWatch); render(); if ($('#drawer').open) openEmployerDrawer(d.empWatch); toast(on ? 'Employer watched.' : 'Employer unwatched.'); return; }
   if (d.empOpen) return openEmployerDrawer(d.empOpen);
   if (d.empNoteSave && ST()) {
@@ -1217,6 +1249,7 @@ document.addEventListener('click', async e => {
   if (d.unsnooze && WF()) { WF().unsnoozeKey(d.unsnooze, ST()); if ($('#modal').open) openRemindersModal(); render(); if ($('#drawer').open) { const j = S.jobs.find(x => ST()?.keyOf(x) === d.unsnooze); if (j) openDrawer(j.id); } toast('Role restored.'); return; }
   if (t.id === 'btn-refresh') return openRefresh();
   if (t.id === 'btn-palette') return openPalette();
+  if (t.id === 'btn-data') return openDataModal();
   if (t.id === 'btn-reminders') return openRemindersModal();
   if (t.id === 'btn-theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
@@ -1239,6 +1272,35 @@ document.addEventListener('click', async e => {
     case 'open-recent': return openRecentModal();
     case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
+    case 'backup-download': if (PT() && ST()) { PT().downloadBlob(JSON.stringify(ST().exportWorkspace(getLegacyState()), null, 2), `analytical-workspace-${new Date().toISOString().slice(0, 10)}.json`, 'application/json'); ST().logActivity('Backup downloaded', ''); toast('JSON backup downloaded.'); } return;
+    case 'import-merge':
+    case 'import-replace': {
+      if (!ST()) return;
+      try {
+        const raw = $('#import-json-text')?.value.trim();
+        if (!raw) return toast('Paste backup JSON or load a file first.');
+        const res = ST().importWorkspace(JSON.parse(raw), d.act === 'import-replace' ? 'replace' : 'merge', applyLegacyImport);
+        render(); openDataModal('backup');
+        toast(`Workspace ${res.mode === 'replace' ? 'restored' : 'merged'} (${res.counts.notes} notes, ${res.counts.presets} views).`);
+      } catch (err) { toast('Invalid JSON: ' + err.message); }
+      return;
+    }
+    case 'export-csv-plus': if (PT()) { const en = PT().buildEnrichedRows(filtered(), ST(), S.marks, applyUrl, fmtIST, exLabel); if (PT().exportCSVPlus(en)) toast(`Exported ${en.length} enriched CSV rows.`); } return;
+    case 'export-json': if (PT()) { const en = PT().buildEnrichedRows(filtered(), ST(), S.marks, applyUrl, fmtIST, exLabel); PT().exportJSON(en); toast(`Exported ${en.length} JSON roles.`); } return;
+    case 'export-md': if (PT()) { const en = PT().buildEnrichedRows(filtered(), ST(), S.marks, applyUrl, fmtIST, exLabel); PT().exportMarkdown(en); toast('Markdown digest downloaded.'); } return;
+    case 'copy-md': if (PT()) { const en = PT().buildEnrichedRows(filtered(), ST(), S.marks, applyUrl, fmtIST, exLabel); const md = PT().buildMarkdownDigest(en); try { await navigator.clipboard.writeText(md); } catch { /* ignore */ } toast('Markdown digest copied.'); } return;
+    case 'print-report': $('#modal')?.close(); setTimeout(() => window.print(), 100); return;
+    case 'gen-sync-code': if (PT() && ST()) { S.ui.syncCode = PT().makeSyncCode(ST(), getLegacyState()); openDataModal('sync'); toast('Sync code generated.'); } return;
+    case 'copy-sync-code': { const c = $('#sync-code-box')?.value || ''; try { await navigator.clipboard.writeText(c); } catch { /* ignore */ } toast('Sync code copied.'); return; }
+    case 'import-sync-code': {
+      if (!PT() || !ST()) return;
+      try {
+        const parsed = PT().parseSyncCode($('#sync-code-box')?.value || '');
+        ST().importWorkspace(parsed, 'merge', applyLegacyImport);
+        render(); openDataModal('sync'); toast('Sync code merged into workspace.');
+      } catch (err) { toast('Invalid sync code: ' + err.message); }
+      return;
+    }
     case 'export-gaps-csv': if (TL()) { const n = TL().exportCoverageGapsCSV(S.status); toast(`Exported ${n} coverage gap row${n === 1 ? '' : 's'}.`); } return;
     case 'cl-add': {
       if (!ST()) return;
@@ -1284,6 +1346,24 @@ document.addEventListener('change', e => {
   else if (d.selectJob != null) { t.checked ? S.selected.add(d.selectJob) : S.selected.delete(d.selectJob); syncSelection(); }
   else if (d.sortSelect) { S.sort = {key: t.value, dir: t.value === 'company' ? 1 : -1}; S.page = 1; render(); }
   else if (d.pagesize) { S.pageSize = +t.value; S.page = 1; S.limit = S.pageSize || 50; render(); }
+  else if (t.id === 'import-json-file' && t.files?.[0]) {
+    const reader = new FileReader();
+    reader.onload = () => { const ta = $('#import-json-text'); if (ta) ta.value = String(reader.result || ''); toast('JSON file loaded into preview.'); };
+    reader.readAsText(t.files[0]);
+  }
+  else if (d.prefField && ST()) {
+    const k = d.prefField;
+    ST().data.prefs[k] = (k === 'defaultWindow' || k === 'defaultPageSize' || k === 'autoRefreshMins') ? +t.value : t.value;
+    ST().saveKey('prefs');
+    render();
+    toast('Preference saved.');
+  }
+  else if (d.prefBool && ST()) {
+    ST().data.prefs[d.prefBool] = t.checked;
+    ST().saveKey('prefs');
+    if (d.prefBool === 'reducedMotion') document.documentElement.classList.toggle('reduced-motion', t.checked);
+    toast('Preference saved.');
+  }
   else if (d.prefDensity && ST()) { ST().data.prefs.density = t.value; ST().saveKey('prefs'); render(); }
   else if (d.prefCol && ST()) { ST().data.prefs.columns = ST().data.prefs.columns || {}; ST().data.prefs.columns[d.prefCol] = t.checked; ST().saveKey('prefs'); render(); }
   else if (d.adv) { const k = d.adv; S.f[k] = (k === 'minScore' || k === 'minExp' || k === 'maxApplicants') ? +t.value : t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
