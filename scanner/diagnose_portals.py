@@ -33,7 +33,48 @@ def jobs(session, ats, headers, term="analytics", timeout=20):
                         headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
 
 
+def recovery(by_cluster, minutes=14):
+    """One request per refused cluster every few minutes: does the limit clear, and how much is then allowed?"""
+    began, tenants = time.monotonic(), {c: iter(by_cluster[c]) for c in by_cluster if len(by_cluster[c]) > 20}
+    while time.monotonic() - began < minutes * 60 and tenants:
+        for c in list(tenants):
+            allowed = 0
+            for e in tenants[c]:
+                r = show(f"+{time.monotonic() - began:.0f}s {c} {e['name']}", lambda: jobs(requests.Session(), e["ats"], {"User-Agent": USER_AGENT}))
+                if r is None or r.status_code == 429:
+                    break
+                allowed += 1
+                if allowed >= 25:
+                    break
+                time.sleep(2)
+            print(f"  => {c}: {allowed} answered in a row", flush=True)
+            if allowed >= 25:
+                tenants.pop(c)
+        time.sleep(170)
+
+
+def oracle_302(emps):
+    e = next(x for x in emps if x["id"] == "jpmorgan-chase")
+    host, site = e["ats"]["host"].rstrip("/"), e["ats"]["site"]
+    for path, params in ((f"/hcmRestApi/resources/latest/recruitingCEJobRequisitions", {"onlyData": "true", "finder": f"findReqs;siteNumber={site},limit=5"}),
+                         (f"/hcmUI/CandidateExperience/en/sites/{site}/jobs", None)):
+        r = show("jpm " + path, lambda: requests.get(host + path, params=params, headers={"User-Agent": USER_AGENT}, timeout=20, allow_redirects=False))
+        if r is not None:
+            print("   headers:", {k: v[:150] for k, v in r.headers.items() if k.lower() != "set-cookie"})
+            print("   body:", " ".join(r.text[:900].split()))
+
+
 def main():
+    import sys
+    if "--recovery" in sys.argv:
+        emps = load_json(CONFIG / "gcc_employers.json")["employers"]
+        clusters = {}
+        for e in emps:
+            if (e.get("ats") or {}).get("type") == "workday":
+                clusters.setdefault(".".join(e["ats"]["host"].split(".")[1:]), []).append(e)
+        oracle_302(emps)
+        recovery(clusters)
+        return
     emps = load_json(CONFIG / "gcc_employers.json")["employers"]
     extra = load_json(CONFIG / "gcc_listing_sources.json")
     by_cluster = {}
