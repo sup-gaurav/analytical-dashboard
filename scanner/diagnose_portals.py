@@ -68,8 +68,14 @@ def main():
     import sys
     if "--recovery" in sys.argv:
         emps = load_json(CONFIG / "gcc_employers.json")["employers"]
+        extra = load_json(CONFIG / "gcc_listing_sources.json")
         clusters = {}
-        for e in emps:
+        # Three employers are read from a sitemap today: does the standard feed answer for them?
+        trial = [{"name": n + " (trial)", "ats": {"type": "workday", "host": h, "site": s}} for n, h, s in (
+            ("Lloyds", "lbg.wd3.myworkdayjobs.com", "Lloyds_Technology_Centre"),
+            ("Sun Life", "sunlife.wd3.myworkdayjobs.com", "Experienced-Jobs"),
+            ("Ameriprise", "ameriprise.wd5.myworkdayjobs.com", "Ameriprise"))]
+        for e in trial + emps + extra:
             if (e.get("ats") or {}).get("type") == "workday":
                 clusters.setdefault(".".join(e["ats"]["host"].split(".")[1:]), []).append(e)
         oracle_302(emps)
