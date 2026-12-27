@@ -24,6 +24,7 @@
 <dialog id="modal" class="modal"></dialog>
 <dialog id="palette" class="modal palette-modal"></dialog>
 <div class="toast" id="toast"></div>
+<button class="btn primary fab-top" id="btn-top" data-testid="button-scroll-top" aria-label="Scroll to top">↑</button>
 <pre id="test-result" style="padding:16px">RUNNING</pre>
 <script>
 (async () => {
@@ -409,8 +410,45 @@
     assert(!window.ADState.data.mutes.keywords.includes('TestBackupKw'), 'F45: Selective reset cleared mutes');
     $('[data-act="close-modal"]').click();
 
+    // ===== BATCH 10 (Features 46–50) =====
+    // F46: Persistent user preferences & reduced motion
+    $('[data-testid="button-data"]').click();
+    $('[data-testid="data-tab-prefs"]').click();
+    assert(!!$('[data-testid="panel-prefs"]'), 'F46: Preferences panel renders');
+    $('[data-testid="pref-reduced-motion"]').click();
+    assert(document.documentElement.classList.contains('reduced-motion'), 'F46: Reduced motion preference toggles html class');
+    $('[data-testid="pref-reduced-motion"]').click();
+    $('[data-act="close-modal"]').click();
+
+    // F47: Print / PDF button
+    assert(!!$('[data-testid="button-print"]'), 'F47: Print / PDF button visible in header');
+
+    // F48: New-since-last-visit delta banner
+    window.ADState.data.prevVisitAt = new Date(Date.now() - 48 * 3600e3).toISOString();
+    window.ADState.data.deltaDismissedAt = null;
+    $('[data-testid="tab-shortlist"]').click();
+    const hasDelta = !!$('[data-testid="banner-delta"]');
+    assert(hasDelta, 'F48: Delta banner renders when prevVisitAt precedes fresh roles');
+    $('[data-testid="button-dismiss-delta"]').click();
+    assert(!$('[data-testid="banner-delta"]'), 'F48: Dismiss hides delta banner');
+
+    // F49: 1-click Copy summary & Smart Bulk Actions
+    const rSum = $$('tbody tr')[0].getAttribute('data-open');
+    $('[data-open="' + rSum + '"]').click();
+    assert(!!$('[data-testid="button-copy-summary"]'), 'F49: Copy summary button visible in drawer');
+    $('[data-testid="button-close-drawer"]').click();
+    assert(!!$('[data-testid="bulk-tag"]') && !!$('[data-testid="bulk-snooze"]') && !!$('[data-testid="bulk-csv"]'), 'F49: Smart bulk actions render');
+
+    // F50: Mobile filter toggle, Scroll-to-Top button, and chunked All-rows mode
+    assert(!!$('[data-testid="button-mobile-filters"]'), 'F50: Mobile filter drawer toggle exists');
+    assert(!!$('[data-testid="button-scroll-top"]'), 'F50: Floating scroll-to-top button exists');
+    const ps = $('[data-testid="select-pagesize"]');
+    ps.value = '0'; ps.dispatchEvent(new Event('change', { bubbles: true }));
+    await new Promise(r => setTimeout(r, 180));
+    assert($$('tbody tr').length === countShown(), `F50: Chunked All-rows mode renders every matching row (${$$('tbody tr').length} === ${countShown()})`);
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–9 (Features 1–45)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–10 (Features 1–50)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

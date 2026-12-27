@@ -310,3 +310,21 @@ tr.kbd-focus { outline: 2px solid var(--accent); outline-offset: -2px; backgroun
 .density-spacious td { padding: 16px 14px; }
 .toast .toast-btn { margin-left: 10px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 4px; padding: 2px 8px; font-size: var(--text-xs); cursor: pointer; font-weight: 700; pointer-events: auto; }
 .toast { pointer-events: auto; }
+
+/* ---------- Batch 10: Reduced Motion, Floating Scroll-to-Top, Mobile Filter Drawer & Print/PDF */
+html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+.fab-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; border-radius: 999px; width: 40px; height: 40px; padding: 0; display: none; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.fab-top.on { display: inline-flex; }
+.mobile-filter-toggle { display: none; }
+@media (max-width: 720px) {
+  .mobile-filter-toggle { display: inline-flex; }
+  .filters.mob-collapsed { display: none; }
+}
+@media print {
+  header.top, .filters, .preset-bar, .adv-filters, .bulk-actions, .quick-dock, .view-menu, .more.pager, .toast, .fab-top, dialog, .btn, .mini-x, .skip, .mobile-filter-toggle { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .panel, .tablewrap, .top10 .pick, .kpi { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  table { font-size: 10px !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8px; color: #444; word-break: break-all; }
+}
