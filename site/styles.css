@@ -283,3 +283,8 @@ mark.hl { background: var(--warn-soft); color: inherit; border-radius: 2px; padd
 .cmp-table td, .cmp-table th { min-width: 150px; vertical-align: top; font-size: var(--text-xs); }
 .cmp-modal { width: min(980px, calc(100vw - 1.5rem)); }
 @media (max-width: 720px) { .meta-grid { grid-template-columns: minmax(0, 1fr); } .kanban { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Batch 4 & 5: Insights SVG Charts */
+.chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-bar-hit { cursor: pointer; }
+.chart-bar-hit:hover { opacity: .8; }

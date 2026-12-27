@@ -44,6 +44,7 @@ const store = (() => {
 const ST = () => window.ADState || null;
 const SR = () => window.ADSearch || null;
 const WF = () => window.ADWorkflow || null;
+const IN = () => window.ADInsights || null;
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -276,7 +277,7 @@ function renderScanState() {
 function renderTabs() {
   const fresh = S.loaded && S.cfg ? shortlistBase().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded && !isDone(x.j) && (!S.f.hideReposts || !x.j.reposted)).length : null;
   const pipeCount = (WF() && ST()) ? S.jobs.filter(j => WF().colOf(j, S.marks, ST()) && WF().colOf(j, S.marks, ST()) !== 'closed').length : null;
-  const tabs = [['shortlist', 'Shortlist', fresh], ...(WF() ? [['pipeline', 'Pipeline', pipeCount]] : []), ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
+  const tabs = [['shortlist', 'Shortlist', fresh], ...(WF() ? [['pipeline', 'Pipeline', pipeCount]] : []), ...(IN() ? [['insights', 'Insights']] : []), ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
   $('#tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
   const bell = $('#btn-reminders');
   if (bell && WF() && ST()) {
@@ -802,7 +803,7 @@ function render(keepFocus) {
     return;
   }
   const focusId = keepFocus && document.activeElement?.id, pos = focusId === 'q' ? document.activeElement.selectionStart : null;
-  main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
+  main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), insights: () => IN() ? IN().renderInsights(shortlistBase(), S.status, S.cfg, S.marks, ST(), workModeOf, pname) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
   if (S.tab === 'shortlist') syncSelection();
   if (focusId === 'q') { const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
 }
@@ -878,11 +879,23 @@ function moveKanbanJob(jobId, targetCol) {
 }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],#btn-refresh,#btn-theme,#btn-reminders');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],#btn-refresh,#btn-theme,#btn-reminders');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
+  if (d.drillQ || d.drillSkill || d.drillCompany || d.drillCat || d.drillCity || d.drillMode || d.drillSeniority || d.drillPlatform) {
+    S.f.window = 0; S.f.bands = new Set(); S.f.skills = new Set(); S.f.q = ''; S.f.category = ''; S.f.city = ''; S.f.platform = ''; S.f.seniority = ''; S.f.remoteOnly = false; S.f.excluded = false;
+    if (d.drillQ) { S.f.q = d.drillQ; if (d.drillQ.includes('<60')) S.f.excluded = true; }
+    if (d.drillSkill) S.f.skills.add(d.drillSkill);
+    if (d.drillCompany) S.f.q = `company:"${d.drillCompany}"`;
+    if (d.drillCat) S.f.category = d.drillCat;
+    if (d.drillCity) S.f.city = d.drillCity;
+    if (d.drillMode === 'remote') S.f.remoteOnly = true;
+    if (d.drillSeniority) S.f.seniority = d.drillSeniority;
+    if (d.drillPlatform) S.f.platform = d.drillPlatform;
+    S.tab = 'shortlist'; S.page = 1; S.limit = S.pageSize || 50; render(); window.scrollTo(0, 0); return;
+  }
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
   if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.'); return; }
   if (d.kmove && WF()) return moveKanbanJob(d.kmove, d.kto);

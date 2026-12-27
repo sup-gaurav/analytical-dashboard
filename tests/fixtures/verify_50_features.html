@@ -47,6 +47,7 @@
       '../../site/modules/state.js',
       '../../site/modules/search.js',
       '../../site/modules/workflow.js',
+      '../../site/modules/insights.js',
       '../../site/app.js',
     ]) await loadScript(src);
 
@@ -214,8 +215,23 @@
     assert(!!$('[data-testid="kcol-final"] [data-testid="kcard-' + firstRowId + '"]'), 'F11: moving card advances stage to Final Round');
     $('[data-testid="tab-shortlist"]').click();
 
+    // ===== BATCH 4 (Features 16–20) =====
+    $('[data-testid="tab-insights"]').click();
+    assert(!!$('[data-testid="view-insights"]'), 'F16: Insights tab renders');
+    assert(!!$('[data-testid="chart-score-hist"] svg'), 'F17: Score distribution histogram SVG renders');
+    assert(!!$('[data-testid="chart-skills"] svg'), 'F18: Skill demand matrix renders');
+    assert(!!$('[data-testid="chart-employers"] svg'), 'F19: Employer leaderboard & category SVG renders');
+    assert(!!$('[data-testid="chart-geo"] svg'), 'F20: Geographic hubs & work mode SVG renders');
+    // Click-to-filter drilldown from city bar
+    const cityHit = $('[data-drill-city]');
+    if (cityHit) {
+      cityHit.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      assert($('[data-testid="tab-shortlist"]').getAttribute('aria-selected') === 'true', 'F16: drilldown switches to Shortlist');
+      assert(countShown() > 0 && countShown() < totalBase, 'F16: drilldown filters Shortlist by city');
+    }
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–3 (Features 1–15)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–4 (Features 1–20)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }
