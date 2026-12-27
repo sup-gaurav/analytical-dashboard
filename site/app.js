@@ -46,6 +46,7 @@ const SR = () => window.ADSearch || null;
 const WF = () => window.ADWorkflow || null;
 const IN = () => window.ADInsights || null;
 const UX = () => window.ADUX || null;
+const TL = () => window.ADTools || null;
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -59,6 +60,8 @@ const S = {
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
   empF: {category: '', hiring: false, q: '', ats: '', watched: false},
+  covF: {q: '', state: '', ats: ''},
+  sim: {roleClass: 'core', tier: 'A', seniority: 'VP / Director / Head', expYears: '10', loc: 'primary', penCount: 0, ageHours: 12, applicants: 15, sas: true, python: true, sql: true, excel: true, biDomain: false},
 };
 if (ST()) ST().initVisit();
 
@@ -628,11 +631,29 @@ function openDrawer(id) {
 }
 
 /* ---------------------------------------------------------------- employers */
+function openEmployerDrawer(empId) {
+  if (!TL()) return;
+  const e = S.cfg.employers.find(x => x.id === empId);
+  if (!e) return;
+  const d = $('#drawer');
+  d.innerHTML = TL().renderEmployerDrawer(e, S.cfg, S.status, S.jobs, ST(), pname, live, applyUrl);
+  if (!d.open) d.showModal();
+}
+function toggleEmpWatch(empId) {
+  if (!ST()) return false;
+  const wl = ST().data.watchlist;
+  const idx = wl.indexOf(empId);
+  if (idx >= 0) { wl.splice(idx, 1); ST().saveKey('watchlist'); ST().logActivity('Unwatch employer', empId); return false; }
+  wl.push(empId); ST().saveKey('watchlist'); ST().logActivity('Watch employer', empId); return true;
+}
 function viewEmployers() {
   const w = S.cfg.scoring.windows, base = shortlistBase().filter(x => !x.L.excluded && x.L.age != null);
   const count = (id, h) => base.filter(x => x.j.employer_id === id && x.L.age <= h).length;
   const ats = S.status.ats || {}, f = S.empF;
   const never = S.status.state === 'never_run';
+  const wl = new Set(ST()?.data?.watchlist || []);
+  const qEmp = (f.q || '').trim().toLowerCase();
+  const atsTypes = [...new Set(S.cfg.employers.map(e => e.ats_type).filter(Boolean))].sort();
   const portal = e => {
     if (!e.ats_type) return '<span class="tag" title="No public job feed configured; use the careers link">Manual</span>';
     const a = ats[e.id];
@@ -642,13 +663,22 @@ function viewEmployers() {
   let body = '';
   for (const [cat, catName] of Object.entries(S.cfg.categories)) {
     if (f.category && f.category !== cat) continue;
-    const list = S.cfg.employers.filter(e => e.category === cat && (!f.hiring || count(e.same_as || e.id, w.secondary_hours) > 0));
+    const list = S.cfg.employers.filter(e => {
+      if (e.category !== cat) return false;
+      if (f.hiring && count(e.same_as || e.id, w.secondary_hours) <= 0) return false;
+      if (f.watched && !wl.has(e.id)) return false;
+      if (f.ats === 'manual' && e.ats_type) return false;
+      if (f.ats && f.ats !== 'manual' && e.ats_type !== f.ats) return false;
+      if (qEmp && !`${e.name} ${e.focus || ''} ${e.note || ''} ${e.ats_type || ''}`.toLowerCase().includes(qEmp)) return false;
+      return true;
+    });
     if (!list.length) continue;
     body += `<tr class="grouphead"><td colspan="7">${cat} · ${esc(catName)}<span>${list.length} employers</span></td></tr>`;
     body += list.map(e => {
       const id = e.same_as || e.id, a = count(id, w.primary_hours), b = count(id, w.secondary_hours);
+      const isW = wl.has(e.id);
       return `<tr data-testid="row-employer-${esc(e.id)}"><td class="muted num">${e.n}</td>
-        <td class="role"><div class="t">${esc(e.name)}${e.conditional ? ' <span class="tag" title="Listed in the master prompt as conditional on India presence or hiring">Conditional</span>' : ''}</div><div class="c">${esc(e.focus)}${e.note ? ' · ' + esc(e.note) : ''}</div></td>
+        <td class="role"><div class="t"><button class="mini-x" data-emp-watch="${esc(e.id)}" data-testid="button-emp-watch-${esc(e.id)}" title="${isW ? 'Unwatch' : 'Watch employer'}">${isW ? '★' : '☆'}</button> <button class="t" style="all:unset;cursor:pointer;font-weight:700" data-emp-open="${esc(e.id)}" data-testid="button-emp-open-${esc(e.id)}">${esc(e.name)}</button>${e.conditional ? ' <span class="tag" title="Listed in the master prompt as conditional on India presence or hiring">Conditional</span>' : ''}</div><div class="c">${esc(e.focus)}${e.note ? ' · ' + esc(e.note) : ''}</div></td>
         <td><span class="tag" title="${esc(S.cfg.tiers[e.tier])}">${esc(e.tier)}</span></td>
         <td class="num">${never ? '—' : a ? `<b>${a}</b>` : '<span class="muted">0</span>'}</td><td class="num">${never ? '—' : b ? `<b>${b}</b>` : '<span class="muted">0</span>'}</td>
         <td>${e.same_as ? '<span class="muted">See Citi</span>' : portal(e)}</td>
@@ -656,8 +686,11 @@ function viewEmployers() {
     }).join('');
   }
   return `<section class="view">
-    <div class="head"><h2 class="h2">Target employer universe</h2><span class="sub">${S.cfg.employers.length} entries across ${Object.keys(S.cfg.categories).length} categories</span></div>
+    <div class="head"><h2 class="h2">Target employer universe</h2><span class="sub">${S.cfg.employers.length} entries across ${Object.keys(S.cfg.categories).length} categories${wl.size ? ` · ${wl.size} watched` : ''}</span></div>
     <div class="filters"><div class="chips" role="group" aria-label="Category"><button class="chip" aria-pressed="${!f.category}" data-ecat="">All</button>${Object.keys(S.cfg.categories).map(k => `<button class="chip" aria-pressed="${f.category === k}" data-ecat="${k}" data-testid="filter-ecat-${k}" title="${esc(S.cfg.categories[k])}">${k}</button>`).join('')}</div>
+      <div class="grow"><label class="sr" for="emp-q">Search employers</label><input type="search" id="emp-q" data-testid="input-emp-search" placeholder="Search employer, focus, or ATS…" value="${esc(f.q || '')}"></div>
+      <select data-ef="ats" data-testid="filter-emp-ats" aria-label="ATS type"><option value="">All portals</option><option value="manual"${f.ats === 'manual' ? ' selected' : ''}>Manual only</option>${atsTypes.map(a => `<option value="${esc(a)}"${f.ats === a ? ' selected' : ''}>${esc(pname(a))}</option>`).join('')}</select>
+      <label class="check"><input type="checkbox" data-et="watched" data-testid="toggle-emp-watched"${f.watched ? ' checked' : ''}>Watched (${wl.size})</label>
       <label class="check"><input type="checkbox" data-et="hiring" data-testid="toggle-hiring"${f.hiring ? ' checked' : ''}>With roles in ${w.secondary_hours}h</label></div>
     <div class="tablewrap"><table data-testid="table-employers"><thead><tr><th class="num">#</th><th>Employer</th><th>Tier</th><th class="num">${w.primary_hours}h</th><th class="num">${w.secondary_hours}h</th><th>Career portal</th><th>Open a fresh search</th></tr></thead><tbody>${body || '<tr><td colspan="7" class="empty">No employers match.</td></tr>'}</tbody></table></div>
   </section>`;
@@ -685,6 +718,7 @@ function viewLauncher() {
       ${se.manual_platforms.map(p => `<tr><td><b>${esc(p.name)}</b><div class="sub">${esc(p.why)}</div></td><td class="nowrap">${esc(p.cadence)}</td><td class="sub">${esc(p.params)}</td><td>${due(p)}</td>
         <td><div class="links">${p.links.map(l => ext(l.url, esc(l.label), 'btn sm')).join('')}<button class="btn sm" data-check="${esc(p.id)}" data-testid="button-check-${esc(p.id)}">Mark checked</button></div></td></tr>`).join('')}
     </tbody></table></div>
+    ${TL() ? TL().renderCustomLinksPanel(ST()) : ''}
   </section>`;
 }
 
@@ -696,13 +730,27 @@ function viewCoverage() {
   const li = st.sources?.linkedin || {}, at = st.sources?.ats || {}, nk = st.sources?.naukri || {}, d = li.details || {}, fn = st.funnel || {};
   const phaseDetail = p => { const skip = new Set(['id', 'name', 'state', 'started', 'seconds']); return Object.entries(p).filter(([k]) => !skip.has(k)).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${typeof v === 'object' ? Object.entries(v).map(([a, b]) => `${a} ${b}`).join(', ') : v}`).join(' · '); };
   const qs = st.queries || [];
+  const cf = S.covF || { q: '', state: '', ats: '' };
+  const cqText = (cf.q || '').trim().toLowerCase();
+  const matchCovState = (state, capped) => {
+    if (!cf.state) return true;
+    if (cf.state === 'ok') return state === 'ok';
+    if (cf.state === 'gap') return state !== 'ok';
+    if (cf.state === 'capped') return !!capped;
+    if (cf.state === 'throttled') return /rate|throttl|429/i.test(String(state || ''));
+    return true;
+  };
   const qTable = list => `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Query</th><th>Window</th><th>State</th><th class="num">Returned</th><th class="num">Pages</th></tr></thead><tbody>${list.map(q => `<tr><td class="muted">${esc(q.id)}</td><td><b>${esc(q.label)}</b>${q.mode === 'keyword' ? ' <span class="tag warn" title="LinkedIn did not return a company id, so the employer name is matched as a keyword and other employers can appear">Keyword match</span>' : ''}<div class="mono">${q.company_names ? 'company: ' + esc(q.company_names.join(', ')) + ' · ' : ''}${esc(q.keywords)} · ${esc(q.location)}</div></td><td>${q.window_hours}h</td><td>${stateTag(q.state)}</td><td class="num">${q.returned ?? 0}${q.capped ? '+' : ''}</td><td class="num">${q.pages ?? 0}</td></tr>`).join('')}</tbody></table></div>`;
-  const cq = qs.filter(q => q.kind === 'company'), sq = qs.filter(q => q.kind === 'skill');
+  const cq = qs.filter(q => q.kind === 'company' && matchCovState(q.state, q.capped) && (!cqText || `${q.label} ${q.keywords} ${q.id}`.toLowerCase().includes(cqText)));
+  const sq = qs.filter(q => q.kind === 'skill' && matchCovState(q.state, q.capped) && (!cqText || `${q.label} ${q.keywords} ${q.id}`.toLowerCase().includes(cqText)));
+  const atsEntries = Object.entries(st.ats || {});
+  const covAtsTypes = [...new Set(atsEntries.map(([, a]) => a.type).filter(Boolean))].sort();
+  const atsFiltered = atsEntries.filter(([id, a]) => matchCovState(a.state, false) && (!cf.ats || a.type === cf.ats) && (!cqText || `${a.name || ''} ${id} ${a.type || ''} ${a.error || ''}`.toLowerCase().includes(cqText)));
   const gaps = l => l.filter(q => q.state !== 'ok').length;
   const capN = l => l.filter(q => q.capped).length;
   const hist = (st.history || []).slice(-14).reverse();
   return `<section class="view">
-    <div class="head"><h2 class="h2">Last scan</h2><span class="sub">${esc(fmtIST(st.started))} · ${Math.round((st.duration_seconds || 0) / 60)} min · trigger: ${esc(st.trigger || '—')}${st.run_url ? ' · ' + ext(st.run_url, 'run log') : ''}</span></div>
+    <div class="head"><h2 class="h2">Last scan</h2><div class="links"><span class="sub">${esc(fmtIST(st.started))} · ${Math.round((st.duration_seconds || 0) / 60)} min · trigger: ${esc(st.trigger || '—')}${st.run_url ? ' · ' + ext(st.run_url, 'run log') : ''}</span>${TL() ? `<button class="btn sm" data-act="export-gaps-csv" data-testid="button-export-gaps">${ico('down')} Export gaps CSV</button>` : ''}</div></div>
     <div class="kpis">
       <div class="kpi"><div class="v">${li.ok ?? 0}/${li.queries ?? 0}</div><div class="l">LinkedIn queries</div><div class="d">${li.throttle_events || 0} rate-limit event${li.throttle_events === 1 ? '' : 's'}${li.aborted ? ', stopped early' : ''}</div></div>
       <div class="kpi"><div class="v">${d.read ?? 0}</div><div class="l">Descriptions read</div><div class="d">${d.unread ?? 0} promising roles unread</div></div>
@@ -711,14 +759,19 @@ function viewCoverage() {
       <div class="kpi"><div class="v">${fn.observations ?? 0}</div><div class="l">Listings seen</div><div class="d">Before deduplication</div></div>
       <div class="kpi"><div class="v">${fn.qualified_primary ?? 0}</div><div class="l">Cleared threshold, ${S.cfg.scoring.windows.primary_hours}h</div><div class="d">${fn.qualified_secondary ?? 0} within ${S.cfg.scoring.windows.secondary_hours}h</div></div>
     </div>
+    <div class="filters" data-testid="filters-coverage">
+      <div class="grow"><label class="sr" for="cov-q">Filter coverage</label><input type="search" id="cov-q" data-testid="input-cov-search" placeholder="Search query, employer, or ATS error…" value="${esc(cf.q || '')}"></div>
+      <select data-cf="state" data-testid="filter-cov-state" aria-label="Coverage state"><option value="">All states</option><option value="ok"${cf.state === 'ok' ? ' selected' : ''}>OK</option><option value="gap"${cf.state === 'gap' ? ' selected' : ''}>Gaps only</option><option value="capped"${cf.state === 'capped' ? ' selected' : ''}>Capped</option><option value="throttled"${cf.state === 'throttled' ? ' selected' : ''}>Throttled</option></select>
+      <select data-cf="ats" data-testid="filter-cov-ats" aria-label="ATS system"><option value="">All ATS systems</option>${covAtsTypes.map(a => `<option value="${esc(a)}"${cf.ats === a ? ' selected' : ''}>${esc(pname(a))}</option>`).join('')}</select>
+    </div>
     <div class="note">${ico('info')}<span>${esc(st.coverage_note || '')}</span></div>
     <div class="grid2">
       <div class="panel pad"><h3 class="h3">Phases</h3>${(st.phases || []).map(p => `<div class="phase"><span class="n">${esc(p.id)}</span><div><b>${esc(p.name)}</b><div class="d">${esc(phaseDetail(p))}</div></div><div class="nowrap">${stateTag(p.state)} <span class="muted">${p.seconds != null ? Math.round(p.seconds) + 's' : ''}</span></div></div>`).join('')}</div>
       <div class="panel pad"><h3 class="h3">Run history</h3>${hist.length ? `<div class="scrollx"><table style="margin-top:8px"><thead><tr><th>Scan</th><th class="num">${S.cfg.scoring.windows.primary_hours}h</th><th class="num">${S.cfg.scoring.windows.secondary_hours}h</th><th class="num">LinkedIn</th><th class="num">Portals</th><th class="num">Min</th></tr></thead><tbody>${hist.map(h => `<tr><td>${esc(fmtIST(h.started))}<div class="sub">${esc(h.trigger)}</div></td><td class="num">${h.qualified_primary}</td><td class="num">${h.qualified_secondary}</td><td class="num">${h.linkedin_ok}/${h.linkedin_queries}</td><td class="num">${h.ats_ok}</td><td class="num">${Math.round(h.duration_seconds / 60)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">No history yet.</p>'}</div>
     </div>
-    <details class="fold" data-testid="fold-company-queries"><summary>LinkedIn company queries <span>${cq.length} run, ${gaps(cq)} with gaps${capN(cq) ? `, ${capN(cq)} reached the page limit` : ''}</span></summary>${qTable(cq)}</details>
-    <details class="fold" data-testid="fold-skill-queries"><summary>LinkedIn skill queries <span>${sq.length} run, ${gaps(sq)} with gaps${capN(sq) ? `, ${capN(sq)} reached the page limit` : ''}</span></summary>${qTable(sq)}</details>
-    <details class="fold" data-testid="fold-portals"><summary>Career portal feeds <span>${at.ok ?? 0} of ${at.configured ?? 0} scanned without reported gaps</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Relevant India roles read</th><th>Detail</th></tr></thead><tbody>${Object.entries(st.ats || {}).map(([id, a]) => `<tr><td><b>${esc(a.name || emp(id)?.name || id)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.listings_read === false ? '—' : a.returned ?? '—'}</td><td class="sub">${esc([a.error, a.coverage_limit, a.india_observed != null ? `${a.india_observed} India locations observed in index` : '', a.qualified_primary != null ? `${a.qualified_primary} passed in ${S.cfg.scoring.windows.primary_hours}h` : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table></div></details>
+    <details class="fold" data-testid="fold-company-queries"><summary>LinkedIn company queries <span>${cq.length} shown, ${gaps(cq)} with gaps${capN(cq) ? `, ${capN(cq)} reached the page limit` : ''}</span></summary>${qTable(cq)}</details>
+    <details class="fold" data-testid="fold-skill-queries"><summary>LinkedIn skill queries <span>${sq.length} shown, ${gaps(sq)} with gaps${capN(sq) ? `, ${capN(sq)} reached the page limit` : ''}</span></summary>${qTable(sq)}</details>
+    <details class="fold" data-testid="fold-portals"><summary>Career portal feeds <span>${atsFiltered.length} shown · ${at.ok ?? 0} of ${at.configured ?? 0} answering</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Relevant India roles read</th><th>Detail</th></tr></thead><tbody>${atsFiltered.map(([id, a]) => `<tr><td><b>${esc(a.name || emp(id)?.name || id)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.listings_read === false ? '—' : a.returned ?? '—'}</td><td class="sub">${esc([a.error, a.coverage_limit, a.india_observed != null ? `${a.india_observed} India locations observed in index` : '', a.qualified_primary != null ? `${a.qualified_primary} passed in ${S.cfg.scoring.windows.primary_hours}h` : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table></div></details>
   </section>`;
 }
 
@@ -789,7 +842,7 @@ function viewLogic() {
       ${sc.freshness.age_points.map(a => `<tr><td>Posted within ${a.max_hours >= 168 ? '7 days' : a.max_hours + 'h'}</td><td class="num">${a.points}</td></tr>`).join('')}
       ${sc.freshness.applicant_points.map(a => `<tr><td>Up to ${a.max} applicants</td><td class="num">+${a.points}</td></tr>`).join('')}
     </tbody></table></div>
-  </div></div></section>`;
+  </div></div>${TL() ? TL().renderScoreSimulator(S.cfg, S.sim) : ''}</section>`;
 }
 
 /* ---------------------------------------------------------------- refresh */
@@ -841,10 +894,10 @@ function render(keepFocus) {
     main.innerHTML = `<section class="view"><div class="panel empty" data-testid="error-load"><h3>Could not load the published data</h3><p>${esc(S.loadError || 'Unknown error')}${fileTip}</p><button class="btn primary" data-act="reload">Try again</button></div></section>`;
     return;
   }
-  const focusId = keepFocus && document.activeElement?.id, pos = focusId === 'q' ? document.activeElement.selectionStart : null;
+  const focusId = keepFocus && document.activeElement?.id, pos = (focusId === 'q' || focusId === 'emp-q' || focusId === 'cov-q') ? document.activeElement.selectionStart : null;
   main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), insights: () => IN() ? IN().renderInsights(shortlistBase(), S.status, S.cfg, S.marks, ST(), workModeOf, pname) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
   if (S.tab === 'shortlist') syncSelection();
-  if (focusId === 'q') { const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
+  if (focusId === 'q' || focusId === 'emp-q' || focusId === 'cov-q') { const el = $('#' + focusId); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch { /* ignore */ } } }
 }
 function setTheme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); $('#btn-theme').innerHTML = ico(t === 'dark' ? 'sun' : 'moon'); }
 
@@ -947,6 +1000,18 @@ function runPaletteAct(act) {
     case 'open-recent': return openRecentModal();
     case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
+    case 'export-gaps-csv': if (TL()) { const n = TL().exportCoverageGapsCSV(S.status); toast(`Exported ${n} coverage gap row${n === 1 ? '' : 's'}.`); } return;
+    case 'cl-add': {
+      if (!ST()) return;
+      const name = $('#cl-name')?.value.trim(), url = $('#cl-url')?.value.trim();
+      if (!name || !safeUrl(url)) return toast('Enter a name and valid http(s) URL.');
+      ST().data.customLinks.unshift({ id: 'cl-' + Date.now(), name, url, category: $('#cl-cat')?.value.trim() || 'Custom', notes: $('#cl-notes')?.value.trim() || '' });
+      ST().saveKey('customLinks');
+      ST().logActivity('Add custom link', name);
+      render();
+      toast('Custom link saved.');
+      return;
+    }
     case 'data-sync': return window.ADPortability ? openDataModal() : toast('Data module loading.');
     case 'print': return window.print();
   }
@@ -1022,11 +1087,28 @@ function copyViewLink() {
 }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],[data-pin-toggle],[data-pref-view],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],[data-pin-toggle],[data-pref-view],[data-emp-watch],[data-emp-open],[data-emp-note-save],[data-cl-del],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
+  if (d.empWatch) { const on = toggleEmpWatch(d.empWatch); render(); if ($('#drawer').open) openEmployerDrawer(d.empWatch); toast(on ? 'Employer watched.' : 'Employer unwatched.'); return; }
+  if (d.empOpen) return openEmployerDrawer(d.empOpen);
+  if (d.empNoteSave && ST()) {
+    ST().data.empNotes[d.empNoteSave] = { text: $('#emp-note-text')?.value || '', updatedAt: new Date().toISOString() };
+    ST().saveKey('empNotes');
+    ST().logActivity('Employer note', d.empNoteSave);
+    openEmployerDrawer(d.empNoteSave);
+    toast('Employer note saved.');
+    return;
+  }
+  if (d.clDel && ST()) {
+    ST().data.customLinks = (ST().data.customLinks || []).filter(l => l.id !== d.clDel);
+    ST().saveKey('customLinks');
+    render();
+    toast('Custom link removed.');
+    return;
+  }
   if (d.pinToggle && UX() && ST()) {
     const j = S.jobs.find(x => x.id === d.pinToggle);
     if (j) {
@@ -1157,6 +1239,18 @@ document.addEventListener('click', async e => {
     case 'open-recent': return openRecentModal();
     case 'reset-cols': if (ST()) { ST().data.prefs.columns = { ...ST().DEFAULT_PREFS.columns }; ST().saveKey('prefs'); render(); } return;
     case 'copy-link': return copyViewLink();
+    case 'export-gaps-csv': if (TL()) { const n = TL().exportCoverageGapsCSV(S.status); toast(`Exported ${n} coverage gap row${n === 1 ? '' : 's'}.`); } return;
+    case 'cl-add': {
+      if (!ST()) return;
+      const name = $('#cl-name')?.value.trim(), url = $('#cl-url')?.value.trim();
+      if (!name || !safeUrl(url)) return toast('Enter a name and valid http(s) URL.');
+      ST().data.customLinks.unshift({ id: 'cl-' + Date.now(), name, url, category: $('#cl-cat')?.value.trim() || 'Custom', notes: $('#cl-notes')?.value.trim() || '' });
+      ST().saveKey('customLinks');
+      ST().logActivity('Add custom link', name);
+      render();
+      toast('Custom link saved.');
+      return;
+    }
     case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; return render();
     case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
     case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
@@ -1196,6 +1290,10 @@ document.addEventListener('change', e => {
   else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.et) { S.empF[d.et] = t.checked; render(); }
+  else if (d.ef) { S.empF[d.ef] = t.value; render(); }
+  else if (d.cf) { S.covF[d.cf] = t.value; render(); }
+  else if (d.sim) { S.sim[d.sim] = t.value; render(); }
+  else if (d.simBool) { S.sim[d.simBool] = t.checked; render(); }
   else if (d.tplJob && WF()) {
     const j = S.jobs.find(x => x.id === d.tplJob);
     const body = $('#wf-tpl-body');
@@ -1213,6 +1311,8 @@ window.addEventListener('storage', e => {
 window.addEventListener('hashchange', () => { if (applyHashState()) render(); });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
+  else if (e.target.id === 'emp-q') { S.empF.q = e.target.value; clearTimeout(S._eq); S._eq = setTimeout(() => render(true), 120); }
+  else if (e.target.id === 'cov-q') { S.covF.q = e.target.value; clearTimeout(S._cq); S._cq = setTimeout(() => render(true), 120); }
   else if (e.target.id === 'palette-q' && UX()) {
     const items = S._paletteItems || [];
     const listEl = $('#palette-list');

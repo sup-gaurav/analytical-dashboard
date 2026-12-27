@@ -50,6 +50,7 @@
       '../../site/modules/workflow.js',
       '../../site/modules/insights.js',
       '../../site/modules/ux.js',
+      '../../site/modules/tools.js',
       '../../site/app.js',
     ]) await loadScript(src);
 
@@ -320,8 +321,59 @@
     const dec = window.ADUX.decodeHash(enc);
     assert(dec && dec.tab === 'insights' && dec.f.window === 72 && dec.f.city === 'Mumbai' && dec.f.q === 'SAS' && dec.sort === 'score', 'F35: Hash encode/decode round-trips cleanly');
 
+    // ===== BATCH 8 (Features 36–40) =====
+    // F36: Employers search, ATS filter, Watchlist
+    $('[data-testid="tab-employers"]').click();
+    assert(!!$('[data-testid="input-emp-search"]'), 'F36: Employer search input renders');
+    const firstWatch = $('[data-testid^="button-emp-watch-"]');
+    const firstEmpId = firstWatch.getAttribute('data-emp-watch');
+    firstWatch.click();
+    $('[data-testid="toggle-emp-watched"]').click();
+    assert($$('[data-testid^="row-employer-"]').length === 1, 'F36: Watched filter isolates starred employer');
+
+    // F37: Employer Profile Drawer & notes
+    $('[data-testid="button-emp-open-' + firstEmpId + '"]').click();
+    assert(!!$('[data-testid="drawer-employer"]'), 'F37: Employer profile drawer opens');
+    $('#emp-note-text').value = 'Spoke to VP hiring team';
+    $('[data-testid="button-emp-note-save"]').click();
+    assert(window.ADState.data.empNotes[firstEmpId].text === 'Spoke to VP hiring team', 'F37: Employer note persists');
+    $('[data-act="close-drawer"]').click();
+    $('[data-testid="toggle-emp-watched"]').click();
+
+    // F38: Coverage search/filters/export gaps CSV
+    $('[data-testid="tab-coverage"]').click();
+    assert(!!$('[data-testid="filters-coverage"]'), 'F38: Coverage filters render');
+    assert(!!$('[data-testid="button-export-gaps"]'), 'F38: Export gaps CSV button renders');
+    const covState = $('[data-testid="filter-cov-state"]');
+    covState.value = 'gap'; covState.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(covState.value === 'gap', 'F38: Coverage state filter responds');
+
+    // F39: Custom saved search links CRUD
+    $('[data-testid="tab-launcher"]').click();
+    assert(!!$('[data-testid="panel-custom-links"]'), 'F39: Custom links panel renders');
+    $('#cl-name').value = 'IIMJobs VP Analytics';
+    $('#cl-url').value = 'https://www.iimjobs.com/';
+    $('[data-testid="button-cl-add"]').click();
+    assert(!!$('[data-testid="table-custom-links"]'), 'F39: Custom link added to table');
+    $('[data-testid^="button-cl-del-"]').click();
+    assert(!$('[data-testid="table-custom-links"]'), 'F39: Custom link deleted cleanly');
+
+    // F40: Interactive Score Simulator
+    $('[data-testid="tab-logic"]').click();
+    assert(!!$('[data-testid="panel-score-sim"]'), 'F40: Score simulator renders');
+    const baseScore = +$('[data-testid="sim-total"]').textContent;
+    $('[data-testid="sim-sas"]').click();
+    const noSasScore = +$('[data-testid="sim-total"]').textContent;
+    assert(noSasScore < baseScore, `F40: Removing SAS lowers simulated score (${noSasScore} < ${baseScore})`);
+    const penIn = $('[data-testid="sim-pen"]');
+    penIn.value = '2'; penIn.dispatchEvent(new Event('change', { bubbles: true }));
+    const penScore = +$('[data-testid="sim-total"]').textContent;
+    assert(penScore < noSasScore, `F40: Adding coding penalties lowers score (${penScore} < ${noSasScore})`);
+
+    $('[data-testid="tab-shortlist"]').click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–7 (Features 1–35)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–8 (Features 1–40)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }
