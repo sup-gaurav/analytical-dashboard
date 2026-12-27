@@ -230,8 +230,17 @@
       assert(countShown() > 0 && countShown() < totalBase, 'F16: drilldown filters Shortlist by city');
     }
 
+    // ===== BATCH 5 (Features 21–25) =====
+    $('[data-testid="tab-insights"]').click();
+    assert(!!$('[data-testid="chart-funnel"] svg'), 'F21: Discovery & application funnel renders');
+    assert(!!$('[data-testid="chart-history"]'), 'F22: Historical scan trend card renders');
+    assert(!!$('[data-testid="chart-scatter"]'), 'F23: Opportunity matrix scatter renders');
+    assert(!!$('[data-testid="chart-seniority"] svg'), 'F24: Seniority & experience charts render');
+    assert(!!$('[data-testid="chart-platforms"] table'), 'F25: Platform effectiveness matrix renders');
+    $('[data-testid="tab-shortlist"]').click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–4 (Features 1–20)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–5 (Features 1–25)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

@@ -151,8 +151,8 @@
     </div>`;
   }
 
-  // ---- Batch 5 placeholders (activated in Batch 5) ----
-  let extEnabled = false;
+  // ---- Batch 5 (Features 21–25) ----
+  let extEnabled = true;
   function enableExtended(flag = true) { extEnabled = flag; }
 
   // F21: Scan Freshness & Application Conversion Funnel
