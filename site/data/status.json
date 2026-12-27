@@ -1,48 +1,54 @@
 {
  "schema": 1,
  "state": "complete",
- "started": "2026-12-26T23:39:34Z",
- "finished": "2026-12-26T23:58:31Z",
- "duration_seconds": 1138,
- "trigger": "local",
- "run_id": null,
- "run_url": null,
+ "started": "2026-12-27T05:46:32Z",
+ "finished": "2026-12-27T06:08:35Z",
+ "duration_seconds": 1323,
+ "trigger": "manual",
+ "run_id": "52058815162",
+ "run_url": "https://github.com/sup-gaurav/analytical-dashboard/actions/runs/52058815162",
  "secondary_window_used": false,
  "phases": [
   {
    "id": 1,
    "name": "LinkedIn skill searches",
-   "state": "failed",
-   "started": "2026-12-26T23:39:34Z",
-   "seconds": 534.4,
-   "queries": 3,
-   "completed": 0,
-   "window_hours": 168.0,
-   "attempted": 3,
+   "state": "partial",
+   "started": "2026-12-27T05:46:32Z",
+   "seconds": 0.0,
+   "queries": 31,
+   "completed": 10,
+   "window_hours": 30.0,
+   "attempted": 22,
    "outcomes": {
-    "throttled": 3
+    "throttled": 12,
+    "ok": 10,
+    "skipped_throttled": 9
    }
   },
   {
    "id": 2,
    "name": "LinkedIn company scans",
-   "state": "ok",
-   "started": "2026-12-26T23:48:28Z",
+   "state": "partial",
+   "started": "2026-12-27T05:46:32Z",
    "seconds": 0.0,
-   "queries": 0,
-   "completed": 0,
-   "window_hours": 168.0,
-   "company_filter": 0,
-   "keyword_fallback": 0,
-   "attempted": 0,
-   "outcomes": {}
+   "queries": 200,
+   "completed": 98,
+   "window_hours": 30.0,
+   "company_filter": 130,
+   "keyword_fallback": 70,
+   "attempted": 100,
+   "outcomes": {
+    "throttled": 2,
+    "ok": 98,
+    "skipped_throttled": 100
+   }
   },
   {
    "id": 3,
    "name": "Naukri.com",
    "state": "manual",
-   "started": "2026-12-26T23:58:30Z",
-   "seconds": 0.5,
+   "started": "2026-12-27T06:08:33Z",
+   "seconds": 0.4,
    "source_state": "interaction_required",
    "http": 406,
    "note": "Naukri requires an interactive check for automated search; use the launcher links"
@@ -50,30 +56,31 @@
   {
    "id": 4,
    "name": "Career-portal (ATS) checks",
-   "state": "ok",
-   "started": "2026-12-26T23:58:30Z",
+   "state": "partial",
+   "started": "2026-12-27T06:08:34Z",
    "seconds": 0.0,
-   "portals": 0,
-   "responded": 0
+   "portals": 291,
+   "responded": 161,
+   "shards": 5
   },
   {
    "id": 5,
    "name": "Deduplication, enrichment and ranking",
    "state": "partial",
-   "started": "2026-12-26T23:58:30Z",
-   "seconds": 1.1,
-   "unique_roles": 0,
+   "started": "2026-12-27T06:08:34Z",
+   "seconds": 1.3,
+   "unique_roles": 955,
    "descriptions": {
-    "read": 113,
-    "failed": 1,
-    "unread": 377
+    "read": 179,
+    "failed": 3,
+    "unread": 250
    }
   },
   {
    "id": 6,
    "name": "Scoring, top-10 digest and publication",
    "state": "ok",
-   "started": "2026-12-26T23:58:31Z",
+   "started": "2026-12-27T06:08:35Z",
    "seconds": 0.0
   }
  ],
@@ -85,43 +92,237 @@
   },
   "linkedin": {
    "details": {
-    "read": 113,
-    "failed": 1,
-    "unread": 377
+    "read": 179,
+    "failed": 3,
+    "unread": 250
    },
    "id_refresh": {
     "attempted": 0,
     "refreshed": 0
    },
-   "queries": 3,
-   "ok": 0,
-   "capped": 0,
-   "throttle_events": 9,
-   "aborted": false,
-   "requests": 176,
-   "state": "failed"
+   "queries": 231,
+   "ok": 108,
+   "capped": 18,
+   "throttle_events": 69,
+   "aborted": true,
+   "requests": 601,
+   "state": "partial"
   },
   "ats": {
-   "configured": 0,
-   "ok": 0,
-   "state": "not_run"
+   "configured": 291,
+   "ok": 161,
+   "state": "partial"
   }
  },
  "funnel": {
-  "irrelevant_titles": 0,
-  "qualified_primary_before_supplement": 0,
-  "observations": 0,
-  "roles_in_archive": 3383,
-  "published": 1266,
-  "dropped_low_relevance": 2117,
-  "qualified_total": 263,
-  "qualified_primary": 14,
-  "qualified_secondary": 45,
+  "irrelevant_titles": 1433,
+  "qualified_primary_before_supplement": 14,
+  "observations": 2908,
+  "roles_in_archive": 3430,
+  "published": 1279,
+  "dropped_low_relevance": 2151,
+  "qualified_total": 269,
+  "qualified_primary": 15,
+  "qualified_secondary": 46,
   "tier1_primary": 0,
   "tier2_primary": 3,
-  "tier3_primary": 11
+  "tier3_primary": 12
  },
  "queries": [
+  {
+   "id": "S01",
+   "kind": "skill",
+   "label": "VP / Head of Analytics",
+   "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Leadership analytics",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S02",
+   "kind": "skill",
+   "label": "Director of Analytics / BI",
+   "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Leadership analytics",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S03",
+   "kind": "skill",
+   "label": "AVP Analytics & Insights",
+   "keywords": "(\"AVP\" OR \"Assistant Vice President\") AND (\"Analytics\" OR \"Insights\" OR \"Reporting\" OR \"Business Analyst\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Leadership analytics",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S04",
+   "kind": "skill",
+   "label": "Senior Manager Analytics",
+   "keywords": "(\"Senior Manager\" OR \"Group Manager\") AND (\"Data Analytics\" OR \"Business Analytics\" OR \"Decision Analytics\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Leadership analytics",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S05",
+   "kind": "skill",
+   "label": "Analytics Manager / Lead",
+   "keywords": "(\"Analytics Manager\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"SQL\" OR \"Python\" OR \"SAS\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Leadership analytics",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S06",
+   "kind": "skill",
+   "label": "SAS + VP / Director / AVP",
+   "keywords": "\"SAS\" AND (\"VP\" OR \"AVP\" OR \"Director\" OR \"Head\" OR \"Senior Manager\") AND \"Analytics\"",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S07",
+   "kind": "skill",
+   "label": "SAS + SQL / Python (Senior)",
+   "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"AVP\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S08",
+   "kind": "skill",
+   "label": "Python + SQL + Excel (Lead/Mgr)",
+   "keywords": "\"Python\" AND \"SQL\" AND (\"Advanced Excel\" OR \"Excel\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S09",
+   "kind": "skill",
+   "label": "SQL + Excel / Reporting Lead",
+   "keywords": "\"SQL\" AND (\"Advanced Excel\" OR \"VBA\" OR \"Power Query\") AND (\"Manager\" OR \"Lead\" OR \"Head\" OR \"AVP\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S10",
+   "kind": "skill",
+   "label": "SAS + Reporting / BI Leadership",
+   "keywords": "\"SAS\" AND (\"Reporting\" OR \"MIS\" OR \"BI\") AND (\"Manager\" OR \"Head\" OR \"Director\" OR \"AVP\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S11",
+   "kind": "skill",
+   "label": "Senior Business Analyst / Mgr",
+   "keywords": "(\"Lead Business Analyst\" OR \"Principal Business Analyst\" OR \"Business Analyst Manager\" OR \"AVP Business Analyst\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Specialized leadership",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S12",
+   "kind": "skill",
+   "label": "Decision Analytics Lead / Dir",
+   "keywords": "(\"Decision Analytics\" OR \"Analytics Consultant\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\" OR \"Principal\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Specialized leadership",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S13",
+   "kind": "skill",
+   "label": "Insights & Reporting Head / Dir",
+   "keywords": "(\"Insights\" OR \"Reporting\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\") AND \"Analytics\"",
+   "location": "India",
+   "employer_id": null,
+   "set": "Specialized leadership",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S14",
+   "kind": "skill",
+   "label": "Marketing & Product Analytics Lead",
+   "keywords": "(\"Marketing Analytics\" OR \"Product Analytics\" OR \"Customer Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"Senior Manager\" OR \"Lead\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Specialized leadership",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S15",
+   "kind": "skill",
+   "label": "Operations & Strategy Analytics Lead",
+   "keywords": "(\"Operations Analytics\" OR \"Strategy Analytics\" OR \"Commercial Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Specialized leadership",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
   {
    "id": "S16",
    "kind": "skill",
@@ -131,9 +332,11 @@
    "workplace_type": "2",
    "employer_id": null,
    "set": "Remote India",
-   "window_hours": 168.0,
-   "state": "throttled",
-   "returned": 0
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
   },
   {
    "id": "S17",
@@ -144,9 +347,11 @@
    "workplace_type": "2",
    "employer_id": null,
    "set": "Remote India",
-   "window_hours": 168.0,
-   "state": "throttled",
-   "returned": 0
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
   },
   {
    "id": "S18",
@@ -157,25 +362,6126 @@
    "workplace_type": "2",
    "employer_id": null,
    "set": "Remote India",
-   "window_hours": 168.0,
+   "window_hours": 30.0,
    "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S19",
+   "kind": "skill",
+   "label": "Remote SAS Analytics (Senior)",
+   "keywords": "\"SAS\" AND (\"Analytics\" OR \"Analyst\" OR \"Reporting\" OR \"BI\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Senior\")",
+   "location": "India",
+   "workplace_type": "2",
+   "employer_id": null,
+   "set": "Remote India",
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 8,
+   "returned": 80,
+   "capped": true
+  },
+  {
+   "id": "S20",
+   "kind": "skill",
+   "label": "Remote Python + SQL + Excel (Senior)",
+   "keywords": "\"Python\" AND \"SQL\" AND (\"Excel\" OR \"Advanced Excel\" OR \"Power BI\" OR \"Tableau\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"Senior\")",
+   "location": "India",
+   "workplace_type": "2",
+   "employer_id": null,
+   "set": "Remote India",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S21",
+   "kind": "skill",
+   "label": "Remote Insights / Reporting / Decision Analytics",
+   "keywords": "(\"Insights\" OR \"Reporting\" OR \"Decision Analytics\" OR \"Product Analytics\" OR \"Marketing Analytics\") AND (\"Manager\" OR \"Lead\" OR \"Head\" OR \"Director\")",
+   "location": "India",
+   "workplace_type": "2",
+   "employer_id": null,
+   "set": "Remote India",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S22",
+   "kind": "skill",
+   "label": "SAS + SQL / Python (Broad India)",
+   "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Analytics\" OR \"Data Analyst\" OR \"Business Analyst\" OR \"Reporting\")",
+   "location": "India",
+   "employer_id": null,
+   "set": "Priority tech stack",
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "S23a",
+   "kind": "skill",
+   "label": "GCC VP / Director / Head of Analytics",
+   "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
+   "location": "United Arab Emirates",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S23b",
+   "kind": "skill",
+   "label": "GCC VP / Director / Head of Analytics",
+   "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
+   "location": "Saudi Arabia",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S23c",
+   "kind": "skill",
+   "label": "GCC VP / Director / Head of Analytics",
+   "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")",
+   "location": "Qatar",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S24a",
+   "kind": "skill",
+   "label": "GCC Analytics Manager / Senior Manager / AVP",
+   "keywords": "(\"Analytics Manager\" OR \"Senior Manager\" OR \"AVP\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"Analytics\" OR \"BI\" OR \"Data\")",
+   "location": "United Arab Emirates",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S24b",
+   "kind": "skill",
+   "label": "GCC Analytics Manager / Senior Manager / AVP",
+   "keywords": "(\"Analytics Manager\" OR \"Senior Manager\" OR \"AVP\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"Analytics\" OR \"BI\" OR \"Data\")",
+   "location": "Saudi Arabia",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S24c",
+   "kind": "skill",
+   "label": "GCC Analytics Manager / Senior Manager / AVP",
+   "keywords": "(\"Analytics Manager\" OR \"Senior Manager\" OR \"AVP\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"Analytics\" OR \"BI\" OR \"Data\")",
+   "location": "Qatar",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S25a",
+   "kind": "skill",
+   "label": "GCC SAS / Python / SQL Analytics (Senior)",
+   "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")",
+   "location": "United Arab Emirates",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S25b",
+   "kind": "skill",
+   "label": "GCC SAS / Python / SQL Analytics (Senior)",
+   "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")",
+   "location": "Saudi Arabia",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "S25c",
+   "kind": "skill",
+   "label": "GCC SAS / Python / SQL Analytics (Senior)",
+   "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")",
+   "location": "Qatar",
+   "employer_id": null,
+   "set": "GCC Hubs (UAE / Saudi / Qatar)",
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C01",
+   "kind": "company",
+   "label": "JPMorgan Chase",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "JPMorganChase",
+    "J.P. Morgan",
+    "J.P. Morgan Private Bank",
+    "JPMorgan Chase",
+    "Jpmorgan Service India Private Limited."
+   ],
+   "employer_id": "jpmorgan-chase",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "C02",
+   "kind": "company",
+   "label": "Goldman Sachs",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Goldman Sachs",
+    "Goldman Sachs (Asia) LLC",
+    "GOLDMAN SACHS GROUP UK LIMITED",
+    "GOLDMAN SACHS INTERNATIONAL",
+    "Goldman Sachs Specialty Lending Group"
+   ],
+   "employer_id": "goldman-sachs",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C03",
+   "kind": "company",
+   "label": "Morgan Stanley",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Morgan Stanley",
+    "Morgan Stanley Institutional Consulting Solutions",
+    "E*TRADE from Morgan Stanley",
+    "Morgan Stanley-us",
+    "Morgan Stanley"
+   ],
+   "employer_id": "morgan-stanley",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C04",
+   "kind": "company",
+   "label": "Bank of America",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Bank of America",
+    "Bank of America Business",
+    "Bank of America Merrill Lynch",
+    "Bank of America Private Bank",
+    "Bank of America Merchant Services"
+   ],
+   "employer_id": "bank-of-america",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 9,
+   "capped": false
+  },
+  {
+   "id": "C05",
+   "kind": "company",
+   "label": "Citi",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Citi",
+    "Citi India",
+    "CITI"
+   ],
+   "employer_id": "citi",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 5,
+   "capped": false
+  },
+  {
+   "id": "C06",
+   "kind": "company",
+   "label": "Barclays",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Barclays",
+    "Barclays PLC"
+   ],
+   "employer_id": "barclays",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C07",
+   "kind": "company",
+   "label": "Deutsche Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Deutsche Bank",
+    "Deutsche Bank Finanzberatung",
+    "Deutsche Bank",
+    "Deutsche Bank in Nederland",
+    "Deutsche Bank Easy"
+   ],
+   "employer_id": "deutsche-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C08",
+   "kind": "company",
+   "label": "UBS",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "UBS",
+    "UBS"
+   ],
+   "employer_id": "ubs",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C09",
+   "kind": "company",
+   "label": "BNP Paribas",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "BNP Paribas",
+    "BNP Paribas CIB",
+    "BNP Paribas Cardif",
+    "BNP Paribas Fortis",
+    "BNP Paribas Asset Management"
+   ],
+   "employer_id": "bnp-paribas",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 4,
+   "capped": false
+  },
+  {
+   "id": "C10",
+   "kind": "company",
+   "label": "Crédit Agricole CIB",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Crédit Agricole CIB",
+    "CREDIT AGRICOLE CIB SERVICES PRIVATE LIMITED",
+    "CREDIT AGRICOLE CIB HOLDINGS LIMITED",
+    "Credit Agricole CIB, Spain Branch",
+    "Crédit Agricole CIB Finance (Guernsey) Limited"
+   ],
+   "employer_id": "credit-agricole",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C11",
+   "kind": "company",
+   "label": "Societe Generale",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Societe Generale",
+    "Societe Generale Global Solution Centre",
+    "Societe Generale Corporate and Investment Banking - SGCIB",
+    "Société Générale Cameroun",
+    "Societe Generale Assurances"
+   ],
+   "employer_id": "societe-generale",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C12",
+   "kind": "company",
+   "label": "Natixis",
+   "keywords": "\"Natixis\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "natixis",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C13",
+   "kind": "company",
+   "label": "HSBC",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "HSBC"
+   ],
+   "employer_id": "hsbc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C14",
+   "kind": "company",
+   "label": "Standard Chartered",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Standard Chartered",
+    "Standard Chartered India",
+    "Standard Chartered Singapore",
+    "SC Ventures by Standard Chartered",
+    "Standard Chartered"
+   ],
+   "employer_id": "standard-chartered",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "throttled",
+   "returned": 0
+  },
+  {
+   "id": "C15",
+   "kind": "company",
+   "label": "Wells Fargo",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Wells Fargo",
+    "Wells Fargo Advisors",
+    "Wells Fargo India Solutions Private Ltd",
+    "Wells Fargo Insurance Services",
+    "WELLS FARGO HOME MTG"
+   ],
+   "employer_id": "wells-fargo",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C16",
+   "kind": "company",
+   "label": "State Street",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "State Street",
+    "State Street Investment Management",
+    "State Street HCL Services Pvt Ltd",
+    "State Street Syntel Services",
+    "State Street Bank, Quincy, IL"
+   ],
+   "employer_id": "state-street",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C17",
+   "kind": "company",
+   "label": "Northern Trust",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Northern Trust",
+    "Northern Trust Asset Management",
+    "Northern Trust Asset Servicing",
+    "Northern Trust Wealth Management",
+    "Northern Trust Company Ltd"
+   ],
+   "employer_id": "northern-trust",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C18",
+   "kind": "company",
+   "label": "MUFG",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "MUFG",
+    "Mitsubishi UFJ Financial Group, Inc. (MUFG)"
+   ],
+   "employer_id": "mufg",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C19",
+   "kind": "company",
+   "label": "Sumitomo Mitsui Banking Corporation",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "SMBC Group",
+    "SMBC Global Services"
+   ],
+   "employer_id": "sumitomo-mitsui",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C20",
+   "kind": "company",
+   "label": "Mizuho",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Mizuho"
+   ],
+   "employer_id": "mizuho",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C21",
+   "kind": "company",
+   "label": "Nomura",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Nomura"
+   ],
+   "employer_id": "nomura",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C22",
+   "kind": "company",
+   "label": "DBS Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "DBS Bank",
+    "DBS Solutions",
+    "dbs",
+    "DBS Group"
+   ],
+   "employer_id": "dbs",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C23",
+   "kind": "company",
+   "label": "ANZ",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "ANZ"
+   ],
+   "employer_id": "anz",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C24",
+   "kind": "company",
+   "label": "National Australia Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "NAB"
+   ],
+   "employer_id": "nab",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C25",
+   "kind": "company",
+   "label": "Commonwealth Bank of Australia",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Commonwealth Bank",
+    "Commonwealth Bank & Trust Company"
+   ],
+   "employer_id": "commonwealth-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C26",
+   "kind": "company",
+   "label": "Westpac",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Westpac",
+    "Westpac Group",
+    "WestPac"
+   ],
+   "employer_id": "westpac",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C27",
+   "kind": "company",
+   "label": "Royal Bank of Canada",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "RBC",
+    "RBC Capital Markets"
+   ],
+   "employer_id": "royal-bank-of-canada",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C28",
+   "kind": "company",
+   "label": "TD Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "TD",
+    "TD Securities"
+   ],
+   "employer_id": "td-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C29",
+   "kind": "company",
+   "label": "Scotiabank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Scotiabank"
+   ],
+   "employer_id": "scotiabank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C30",
+   "kind": "company",
+   "label": "BMO Financial Group",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "BMO",
+    "BMO"
+   ],
+   "employer_id": "bmo",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C31",
+   "kind": "company",
+   "label": "Emirates NBD",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "Emirates NBD",
+    "Emirates NBD Egypt",
+    "Emirates NBD KSA",
+    "Emirates National Bank of Dubai - Emirates Nbd",
+    "Emirates NBD PJSC"
+   ],
+   "employer_id": "emirates-nbd",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C32",
+   "kind": "company",
+   "label": "First Abu Dhabi Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "First Abu Dhabi Bank (FAB)",
+    "First Abu Dhabi Bank Misr (FABMISR)"
+   ],
+   "employer_id": "first-abu-dhabi-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C33",
+   "kind": "company",
+   "label": "Abu Dhabi Commercial Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "Abu Dhabi Commercial Bank",
+    "ADCB LTD"
+   ],
+   "employer_id": "abu-dhabi-commercial-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C34",
+   "kind": "company",
+   "label": "Dubai Islamic Bank",
+   "keywords": "\"Dubai Islamic Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "United Arab Emirates",
+   "mode": "keyword",
+   "employer_id": "dubai-islamic-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 10,
+   "capped": false
+  },
+  {
+   "id": "C35",
+   "kind": "company",
+   "label": "Abu Dhabi Islamic Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "ADIB - Abu Dhabi Islamic Bank",
+    "Abu Dhabi Islamic Bank - Egypt",
+    "ADIB",
+    "Adib",
+    "adib"
+   ],
+   "employer_id": "abu-dhabi-islamic-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C36",
+   "kind": "company",
+   "label": "Mashreq Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "Mashreq"
+   ],
+   "employer_id": "mashreq",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C37",
+   "kind": "company",
+   "label": "Commercial Bank of Dubai",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "United Arab Emirates",
+   "mode": "company_filter",
+   "company_names": [
+    "Commercial Bank of Dubai"
+   ],
+   "employer_id": "commercial-bank-of-dubai",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C38",
+   "kind": "company",
+   "label": "National Bank of Kuwait",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Kuwait",
+   "mode": "company_filter",
+   "company_names": [
+    "National Bank of Kuwait",
+    "National Bank of Kuwait (International) PLC",
+    "National Bank of Kuwait - New York",
+    "NATIONAL BANK OF KUWAIT INTERNATION PLC",
+    "NATIONAL BANK OF KUWAIT, S.A.K.P"
+   ],
+   "employer_id": "national-bank-of-kuwait",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C39",
+   "kind": "company",
+   "label": "Boubyan Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Kuwait",
+   "mode": "company_filter",
+   "company_names": [
+    "Boubyan Bank"
+   ],
+   "employer_id": "boubyan-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C40",
+   "kind": "company",
+   "label": "Gulf Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Kuwait",
+   "mode": "company_filter",
+   "company_names": [
+    "Gulf Bank",
+    "Gulf Bank Algérie",
+    "Syria Gulf Bank",
+    "Africa and Gulf Bank",
+    "Texas Gulf Bank"
+   ],
+   "employer_id": "gulf-bank-kuwait",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C41",
+   "kind": "company",
+   "label": "Qatar National Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Qatar",
+   "mode": "company_filter",
+   "company_names": [
+    "QNB Group"
+   ],
+   "employer_id": "qnb",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C42",
+   "kind": "company",
+   "label": "Commercial Bank of Qatar",
+   "keywords": "\"Commercial Bank Qatar\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "Qatar",
+   "mode": "keyword",
+   "employer_id": "commercial-bank-qatar",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 3,
+   "capped": false
+  },
+  {
+   "id": "C43",
+   "kind": "company",
+   "label": "Qatar Islamic Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Qatar",
+   "mode": "company_filter",
+   "company_names": [
+    "Qatar Islamic Bank (QIB)"
+   ],
+   "employer_id": "qib",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C44",
+   "kind": "company",
+   "label": "Doha Bank",
+   "keywords": "\"Doha Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "Qatar",
+   "mode": "keyword",
+   "employer_id": "doha-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
+  },
+  {
+   "id": "C45",
+   "kind": "company",
+   "label": "Bank Albilad",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Saudi Arabia",
+   "mode": "company_filter",
+   "company_names": [
+    "بنك البلاد | Bank Albilad",
+    "Bank Albilad",
+    "bank albilad enjaz"
+   ],
+   "employer_id": "bank-albilad",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C46",
+   "kind": "company",
+   "label": "Saudi National Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Saudi Arabia",
+   "mode": "company_filter",
+   "company_names": [
+    "The Saudi National Bank - SNB"
+   ],
+   "employer_id": "saudi-national-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C47",
+   "kind": "company",
+   "label": "Al Rajhi Bank",
+   "keywords": "\"Al Rajhi Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "Saudi Arabia",
+   "mode": "keyword",
+   "employer_id": "al-rajhi-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 3,
+   "capped": false
+  },
+  {
+   "id": "C48",
+   "kind": "company",
+   "label": "Riyad Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Saudi Arabia",
+   "mode": "company_filter",
+   "company_names": [
+    "Riyad Bank",
+    "Riyad Bank London Branch"
+   ],
+   "employer_id": "riyad-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C49",
+   "kind": "company",
+   "label": "Saudi British Bank",
+   "keywords": "\"SABB\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "Saudi Arabia",
+   "mode": "keyword",
+   "employer_id": "saudi-british-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 7,
+   "capped": false
+  },
+  {
+   "id": "C50",
+   "kind": "company",
+   "label": "Arab National Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Saudi Arabia",
+   "mode": "company_filter",
+   "company_names": [
+    "Arab National Bank"
+   ],
+   "employer_id": "arab-national-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C51",
+   "kind": "company",
+   "label": "NCB Capital",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Saudi Arabia",
+   "mode": "company_filter",
+   "company_names": [
+    "NCB Capital Markets",
+    "NCB Capital Markets (Barbados) Limited",
+    "NCB Capital Markets",
+    "NCB Capital Impact, Inc."
+   ],
+   "employer_id": "ncb-saudi",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C52",
+   "kind": "company",
+   "label": "Bank Muscat",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Oman",
+   "mode": "company_filter",
+   "company_names": [
+    "Bank Muscat",
+    "BANK MUSCAT (SAOG)"
+   ],
+   "employer_id": "bank-muscat",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C53",
+   "kind": "company",
+   "label": "National Bank of Oman",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Oman",
+   "mode": "company_filter",
+   "company_names": [
+    "National Bank of Oman"
+   ],
+   "employer_id": "national-bank-of-oman",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C54",
+   "kind": "company",
+   "label": "Sohar International",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Oman",
+   "mode": "company_filter",
+   "company_names": [
+    "Sohar International",
+    "Sohar International Finance Research Chair",
+    "Aseel Sohar International",
+    "ABRAJ SOHAR INTERNATIONAL  LLC",
+    "First Sohar International SPC"
+   ],
+   "employer_id": "sohar-international",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C55",
+   "kind": "company",
+   "label": "Bank of Bahrain and Kuwait",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Bahrain",
+   "mode": "company_filter",
+   "company_names": [
+    "BBK (Bank of Bahrain and Kuwait)",
+    "Bank of Bahrain & Kuwait",
+    "Bank Of Bahrain And Kuwait B. S. C",
+    "Bank of Bahrain & Kuwait BSC",
+    "Bank Of Bahrain And Kuwait B S C India Operations"
+   ],
+   "employer_id": "bbahrain",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C56",
+   "kind": "company",
+   "label": "National Bank of Bahrain",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Bahrain",
+   "mode": "company_filter",
+   "company_names": [
+    "National Bank of Bahrain"
+   ],
+   "employer_id": "national-bank-bahrain",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C57",
+   "kind": "company",
+   "label": "Bahrain Islamic Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "Bahrain",
+   "mode": "company_filter",
+   "company_names": [
+    "Bahrain Islamic Bank - BisB"
+   ],
+   "employer_id": "bahrain-islamic-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C58",
+   "kind": "company",
+   "label": "Deloitte",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Deloitte"
+   ],
+   "employer_id": "deloitte",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 14,
+   "capped": false
+  },
+  {
+   "id": "C59",
+   "kind": "company",
+   "label": "EY",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "EY",
+    "EY Technology Solutions"
+   ],
+   "employer_id": "ey",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C60",
+   "kind": "company",
+   "label": "KPMG",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "KPMG",
+    "KPMG India"
+   ],
+   "employer_id": "kpmg",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C61",
+   "kind": "company",
+   "label": "PwC",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "PwC",
+    "PwC India",
+    "PwC Acceleration Center India"
+   ],
+   "employer_id": "pwc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 19,
+   "capped": false
+  },
+  {
+   "id": "C62",
+   "kind": "company",
+   "label": "McKinsey & Company",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "McKinsey & Company",
+    "McKinsey New Ventures (part of McKinsey & Company)"
+   ],
+   "employer_id": "mckinsey",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C63",
+   "kind": "company",
+   "label": "Boston Consulting Group",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Boston Consulting Group (BCG)",
+    "BCG X",
+    "BCG",
+    "BCG"
+   ],
+   "employer_id": "bcg",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C64",
+   "kind": "company",
+   "label": "Bain & Company",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Bain & Company"
+   ],
+   "employer_id": "bain",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C65",
+   "kind": "company",
+   "label": "Oliver Wyman",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Oliver Wyman",
+    "Oliver Wyman Vector"
+   ],
+   "employer_id": "oliver-wyman",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C66",
+   "kind": "company",
+   "label": "Roland Berger",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Roland Berger",
+    "Roland Berger Stiftung",
+    "Roland Berger Strategy Consultants",
+    "ALEXEC Consulting | a Roland Berger company",
+    "Roland Berger Consulting D"
+   ],
+   "employer_id": "roland-berger",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C67",
+   "kind": "company",
+   "label": "Alvarez & Marsal",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Alvarez & Marsal",
+    "Alvarez & Marsal Capital",
+    "Alvarez & Marsal Consumer and Retail Group",
+    "Alvarez & Marsal Private Wealth Partners",
+    "Alvarez & Marsal | Mexico"
+   ],
+   "employer_id": "alvarez-marsal",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C68",
+   "kind": "company",
+   "label": "FTI Consulting",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "FTI Consulting",
+    "FTI Consulting",
+    "FTI Consulting",
+    "FTI Consulting Nigeria",
+    "FTI CONSULTING ACUITY LLC"
+   ],
+   "employer_id": "fticom",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C69",
+   "kind": "company",
+   "label": "Protiviti",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Protiviti"
+   ],
+   "employer_id": "protiviti",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C70",
+   "kind": "company",
+   "label": "Capco",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Capco",
+    "CAPCO",
+    "Capco-LLC"
+   ],
+   "employer_id": "capco",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C71",
+   "kind": "company",
+   "label": "Genpact",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Genpact",
+    "Genpact",
+    "Genpact LLC"
+   ],
+   "employer_id": "genpact",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C72",
+   "kind": "company",
+   "label": "EXL",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "EXL"
+   ],
+   "employer_id": "exl",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C73",
+   "kind": "company",
+   "label": "Fractal Analytics",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Fractal",
+    "FRACTAL",
+    "FRACTAL",
+    "Fractal",
+    "Fractal"
+   ],
+   "employer_id": "fractal",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C74",
+   "kind": "company",
+   "label": "Tiger Analytics",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Tiger Analytics"
+   ],
+   "employer_id": "tiger-analytics",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C75",
+   "kind": "company",
+   "label": "LatentView Analytics",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "LatentView Analytics",
+    "LatentView Analytics​",
+    "LATENTVIEW ANALYTICS UK LIMITED"
+   ],
+   "employer_id": "latentview",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C76",
+   "kind": "company",
+   "label": "CRISIL",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Crisil",
+    "Crisil Integral IQ"
+   ],
+   "employer_id": "crisil",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C77",
+   "kind": "company",
+   "label": "Moody's Analytics",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Moody's Corporation",
+    "Moody's Analytics",
+    "Moody's Ratings",
+    "Moody's Local",
+    "Moody's Analytics Knowledge Services"
+   ],
+   "employer_id": "moodys",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C78",
+   "kind": "company",
+   "label": "S&P Global",
+   "keywords": "\"S&P Global\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "sp-global",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C79",
+   "kind": "company",
+   "label": "Fitch Ratings",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Fitch Ratings",
+    "FITCH RATINGS LTD",
+    "India Ratings & Research - A Fitch Group Company",
+    "FITCH RATINGS INC. LTD"
+   ],
+   "employer_id": "fitch-ratings",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C80",
+   "kind": "company",
+   "label": "Morningstar",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Morningstar",
+    "Morningstar Corporation"
+   ],
+   "employer_id": "morningstar",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C81",
+   "kind": "company",
+   "label": "TransUnion",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "TransUnion",
+    "TransUnion CIBIL Limited",
+    "TransUnion®"
+   ],
+   "employer_id": "transunion",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C82",
+   "kind": "company",
+   "label": "Experian",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Experian",
+    "Experian India"
+   ],
+   "employer_id": "experian",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 1,
+   "capped": false
+  },
+  {
+   "id": "C83",
+   "kind": "company",
+   "label": "Equifax",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Equifax",
+    "Equifax India"
+   ],
+   "employer_id": "equifax",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C84",
+   "kind": "company",
+   "label": "CRIF",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "CRIF",
+    "CRIF India"
+   ],
+   "employer_id": "crif",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C85",
+   "kind": "company",
+   "label": "Mastercard",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Mastercard"
+   ],
+   "employer_id": "mastercard",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
+  },
+  {
+   "id": "C86",
+   "kind": "company",
+   "label": "Visa",
+   "keywords": "\"Visa\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "visa",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C87",
+   "kind": "company",
+   "label": "American Express",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "American Express",
+    "American Express Business",
+    "American Express Global Business Travel",
+    "American Express Saudi Arabia",
+    "American Express Middle East"
+   ],
+   "employer_id": "amex",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C88",
+   "kind": "company",
+   "label": "Discover Financial Services",
+   "keywords": "\"Discover\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "discover",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C89",
+   "kind": "company",
+   "label": "Capital One",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Capital One",
+    "Capital One",
+    "Capital One Hall",
+    "Capital One Advisers",
+    "Capital One Center"
+   ],
+   "employer_id": "capital-one",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C90",
+   "kind": "company",
+   "label": "Stripe",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Stripe",
+    "STRIPE"
+   ],
+   "employer_id": "stripe",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C91",
+   "kind": "company",
+   "label": "PayPal",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "PayPal"
+   ],
+   "employer_id": "paypal",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C92",
+   "kind": "company",
+   "label": "Adobe Financial Services",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Adobe"
+   ],
+   "employer_id": "adobe-finance",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C93",
+   "kind": "company",
+   "label": "Block",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Block",
+    "BLOCK"
+   ],
+   "employer_id": "block",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C94",
+   "kind": "company",
+   "label": "SoFi",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "SoFi"
+   ],
+   "employer_id": "sofi",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C95",
+   "kind": "company",
+   "label": "LendingClub",
+   "keywords": "\"LendingClub\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "lendingclub",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C96",
+   "kind": "company",
+   "label": "Upstart",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Upstart",
+    "UpStart",
+    "UpStart",
+    "Upstart",
+    "Upstart"
+   ],
+   "employer_id": "upstart",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C97",
+   "kind": "company",
+   "label": "Affirm",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Affirm"
+   ],
+   "employer_id": "affirm",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C98",
+   "kind": "company",
+   "label": "Klarna",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Klarna",
+    "Klarna Ltd."
+   ],
+   "employer_id": "klarna",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 1,
+   "returned": 0,
+   "capped": false
+  },
+  {
+   "id": "C99",
+   "kind": "company",
+   "label": "Revolut",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Revolut"
+   ],
+   "employer_id": "revolut",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 2,
+   "returned": 2,
+   "capped": false
+  },
+  {
+   "id": "C100",
+   "kind": "company",
+   "label": "N26",
+   "keywords": "\"N26\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "n26",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "ok",
+   "pages": 3,
+   "returned": 30,
+   "capped": true
+  },
+  {
+   "id": "C101",
+   "kind": "company",
+   "label": "Monzo",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Monzo",
+    "MONZO Group"
+   ],
+   "employer_id": "monzo",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C102",
+   "kind": "company",
+   "label": "Starling Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Starling Bank-",
+    "STARLING BANK LIMITED."
+   ],
+   "employer_id": "starling-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C103",
+   "kind": "company",
+   "label": "BlackRock",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "BlackRock"
+   ],
+   "employer_id": "blackrock",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C104",
+   "kind": "company",
+   "label": "Vanguard",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Vanguard",
+    "Vanguard India",
+    "Vanguard Limited",
+    "VANGUARD"
+   ],
+   "employer_id": "vanguard",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C105",
+   "kind": "company",
+   "label": "Fidelity Investments",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Fidelity Investments",
+    "Fidelity International",
+    "Fidelity Services Group"
+   ],
+   "employer_id": "fidelity",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C106",
+   "kind": "company",
+   "label": "T. Rowe Price",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "T. Rowe Price",
+    "T. Rowe Price UK",
+    "T. Rowe Price Hong Kong",
+    "T. Rowe Price Singapore",
+    "T. Rowe Price Australia"
+   ],
+   "employer_id": "troweprice",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C107",
+   "kind": "company",
+   "label": "PIMCO",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "PIMCO",
+    "PIMCO"
+   ],
+   "employer_id": "pimco",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C108",
+   "kind": "company",
+   "label": "Invesco",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Invesco",
+    "INVESCO",
+    "Invesco Group, Corp"
+   ],
+   "employer_id": "invesco",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C109",
+   "kind": "company",
+   "label": "Franklin Templeton",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Franklin Templeton",
+    "Franklin Templeton India",
+    "Franklin Templeton Investment Solutions (FTIS)",
+    "Franklin Templeton",
+    "Legg Mason (Acquired by Franklin Templeton)"
+   ],
+   "employer_id": "franklin-templeton",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C110",
+   "kind": "company",
+   "label": "Schroders",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Schroders"
+   ],
+   "employer_id": "schroders",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C111",
+   "kind": "company",
+   "label": "Allianz",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Allianz",
+    "Allianz Services",
+    "Allianz Technology"
+   ],
+   "employer_id": "allianz",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C112",
+   "kind": "company",
+   "label": "Zurich Insurance",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Zurich Insurance"
+   ],
+   "employer_id": "zurich",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C113",
+   "kind": "company",
+   "label": "AXA",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "AXA",
+    "AXA XL"
+   ],
+   "employer_id": "axa",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C114",
+   "kind": "company",
+   "label": "Prudential plc",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Prudential plc",
+    "Africa Prudential Plc"
+   ],
+   "employer_id": "prudential",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C115",
+   "kind": "company",
+   "label": "Aviva",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Aviva",
+    "Aviva",
+    "Aviva",
+    "Aviva India",
+    "AVIVA"
+   ],
+   "employer_id": "aviva",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C116",
+   "kind": "company",
+   "label": "MetLife",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "MetLife",
+    "Metlife"
+   ],
+   "employer_id": "metlife",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C117",
+   "kind": "company",
+   "label": "AIG",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "AIG",
+    "AIG",
+    "AIG"
+   ],
+   "employer_id": "aig",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C118",
+   "kind": "company",
+   "label": "Chubb",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Chubb"
+   ],
+   "employer_id": "chubb",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C119",
+   "kind": "company",
+   "label": "Marsh McLennan",
+   "keywords": "\"Marsh McLennan\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "marsh-mclennan",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C120",
+   "kind": "company",
+   "label": "Aon",
+   "keywords": "\"Aon\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "aon",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C121",
+   "kind": "company",
+   "label": "WTW",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "WTW",
+    "Wtw Corp",
+    "WTW inc."
+   ],
+   "employer_id": "wtw",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C122",
+   "kind": "company",
+   "label": "Bain Capability Network",
+   "keywords": "\"Bain Capability Network\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bain-advantage",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C123",
+   "kind": "company",
+   "label": "BNY",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "BNY"
+   ],
+   "employer_id": "bny",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C124",
+   "kind": "company",
+   "label": "U.S. Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "U.S. Bank",
+    "U.S. Bancorp Advisors",
+    "U.S. Bank National Association"
+   ],
+   "employer_id": "us-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C125",
+   "kind": "company",
+   "label": "PNC Financial Services",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "PNC",
+    "PNC INC.",
+    "Pnc Bank P N C Bank",
+    "PNC Solutions"
+   ],
+   "employer_id": "pnc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C126",
+   "kind": "company",
+   "label": "Truist",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Truist",
+    "Truist India"
+   ],
+   "employer_id": "truist",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C127",
+   "kind": "company",
+   "label": "Regions Bank",
+   "keywords": "\"Regions Bank\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "regions-bank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C128",
+   "kind": "company",
+   "label": "Fifth Third Bank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Fifth Third Bank",
+    "Fifth Third Securities",
+    "Fifth Third Private Bank",
+    "Fifth Third Wealth Advisors LLC",
+    "FIFTH THIRD"
+   ],
+   "employer_id": "fifth-third",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C129",
+   "kind": "company",
+   "label": "ING",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "ING"
+   ],
+   "employer_id": "ing",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C130",
+   "kind": "company",
+   "label": "Rabobank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Rabobank"
+   ],
+   "employer_id": "rabobank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C131",
+   "kind": "company",
+   "label": "ABN AMRO",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "ABN AMRO Bank N.V.",
+    "ABN AMRO MeesPierson",
+    "ABN AMRO Clearing Bank",
+    "ABN AMRO Deutschland",
+    "ABN AMRO UK"
+   ],
+   "employer_id": "abn-amro",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C132",
+   "kind": "company",
+   "label": "BBVA",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "BBVA"
+   ],
+   "employer_id": "bbva",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C133",
+   "kind": "company",
+   "label": "Santander",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Santander"
+   ],
+   "employer_id": "santander",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C134",
+   "kind": "company",
+   "label": "CaixaBank",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "CaixaBank"
+   ],
+   "employer_id": "caixabank",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C135",
+   "kind": "company",
+   "label": "KBC Group",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "KBC Global Services",
+    "KBC Technologies Group"
+   ],
+   "employer_id": "kbc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C136",
+   "kind": "company",
+   "label": "Swiss Re",
+   "keywords": "\"Swiss Re\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "swiss-re",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C137",
+   "kind": "company",
+   "label": "Munich Re",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Munich Re",
+    "Munich Re Specialty",
+    "Munich Re Specialty - North America",
+    "Munich Re Automation Solutions",
+    "Munich Re Ventures"
+   ],
+   "employer_id": "munich-re",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C138",
+   "kind": "company",
+   "label": "Legal & General",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Legal & General",
+    "Legal & General Reinsurance",
+    "Legal & General America",
+    "Legal and General Properties",
+    "Legal & General Ireland"
+   ],
+   "employer_id": "legal-general",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C139",
+   "kind": "company",
+   "label": "SCOR",
+   "keywords": "\"SCOR\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "scor",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C140",
+   "kind": "company",
+   "label": "LSEG",
+   "keywords": "\"LSEG\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "london-stock-exchange",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C141",
+   "kind": "company",
+   "label": "Bloomberg",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Bloomberg"
+   ],
+   "employer_id": "bloomberg",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C142",
+   "kind": "company",
+   "label": "FactSet",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "FactSet"
+   ],
+   "employer_id": "factset",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C143",
+   "kind": "company",
+   "label": "ICE",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "ICE",
+    "ICE",
+    "ICE"
+   ],
+   "employer_id": "ices",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C144",
+   "kind": "company",
+   "label": "Nasdaq",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Nasdaq"
+   ],
+   "employer_id": "nasdaq",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C145",
+   "kind": "company",
+   "label": "Acadia",
+   "keywords": "\"Acadia\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "acadia",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C146",
+   "kind": "company",
+   "label": "Numerix",
+   "keywords": "\"Numerix\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "numerix",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C147",
+   "kind": "company",
+   "label": "SAS",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "SAS"
+   ],
+   "employer_id": "sas",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C148",
+   "kind": "company",
+   "label": "Teradata",
+   "keywords": "\"Teradata\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "teradata",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C149",
+   "kind": "company",
+   "label": "Palantir",
+   "keywords": "\"Palantir\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "palantir",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C150",
+   "kind": "company",
+   "label": "Databricks",
+   "keywords": "\"Databricks\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "databricks",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C151",
+   "kind": "company",
+   "label": "Amazon Finance and Risk GCC",
+   "keywords": "\"Amazon Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "amazon-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C152",
+   "kind": "company",
+   "label": "Google Finance Risk GCC",
+   "keywords": "\"Google Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "google-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C153",
+   "kind": "company",
+   "label": "Microsoft Finance GCC",
+   "keywords": "\"Microsoft Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "microsoft-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C154",
+   "kind": "company",
+   "label": "Apple Finance GCC",
+   "keywords": "\"Apple Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "apple-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C155",
+   "kind": "company",
+   "label": "Meta Finance Risk GCC",
+   "keywords": "\"Meta Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "meta-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C156",
+   "kind": "company",
+   "label": "NVIDIA Finance GCC",
+   "keywords": "\"NVIDIA Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "nvidia-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C157",
+   "kind": "company",
+   "label": "Intel Finance GCC",
+   "keywords": "\"Intel Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "intel-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C158",
+   "kind": "company",
+   "label": "IBM Finance and Risk GCC",
+   "keywords": "\"IBM Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ibm-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C159",
+   "kind": "company",
+   "label": "Oracle Financials GCC",
+   "keywords": "\"Oracle Financials\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "oracle-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C160",
+   "kind": "company",
+   "label": "SAP Financial Services GCC",
+   "keywords": "\"SAP Financial Services\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "sap-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C161",
+   "kind": "company",
+   "label": "Salesforce Finance Risk GCC",
+   "keywords": "\"Salesforce Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "salesforce-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C162",
+   "kind": "company",
+   "label": "Uber Risk Analytics GCC",
+   "keywords": "\"Uber Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "uber-risk-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C163",
+   "kind": "company",
+   "label": "Airbnb Risk Analytics GCC",
+   "keywords": "\"Airbnb Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "airbnb-risk-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C164",
+   "kind": "company",
+   "label": "Booking Holdings Risk GCC",
+   "keywords": "\"Booking Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "booking-risk-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C165",
+   "kind": "company",
+   "label": "Expedia Risk Analytics GCC",
+   "keywords": "\"Expedia Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "expedia-risk-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C166",
+   "kind": "company",
+   "label": "Walmart Global Tech Finance Risk",
+   "keywords": "\"Walmart Risk\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "walmart-global-tech",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C167",
+   "kind": "company",
+   "label": "Target India Finance Analytics",
+   "keywords": "\"Target India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "target-india",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C168",
+   "kind": "company",
+   "label": "Best Buy India Finance Analytics",
+   "keywords": "\"Best Buy India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "best-buy-india",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C169",
+   "kind": "company",
+   "label": "Tesco Business Services",
+   "keywords": "\"Tesco Business Services\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tesco-business-services",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C170",
+   "kind": "company",
+   "label": "Shell India Finance and Risk",
+   "keywords": "\"Shell Finance India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "shell-india-finance",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C171",
+   "kind": "company",
+   "label": "BP Finance GCC",
+   "keywords": "\"BP Finance India\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bp-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C172",
+   "kind": "company",
+   "label": "Siemens Finance GCC",
+   "keywords": "\"Siemens Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "siemens-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C173",
+   "kind": "company",
+   "label": "GE Corporate Finance GCC",
+   "keywords": "\"GE Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "ge-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C174",
+   "kind": "company",
+   "label": "Bosch Finance GCC",
+   "keywords": "\"Bosch Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "bosch-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C175",
+   "kind": "company",
+   "label": "PepsiCo Finance GCC",
+   "keywords": "\"PepsiCo Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "pepsico-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C176",
+   "kind": "company",
+   "label": "Unilever Finance GCC",
+   "keywords": "\"Unilever Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "unilever-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C177",
+   "kind": "company",
+   "label": "Nestlé Finance GCC",
+   "keywords": "\"Nestle Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "nestle-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C178",
+   "kind": "company",
+   "label": "Coca-Cola Finance GCC",
+   "keywords": "\"Coca-Cola Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "coca-cola-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C179",
+   "kind": "company",
+   "label": "P&G Finance GCC",
+   "keywords": "\"P&G Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "procter-gamble-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C180",
+   "kind": "company",
+   "label": "Pfizer Finance GCC",
+   "keywords": "\"Pfizer Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "pfizer-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C181",
+   "kind": "company",
+   "label": "Johnson & Johnson Finance GCC",
+   "keywords": "\"J&J Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "johnson-johnson-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C182",
+   "kind": "company",
+   "label": "Novartis Finance GCC",
+   "keywords": "\"Novartis Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "novartis-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C183",
+   "kind": "company",
+   "label": "GSK Finance GCC",
+   "keywords": "\"GSK Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "gsk-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C184",
+   "kind": "company",
+   "label": "Sanofi Finance GCC",
+   "keywords": "\"Sanofi Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "sanofi-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C185",
+   "kind": "company",
+   "label": "AstraZeneca Finance GCC",
+   "keywords": "\"AstraZeneca Finance\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "astrazeneca-finance-gcc",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C186",
+   "kind": "company",
+   "label": "Accenture",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Accenture",
+    "Accenture in India"
+   ],
+   "employer_id": "accenture",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C187",
+   "kind": "company",
+   "label": "Capgemini",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Capgemini",
+    "Capgemini Invent",
+    "Capgemini",
+    "Capgemini",
+    "CAPGEMINI TECHNOLOGY SERVICES INDIA LIMITED"
+   ],
+   "employer_id": "capgemini",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C188",
+   "kind": "company",
+   "label": "Cognizant",
+   "keywords": "\"Cognizant\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "cognizant",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C189",
+   "kind": "company",
+   "label": "Tata Consultancy Services",
+   "keywords": "\"TCS\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tcs",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C190",
+   "kind": "company",
+   "label": "Infosys",
+   "keywords": "\"Infosys\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "infosys",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C191",
+   "kind": "company",
+   "label": "Wipro",
+   "keywords": "\"Wipro\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "wipro",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C192",
+   "kind": "company",
+   "label": "HCLTech",
+   "keywords": "\"HCLTech\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "hcltech",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C193",
+   "kind": "company",
+   "label": "Tech Mahindra",
+   "keywords": "\"Tech Mahindra\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "tech-mahindra",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C194",
+   "kind": "company",
+   "label": "Nagarro",
+   "keywords": "\"Nagarro\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "nagarro",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C195",
+   "kind": "company",
+   "label": "Persistent Systems",
+   "keywords": "\"Persistent Systems\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "persistent",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C196",
+   "kind": "company",
+   "label": "Publicis Sapient",
+   "keywords": "\"Publicis Sapient\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "publicis-sapient",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C197",
+   "kind": "company",
+   "label": "Thoughtworks",
+   "keywords": "\"Thoughtworks\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "thoughtworks",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C198",
+   "kind": "company",
+   "label": "ZS Associates",
+   "keywords": "\"ZS Associates\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "zs",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C199",
+   "kind": "company",
+   "label": "Acuity Knowledge Partners",
+   "keywords": "\"Acuity\" AND (\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\")",
+   "location": "India",
+   "mode": "keyword",
+   "employer_id": "acuity",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
+   "returned": 0
+  },
+  {
+   "id": "C200",
+   "kind": "company",
+   "label": "Evalueserve",
+   "keywords": "\"analytics\" OR \"data analytics\" OR \"business intelligence\" OR \"decision analytics\" OR \"SAS\" OR \"reporting\" OR \"insights\" OR \"business analyst\"",
+   "location": "India",
+   "mode": "company_filter",
+   "company_names": [
+    "Evalueserve"
+   ],
+   "employer_id": "evalueserve",
+   "set": null,
+   "window_hours": 30.0,
+   "state": "skipped_throttled",
    "returned": 0
   }
  ],
- "ats": {},
+ "ats": {
+  "jpmorgan-chase": {
+   "state": "ok",
+   "returned": 72,
+   "seconds": 11.3,
+   "name": "JPMorgan Chase",
+   "type": "oracle",
+   "requests": 23,
+   "previously_verified": true
+  },
+  "goldman-sachs": {
+   "state": "ok",
+   "returned": 40,
+   "seconds": 13.9,
+   "name": "Goldman Sachs",
+   "type": "oracle",
+   "requests": 24,
+   "previously_verified": true
+  },
+  "hsbc": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 3.6,
+   "name": "HSBC",
+   "type": "eightfold",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "westpac": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 3.9,
+   "name": "Westpac",
+   "type": "oracle",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "emirates-nbd": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 3.9,
+   "name": "Emirates NBD",
+   "type": "oracle",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "ey": {
+   "state": "ok",
+   "returned": 119,
+   "seconds": 10.1,
+   "name": "EY",
+   "type": "successfactors",
+   "requests": 18,
+   "previously_verified": true
+  },
+  "kpmg": {
+   "state": "ok",
+   "returned": 73,
+   "seconds": 12.5,
+   "name": "KPMG",
+   "type": "oracle",
+   "requests": 21,
+   "previously_verified": true
+  },
+  "bcg": {
+   "state": "ok",
+   "returned": 43,
+   "seconds": 2.5,
+   "name": "Boston Consulting Group",
+   "type": "phenom",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "experian": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 8.3,
+   "name": "Experian",
+   "type": "smartrecruiters",
+   "requests": 17,
+   "previously_verified": true
+  },
+  "mastercard": {
+   "state": "ok",
+   "returned": 21,
+   "seconds": 2.1,
+   "name": "Mastercard",
+   "type": "phenom",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "stripe": {
+   "state": "ok",
+   "returned": 14,
+   "seconds": 0.4,
+   "name": "Stripe",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "paypal": {
+   "state": "ok",
+   "returned": 10,
+   "seconds": 6.6,
+   "name": "PayPal",
+   "type": "eightfold",
+   "requests": 15,
+   "previously_verified": true
+  },
+  "adobe-finance": {
+   "state": "ok",
+   "returned": 10,
+   "seconds": 2.3,
+   "name": "Adobe Financial Services",
+   "type": "phenom",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "block": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.7,
+   "name": "Block",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "affirm": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 1.3,
+   "name": "Affirm",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "monzo": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 1.5,
+   "name": "Monzo",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "franklin-templeton": {
+   "state": "ok",
+   "returned": 26,
+   "seconds": 2.8,
+   "name": "Franklin Templeton",
+   "type": "phenom",
+   "requests": 7,
+   "previously_verified": true
+  },
+  "schroders": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.9,
+   "name": "Schroders",
+   "type": "oracle",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "allianz": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 5.0,
+   "name": "Allianz",
+   "type": "phenom",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "zurich": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 3.6,
+   "name": "Zurich Insurance",
+   "type": "successfactors",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "chubb": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 12.6,
+   "name": "Chubb",
+   "type": "oracle",
+   "requests": 17,
+   "previously_verified": true
+  },
+  "marsh-mclennan": {
+   "state": "ok",
+   "returned": 42,
+   "seconds": 2.5,
+   "name": "Marsh McLennan",
+   "type": "phenom",
+   "requests": 7,
+   "previously_verified": true
+  },
+  "bny": {
+   "state": "ok",
+   "returned": 18,
+   "seconds": 14.1,
+   "name": "BNY",
+   "type": "oracle",
+   "requests": 24,
+   "previously_verified": true
+  },
+  "swiss-re": {
+   "state": "ok",
+   "returned": 7,
+   "seconds": 6.0,
+   "name": "Swiss Re",
+   "type": "successfactors",
+   "requests": 13,
+   "previously_verified": true
+  },
+  "scor": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 7.7,
+   "name": "SCOR",
+   "type": "oracle",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "palantir": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.4,
+   "name": "Palantir",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "databricks": {
+   "state": "ok",
+   "returned": 7,
+   "seconds": 0.4,
+   "name": "Databricks",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "amazon-finance-gcc": {
+   "state": "ok",
+   "returned": 164,
+   "seconds": 3.6,
+   "name": "Amazon Finance and Risk GCC",
+   "type": "amazon",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "nvidia-finance-gcc": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 5.8,
+   "name": "NVIDIA Finance GCC",
+   "type": "eightfold",
+   "requests": 15,
+   "previously_verified": true
+  },
+  "oracle-finance-gcc": {
+   "state": "ok",
+   "returned": 22,
+   "seconds": 18.4,
+   "name": "Oracle Financials GCC",
+   "type": "oracle",
+   "requests": 21,
+   "previously_verified": true
+  },
+  "airbnb-risk-gcc": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.2,
+   "name": "Airbnb Risk Analytics GCC",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "bosch-finance-gcc": {
+   "state": "ok",
+   "returned": 49,
+   "seconds": 40.8,
+   "name": "Bosch Finance GCC",
+   "type": "smartrecruiters",
+   "requests": 18,
+   "previously_verified": true
+  },
+  "nestle-finance-gcc": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 4.5,
+   "name": "Nestlé Finance GCC",
+   "type": "successfactors",
+   "requests": 9,
+   "previously_verified": true
+  },
+  "procter-gamble-gcc": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 3.9,
+   "name": "P&G Finance GCC",
+   "type": "phenom",
+   "requests": 9,
+   "previously_verified": true
+  },
+  "astrazeneca-finance-gcc": {
+   "state": "ok",
+   "returned": 7,
+   "seconds": 6.4,
+   "name": "AstraZeneca Finance GCC",
+   "type": "eightfold",
+   "requests": 13,
+   "previously_verified": true
+  },
+  "capgemini": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 5.2,
+   "name": "Capgemini",
+   "type": "successfactors",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "voya-financial": {
+   "state": "ok",
+   "scope": "voya_india",
+   "listings_read": true,
+   "india_observed": 160,
+   "pages": 1,
+   "indexed": 160,
+   "candidates": 37,
+   "returned": 37,
+   "date_available": false,
+   "name": "Voya Financial",
+   "type": "public_listings",
+   "requests": 2,
+   "previously_verified": false,
+   "qualified_primary": 0,
+   "qualified_secondary": 0
+  },
+  "nielseniq": {
+   "state": "ok",
+   "returned": 31,
+   "seconds": 49.6,
+   "name": "NielsenIQ",
+   "type": "smartrecruiters",
+   "requests": 18,
+   "previously_verified": true
+  },
+  "eurofins": {
+   "state": "ok",
+   "returned": 40,
+   "seconds": 51.3,
+   "name": "Eurofins",
+   "type": "smartrecruiters",
+   "requests": 18,
+   "previously_verified": true
+  },
+  "sigmoid": {
+   "state": "ok",
+   "returned": 14,
+   "seconds": 0.2,
+   "name": "Sigmoid",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "okta": {
+   "state": "ok",
+   "returned": 12,
+   "seconds": 0.8,
+   "name": "Okta",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "zscaler": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 1.0,
+   "name": "Zscaler",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "paytm": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 0.6,
+   "name": "Paytm",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "mongodb": {
+   "state": "ok",
+   "returned": 13,
+   "seconds": 0.9,
+   "name": "MongoDB",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "anaplan": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 1.2,
+   "name": "Anaplan",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "rubrik": {
+   "state": "ok",
+   "returned": 13,
+   "seconds": 1.4,
+   "name": "Rubrik",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "roblox": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 1.7,
+   "name": "Roblox",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "cloudflare": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 2.2,
+   "name": "Cloudflare",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "meesho-lv": {
+   "state": "ok",
+   "returned": 8,
+   "seconds": 0.4,
+   "name": "Meesho",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "highradius": {
+   "state": "ok",
+   "returned": 8,
+   "seconds": 1.8,
+   "name": "HighRadius",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "sutherland": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 47.4,
+   "name": "Sutherland",
+   "type": "smartrecruiters",
+   "requests": 15,
+   "previously_verified": true
+  },
+  "point72": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 1.9,
+   "name": "Point72",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "zoominfo": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 1.8,
+   "name": "ZoomInfo",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "purestorage": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 2.2,
+   "name": "Pure Storage",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "imc": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 2.3,
+   "name": "IMC Trading",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "continental": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 36.5,
+   "name": "Continental",
+   "type": "smartrecruiters",
+   "requests": 10,
+   "previously_verified": true
+  },
+  "abbvie": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 27.7,
+   "name": "AbbVie",
+   "type": "smartrecruiters",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "inmobi": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 1.8,
+   "name": "InMobi",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "celonis": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 2.3,
+   "name": "Celonis",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "appian": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 2.2,
+   "name": "Appian",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "western-digital": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 42.0,
+   "name": "Western Digital",
+   "type": "smartrecruiters",
+   "requests": 12,
+   "previously_verified": true
+  },
+  "elevenlabs": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 0.1,
+   "name": "ElevenLabs",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "gitlab": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 2.2,
+   "name": "GitLab",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "commvault": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 2.2,
+   "name": "Commvault",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "elastic": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 3.2,
+   "name": "Elastic",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "hevo": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 0.5,
+   "name": "Hevo Data",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "fivetran": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.6,
+   "name": "Fivetran",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "cred": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 0.3,
+   "name": "CRED",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "groww": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 2.6,
+   "name": "Groww",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "6sense": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 3.1,
+   "name": "6sense",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "datadog": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 3.3,
+   "name": "Datadog",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "agoda": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 3.1,
+   "name": "Agoda",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "avery-dennison": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 30.2,
+   "name": "Avery Dennison",
+   "type": "smartrecruiters",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "razorpay": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 2.9,
+   "name": "Razorpay",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "airwallex": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 0.4,
+   "name": "Airwallex",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "toast": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 2.4,
+   "name": "Toast",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "snowflake-ash": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.2,
+   "name": "Snowflake",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "twilio": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.3,
+   "name": "Twilio",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "newrelic": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.5,
+   "name": "New Relic",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "druva": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.5,
+   "name": "Druva",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "braze": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.5,
+   "name": "Braze",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "figma": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.6,
+   "name": "Figma",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "notion": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 0.1,
+   "name": "Notion",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "openai": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.7,
+   "name": "OpenAI",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "sumologic": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.2,
+   "name": "Sumo Logic",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "clickhouse": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.1,
+   "name": "ClickHouse",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "flexport": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.3,
+   "name": "Flexport",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "harvey": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 0.3,
+   "name": "Harvey",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "samsara": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.4,
+   "name": "Samsara",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "atlan-ash": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.3,
+   "name": "Atlan",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "coinbase": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.4,
+   "name": "Coinbase",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "hackerone": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.4,
+   "name": "HackerOne",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "mixpanel": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.4,
+   "name": "Mixpanel",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "launchdarkly": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.8,
+   "name": "LaunchDarkly",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "neo4j": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 2.9,
+   "name": "Neo4j",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "adyen": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.9,
+   "name": "Adyen",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "duolingo": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.8,
+   "name": "Duolingo",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "lendingkart": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 24.4,
+   "name": "Lendingkart",
+   "type": "smartrecruiters",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "pingidentity": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.8,
+   "name": "Ping Identity",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "zapier": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.0,
+   "name": "Zapier",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "dropbox": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.9,
+   "name": "Dropbox",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "gofundme": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 3.0,
+   "name": "GoFundMe",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "netlify": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.8,
+   "name": "Netlify",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "upwork": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 2.6,
+   "name": "Upwork",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "wikimedia": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 2.7,
+   "name": "Wikimedia Foundation",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "pubmatic": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 2.9,
+   "name": "PubMatic",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "payoneer": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 3.0,
+   "name": "Payoneer",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "tamara": {
+   "state": "ok",
+   "returned": 7,
+   "seconds": 2.9,
+   "name": "Tamara",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "deliveroo": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 2.9,
+   "name": "Deliveroo",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "smartsheet": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 2.8,
+   "name": "Smartsheet",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "yext": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 2.8,
+   "name": "Yext",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "zenoti": {
+   "state": "ok",
+   "returned": 11,
+   "seconds": 2.6,
+   "name": "Zenoti",
+   "type": "greenhouse",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "posthog": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.0,
+   "name": "PostHog",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "supabase": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 0.5,
+   "name": "Supabase",
+   "type": "ashby",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "coupa": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 0.6,
+   "name": "Coupa",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "zeta": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 0.8,
+   "name": "Zeta",
+   "type": "lever",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "wise": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 33.0,
+   "name": "Wise",
+   "type": "smartrecruiters",
+   "requests": 12,
+   "previously_verified": true
+  },
+  "grab": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 33.2,
+   "name": "Grab",
+   "type": "smartrecruiters",
+   "requests": 12,
+   "previously_verified": true
+  },
+  "remote-himalayas": {
+   "state": "ok",
+   "returned": 146,
+   "seconds": 11.4,
+   "name": "Himalayas (Remote)",
+   "type": "himalayas",
+   "requests": 30,
+   "previously_verified": true
+  },
+  "remote-remotive": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.8,
+   "name": "Remotive (Remote)",
+   "type": "remotive",
+   "requests": 3,
+   "previously_verified": true
+  },
+  "remote-jobicy": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 1.5,
+   "name": "Jobicy (Remote)",
+   "type": "jobicy",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "remote-weworkremotely": {
+   "state": "ok",
+   "returned": 14,
+   "seconds": 1.1,
+   "name": "We Work Remotely",
+   "type": "weworkremotely",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "remote-remoteok": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 0.5,
+   "name": "Remote OK",
+   "type": "remoteok",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "remote-workingnomads": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 0.3,
+   "name": "Working Nomads",
+   "type": "workingnomads",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "bank-of-america": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Bank of America",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "morgan-stanley": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Morgan Stanley",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "barclays": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Barclays",
+   "type": "workday",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "capital-one": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 15.9,
+   "name": "Capital One",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "genpact": {
+   "state": "ok",
+   "returned": 45,
+   "seconds": 38.4,
+   "name": "Genpact",
+   "type": "workday",
+   "requests": 17,
+   "previously_verified": true
+  },
+  "accenture": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Accenture",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "wells-fargo": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Wells Fargo",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "citi": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Citi",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "deutsche-bank": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Deutsche Bank",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "salesforce-finance-gcc": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 21.8,
+   "name": "Salesforce Finance Risk GCC",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "expedia-risk-gcc": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 12.9,
+   "name": "Expedia Risk Analytics GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "state-street": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "State Street",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "sp-global": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "S&P Global",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "mufg": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "MUFG",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "verizon": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 9.8,
+   "name": "Verizon",
+   "type": "workday",
+   "requests": 2,
+   "previously_verified": true
+  },
+  "northern-trust": {
+   "state": "ok",
+   "returned": 20,
+   "seconds": 364.6,
+   "name": "Northern Trust",
+   "type": "workday",
+   "requests": 29,
+   "previously_verified": true
+  },
+  "transunion": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "TransUnion",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "dbs": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "DBS Bank",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "oliver-wyman": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Oliver Wyman",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "equifax": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Equifax",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "nab": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "National Australia Bank",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "protiviti": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 74.8,
+   "name": "Protiviti",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "vanguard": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Vanguard",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "commonwealth-bank": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Commonwealth Bank of Australia",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "fractal": {
+   "state": "throttled",
+   "returned": 10,
+   "seconds": 210.2,
+   "name": "Fractal Analytics",
+   "type": "workday",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "troweprice": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "T. Rowe Price",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "royal-bank-of-canada": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Royal Bank of Canada",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "blackrock": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "BlackRock",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "pnc": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "PNC Financial Services",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "td-bank": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "TD Bank",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "fidelity": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Fidelity Investments",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "regions-bank": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Regions Bank",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "bmo": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "BMO Financial Group",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "invesco": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Invesco",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "fifth-third": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Fifth Third Bank",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "pwc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "PwC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "aviva": {
+   "state": "throttled",
+   "returned": 0,
+   "seconds": 131.3,
+   "name": "Aviva",
+   "type": "workday",
+   "requests": 5,
+   "previously_verified": true
+  },
+  "target-india": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Target India Finance Analytics",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "prudential": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Prudential plc",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "aig": {
+   "state": "throttled",
+   "returned": 0,
+   "seconds": 120.6,
+   "name": "AIG",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "ge-finance-gcc": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "GE Corporate Finance GCC",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "ing": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "ING",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "us-bank": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "U.S. Bank",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "johnson-johnson-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Johnson & Johnson Finance GCC",
+   "type": "workday",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "bbva": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "BBVA",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "truist": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Truist",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "gsk-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "GSK Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "santander": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Santander",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "nasdaq": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Nasdaq",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "ameriprise-financial": {
+   "state": "blocked",
+   "scope": "workday_sitemap",
+   "listings_read": false,
+   "india_observed": null,
+   "error": "HTTP 429",
+   "returned": 0,
+   "name": "Ameriprise Financial",
+   "type": "public_listings",
+   "requests": 3,
+   "previously_verified": false
+  },
+  "london-stock-exchange": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "LSEG",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "intel-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Intel Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "alcon": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Alcon",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "shell-india-finance": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Shell India Finance and Risk",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "coca-cola-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Coca-Cola Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "f5": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "F5",
+   "type": "workday",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "bp-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "BP Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "pfizer-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Pfizer Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "gartner": {
+   "state": "ok",
+   "returned": 13,
+   "seconds": 372.1,
+   "name": "Gartner",
+   "type": "workday",
+   "requests": 25,
+   "previously_verified": true
+  },
+  "unilever-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Unilever Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "analog-devices": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Analog Devices",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "guidewire-software": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Guidewire Software",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "novartis-finance-gcc": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Novartis Finance GCC",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "autodesk": {
+   "state": "throttled",
+   "returned": 0,
+   "seconds": 34.9,
+   "name": "Autodesk",
+   "type": "workday",
+   "requests": 2,
+   "previously_verified": true
+  },
+  "logitech": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Logitech",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "sanofi-finance-gcc": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Sanofi Finance GCC",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "danaher": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Danaher",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "motorola-solutions": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Motorola Solutions",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "lloyds-banking-group": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Lloyds Banking Group",
+   "type": "public_listings",
+   "requests": 0,
+   "previously_verified": false
+  },
+  "fortrea": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Fortrea",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "proofpoint": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Proofpoint",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "sun-life-financial": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Sun Life Financial",
+   "type": "public_listings",
+   "requests": 0,
+   "previously_verified": false
+  },
+  "jll": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "JLL",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "the-hartford": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "The Hartford",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "abb": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "ABB",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "medtronic": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Medtronic",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "wex": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "WEX",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "airbus": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Airbus",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "parexel": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Parexel",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "xylem": {
+   "state": "throttled",
+   "returned": 19,
+   "seconds": 213.5,
+   "name": "Xylem",
+   "type": "workday",
+   "requests": 5,
+   "previously_verified": true
+  },
+  "lonza": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Lonza",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "sabre": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Sabre",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "abbott": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Abbott",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "mondelez": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Mondelez International",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "sprinklr": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 103.5,
+   "name": "Sprinklr",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "borgwarner": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 60.3,
+   "name": "BorgWarner",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "resmed": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "ResMed",
+   "type": "workday",
+   "requests": 7,
+   "previously_verified": true
+  },
+  "cadence-design-systems": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 108.2,
+   "name": "Cadence Design Systems",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "broadridge": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 54.8,
+   "name": "Broadridge",
+   "type": "workday",
+   "requests": 5,
+   "previously_verified": true
+  },
+  "wolters-kluwer": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Wolters Kluwer",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "cushman-wakefield": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 607.6,
+   "name": "Cushman & Wakefield",
+   "type": "workday",
+   "requests": 22,
+   "previously_verified": true
+  },
+  "ciena": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 47.6,
+   "name": "Ciena",
+   "type": "workday",
+   "requests": 3,
+   "previously_verified": true
+  },
+  "diageo": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Diageo",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "dow": {
+   "state": "ok",
+   "returned": 15,
+   "seconds": 628.5,
+   "name": "Dow",
+   "type": "workday",
+   "requests": 24,
+   "previously_verified": true
+  },
+  "cigna-evernorth": {
+   "state": "ok",
+   "returned": 33,
+   "seconds": 239.8,
+   "name": "Cigna / Evernorth",
+   "type": "workday",
+   "requests": 19,
+   "previously_verified": true
+  },
+  "clarivate": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Clarivate",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "equinix": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 19.2,
+   "name": "Equinix",
+   "type": "workday",
+   "requests": 2,
+   "previously_verified": true
+  },
+  "general-motors": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 20.3,
+   "name": "General Motors",
+   "type": "workday",
+   "requests": 2,
+   "previously_verified": true
+  },
+  "kantar": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Kantar",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "flex": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 216.4,
+   "name": "Flex",
+   "type": "workday",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "hp-inc": {
+   "state": "ok",
+   "returned": 17,
+   "seconds": 525.1,
+   "name": "HP Inc.",
+   "type": "workday",
+   "requests": 29,
+   "previously_verified": true
+  },
+  "kone": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "KONE",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "iqvia": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "IQVIA",
+   "type": "workday",
+   "requests": 6,
+   "previously_verified": true
+  },
+  "levi-strauss": {
+   "state": "ok",
+   "returned": 12,
+   "seconds": 290.3,
+   "name": "Levi Strauss & Co.",
+   "type": "workday",
+   "requests": 19,
+   "previously_verified": true
+  },
+  "maersk": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Maersk",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "kraft-heinz": {
+   "state": "ok",
+   "returned": 44,
+   "seconds": 649.3,
+   "name": "Kraft Heinz",
+   "type": "workday",
+   "requests": 31,
+   "previously_verified": true
+  },
+  "thomson-reuters": {
+   "state": "ok",
+   "returned": 5,
+   "seconds": 230.7,
+   "name": "Thomson Reuters",
+   "type": "workday",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "mars": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Mars",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "stryker": {
+   "state": "ok",
+   "returned": 8,
+   "seconds": 265.6,
+   "name": "Stryker",
+   "type": "workday",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "workday": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 68.0,
+   "name": "Workday",
+   "type": "workday",
+   "requests": 3,
+   "previously_verified": true
+  },
+  "nissan": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Nissan",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "becton-dickinson": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 341.0,
+   "name": "BD (Becton Dickinson)",
+   "type": "workday",
+   "requests": 9,
+   "previously_verified": true
+  },
+  "allstate": {
+   "state": "ok",
+   "returned": 0,
+   "seconds": 50.5,
+   "name": "Allstate",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "philips": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Philips",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "3m": {
+   "state": "ok",
+   "returned": 17,
+   "seconds": 461.7,
+   "name": "3M",
+   "type": "workday",
+   "requests": 19,
+   "previously_verified": true
+  },
+  "aptiv": {
+   "state": "ok",
+   "returned": 3,
+   "seconds": 70.2,
+   "name": "Aptiv",
+   "type": "workday",
+   "requests": 5,
+   "previously_verified": true
+  },
+  "roche": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Roche",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "amgen": {
+   "state": "ok",
+   "returned": 70,
+   "seconds": 519.4,
+   "name": "Amgen",
+   "type": "workday",
+   "requests": 25,
+   "previously_verified": true
+  },
+  "baker-hughes": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 320.2,
+   "name": "Baker Hughes",
+   "type": "workday",
+   "requests": 15,
+   "previously_verified": true
+  },
+  "rolls-royce": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Rolls-Royce",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "applied-materials": {
+   "state": "ok",
+   "returned": 6,
+   "seconds": 472.5,
+   "name": "Applied Materials",
+   "type": "workday",
+   "requests": 17,
+   "previously_verified": true
+  },
+  "blue-yonder": {
+   "state": "ok",
+   "returned": 17,
+   "seconds": 337.3,
+   "name": "Blue Yonder",
+   "type": "workday",
+   "requests": 23,
+   "previously_verified": true
+  },
+  "att": {
+   "state": "ok",
+   "returned": 4,
+   "seconds": 386.3,
+   "name": "AT&T",
+   "type": "workday",
+   "requests": 11,
+   "previously_verified": true
+  },
+  "bristol-myers-squibb": {
+   "state": "ok",
+   "returned": 9,
+   "seconds": 275.2,
+   "name": "Bristol Myers Squibb",
+   "type": "workday",
+   "requests": 16,
+   "previously_verified": true
+  },
+  "boeing": {
+   "state": "ok",
+   "returned": 1,
+   "seconds": 117.8,
+   "name": "Boeing",
+   "type": "workday",
+   "requests": 3,
+   "previously_verified": true
+  },
+  "carrier": {
+   "state": "ok",
+   "returned": 2,
+   "seconds": 196.1,
+   "name": "Carrier",
+   "type": "workday",
+   "requests": 10,
+   "previously_verified": true
+  },
+  "dxc-technology": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "DXC Technology",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "cencora": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Cencora",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "ecolab": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Ecolab",
+   "type": "workday",
+   "requests": 8,
+   "previously_verified": true
+  },
+  "chevron": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Chevron",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "fico": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "FICO",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "cisco": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Cisco",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "genesys": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Genesys",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "crowdstrike": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "CrowdStrike",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "gilead-sciences": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Gilead Sciences",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "disney": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Disney",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "globalfoundries": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "GlobalFoundries",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "dupont": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "DuPont",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "guidehouse": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Guidehouse",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "ebay": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "eBay",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "huron-consulting": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Huron Consulting",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "edwards-lifesciences": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Edwards Lifesciences",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "illumina": {
+   "state": "throttled",
+   "returned": 15,
+   "seconds": 27.3,
+   "name": "Illumina",
+   "type": "workday",
+   "requests": 2,
+   "previously_verified": true
+  },
+  "fis": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "FIS",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "kla": {
+   "state": "throttled",
+   "returned": 12,
+   "seconds": 67.6,
+   "name": "KLA",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "fiserv": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "Fiserv",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "labcorp": {
+   "state": "throttled",
+   "returned": 2,
+   "seconds": 14.7,
+   "name": "Labcorp",
+   "type": "workday",
+   "requests": 1,
+   "previously_verified": true
+  },
+  "ge-healthcare": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "GE HealthCare",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "marvell-technology": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Marvell Technology",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "ge-vernova": {
+   "state": "error",
+   "error": "Throttled: HTTP 429",
+   "name": "GE Vernova",
+   "type": "workday",
+   "requests": 4,
+   "previously_verified": true
+  },
+  "micron-technology": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Micron Technology",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "hpe": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Hewlett Packard Enterprise",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "nike": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Nike",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "jabil": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Jabil",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "ptc": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "PTC",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "manhattan-associates": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Manhattan Associates",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "pvh-corp": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "PVH Corp.",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "merck-msd": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Merck (MSD)",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "rackspace-technology": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Rackspace Technology",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "red-hat": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Red Hat",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "rockwell-automation": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Rockwell Automation",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "thermo-fisher-scientific": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Thermo Fisher Scientific",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "rsm": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "RSM",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "unisys": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Unisys",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "sailpoint": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "SailPoint",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "zoom": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Zoom",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  },
+  "trimble": {
+   "state": "throttled",
+   "error": "cluster_circuit_open",
+   "returned": 0,
+   "name": "Trimble",
+   "type": "workday",
+   "requests": 0,
+   "previously_verified": true
+  }
+ },
  "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
  "history": [
-  {
-   "started": "2026-12-12T02:37:21Z",
-   "duration_seconds": 903,
-   "trigger": "schedule",
-   "qualified_primary": 100,
-   "qualified_secondary": 153,
-   "linkedin_ok": 41,
-   "linkedin_queries": 215,
-   "ats_ok": 4,
-   "observations": 438
-  },
   {
    "started": "2026-12-12T20:12:48Z",
    "duration_seconds": 921,
@@ -659,7 +6965,17 @@
    "linkedin_queries": 3,
    "ats_ok": 0,
    "observations": 0
+  },
+  {
+   "started": "2026-12-27T05:46:32Z",
+   "duration_seconds": 1323,
+   "trigger": "manual",
+   "qualified_primary": 15,
+   "qualified_secondary": 46,
+   "linkedin_ok": 108,
+   "linkedin_queries": 231,
+   "ats_ok": 161,
+   "observations": 2908
   }
- ],
- "rescored_at": "2026-12-27T01:56:43Z"
+ ]
 }
