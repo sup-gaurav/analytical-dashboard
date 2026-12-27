@@ -10,6 +10,7 @@
     <div class="brand"><h1>Analytical Dashboard</h1><span class="ver">v2.0</span></div>
     <div class="scan-state" id="scan-state" data-testid="status-scan"></div>
     <div class="top-actions" id="top-actions">
+      <button class="btn ghost icon" id="btn-palette" data-testid="button-palette" style="display:none">⌘K</button>
       <button class="btn ghost icon" id="btn-reminders" data-testid="button-reminders" style="position:relative;display:none"></button>
       <button class="btn ghost icon" id="btn-theme" data-testid="button-theme" aria-label="Theme"></button>
       <button class="btn primary" id="btn-refresh" data-testid="button-refresh"><span class="ico" data-ico="refresh"></span><span>Refresh</span></button>
@@ -48,6 +49,7 @@
       '../../site/modules/search.js',
       '../../site/modules/workflow.js',
       '../../site/modules/insights.js',
+      '../../site/modules/ux.js',
       '../../site/app.js',
     ]) await loadScript(src);
 
@@ -239,8 +241,47 @@
     assert(!!$('[data-testid="chart-platforms"] table'), 'F25: Platform effectiveness matrix renders');
     $('[data-testid="tab-shortlist"]').click();
 
+    // ===== BATCH 6 (Features 26–30) =====
+    // F26: Command Palette
+    $('[data-testid="button-palette"]').click();
+    assert(!!$('[data-testid="modal-palette"]'), 'F26: Command Palette opens');
+    const pq = $('#palette-q'); pq.value = 'insights'; pq.dispatchEvent(new Event('input', { bubbles: true }));
+    assert($$('#palette-list .palette-item').length >= 1, 'F26: Palette fuzzy search filters items');
+    $('[data-act="close-palette"]').click();
+
+    // F27: Keyboard nav & shortcuts cheatsheet
+    $('[data-testid="button-shortcuts"]').click();
+    assert(!!$('[data-testid="modal-shortcuts"]'), 'F27: Shortcuts cheatsheet modal opens');
+    $('[data-act="close-modal"]').click();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'j', bubbles: true }));
+    assert(!!$('tr.kbd-focus'), 'F27: j key highlights first row');
+
+    // F28: Undo / Redo history
+    const preUndoCnt = countShown();
+    const firstMarkSel = $('tbody [data-mark]');
+    firstMarkSel.value = 'skip'; firstMarkSel.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(countShown() === preUndoCnt - 1, `F28: skip reduced count by 1 (${countShown()} vs ${preUndoCnt - 1})`);
+    $('[data-testid="button-toast-undo"]').click();
+    assert(countShown() === preUndoCnt, `F28: Undo restored skipped role (${countShown()} vs ${preUndoCnt})`);
+
+    // F29: Drawer prev/next stepping + Similar Roles
+    const r0 = $$('tbody tr')[0].getAttribute('data-open');
+    $('[data-open="' + r0 + '"]').click();
+    assert(!!$('[data-testid="drawer-next"]'), 'F29: Drawer next button visible');
+    $('[data-testid="drawer-next"]').click();
+    assert(!!$('[data-testid="drawer-prev"]'), 'F29: Drawer prev button visible after stepping');
+    $('[data-testid="button-close-drawer"]').click();
+
+    // F30: Speed-Triage Focus Mode
+    $('[data-testid="button-start-triage"]').click();
+    assert(!!$('[data-testid="modal-triage"]'), 'F30: Speed-Triage modal opens');
+    const prog1 = $('[data-testid="triage-progress"]').textContent;
+    $('[data-testid="triage-next"]').click();
+    assert($('[data-testid="triage-progress"]').textContent !== prog1, 'F30: Speed-Triage advances queue');
+    $('[data-act="close-modal"]').click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–5 (Features 1–25)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–6 (Features 1–30)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

@@ -45,6 +45,7 @@ const ST = () => window.ADState || null;
 const SR = () => window.ADSearch || null;
 const WF = () => window.ADWorkflow || null;
 const IN = () => window.ADInsights || null;
+const UX = () => window.ADUX || null;
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -54,7 +55,7 @@ const S = {
     minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
   },
   sort: {key: 'posted', dir: -1}, limit: 50, page: 1, pageSize: 50,
-  ui: { showAdv: false, showSearchHelp: false, activePresetId: '', compareIds: [] },
+  ui: { showAdv: false, showSearchHelp: false, showViewMenu: false, activePresetId: '', compareIds: [], kbdIdx: -1, drawerId: null, triageQueue: [], triageIdx: 0 },
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
   empF: {category: '', hiring: false, q: '', ats: '', watched: false},
@@ -133,6 +134,7 @@ function syncMarks(reloadFromStore = false) {
   if (dirty) persistMarks();
 }
 function setJobMark(id, value, skipPersist = false) {
+  if (!skipPersist && ST()) ST().pushUndo(`Mark ${value || 'New'}`, S.marks, S.markFps);
   const j = S.jobs.find(x => x.id === id);
   const fps = j ? jobFingerprints(j) : [`id:${id}`];
   if (value) {
@@ -143,7 +145,7 @@ function setJobMark(id, value, skipPersist = false) {
     (j?.alt_ids || []).forEach(aid => { delete S.marks[aid]; });
     fps.forEach(fp => { delete S.markFps[fp]; });
   }
-  if (!skipPersist) persistMarks();
+  if (!skipPersist) { persistMarks(); if (ST()) ST().logActivity(`Mark ${value || 'New'}`, j ? `${j.company} · ${j.title}` : id); }
 }
 const isDone = j => ['applied', 'skip'].includes(S.marks[j.id]);
 
@@ -287,6 +289,8 @@ function renderTabs() {
     bell.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>${dueN ? `<span class="bell-badge" data-testid="badge-bell">${dueN}</span>` : ''}`;
     bell.title = `${dueN} due reminders · ${snzN} snoozed`;
   }
+  const pal = $('#btn-palette');
+  if (pal && UX()) pal.style.display = 'inline-flex';
 }
 
 /* ---------------------------------------------------------------- shortlist */
@@ -503,7 +507,7 @@ function viewShortlist() {
       <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}<button class="btn sm ghost" data-quick-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" title="Skip this role">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span>${UX() ? `<button class="btn sm" data-act="start-triage" data-testid="button-start-triage">Focus Triage</button><button class="btn sm ghost" data-act="open-shortcuts" data-testid="button-shortcuts" title="Keyboard shortcuts (?)">?</button>` : ''}<button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   ${SR() ? SR().renderPresetBar(ST(), S.ui.activePresetId) : ''}
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
@@ -561,6 +565,12 @@ function viewShortlist() {
 
 function openDrawer(id) {
   const j = S.jobs.find(x => x.id === id); if (!j) return;
+  S.ui.drawerId = id;
+  if (UX() && ST()) UX().recordRecent(j, ST());
+  const curList = filtered().map(x => x.j.id);
+  const curPos = curList.indexOf(id);
+  const prevId = curPos > 0 ? curList[curPos - 1] : null;
+  const nextId = curPos >= 0 && curPos < curList.length - 1 ? curList[curPos + 1] : null;
   const L = live(j), w = S.cfg.scoring.weights, s = j.score, e = j.employer_id && emp(j.employer_id);
   const allLocs = j.locations && j.locations.length > 1 ? j.locations : (j.cities && j.cities.length > 1 ? j.cities : []);
   const locNote = j.cities && j.cities.length > 1 ? j.cities.join(', ') : j.city;
@@ -569,7 +579,7 @@ function openDrawer(id) {
   const pen = j.penalized || [];
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
-    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}${allLocs.length > 1 ? ` <span class="tag" data-testid="badge-drawer-multicity">+${allLocs.length - 1}</span>` : ''}</div></div><button class="btn ghost icon x" data-act="close-drawer" data-testid="button-close-drawer" aria-label="Close">${ico('x')}</button></div>
+    <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}${allLocs.length > 1 ? ` <span class="tag" data-testid="badge-drawer-multicity">+${allLocs.length - 1}</span>` : ''}</div></div><div class="links" style="margin-left:auto;flex:none">${prevId ? `<button class="btn sm ghost" data-open="${esc(prevId)}" data-testid="drawer-prev" title="Previous role (←)">←</button>` : ''}${nextId ? `<button class="btn sm ghost" data-open="${esc(nextId)}" data-testid="drawer-next" title="Next role (→)">→</button>` : ''}<button class="btn ghost icon x" data-act="close-drawer" data-testid="button-close-drawer" aria-label="Close">${ico('x')}</button></div></div>
     <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${WF() ? `<button class="btn sm" data-cmp-toggle="${esc(j.id)}" data-testid="button-cmp-drawer">${S.ui.compareIds.includes(j.id) ? 'In compare' : '+ Compare'}</button>` : ''}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span>Filtered out: ${esc(exLabel(L.excluded))}.</span></div>` : ''}
     ${s.penalty ? `<div class="note warn">${ico('alert')}<span>Language penalty: −${s.penalty} points (${esc(pen.join(', '))}).</span></div>` : ''}
@@ -588,6 +598,7 @@ function openDrawer(id) {
     ${(kw.length || pen.length) ? `<div><h3 class="h3">Matched in the posting</h3><div class="tags" style="margin-top:12px">${kw.map(k => `<span class="tag good">${esc(k)}</span>`).join('')}${pen.map(p => `<span class="tag bad">${esc(p)} (downgraded)</span>`).join('')}</div></div>` : ''}
     ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${esc(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
     ${WF() ? WF().renderDrawerSections(j, ST(), fmtIST, applyUrl(j)) : ''}
+    ${UX() ? UX().renderSimilarSection(j, S.jobs) : ''}
   </div>`;
   if (!d.open) d.showModal();
 }
@@ -781,7 +792,11 @@ async function dispatch(token) {
   } catch (e) { toast('Could not reach GitHub. Use the scan request link instead.'); }
   return false;
 }
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(S._toast); S._toast = setTimeout(() => t.classList.remove('on'), 4500); }
+function toast(msg, showUndo = false) {
+  const t = $('#toast');
+  t.innerHTML = esc(msg) + (showUndo && ST()?.canUndo ? ' <button class="toast-btn" data-act="undo" data-testid="button-toast-undo">Undo</button>' : '');
+  t.classList.add('on'); clearTimeout(S._toast); S._toast = setTimeout(() => t.classList.remove('on'), 5000);
+}
 function csv() {
   const rows = filtered(), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const head = ['Score', 'Tier', 'Title', 'Company', 'Category', 'City', 'Posted (IST)', 'Age hours', 'Freshness', 'Applicants', 'Platforms', 'Apply URL', 'Filtered out'];
@@ -878,12 +893,99 @@ function moveKanbanJob(jobId, targetCol) {
   toast(`Moved to ${targetCol}.`);
 }
 
+function openPalette(query = '') {
+  if (!UX()) return;
+  const p = $('#palette');
+  if (!p) return;
+  const items = UX().buildPaletteItems({ jobs: S.jobs, employers: S.cfg?.employers || [], presets: SR() ? SR().allPresets(ST()) : [] });
+  S._paletteItems = items;
+  p.innerHTML = UX().renderPaletteModal(items, query);
+  if (!p.open) p.showModal();
+  setTimeout(() => $('#palette-q')?.focus(), 10);
+}
+function runPaletteAct(act) {
+  $('#palette')?.close();
+  if (!act) return;
+  if (act.startsWith('tab:')) { S.tab = act.slice(4); render(); window.scrollTo(0, 0); return; }
+  if (act.startsWith('preset:') && SR()) { const pr = SR().allPresets(ST()).find(x => x.id === act.slice(7)); if (pr) applyPresetObj(pr); return; }
+  if (act.startsWith('open:')) return openDrawer(act.slice(5));
+  if (act.startsWith('emp:')) { S.tab = 'employers'; S.empF.q = (S.cfg?.employers.find(e => e.id === act.slice(4)) || {}).name || ''; render(); return; }
+  switch (act) {
+    case 'triage': return startTriage();
+    case 'reminders': return openRemindersModal();
+    case 'mutes': return openMutesModal();
+    case 'compare': return openCompareModal();
+    case 'shortcuts': return openShortcutsModal();
+    case 'theme': return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    case 'undo': return doUndo();
+    case 'redo': return doRedo();
+    case 'copy-link': return copyViewLink();
+    case 'data-sync': return window.ADPortability ? openDataModal() : toast('Data module loading.');
+    case 'print': return window.print();
+  }
+}
+function openShortcutsModal() {
+  if (!UX()) return;
+  const m = $('#modal'); m.classList.remove('cmp-modal');
+  m.innerHTML = UX().renderShortcutsModal();
+  if (!m.open) m.showModal();
+}
+function startTriage() {
+  if (!UX()) return;
+  S.ui.triageQueue = filtered().filter(x => !S.marks[x.j.id]).map(x => x.j.id);
+  S.ui.triageIdx = 0;
+  renderTriage();
+}
+function renderTriage() {
+  if (!UX()) return;
+  const q = S.ui.triageQueue;
+  const j = q[S.ui.triageIdx] ? S.jobs.find(x => x.id === q[S.ui.triageIdx]) : null;
+  const m = $('#modal'); m.classList.remove('cmp-modal');
+  m.innerHTML = UX().renderTriageModal(j, S.ui.triageIdx, q.length, live, applyUrl);
+  if (!m.open) m.showModal();
+}
+function applyLegacySnap(marks, fps) {
+  if (marks) S.marks = marks;
+  if (fps) S.markFps = fps;
+  persistMarks();
+}
+function doUndo() {
+  if (!ST()) return;
+  const lbl = ST().undo(() => ({ marks: S.marks, markFps: S.markFps }), applyLegacySnap);
+  if (lbl) { render(); toast(`Undid: ${lbl}`); } else toast('Nothing to undo.');
+}
+function doRedo() {
+  if (!ST()) return;
+  const lbl = ST().redo(() => ({ marks: S.marks, markFps: S.markFps }), applyLegacySnap);
+  if (lbl) { render(); toast(`Redid: ${lbl}`); } else toast('Nothing to redo.');
+}
+function copyViewLink() {
+  if (!UX()) return;
+  const h = UX().encodeHash(S.tab, S.f, S.sort);
+  const full = location.href.split('#')[0] + h;
+  try { history.replaceState(null, '', full); } catch { /* ignore */ }
+  navigator.clipboard?.writeText(full).catch(() => {});
+  toast('Shareable view link copied.');
+}
+
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],#btn-refresh,#btn-theme,#btn-reminders');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],[data-drill-q],[data-drill-skill],[data-drill-company],[data-drill-cat],[data-drill-city],[data-drill-mode],[data-drill-seniority],[data-drill-platform],[data-palette-act],[data-triage-act],#btn-refresh,#btn-theme,#btn-reminders,#btn-palette');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
+  if (d.paletteAct) return runPaletteAct(d.paletteAct);
+  if (d.triageAct && UX()) {
+    const id = d.triageId;
+    if (d.triageAct === 'skip' && id) setJobMark(id, 'skip');
+    else if (d.triageAct === 'save' && id) setJobMark(id, 'saved');
+    else if (d.triageAct === 'applied' && id) setJobMark(id, 'applied');
+    else if (d.triageAct === 'snooze' && id && WF()) WF().snoozeJob(S.jobs.find(x => x.id === id), 72, ST());
+    S.ui.triageIdx++;
+    render();
+    renderTriage();
+    return;
+  }
   if (d.drillQ || d.drillSkill || d.drillCompany || d.drillCat || d.drillCity || d.drillMode || d.drillSeniority || d.drillPlatform) {
     S.f.window = 0; S.f.bands = new Set(); S.f.skills = new Set(); S.f.q = ''; S.f.category = ''; S.f.city = ''; S.f.platform = ''; S.f.seniority = ''; S.f.remoteOnly = false; S.f.excluded = false;
     if (d.drillQ) { S.f.q = d.drillQ; if (d.drillQ.includes('<60')) S.f.excluded = true; }
@@ -897,7 +999,7 @@ document.addEventListener('click', async e => {
     S.tab = 'shortlist'; S.page = 1; S.limit = S.pageSize || 50; render(); window.scrollTo(0, 0); return;
   }
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
-  if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.'); return; }
+  if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.', true); return; }
   if (d.kmove && WF()) return moveKanbanJob(d.kmove, d.kto);
   if (d.cmpToggle && WF()) {
     const idx = S.ui.compareIds.indexOf(d.cmpToggle);
@@ -962,6 +1064,7 @@ document.addEventListener('click', async e => {
   if (d.snooze && WF()) { const j = S.jobs.find(x => x.id === d.snooze); if (j) { WF().snoozeJob(j, +d.snoozeH, ST()); $('#drawer').open && $('#drawer').close(); render(); toast(`Snoozed ${+d.snoozeH >= 24 ? (+d.snoozeH / 24) + 'd' : d.snoozeH + 'h'}.`); } return; }
   if (d.unsnooze && WF()) { WF().unsnoozeKey(d.unsnooze, ST()); if ($('#modal').open) openRemindersModal(); render(); if ($('#drawer').open) { const j = S.jobs.find(x => ST()?.keyOf(x) === d.unsnooze); if (j) openDrawer(j.id); } toast('Role restored.'); return; }
   if (t.id === 'btn-refresh') return openRefresh();
+  if (t.id === 'btn-palette') return openPalette();
   if (t.id === 'btn-reminders') return openRemindersModal();
   if (t.id === 'btn-theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
@@ -975,6 +1078,12 @@ document.addEventListener('click', async e => {
   if (d.check) { S.checks[d.check] = new Date().toISOString(); store.set('checks', S.checks); return render(); }
   switch (d.act) {
     case 'refresh': return openRefresh();
+    case 'close-palette': return $('#palette')?.close();
+    case 'open-shortcuts': return openShortcutsModal();
+    case 'start-triage': return startTriage();
+    case 'undo': return doUndo();
+    case 'redo': return doRedo();
+    case 'copy-link': return copyViewLink();
     case 'toggle-adv': S.ui.showAdv = !S.ui.showAdv; return render();
     case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
     case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
@@ -1018,7 +1127,7 @@ document.addEventListener('change', e => {
     if (j && body) body.value = WF().fillTemplate(t.value, j, ST(), applyUrl(j));
   }
   else if (d.wfStage && WF()) { const j = S.jobs.find(x => x.id === d.wfStage); if (j) { WF().setStage(j, t.value, '', ST()); render(); if ($('#drawer').open) openDrawer(j.id); toast(`Stage: ${WF().stageLabel(t.value) || 'Cleared'}`); } }
-  else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); }
+  else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); toast(`Marked ${t.value || 'New'}.`, true); }
 });
 window.addEventListener('storage', e => {
   if (e.key === 'crjs.marks' || e.key === 'crjs.mark_fps') {
@@ -1028,9 +1137,47 @@ window.addEventListener('storage', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { S.f.q = e.target.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; clearTimeout(S._q); S._q = setTimeout(() => render(true), 120); }
+  else if (e.target.id === 'palette-q' && UX()) {
+    const items = S._paletteItems || [];
+    const listEl = $('#palette-list');
+    if (listEl) {
+      const q = e.target.value.trim().toLowerCase();
+      const filteredItems = (q ? items.filter(i => i.label.toLowerCase().includes(q) || i.group.toLowerCase().includes(q)) : items).slice(0, 30);
+      listEl.innerHTML = filteredItems.length ? filteredItems.map((it, idx) => `<button class="palette-item${idx === 0 ? ' active' : ''}" data-palette-act="${esc(it.act)}" data-testid="palette-item-${idx}"><span><b>${esc(it.label)}</b> <small class="muted">${esc(it.group)}</small></span><span class="tag">${esc(it.hint)}</span></button>`).join('') : '<p class="sub" style="padding:12px">No matching commands.</p>';
+    }
+  }
   else if (e.target.dataset?.adv === 'minScore') { const lbl = $('#adv-score-val'); if (lbl) lbl.textContent = e.target.value; }
 });
-document.addEventListener('keydown', e => { const r = e.target.closest?.('tr[data-open]'); if (r && e.target === r && e.key === 'Enter') openDrawer(r.dataset.open); });
+document.addEventListener('keydown', e => {
+  const r = e.target.closest?.('tr[data-open]');
+  if (r && e.target === r && e.key === 'Enter') return openDrawer(r.dataset.open);
+  if (!UX()) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); return openPalette(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !e.target.closest?.('input,textarea')) { e.preventDefault(); return doUndo(); }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z' && !e.target.closest?.('input,textarea')) { e.preventDefault(); return doRedo(); }
+  if ($('#palette')?.open && e.key === 'Enter' && e.target.id === 'palette-q') {
+    const first = $('#palette-list .palette-item'); if (first) { e.preventDefault(); runPaletteAct(first.dataset.paletteAct); } return;
+  }
+  if ($('#drawer')?.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest?.('input,textarea,select')) {
+    const btn = $(e.key === 'ArrowLeft' ? '[data-testid="drawer-prev"]' : '[data-testid="drawer-next"]');
+    if (btn) { e.preventDefault(); openDrawer(btn.dataset.open); } return;
+  }
+  if (e.target.closest?.('input,textarea,select') || $('#modal')?.open || $('#palette')?.open || $('#drawer')?.open) return;
+  const rows = [...document.querySelectorAll('tbody tr[data-open]')];
+  if (e.key === '/') { e.preventDefault(); $('#q')?.focus(); }
+  else if (e.key === '?') { e.preventDefault(); openShortcutsModal(); }
+  else if (e.key === 'j' && rows.length) { S.ui.kbdIdx = Math.min(rows.length - 1, S.ui.kbdIdx + 1); rows.forEach((tr, i) => tr.classList.toggle('kbd-focus', i === S.ui.kbdIdx)); rows[S.ui.kbdIdx].scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'k' && rows.length) { S.ui.kbdIdx = Math.max(0, S.ui.kbdIdx - 1); rows.forEach((tr, i) => tr.classList.toggle('kbd-focus', i === S.ui.kbdIdx)); rows[S.ui.kbdIdx].scrollIntoView({ block: 'nearest' }); }
+  else if (S.ui.kbdIdx >= 0 && rows[S.ui.kbdIdx]) {
+    const id = rows[S.ui.kbdIdx].dataset.open;
+    if (e.key === 'Enter' || e.key === 'o') openDrawer(id);
+    else if (e.key === 's') { setJobMark(id, 'saved'); render(); toast('Saved.', true); }
+    else if (e.key === 'a') { setJobMark(id, 'applied'); render(); toast('Marked Applied.', true); }
+    else if (e.key === 'x') { setJobMark(id, 'skip'); render(); toast('Skipped.', true); }
+    else if (e.key === 'p' && UX() && ST()) { const j = S.jobs.find(x => x.id === id); if (j) { const on = UX().togglePin(j, ST()); render(); toast(on ? 'Pinned.' : 'Unpinned.'); } }
+    else if (e.key === 'c' && WF()) { const idx = S.ui.compareIds.indexOf(id); if (idx >= 0) S.ui.compareIds.splice(idx, 1); else if (S.ui.compareIds.length < 4) S.ui.compareIds.push(id); render(); toast(`Compare (${S.ui.compareIds.length}/4)`); }
+  }
+});
 for (const id of ['drawer', 'modal']) $('#' + id).addEventListener('click', e => { if (e.target === e.currentTarget) { e.currentTarget.classList.remove('cmp-modal'); e.currentTarget.close(); } });
 // Kanban drag & drop
 document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-kcard]'); if (c) e.dataTransfer.setData('text/plain', c.dataset.kcard); });
