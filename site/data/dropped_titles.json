@@ -1,5 +1,5 @@
 {
- "scan_started": "2026-12-27T20:13:35Z",
+ "scan_started": "2026-12-27T22:11:50Z",
  "titles": [
   {
    "title": "Sr Programmer Analyst",
@@ -51,6 +51,13 @@
    "url": "https://www.linkedin.com/jobs/view/4489564116"
   },
   {
+   "title": "Supply Chain Plan&Analyt Analyst",
+   "company": "Accenture",
+   "platform": "workday",
+   "via": "ats:accenture",
+   "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers/job/Navi-Mumbai/Supply-Chain-Plan-Analyt-Analyst_AIOC-S01651036-1"
+  },
+  {
    "title": "Business Process Designer",
    "company": "Accenture services Pvt Ltd",
    "platform": "linkedin",
@@ -61,7 +68,7 @@
    "title": "Delivery Lead Manager",
    "company": "Accenture services Pvt Ltd",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4505516518"
   },
   {
@@ -83,14 +90,14 @@
    "company": "Accenture services Pvt Ltd",
    "platform": "linkedin",
    "via": "C176",
-   "url": "https://www.linkedin.com/jobs/view/4505526090"
+   "url": "https://www.linkedin.com/jobs/view/4505509815"
   },
   {
    "title": "Financial Plan & Analysis Assoc Manager",
    "company": "Accenture services Pvt Ltd",
    "platform": "linkedin",
    "via": "S03",
-   "url": "https://www.linkedin.com/jobs/view/4505523207"
+   "url": "https://www.linkedin.com/jobs/view/4505524176"
   },
   {
    "title": "Financial Plan & Analysis Senior Analyst",
@@ -104,27 +111,20 @@
    "company": "Accenture services Pvt Ltd",
    "platform": "linkedin",
    "via": "C151",
-   "url": "https://www.linkedin.com/jobs/view/4505509799"
-  },
-  {
-   "title": "Sr Software Engineer (Unix, Linux and Mainframe or COBOL))",
-   "company": "ACI Worldwide",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4454498523"
+   "url": "https://www.linkedin.com/jobs/view/4505525108"
   },
   {
    "title": "Financial Spreading (Delivery Lead/ Manager)",
    "company": "Acuity Analytics",
    "platform": "linkedin",
-   "via": "C145",
+   "via": "C95",
    "url": "https://www.linkedin.com/jobs/view/4505513984"
   },
   {
    "title": "Head Research",
    "company": "Adani Enterprises Limited",
    "platform": "linkedin",
-   "via": "S13",
+   "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4482856672"
   },
   {
@@ -231,6 +231,13 @@
    "platform": "linkedin",
    "via": "S23b",
    "url": "https://www.linkedin.com/jobs/view/4506644309"
+  },
+  {
+   "title": "Manager, Strategic Market Access",
+   "company": "Alcon",
+   "platform": "workday",
+   "via": "ats:alcon",
+   "url": "https://alcon.wd5.myworkdayjobs.com/careers_alcon/job/Bangalore-India/Manager--Strategic-Market-Access_R-2026-51099-1"
   },
   {
    "title": "Senior Risk Manager",
@@ -695,13 +702,6 @@
    "url": "https://www.amazon.jobs/en/jobs/10610151/tax-analyst-us-international-tax"
   },
   {
-   "title": "Transportation Specialist, EU Fleet",
-   "company": "Amazon Finance and Risk GCC",
-   "platform": "amazon",
-   "via": "ats:amazon-finance-gcc",
-   "url": "https://www.amazon.jobs/en/jobs/10628174/transportation-specialist-eu-fleet"
-  },
-  {
    "title": "VOD-LC Specialist, Amazon Flex, Voice Of Driver – Listening Channels",
    "company": "Amazon Finance and Risk GCC",
    "platform": "amazon",
@@ -723,6 +723,55 @@
    "url": "https://www.linkedin.com/jobs/view/4490748563"
   },
   {
+   "title": "Analyst, Applications Programming",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Gandhinagar/Senior-Analyst--Applications-Programming_R267271"
+  },
+  {
+   "title": "Analyst, Supply Chain Planning",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Gandhinagar/Analyst--Supply-Chain-Planning_R264289"
+  },
+  {
+   "title": "Level 3 SOC Analyst",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-Nova/Level-3-SOC-Analyst_R266700"
+  },
+  {
+   "title": "Senior Analyst",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Senior-Analyst_R267154-1"
+  },
+  {
+   "title": "Senior Analyst, Applications Programming",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Senior-Analyst--Applications-Programming_R267136"
+  },
+  {
+   "title": "Senior ServiceNow HRSD Integrations Specialist",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Senior-ServiceNow-HRSD-Integrations-Specialist_R268705"
+  },
+  {
+   "title": "Senior Staff Analyst, Information Technology",
+   "company": "Analog Devices",
+   "platform": "workday",
+   "via": "ats:analog-devices",
+   "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Sr-Google-Cloud-Platform-Engineer_R262318"
+  },
+  {
    "title": "Associate Support Analyst",
    "company": "Anaplan",
    "platform": "greenhouse",
@@ -734,7 +783,7 @@
    "company": "Anaplan",
    "platform": "greenhouse",
    "via": "ats:anaplan",
-   "url": "https://job-boards.greenhouse.io/anaplan/jobs/8630622002"
+   "url": "https://job-boards.greenhouse.io/anaplan/jobs/8630623002"
   },
   {
    "title": "Sr. Applications Analyst - Anaplan Model Builder ( Supply Chain )",
@@ -775,7 +824,7 @@
    "title": "Algorithms Development Manager",
    "company": "Applied Materials India",
    "platform": "linkedin",
-   "via": "S27",
+   "via": "S18",
    "url": "https://www.linkedin.com/jobs/view/4484375834"
   },
   {
@@ -835,6 +884,13 @@
    "url": "https://www.linkedin.com/jobs/view/4503012459"
   },
   {
+   "title": "Manager, Cloud Marketplace Growth Marketing",
+   "company": "Aventra Group",
+   "platform": "linkedin",
+   "via": "S14",
+   "url": "https://www.linkedin.com/jobs/view/4505515594"
+  },
+  {
    "title": "Pricing Manager",
    "company": "Avery Dennison",
    "platform": "smartrecruiters",
@@ -845,14 +901,14 @@
    "title": "Credit Management, Specialist",
    "company": "Avient Corporation",
    "platform": "linkedin",
-   "via": "S28",
+   "via": "S29",
    "url": "https://www.linkedin.com/jobs/view/4424899430"
   },
   {
    "title": "Project Leader",
    "company": "Axtria - Ingenious Insights",
    "platform": "linkedin",
-   "via": "S03",
+   "via": "S02",
    "url": "https://www.linkedin.com/jobs/view/4488913744"
   },
   {
@@ -866,7 +922,7 @@
    "title": "Manager",
    "company": "Bank of America",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4456741647"
   },
   {
@@ -882,6 +938,13 @@
    "platform": "linkedin",
    "via": "S27",
    "url": "https://www.linkedin.com/jobs/view/4445957853"
+  },
+  {
+   "title": "Senior HRIS Analyst",
+   "company": "Bill Gosling Outsourcing",
+   "platform": "linkedin",
+   "via": "S11",
+   "url": "https://www.linkedin.com/jobs/view/4504038597"
   },
   {
    "title": "Azure Databricks - Architect",
@@ -984,23 +1047,16 @@
   {
    "title": "Vice President, Model Development",
    "company": "BNY",
-   "platform": "oracle",
-   "via": "ats:bny",
-   "url": "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/80148"
+   "platform": "linkedin",
+   "via": "C164",
+   "url": "https://www.linkedin.com/jobs/view/4474195632"
   },
   {
    "title": "Vice President, Python Developer, Snowflake",
    "company": "BNY",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4414987212"
-  },
-  {
-   "title": "Engineering Manager (Search and Match)",
-   "company": "BOLD",
-   "platform": "linkedin",
-   "via": "S01",
-   "url": "https://www.linkedin.com/jobs/view/4473785899"
   },
   {
    "title": "Active Test Engineer- Specialist",
@@ -1353,13 +1409,6 @@
    "url": "https://www.linkedin.com/jobs/view/4482453929"
   },
   {
-   "title": "Manager- RTR",
-   "company": "Bunge",
-   "platform": "linkedin",
-   "via": "S10",
-   "url": "https://www.linkedin.com/jobs/view/4482837677"
-  },
-  {
    "title": "Security Operations Manager",
    "company": "Bybit",
    "platform": "linkedin",
@@ -1388,18 +1437,11 @@
    "url": "https://job-boards.greenhouse.io/celonis/jobs/7853245003?gh_jid=7853245003"
   },
   {
-   "title": "Senior software Engineer-Trade Finance SME",
-   "company": "CGI",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4498908674"
-  },
-  {
    "title": "Lead Software Engineer",
    "company": "Chegg India",
    "platform": "linkedin",
-   "via": "S07",
-   "url": "https://www.linkedin.com/jobs/view/4491148624"
+   "via": "S20",
+   "url": "https://www.linkedin.com/jobs/view/4491150415"
   },
   {
    "title": "Senior Analyst I - Actuarial Pricing",
@@ -1444,24 +1486,17 @@
    "url": "https://www.linkedin.com/jobs/view/4489595484"
   },
   {
-   "title": "Institutional Credit Management - Underwriter - Officer",
-   "company": "Citi",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4489598380"
-  },
-  {
    "title": "Ops Sup Group Manager - C14 - CHENNAI",
    "company": "Citi",
    "platform": "linkedin",
-   "via": "C05",
+   "via": "S04",
    "url": "https://www.linkedin.com/jobs/view/4487961815"
   },
   {
    "title": "Senior Lead Python AI/ML Engineer",
    "company": "Citi",
    "platform": "linkedin",
-   "via": "C05",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4489889230"
   },
   {
@@ -1563,13 +1598,6 @@
    "url": "https://www.linkedin.com/jobs/view/4481654870"
   },
   {
-   "title": "Senior Associate – Market Risk",
-   "company": "CoinDCX",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4418248693"
-  },
-  {
    "title": "Senior Business Systems Analyst - Enterprise Operations Technology",
    "company": "Commvault",
    "platform": "greenhouse",
@@ -1647,13 +1675,6 @@
    "url": "https://jobs.lever.co/coupa/762f5959-ff1f-4115-8598-1015904fe85c"
   },
   {
-   "title": "Senior Finance Manager",
-   "company": "Cox & Kings",
-   "platform": "linkedin",
-   "via": "S10",
-   "url": "https://www.linkedin.com/jobs/view/4505512957"
-  },
-  {
    "title": "Finance Manager",
    "company": "Craft My Plate",
    "platform": "linkedin",
@@ -1682,6 +1703,76 @@
    "url": "https://www.linkedin.com/jobs/view/4504727787"
   },
   {
+   "title": "Accounting Senior Analyst",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Accounting-Senior-Analyst_R1320775"
+  },
+  {
+   "title": "Compliance Auditing & Monitoring Analyst",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bengaluru-India/Compliance-Auditing---Monitoring-Analyst_R1319290"
+  },
+  {
+   "title": "Costing Analyst • Finance & Accounting",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Costing-Analyst---Finance---Accounting_R1321561"
+  },
+  {
+   "title": "Customer Support Analyst – Technical",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Customer-Support-Analyst---Technical_R1323853"
+  },
+  {
+   "title": "FP&A Analyst - A&D,MCS&UFMR&D",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/FP-A-Analyst---A-D-MCS-UFMR-D_R1319760-1"
+  },
+  {
+   "title": "Lead IT Analyst (SAP Sales and Distribution)",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Lead-IT-Analyst--SAP-Sales-and-Distribution-_R1320812"
+  },
+  {
+   "title": "Material Analyst II",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Material-Analyst-II_R1324167"
+  },
+  {
+   "title": "Senior Finance Analyst, Bangalore",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Senior-Finance-Analyst--Bangalore_R1324700"
+  },
+  {
+   "title": "Sr. Analyst, SAP Finance",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Pune-Maharashtra-India/Sr-Analyst--SAP-Finance_R1318851"
+  },
+  {
+   "title": "Technical Analyst (REST API, JSON, Life science domain)",
+   "company": "Danaher",
+   "platform": "workday",
+   "via": "ats:danaher",
+   "url": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Technical-Analyst--REST-API--JSON--Life-science-domain-_R1324061"
+  },
+  {
    "title": "Credit and Collections Manager",
    "company": "Databricks",
    "platform": "greenhouse",
@@ -1707,7 +1798,7 @@
    "company": "Databricks",
    "platform": "greenhouse",
    "via": "ats:databricks",
-   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002"
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002"
   },
   {
    "title": "Strategic Core Account Executive - Conglomerates",
@@ -1780,17 +1871,10 @@
    "url": "https://weworkremotely.com/remote-jobs/dropbox-senior-program-manager-talent-acquisition-strategy?utm_source=rss&utm_medium=feed&utm_campaign=remote-product-jobs"
   },
   {
-   "title": "Senior Analyst - Global Markets",
-   "company": "eClerx",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4309010704"
-  },
-  {
    "title": "Manager - Design & Optimization",
    "company": "Elanco",
    "platform": "linkedin",
-   "via": "S05",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4467369879"
   },
   {
@@ -2014,7 +2098,7 @@
    "title": "1984866-Manager",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C140",
    "url": "https://www.linkedin.com/jobs/view/4446727505"
   },
   {
@@ -2035,21 +2119,21 @@
    "title": "2067748-Lead Assistant Manager",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C78",
    "url": "https://www.linkedin.com/jobs/view/4446730464"
   },
   {
    "title": "2067773-Senior Executive",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C12",
    "url": "https://www.linkedin.com/jobs/view/4446727511"
   },
   {
    "title": "2070747-Lead Assistant Manager",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C12",
    "url": "https://www.linkedin.com/jobs/view/4446743258"
   },
   {
@@ -2072,6 +2156,13 @@
    "platform": "linkedin",
    "via": "C154",
    "url": "https://www.linkedin.com/jobs/view/4446726481"
+  },
+  {
+   "title": "4604091-Manager",
+   "company": "EXL",
+   "platform": "linkedin",
+   "via": "S07",
+   "url": "https://www.linkedin.com/jobs/view/4446738319"
   },
   {
    "title": "4604093-Assistant Vice President",
@@ -2098,15 +2189,15 @@
    "title": "Analyst - CAT Modeling",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C12",
    "url": "https://www.linkedin.com/jobs/view/4446588028"
   },
   {
    "title": "Assistant Manager",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C88",
-   "url": "https://www.linkedin.com/jobs/view/4446581457"
+   "via": "S22",
+   "url": "https://www.linkedin.com/jobs/view/4446588031"
   },
   {
    "title": "Assistant Manager | Insurance| Back Office",
@@ -2154,7 +2245,7 @@
    "title": "Manager",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C88",
+   "via": "C146",
    "url": "https://www.linkedin.com/jobs/view/4446581455"
   },
   {
@@ -2168,7 +2259,7 @@
    "title": "Project Manager with AI Skills",
    "company": "EXL",
    "platform": "linkedin",
-   "via": "C88",
+   "via": "C192",
    "url": "https://www.linkedin.com/jobs/view/4446723421"
   },
   {
@@ -2184,13 +2275,6 @@
    "platform": "linkedin",
    "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4446726244"
-  },
-  {
-   "title": "Senior Executive Credit Control",
-   "company": "EXL",
-   "platform": "linkedin",
-   "via": "C139",
-   "url": "https://www.linkedin.com/jobs/view/4446583337"
   },
   {
    "title": "Senior Executive-MIS",
@@ -2225,7 +2309,7 @@
    "company": "EXL",
    "platform": "linkedin",
    "via": "C146",
-   "url": "https://www.linkedin.com/jobs/view/4446570859"
+   "url": "https://www.linkedin.com/jobs/view/4446582450"
   },
   {
    "title": "BI Developer (Oracle Apex)",
@@ -2354,17 +2438,10 @@
    "url": "https://careers.ey.com/ey/job/Pune-Assistant-Manager-Business-Consulting-Risk-National-CBS-FIN-FP&A-Account-Support-Pune-MH-411001/1455389733/"
   },
   {
-   "title": "Associate - SaT - National - SaT - TCF - Capital and Debt Advisory - Mumbai",
-   "company": "EY",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4467390998"
-  },
-  {
    "title": "Associate Vice President - SaT - AMI - SaT - S&E - Deal Management - Mumbai",
    "company": "EY",
    "platform": "linkedin",
-   "via": "S03",
+   "via": "S06",
    "url": "https://www.linkedin.com/jobs/view/4463019323"
   },
   {
@@ -2405,9 +2482,9 @@
   {
    "title": "FS-RISK CONSULTING-FSRM - QTB-Senior",
    "company": "EY",
-   "platform": "linkedin",
-   "via": "S05",
-   "url": "https://www.linkedin.com/jobs/view/4423619576"
+   "platform": "successfactors",
+   "via": "ats:ey",
+   "url": "https://careers.ey.com/ey/job/Bengaluru-FS-RISK-CONSULTING-FSRM-QTB-Senior-KA-560016/1403194033/"
   },
   {
    "title": "Industrial Trainee - Business Consulting Risk - National - CNS - Risk - Process & Controls - Mumbai",
@@ -2448,8 +2525,8 @@
    "title": "Oracle Finance-OFSAA-Senior",
    "company": "EY",
    "platform": "linkedin",
-   "via": "S01",
-   "url": "https://www.linkedin.com/jobs/view/4471741224"
+   "via": "S20",
+   "url": "https://www.linkedin.com/jobs/view/4471743167"
   },
   {
    "title": "Project Analyst - Forensics - National - ASU - Forensics - Investigations & Compliance - Gurgaon",
@@ -2529,13 +2606,6 @@
    "url": "https://careers.ey.com/ey/job/Mumbai-Senior-Manager-Business-Consulting-Risk-TMT-CNS-Risk-Digital-Risk-Mumbai-MH-400028/1458406533/"
   },
   {
-   "title": "Senior Manager - Forensics - National - ASU - Forensics - Investigations & Compliance - Hyderabad",
-   "company": "EY",
-   "platform": "linkedin",
-   "via": "C59",
-   "url": "https://www.linkedin.com/jobs/view/4481388729"
-  },
-  {
    "title": "TC-CS-SRCR-Manager-Supply Chain and Third-Party Risk Management",
    "company": "EY",
    "platform": "successfactors",
@@ -2560,15 +2630,22 @@
    "title": "Vice President - SaT - National - SaT - S&E - Corporate Strategy - New Delhi",
    "company": "EY",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S06",
    "url": "https://www.linkedin.com/jobs/view/4453413389"
   },
   {
    "title": "Engineering Manager, Salesforce & Oracle CPQ",
    "company": "F5",
    "platform": "linkedin",
-   "via": "S07",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4482181688"
+  },
+  {
+   "title": "Sr. Systems Analyst - Coupa",
+   "company": "F5",
+   "platform": "workday",
+   "via": "ats:f5",
+   "url": "https://ffive.wd5.myworkdayjobs.com/f5jobs/job/Hyderabad-SEZ/Sr-Systems-Analyst---Coupa_RP1035765-1"
   },
   {
    "title": "Finance Manager",
@@ -2599,11 +2676,11 @@
    "url": "https://www.linkedin.com/jobs/view/4491020263"
   },
   {
-   "title": "Loan Syndication, CLO/CDO - Core Night Shifts",
+   "title": "Business Systems Analyst Sr Lead",
    "company": "FIS",
    "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4462806631"
+   "via": "S08",
+   "url": "https://www.linkedin.com/jobs/view/4456750920"
   },
   {
    "title": "Competitive Intelligence Specialist",
@@ -2625,6 +2702,34 @@
    "platform": "greenhouse",
    "via": "ats:fivetran",
    "url": "https://www.fivetran.com/careers/job?gh_jid=8200340003"
+  },
+  {
+   "title": "Global Practice Lead – Supply Chain Tech & Transformation PMO",
+   "company": "FLSmidth",
+   "platform": "linkedin",
+   "via": "S08",
+   "url": "https://www.linkedin.com/jobs/view/4489325985"
+  },
+  {
+   "title": "Senior Programmer Analyst (Custom Function Programming)",
+   "company": "Fortrea",
+   "platform": "workday",
+   "via": "ats:fortrea",
+   "url": "https://fortrea.wd1.myworkdayjobs.com/Fortrea/job/Bangalore/Senior-Programmer-Analyst--Custom-Function-Programming-_266984"
+  },
+  {
+   "title": "Senior Workday Financials Analyst",
+   "company": "Fortrea",
+   "platform": "workday",
+   "via": "ats:fortrea",
+   "url": "https://fortrea.wd1.myworkdayjobs.com/Fortrea/job/Bangalore/Senior-Workday-Financials-Analyst_265706-1"
+  },
+  {
+   "title": "Senior Manager – Quality Engineering | AI/GenAI-Driven QE | Technical Leadership | 50+ Team Management",
+   "company": "Foundrings LLP",
+   "platform": "linkedin",
+   "via": "S27",
+   "url": "https://www.linkedin.com/jobs/view/4506666284"
   },
   {
    "title": "Business Solutions Analyst",
@@ -2718,6 +2823,48 @@
    "url": "https://franklintempleton.wd5.myworkdayjobs.com/Primary-External-1/job/Hyderabad-Telangana-India/Treasury-Analyst_869549-1/apply"
   },
   {
+   "title": "Director Analyst - Semiconductor Foundry and Advanced Packaging",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Remote---Taiwan/Director-Analyst---Semiconductor-Foundry-and-Advanced-Packaging_114341-1"
+  },
+  {
+   "title": "ERM Risk Manager",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Gurgaon/ERM-Risk-Manager_116424-1"
+  },
+  {
+   "title": "Principal Analyst (Physical AI Semiconductors, IOT, Market Intelligence, Forecast/ Market Sizing models)",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Remote---India/Principal-Analyst--Physical-AI-Semiconductors--IOT--Market-Intelligence--Forecast--Market-Sizing-models-_114762"
+  },
+  {
+   "title": "Sr Principal, Analyst (Semiconductor Memory – NAND Flash/DRAM)",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Remote---India/Sr-Principal--Analyst--Semiconductor-Memory---NAND-Flash-DRAM-_114337"
+  },
+  {
+   "title": "Sr T&E Specialist",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Gurgaon/Sr-T-E-Specialist_116352-1"
+  },
+  {
+   "title": "T&E Analyst",
+   "company": "Gartner",
+   "platform": "workday",
+   "via": "ats:gartner",
+   "url": "https://gartner.wd5.myworkdayjobs.com/EXT/job/Gurgaon/T-E-Specialist_110334"
+  },
+  {
    "title": "Lead Engineer - Enterprise PLM Applications",
    "company": "GE Vernova",
    "platform": "linkedin",
@@ -2725,95 +2872,11 @@
    "url": "https://www.linkedin.com/jobs/view/4489813054"
   },
   {
-   "title": "PCS Efficiency/Artificial Intelligence Leader",
-   "company": "GE Vernova",
-   "platform": "linkedin",
-   "via": "S01",
-   "url": "https://www.linkedin.com/jobs/view/4489594901"
-  },
-  {
-   "title": "Staff Test Lead",
-   "company": "GE Vernova",
-   "platform": "linkedin",
-   "via": "S09",
-   "url": "https://www.linkedin.com/jobs/view/4489814036"
-  },
-  {
    "title": "Sr. D&T Analyst – Corporate Services",
    "company": "General Mills",
    "platform": "linkedin",
    "via": "S11",
    "url": "https://www.linkedin.com/jobs/view/4489549779"
-  },
-  {
-   "title": "Associate - Underwriting 5A",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-INFOSPACE-IT-PARK-TOWER--4-JHARSA-Gurgaon/Associate---Underwriting-5A_JR10042208"
-  },
-  {
-   "title": "Specialist - F&A - I2C 4A",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--Pritech-Park-4-F-SEZ-II-Bangalore/Specialist---F-A---I2C-4A_JR10043194"
-  },
-  {
-   "title": "Specialist - F&A - I2C 4B",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Specialist---F-A---I2C-4B_JR10043199"
-  },
-  {
-   "title": "Specialist - F&A - R2R 4B",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-INFOSPACE-IT-PARK-TOWER--4-JHARSA-Gurgaon/Specialist---F-A---R2R-4B_JR10043202"
-  },
-  {
-   "title": "Specialist - HRO - Employee Lifecycle Management 4B",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-D-4-Sec-59-Noida/Specialist---HRO---Employee-Lifecycle-Management-4B_JR10043059"
-  },
-  {
-   "title": "Specialist - Insurance - P&C Underwriting 4A",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-INFOSPACE-IT-PARK-TOWER--4-JHARSA-Gurgaon/Specialist---Insurance---P-C-Underwriting-4A_JR10041776"
-  },
-  {
-   "title": "Specialist - S&P - Contract Management 4B",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Specialist---S-P---Contract-Management-4B_JR10042991"
-  },
-  {
-   "title": "Sr. Specialist - F&A - I2C 4C",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--Pritech-Park-4-F-SEZ-II-Bangalore/Sr-Specialist---F-A---I2C-4C_JR10043175"
-  },
-  {
-   "title": "Sr. Specialist - F&A - R2R 4C",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Sr-Specialist---F-A---R2R-4C_JR10022945"
-  },
-  {
-   "title": "Sr. Specialist - SCM - Logistics Support 4C",
-   "company": "Genpact",
-   "platform": "workday",
-   "via": "ats:genpact",
-   "url": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-EFZ-Kharadi-Knowledge-Park-Pune/Sr-Specialist---SCM---Logistics-Support-4C_JR10043192"
   },
   {
    "title": "Senior Partner Solutions Manager, Strategic Partnerships",
@@ -2849,6 +2912,13 @@
    "platform": "linkedin",
    "via": "C155",
    "url": "https://www.linkedin.com/jobs/view/4505511095"
+  },
+  {
+   "title": "Delivery Head - Customer service operations - GO/JC/5006/2026",
+   "company": "Golden Opportunities",
+   "platform": "linkedin",
+   "via": "S15",
+   "url": "https://www.linkedin.com/jobs/view/4489571054"
   },
   {
    "title": "Asset &  Wealth Management- MAS PMR - Analyst- Bengaluru",
@@ -3131,6 +3201,34 @@
    "url": "https://job-boards.eu.greenhouse.io/groww/jobs/4714061101"
   },
   {
+   "title": "Principal Manufacturing Systems Analyst",
+   "company": "GSK Finance GCC",
+   "platform": "workday",
+   "via": "ats:gsk-finance-gcc",
+   "url": "https://gsk.wd5.myworkdayjobs.com/GSKCareers/job/Bengaluru-Luxor-North-Tower/Principal-Manufacturing-Systems-Analyst_448979"
+  },
+  {
+   "title": "Senior Analyst/Lead/Senior Lead -Quality Regulatory Intelligence",
+   "company": "GSK Finance GCC",
+   "platform": "workday",
+   "via": "ats:gsk-finance-gcc",
+   "url": "https://gsk.wd5.myworkdayjobs.com/GSKCareers/job/Bengaluru-Luxor-North-Tower/Senior-Analyst-Lead-Senior-Lead--Quality-Regulatory-Intelligence_452742"
+  },
+  {
+   "title": "RMO Associate Specialist",
+   "company": "Guidewire Software",
+   "platform": "workday",
+   "via": "ats:guidewire-software",
+   "url": "https://guidewire.wd5.myworkdayjobs.com/External/job/India---Bangalore/RMO-Associate-Specialist_JR_15377"
+  },
+  {
+   "title": "RMO Specialist",
+   "company": "Guidewire Software",
+   "platform": "workday",
+   "via": "ats:guidewire-software",
+   "url": "https://guidewire.wd5.myworkdayjobs.com/External/job/India---Bangalore/RMO-Specialist_JR_15385"
+  },
+  {
    "title": "Growth Marketing Manager",
    "company": "HappierMe",
    "platform": "linkedin",
@@ -3192,6 +3290,13 @@
    "platform": "greenhouse",
    "via": "ats:highradius",
    "url": "https://www.highradius.com/about/careers-list/?gh_jid=8010303003"
+  },
+  {
+   "title": "R&D Test Manager - IDC",
+   "company": "Hitachi Energy",
+   "platform": "linkedin",
+   "via": "S20",
+   "url": "https://www.linkedin.com/jobs/view/4465881417"
   },
   {
    "title": "RAMS Manager",
@@ -3264,25 +3369,11 @@
    "url": "https://www.linkedin.com/jobs/view/4485847276"
   },
   {
-   "title": "Digital Marketing Manager",
-   "company": "iCodex Publishing Solutions Limited",
-   "platform": "linkedin",
-   "via": "S14",
-   "url": "https://www.linkedin.com/jobs/view/4504714150"
-  },
-  {
    "title": "Area Operations Manager",
    "company": "IDFC FIRST Bank",
    "platform": "linkedin",
    "via": "S26",
    "url": "https://www.linkedin.com/jobs/view/4497753557"
-  },
-  {
-   "title": "Senior Associate - WB Reconciliation, Screening & Ops Risk",
-   "company": "IDFC FIRST Bank",
-   "platform": "linkedin",
-   "via": "C207",
-   "url": "https://www.linkedin.com/jobs/view/4497546109"
   },
   {
    "title": "Senior Credit Officer",
@@ -3299,11 +3390,11 @@
    "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4986187101"
   },
   {
-   "title": "Python Lead Engineer - 10+ Years",
-   "company": "Impelwise",
+   "title": "AI ML Engineer",
+   "company": "Infosys",
    "platform": "linkedin",
-   "via": "S08",
-   "url": "https://www.linkedin.com/jobs/view/4504726962"
+   "via": "C190",
+   "url": "https://www.linkedin.com/jobs/view/4473851846"
   },
   {
    "title": "MicroStrategy",
@@ -3325,13 +3416,6 @@
    "platform": "linkedin",
    "via": "S07",
    "url": "https://www.linkedin.com/jobs/view/4505510118"
-  },
-  {
-   "title": "S2R_IQE_ETL_Q3_FY 27",
-   "company": "Infosys",
-   "platform": "linkedin",
-   "via": "C190",
-   "url": "https://www.linkedin.com/jobs/view/4472550829"
   },
   {
    "title": "Talend Production Support",
@@ -3376,6 +3460,20 @@
    "url": "https://job-boards.greenhouse.io/inmobi/jobs/8354828"
   },
   {
+   "title": "Government Affairs Specialist",
+   "company": "Intel Finance GCC",
+   "platform": "workday",
+   "via": "ats:intel-finance-gcc",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/Virtual-India/Government-Affairs-Specialist_JR0288611"
+  },
+  {
+   "title": "Supply Chain Technical Analyst",
+   "company": "Intel Finance GCC",
+   "platform": "workday",
+   "via": "ats:intel-finance-gcc",
+   "url": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/Supply-Chain-Technical-Analyst_JR0289657"
+  },
+  {
    "title": "Portuguese Audio Evaluations Specialist - Freelance AI Trainer Project",
    "company": "Invisible Technologies",
    "platform": "himalayas",
@@ -3407,8 +3505,134 @@
    "title": "Associate Director - Entertainment Brand Measurement",
    "company": "JioStar",
    "platform": "linkedin",
-   "via": "S02",
+   "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4504713940"
+  },
+  {
+   "title": "Analyst - AML & Sanctions Screening",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Analyst--Compliance---Risk-Management_REQ540408"
+  },
+  {
+   "title": "Assistant MIS Manager - Finance",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Hyderabad-TS/Assistant-MIS-Manager---Finance_REQ552697"
+  },
+  {
+   "title": "Associate Director, Consulting",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Hyderabad-TS/Associate-Director--Consulting_REQ540189"
+  },
+  {
+   "title": "Director, Specialist Advisory - Business Development",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Bengaluru-KA/Director--Specialist-Advisory_REQ489785"
+  },
+  {
+   "title": "Finance Analyst",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Bengaluru-KA/Finance-Analyst_REQ532919"
+  },
+  {
+   "title": "Finance Specialist - Accounts Payable",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Finance-Specialist---Accounts-Payable_REQ546767"
+  },
+  {
+   "title": "Lead Business Systems Analyst",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Bengaluru-KA/Lead-Business-Systems-Analyst_REQ550456-1"
+  },
+  {
+   "title": "Operational Readiness Senior Analyst",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Hyderabad-TS/Operational-Readiness-Senior-Analyst_REQ552358"
+  },
+  {
+   "title": "Pricing Director, APAC – Portfolio Advisory",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Pricing-Director--APAC---Portfolio-Advisory_REQ549217-1"
+  },
+  {
+   "title": "Research Specialist",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Research-Specialist_REQ554612"
+  },
+  {
+   "title": "Senior Analyst - Research & Consulting (India)",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Senior-Analyst---Research---Consulting--India-_REQ552950"
+  },
+  {
+   "title": "Senior Analyst - Strategy Consulting (MENA)",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Senior-Analyst---Strategy-Consulting---MENA_REQ543230"
+  },
+  {
+   "title": "Senior Analyst, Procurement",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/New-Delhi-DL/Senior-Analyst--Procurement_REQ553710"
+  },
+  {
+   "title": "Senior Auto CAD Analyst",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Senior-Analyst--CAD-CAFM-Operations_REQ541273"
+  },
+  {
+   "title": "Senior Specialist - Contingent Talent Hub",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Senior-Specialist---Contingent-Talent-Hub_REQ553914"
+  },
+  {
+   "title": "Specialist - Contingent Talent Hub",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Gurugram-HR/Specialist---Contingent-Talent-Hub_REQ553903"
+  },
+  {
+   "title": "Sr. Analyst, Investment Modeling",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Hyderabad-TS/Sr-Analyst--Investment-Modeling_REQ537024"
+  },
+  {
+   "title": "Treasury Analyst",
+   "company": "JLL",
+   "platform": "workday",
+   "via": "ats:jll",
+   "url": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/Ahmedabad-GJ/Treasury-Analyst_REQ554603"
   },
   {
    "title": "Senior PowerBI Specialist",
@@ -3416,6 +3640,27 @@
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/jobskeyconsultancy/jobs/senior-powerbi-specialist?utm_source=api"
+  },
+  {
+   "title": "Deployment Senior Analyst- IMFT",
+   "company": "Johnson & Johnson Finance GCC",
+   "platform": "workday",
+   "via": "ats:johnson-johnson-gcc",
+   "url": "https://jj.wd5.myworkdayjobs.com/JJ/job/Bangalore-Karnataka-India/Deployment-Senior-Analyst--IMFT_R-117446"
+  },
+  {
+   "title": "Finance Analyst CE&B",
+   "company": "Johnson & Johnson Finance GCC",
+   "platform": "workday",
+   "via": "ats:johnson-johnson-gcc",
+   "url": "https://jj.wd5.myworkdayjobs.com/JJ/job/Bangalore-Karnataka-India/Finance-Analyst-CE-B_R-116663"
+  },
+  {
+   "title": "IMFT TPO Sr Analyst",
+   "company": "Johnson & Johnson Finance GCC",
+   "platform": "workday",
+   "via": "ats:johnson-johnson-gcc",
+   "url": "https://jj.wd5.myworkdayjobs.com/JJ/job/Hyderabad-Andhra-Pradesh-India/IMFT-TPO-Sr-Analyst_R-117171"
   },
   {
    "title": "Associate - Compliance and Ops Risk Test Sr Specialist",
@@ -3428,7 +3673,7 @@
    "title": "Credit Support Specialist",
    "company": "JPMorganChase",
    "platform": "linkedin",
-   "via": "S28",
+   "via": "S29",
    "url": "https://www.linkedin.com/jobs/view/4506647333"
   },
   {
@@ -3437,13 +3682,6 @@
    "platform": "linkedin",
    "via": "C01",
    "url": "https://www.linkedin.com/jobs/view/4506631754"
-  },
-  {
-   "title": "Head of Engineering, AI Security Platform",
-   "company": "Kapalins",
-   "platform": "linkedin",
-   "via": "S07",
-   "url": "https://www.linkedin.com/jobs/view/4505282843"
   },
   {
    "title": "AI Solutions & Risk Specialist",
@@ -3458,6 +3696,13 @@
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/kor-financial-inc/jobs/client-success-analyst-senior-analyst-apac?utm_source=api"
+  },
+  {
+   "title": "Application Support Lead – Java & Microservices",
+   "company": "Kotak Life",
+   "platform": "linkedin",
+   "via": "S09",
+   "url": "https://www.linkedin.com/jobs/view/4506651113"
   },
   {
    "title": "Analyst - A1 - GTS",
@@ -3519,14 +3764,14 @@
    "title": "Sr. Test Manager",
    "company": "Kumaran Systems",
    "platform": "linkedin",
-   "via": "S09",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4482854731"
   },
   {
    "title": "Technical Delivery Manager",
    "company": "Kumaran Systems",
    "platform": "linkedin",
-   "via": "S18",
+   "via": "S05",
    "url": "https://www.linkedin.com/jobs/view/4456460462"
   },
   {
@@ -3568,7 +3813,7 @@
    "title": "Manager - Investment Research (Credit Research)",
    "company": "Linedata",
    "platform": "linkedin",
-   "via": "S26",
+   "via": "C95",
    "url": "https://www.linkedin.com/jobs/view/4455453506"
   },
   {
@@ -3577,6 +3822,13 @@
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/lingaro/jobs/bi-full-stack-developer?utm_source=api"
+  },
+  {
+   "title": "Order Fulfillment Senior Analyst [Kinaxis]",
+   "company": "Logitech",
+   "platform": "workday",
+   "via": "ats:logitech",
+   "url": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Bangalore-India/Order-Fulfillment-Senior-Analyst--Kinaxis-_144119-2"
   },
   {
    "title": "Director, Cash-In Engineering Partner",
@@ -3596,15 +3848,8 @@
    "title": "Specialist- Workforce Strategy",
    "company": "LSEG",
    "platform": "linkedin",
-   "via": "C149",
+   "via": "C78",
    "url": "https://www.linkedin.com/jobs/view/4332220769"
-  },
-  {
-   "title": "SAP Principal Analyst",
-   "company": "LyondellBasell",
-   "platform": "linkedin",
-   "via": "S11",
-   "url": "https://www.linkedin.com/jobs/view/4497573904"
   },
   {
    "title": "PMO Director/PMO Lead - Rail",
@@ -3754,13 +3999,6 @@
    "url": "https://mmc.wd1.myworkdayjobs.com/MMC/job/Mumbai---Hiranandani/Senior-Specialist---Transactional-Services_R_372599-2/apply"
   },
   {
-   "title": "Specialist - Health Consulting Delivery",
-   "company": "Marsh McLennan",
-   "platform": "phenom",
-   "via": "ats:marsh-mclennan",
-   "url": "https://mmc.wd1.myworkdayjobs.com/MMC/job/Noida---Sector-135/Specialist---Health-Consulting-Delivery_R_374745/apply"
-  },
-  {
    "title": "Specialist - Research",
    "company": "Marsh McLennan",
    "platform": "phenom",
@@ -3873,6 +4111,13 @@
    "url": "https://www.linkedin.com/jobs/view/4506636324"
   },
   {
+   "title": "Director Strategy and Chief of Staff",
+   "company": "Medtronic",
+   "platform": "workday",
+   "via": "ats:medtronic",
+   "url": "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers/job/Nanakramguda-Hyderabad-India/Director-Strategy-and-Chief-of-Staff_R81491-1"
+  },
+  {
    "title": "Assistant Program Manager – Fulfilment & Experience (Strategic Initiatives) ( Kirana Club)",
    "company": "Meesho",
    "platform": "lever",
@@ -3906,6 +4151,13 @@
    "platform": "linkedin",
    "via": "S25a",
    "url": "https://www.linkedin.com/jobs/view/4506655157"
+  },
+  {
+   "title": "IT Service Desk Manager, India & APAC",
+   "company": "Mobility Global",
+   "platform": "linkedin",
+   "via": "S09",
+   "url": "https://www.linkedin.com/jobs/view/4480679500"
   },
   {
    "title": "RCM Senior AI and Automation Systems Analyst",
@@ -3999,25 +4251,18 @@
    "url": "https://www.linkedin.com/jobs/view/4490748752"
   },
   {
-   "title": "Business Risk Regulations, US Banks, Analyst, Wealth Management",
-   "company": "Morgan Stanley",
+   "title": "Business Systems Analyst",
+   "company": "Motorola Solutions",
    "platform": "workday",
-   "via": "ats:morgan-stanley",
-   "url": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Business-Risk-Regulations--US-Banks--Analyst--Wealth-Management_PT-JR048188"
+   "via": "ats:motorola-solutions",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Bangalore-India/Business-Systems-Analyst_R69560"
   },
   {
-   "title": "GFC Transaction Monitoring, Associate/Director, Oversight, Monitoring and Testing",
-   "company": "Morgan Stanley",
-   "platform": "linkedin",
-   "via": "C03",
-   "url": "https://www.linkedin.com/jobs/view/4473984711"
-  },
-  {
-   "title": "Levies and Garnishment Unit, Analyst, Legal Operations",
-   "company": "Morgan Stanley",
+   "title": "Oracle Service Contracts Business System Analyst",
+   "company": "Motorola Solutions",
    "platform": "workday",
-   "via": "ats:morgan-stanley",
-   "url": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Levies-and-Garnishment-Unit--Analyst--Legal-Operations_PT-JR045091"
+   "via": "ats:motorola-solutions",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Bangalore-offsite-India/Oracle-Service-Contracts-Business-System-Analyst_R69951"
   },
   {
    "title": "Director, Market Access Operations, DHH India Capability Hub",
@@ -4048,10 +4293,17 @@
    "url": "https://boards.greenhouse.io/neo4j/jobs/4725673006?gh_jid=4725673006"
   },
   {
+   "title": "Lead – AI-Native ERP, Product & Business Transformation",
+   "company": "NeoAistriq",
+   "platform": "linkedin",
+   "via": "S11",
+   "url": "https://www.linkedin.com/jobs/view/4505525710"
+  },
+  {
    "title": "Decision Analyst",
    "company": "Nestlé",
    "platform": "linkedin",
-   "via": "C149",
+   "via": "C86",
    "url": "https://www.linkedin.com/jobs/view/4506640549"
   },
   {
@@ -4128,7 +4380,7 @@
    "title": "Expert (Quality Control/Process Improvement)",
    "company": "NielsenIQ",
    "platform": "linkedin",
-   "via": "C189",
+   "via": "C100",
    "url": "https://www.linkedin.com/jobs/view/4505511724"
   },
   {
@@ -4170,7 +4422,7 @@
    "title": "Research Executive",
    "company": "NielsenIQ",
    "platform": "linkedin",
-   "via": "C194",
+   "via": "C119",
    "url": "https://www.linkedin.com/jobs/view/4325299247"
   },
   {
@@ -4398,11 +4650,25 @@
    "url": "https://pg.wd5.myworkdayjobs.com/1000/job/HYDERABAD-OFFICE-INDIA-PSC-PGH/Graphic-Specialist_R000159841/apply"
   },
   {
-   "title": "Senior Systems Engineer (Mainframe, Cobol, CICS, IMS)",
-   "company": "PACCAR",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4474500790"
+   "title": "Consulting Manager",
+   "company": "Parexel",
+   "platform": "workday",
+   "via": "ats:parexel",
+   "url": "https://parexel.wd1.myworkdayjobs.com/Parexel_External_Careers/job/India-Noida/Senior-Principal-Consultant_R0000046623"
+  },
+  {
+   "title": "Patient Safety Associate II / Patient Safety Specialist",
+   "company": "Parexel",
+   "platform": "workday",
+   "via": "ats:parexel",
+   "url": "https://parexel.wd1.myworkdayjobs.com/Parexel_External_Careers/job/India-Mohali/Patient-Safety-Associate-II---Patient-Safety-Specialist_R0000045019"
+  },
+  {
+   "title": "Senior Digital Health Technologies Specialist",
+   "company": "Parexel",
+   "platform": "workday",
+   "via": "ats:parexel",
+   "url": "https://parexel.wd1.myworkdayjobs.com/Parexel_External_Careers/job/India---Hyderabad/Senior-Digital-Health-Technologies-Specialist_R0000045521"
   },
   {
    "title": "AML Monitoring Analyst",
@@ -4562,7 +4828,7 @@
    "title": "Manager - Trade Promotion Management",
    "company": "PepsiCo",
    "platform": "linkedin",
-   "via": "S15",
+   "via": "S14",
    "url": "https://www.linkedin.com/jobs/view/4440485547"
   },
   {
@@ -4578,20 +4844,6 @@
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/pfizer/jobs/senior-manager-pricing-decision-owner?utm_source=api"
-  },
-  {
-   "title": "Digital Marketing Manager",
-   "company": "PhonePe",
-   "platform": "linkedin",
-   "via": "S14",
-   "url": "https://www.linkedin.com/jobs/view/4472691750"
-  },
-  {
-   "title": "Senior Executive, Technology Risk & Compliance",
-   "company": "PhonePe",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4479496328"
   },
   {
    "title": "Analyst, People Operations(Workday HCM)",
@@ -4671,25 +4923,18 @@
    "url": "https://www.linkedin.com/jobs/view/4444183413"
   },
   {
-   "title": "Director of Engineering Core Commerce Platform",
+   "title": "Engineering Manager - Consumer Intelligence & Engagement",
    "company": "PUMA Group",
    "platform": "linkedin",
-   "via": "S07",
-   "url": "https://www.linkedin.com/jobs/view/4455347759"
+   "via": "S14",
+   "url": "https://www.linkedin.com/jobs/view/4483138238"
   },
   {
    "title": "Lead Engineer (Quality) – DTC Platform Engineering",
    "company": "PUMA Group",
    "platform": "linkedin",
-   "via": "S09",
+   "via": "S08",
    "url": "https://www.linkedin.com/jobs/view/4483131390"
-  },
-  {
-   "title": "Digital Manager",
-   "company": "Pump Up Agency",
-   "platform": "linkedin",
-   "via": "S14",
-   "url": "https://www.linkedin.com/jobs/view/4504705424"
   },
   {
    "title": "ServiceNow Business System Analyst",
@@ -4704,13 +4949,6 @@
    "platform": "greenhouse",
    "via": "ats:purestorage",
    "url": "https://job-boards.greenhouse.io/purestorage/jobs/8300042"
-  },
-  {
-   "title": "IN_Specialist 3_Java Developer_SAP_Advisory_Gurgaon",
-   "company": "PwC",
-   "platform": "workday",
-   "via": "ats:pwc",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers/job/Gurugram-10-C/IN-Specialist-3-Java-Developer-SAP-Advisory-Gurgaon_DB_007377-1"
   },
   {
    "title": "Advisory - Deals - Financial Due Diligence - Associate",
@@ -4832,20 +5070,6 @@
    "url": "https://www.linkedin.com/jobs/view/4480645418"
   },
   {
-   "title": "Senior Associate - Deals Advisory - Deals Strategy",
-   "company": "PwC Acceleration Center India",
-   "platform": "linkedin",
-   "via": "C61",
-   "url": "https://www.linkedin.com/jobs/view/4452580724"
-  },
-  {
-   "title": "Senior Associate - Sourcing & Procurement - Artificial Intelligence",
-   "company": "PwC Acceleration Center India",
-   "platform": "linkedin",
-   "via": "C61",
-   "url": "https://www.linkedin.com/jobs/view/4488929514"
-  },
-  {
    "title": "Senior Associate_OneStream Implementation_Finance Solutions",
    "company": "PwC Acceleration Center India",
    "platform": "linkedin",
@@ -4919,7 +5143,7 @@
    "title": "Corporate Innovation Lab Leader",
    "company": "Reply",
    "platform": "linkedin",
-   "via": "S12",
+   "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4455468389"
   },
   {
@@ -4962,7 +5186,7 @@
    "company": "Roblox",
    "platform": "greenhouse",
    "via": "ats:roblox",
-   "url": "https://careers.roblox.com/jobs/8338120?gh_jid=8338120"
+   "url": "https://careers.roblox.com/jobs/8443993?gh_jid=8443993"
   },
   {
    "title": "Senior Product Support Specialist ",
@@ -4991,6 +5215,13 @@
    "platform": "linkedin",
    "via": "S11",
    "url": "https://www.linkedin.com/jobs/view/4506645884"
+  },
+  {
+   "title": "Supervisor, Real Estate Technology (Yardi)",
+   "company": "RSM US LLP",
+   "platform": "linkedin",
+   "via": "S09",
+   "url": "https://www.linkedin.com/jobs/view/4465108903"
   },
   {
    "title": "Principal Specialist - SAP MRO",
@@ -5063,11 +5294,39 @@
    "url": "https://www.rubrik.com/company/careers/departments/job.8486849?gh_jid=8486849"
   },
   {
+   "title": "Product Support Analyst I",
+   "company": "Sabre",
+   "platform": "workday",
+   "via": "ats:sabre",
+   "url": "https://sabre.wd1.myworkdayjobs.com/SabreJobs/job/Bengaluru-Karnataka-India/Product-Support-Analyst-I_JR108876"
+  },
+  {
+   "title": "Product Support Analyst I - VIP",
+   "company": "Sabre",
+   "platform": "workday",
+   "via": "ats:sabre",
+   "url": "https://sabre.wd1.myworkdayjobs.com/SabreJobs/job/Bengaluru-Karnataka-India/Product-Support-Analyst-I---VIP_JR108711-1"
+  },
+  {
+   "title": "Sales Operations Automation Specialist",
+   "company": "Sabre",
+   "platform": "workday",
+   "via": "ats:sabre",
+   "url": "https://sabre.wd1.myworkdayjobs.com/SabreJobs/job/Bengaluru-Karnataka-India/Sales-Operations-Automation-Specialist_JR107496-1"
+  },
+  {
    "title": "Engineer BI",
    "company": "Saks OFF 5TH",
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/saks-off-5th/jobs/engineer-bi-4619996130?utm_source=api"
+  },
+  {
+   "title": "Sales Compensation Associate Analyst +AI",
+   "company": "Salesforce Finance Risk GCC",
+   "platform": "workday",
+   "via": "ats:salesforce-finance-gcc",
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Sales-Compensation-Tableau-Associate-Analyst_JR366514"
   },
   {
    "title": "D2C Manager",
@@ -5077,6 +5336,13 @@
    "url": "https://www.linkedin.com/jobs/view/4504733763"
   },
   {
+   "title": "Vice President - Security Operations Center and Cyber Defense",
+   "company": "Saviynt",
+   "platform": "linkedin",
+   "via": "S08",
+   "url": "https://www.linkedin.com/jobs/view/4437734483"
+  },
+  {
    "title": "Actuarial Intern",
    "company": "SCOR",
    "platform": "oracle",
@@ -5084,11 +5350,11 @@
    "url": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/4978"
   },
   {
-   "title": "dbt Cloud Solution Architect",
-   "company": "Siemens Digital Industries Software",
-   "platform": "linkedin",
-   "via": "S02",
-   "url": "https://www.linkedin.com/jobs/view/4481391076"
+   "title": "Lab Analyst",
+   "company": "Shell India Finance and Risk",
+   "platform": "workday",
+   "via": "ats:shell-india-finance",
+   "url": "https://shell.wd3.myworkdayjobs.com/ShellCareers/job/Taloja/Lab-Analyst_R216242-1"
   },
   {
    "title": "BI Solution Architect",
@@ -5178,7 +5444,7 @@
    "title": "Manager",
    "company": "SS&C Technologies",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4388242370"
   },
   {
@@ -5213,14 +5479,14 @@
    "title": "Finance Risk Infrastructure Business Solutions - Manager",
    "company": "State Street",
    "platform": "linkedin",
-   "via": "S09",
+   "via": "C12",
    "url": "https://www.linkedin.com/jobs/view/4506641538"
   },
   {
    "title": "Gen AI Quality Engineer - Senior Manager",
    "company": "State Street",
    "platform": "linkedin",
-   "via": "S27",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4506637648"
   },
   {
@@ -5229,13 +5495,6 @@
    "platform": "linkedin",
    "via": "C16",
    "url": "https://www.linkedin.com/jobs/view/4506631843"
-  },
-  {
-   "title": "Middle Office - Officer",
-   "company": "State Street",
-   "platform": "linkedin",
-   "via": "S28",
-   "url": "https://www.linkedin.com/jobs/view/4506635718"
   },
   {
    "title": "Program Office Support Analyst (Global Operational Resiliency) - Manager",
@@ -5255,7 +5514,7 @@
    "title": "Workforce Planning and Insights - Manager",
    "company": "State Street",
    "platform": "linkedin",
-   "via": "C148",
+   "via": "C78",
    "url": "https://www.linkedin.com/jobs/view/4506631837"
   },
   {
@@ -5348,13 +5607,6 @@
    "platform": "greenhouse",
    "via": "ats:stripe",
    "url": "https://stripe.com/jobs/search?gh_jid=8236540"
-  },
-  {
-   "title": "National CFA Operation Head",
-   "company": "SUN PHARMA",
-   "platform": "linkedin",
-   "via": "S15",
-   "url": "https://www.linkedin.com/jobs/view/4488943158"
   },
   {
    "title": "Senior Manager - Gross to Net (GTN)",
@@ -5523,6 +5775,62 @@
    "platform": "linkedin",
    "via": "C155",
    "url": "https://www.linkedin.com/jobs/view/4505501275"
+  },
+  {
+   "title": "Analyst - Marketplace Partner Experience",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Analyst---Marketplace-Partner-Experience_R0000480707-1"
+  },
+  {
+   "title": "Analyst Payroll FinOps",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Analyst-Payroll-FinOps_R0000453153"
+  },
+  {
+   "title": "Lead Specialist Promo",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Lead-Specialist-Promo_R0000479555-1"
+  },
+  {
+   "title": "Marketplace Support & Capability Development Specialist",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Marketplace-Support---Capability-Development-Specialist_R0000476721"
+  },
+  {
+   "title": "Media Analyst TPA",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Media-Analyst-TPA_R0000476014"
+  },
+  {
+   "title": "Senior Project Management Analyst",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Senior-Project-Management-Analyst_R0000448797"
+  },
+  {
+   "title": "Sr Analyst Performance & Insights",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Sr-Analyst-Performance---Insights_R0000481089"
+  },
+  {
+   "title": "Sr. Media Analyst Trading",
+   "company": "Target India Finance Analytics",
+   "platform": "workday",
+   "via": "ats:target-india",
+   "url": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Sr-Media-Analyst-Trading_R0000482681"
   },
   {
    "title": "Area Credit Manager - CEQ - Credit Appraisal - Hyderabad - Auto Plaza - JM",
@@ -6372,6 +6680,13 @@
    "url": "https://himalayas.app/companies/teladoc-health/jobs/senior-ai-financial-management-optimization-analyst?utm_source=api"
   },
   {
+   "title": "Demand Planning Manager",
+   "company": "the LEGO Group",
+   "platform": "linkedin",
+   "via": "S20",
+   "url": "https://www.linkedin.com/jobs/view/4463420857"
+  },
+  {
    "title": "General Manager - Sales & Marketing",
    "company": "The UrbanIndia",
    "platform": "linkedin",
@@ -6382,7 +6697,7 @@
    "title": "Manager, Payments Pricing",
    "company": "Toast",
    "platform": "linkedin",
-   "via": "S01",
+   "via": "S20",
    "url": "https://www.linkedin.com/jobs/view/4490721243"
   },
   {
@@ -6396,7 +6711,7 @@
    "title": "Director Of Engineering - Intelligence Platform & Applications",
    "company": "Truveta",
    "platform": "linkedin",
-   "via": "S02",
+   "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4489356584"
   },
   {
@@ -6407,11 +6722,53 @@
    "url": "https://job-boards.greenhouse.io/twilio/jobs/8355804"
   },
   {
+   "title": "Business Risk Specialist",
+   "company": "U.S. Bank",
+   "platform": "workday",
+   "via": "ats:us-bank",
+   "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Business-Risk-Specialist_2026-0034950"
+  },
+  {
+   "title": "Business Risk Specialist - Loss Mitigation",
+   "company": "U.S. Bank",
+   "platform": "workday",
+   "via": "ats:us-bank",
+   "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Business-Risk-Specialist---Loss-Mitigation_2026-0034935"
+  },
+  {
+   "title": "Business Risk Specialist 4",
+   "company": "U.S. Bank",
+   "platform": "workday",
+   "via": "ats:us-bank",
+   "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Business-Risk-Specialist-4_2026-0034926"
+  },
+  {
+   "title": "Head Corp and Risk Technology India",
+   "company": "U.S. Bank",
+   "platform": "workday",
+   "via": "ats:us-bank",
+   "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Head-Corp-and-Risk-Technology-India_2026-0035971-1"
+  },
+  {
    "title": "Head of Wealth, Corporate, Commercial and Institutional Banking (WCIB) Business & Operations",
    "company": "U.S. Bank",
    "platform": "linkedin",
    "via": "S01",
    "url": "https://www.linkedin.com/jobs/view/4490359723"
+  },
+  {
+   "title": "Operational Risk Review Audit Coordinator",
+   "company": "U.S. Bank",
+   "platform": "workday",
+   "via": "ats:us-bank",
+   "url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/job/Chennai-India/Operational-Risk-Review-Audit-Coordinator_2026-0035601"
+  },
+  {
+   "title": "Key Account Operational Excellence Associate (Fixed Term Contract)",
+   "company": "UPS",
+   "platform": "linkedin",
+   "via": "C162",
+   "url": "https://www.linkedin.com/jobs/view/4449128080"
   },
   {
    "title": "Solution Lead - AI Engineer",
@@ -6475,13 +6832,6 @@
    "platform": "himalayas",
    "via": "ats:remote-himalayas",
    "url": "https://himalayas.app/companies/volga-partners/jobs/bengali-language-tax-accounting-auditing-specialist-sme-ai-evaluator?utm_source=api"
-  },
-  {
-   "title": "Finance Manager",
-   "company": "Walk Again Rehab",
-   "platform": "linkedin",
-   "via": "S10",
-   "url": "https://www.linkedin.com/jobs/view/4505296323"
   },
   {
    "title": "Google Ads Specialist",
@@ -6552,6 +6902,13 @@
    "platform": "linkedin",
    "via": "S14",
    "url": "https://www.linkedin.com/jobs/view/4504723960"
+  },
+  {
+   "title": "Tech Lead",
+   "company": "WPP",
+   "platform": "linkedin",
+   "via": "S08",
+   "url": "https://www.linkedin.com/jobs/view/4485809865"
   },
   {
    "title": "Early Careers : 2027 Actuarial Analyst - Graduate Program Insurance Consulting & Technology - Gurugram",
@@ -6636,13 +6993,6 @@
    "platform": "greenhouse",
    "via": "ats:zenoti",
    "url": "https://job-boards.greenhouse.io/zenoti/jobs/7793410003"
-  },
-  {
-   "title": "ESaaS - Oracle - Functional - Fusion Financials / EPM Principal SME",
-   "company": "Zensar Technologies",
-   "platform": "linkedin",
-   "via": "S11",
-   "url": "https://www.linkedin.com/jobs/view/4497745396"
   },
   {
    "title": "Analyst II - SIEM/SecOps",
