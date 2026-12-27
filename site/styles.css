@@ -265,3 +265,21 @@ mark.hl { background: var(--warn-soft); color: inherit; border-radius: 2px; padd
 .rem-row:last-child { border-bottom: 0; }
 .danger-txt { color: var(--danger); font-weight: 700; }
 .sm-chip { min-height: 26px; font-size: var(--text-xs); padding: 0 8px; }
+
+/* ---------- Batch 3: Kanban Pipeline, Compare Modal, CTC Metadata */
+.kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s3); align-items: start; }
+.kcol { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s3); min-height: 240px; }
+.kcol.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.khead { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s3); font-size: var(--text-sm); }
+.kbody { display: grid; gap: var(--s2); }
+.kcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s2) var(--s3); cursor: grab; }
+.kcard .t { all: unset; cursor: pointer; font-weight: 700; font-size: var(--text-sm); display: block; color: var(--text); overflow-wrap: anywhere; }
+.kcard .t:hover { color: var(--accent); }
+.kactions { display: flex; gap: 4px; margin-top: var(--s2); flex-wrap: wrap; }
+.kempty { text-align: center; padding: var(--s4) 0; }
+.meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s2); }
+.meta-grid label { display: grid; gap: 3px; font-size: var(--text-xs); color: var(--muted); }
+.meta-grid input { min-height: 32px; font-size: var(--text-xs); }
+.cmp-table td, .cmp-table th { min-width: 150px; vertical-align: top; font-size: var(--text-xs); }
+.cmp-modal { width: min(980px, calc(100vw - 1.5rem)); }
+@media (max-width: 720px) { .meta-grid { grid-template-columns: minmax(0, 1fr); } .kanban { grid-template-columns: minmax(0, 1fr); } }

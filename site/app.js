@@ -53,7 +53,7 @@ const S = {
     minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false,
   },
   sort: {key: 'posted', dir: -1}, limit: 50, page: 1, pageSize: 50,
-  ui: { showAdv: false, showSearchHelp: false, activePresetId: '' },
+  ui: { showAdv: false, showSearchHelp: false, activePresetId: '', compareIds: [] },
   marks: store.get('marks', {}), markFps: store.get('mark_fps', {}), sharedUrls: new Set(), checks: store.get('checks', {}),
   selected: new Set(),
   empF: {category: '', hiring: false, q: '', ats: '', watched: false},
@@ -275,7 +275,8 @@ function renderScanState() {
 }
 function renderTabs() {
   const fresh = S.loaded && S.cfg ? shortlistBase().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded && !isDone(x.j) && (!S.f.hideReposts || !x.j.reposted)).length : null;
-  const tabs = [['shortlist', 'Shortlist', fresh], ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
+  const pipeCount = (WF() && ST()) ? S.jobs.filter(j => WF().colOf(j, S.marks, ST()) && WF().colOf(j, S.marks, ST()) !== 'closed').length : null;
+  const tabs = [['shortlist', 'Shortlist', fresh], ...(WF() ? [['pipeline', 'Pipeline', pipeCount]] : []), ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
   $('#tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
   const bell = $('#btn-reminders');
   if (bell && WF() && ST()) {
@@ -532,6 +533,7 @@ function viewShortlist() {
     <button class="btn sm" data-bulk-mark="saved" data-testid="bulk-saved" disabled>Mark Saved</button>
     <button class="btn sm" data-bulk-mark="" data-testid="bulk-new" disabled>Reset to New</button>
     <button class="btn sm ghost" data-act="clear-selection" disabled>Clear selection</button>
+    ${WF() ? `<button class="btn sm" data-act="open-compare" data-testid="button-open-compare">Compare (${S.ui.compareIds.length}/4)</button>` : ''}
     <span class="sub bulk-scope">Select all includes matching jobs across all pages, not jobs outside your filters.</span>
   </div>
   ${rows.length ? `<div class="tablewrap"><table data-testid="table-roles"><thead><tr><th><span class="sr">Select jobs</span></th><th>${sortBtn('score', 'Score')}</th><th>${sortBtn('company', 'Role / Company')}</th><th>Location</th><th>${sortBtn('posted', 'Posted')}</th><th>${sortBtn('applicants', 'Applicants')}</th><th>Found on</th><th>Track</th><th><span class="sr">Apply</span></th></tr></thead><tbody>
@@ -567,7 +569,7 @@ function openDrawer(id) {
   const d = $('#drawer');
   d.innerHTML = `<div class="in" data-testid="drawer-role">
     <div class="dhead">${scoreBox(j, L)}<div><h2>${esc(j.title)}</h2><div class="sub">${esc(j.company)}${j.company_raw ? ` (${esc(j.company_raw)})` : ''} · ${esc(j.location || j.city)}${allLocs.length > 1 ? ` <span class="tag" data-testid="badge-drawer-multicity">+${allLocs.length - 1}</span>` : ''}</div></div><button class="btn ghost icon x" data-act="close-drawer" data-testid="button-close-drawer" aria-label="Close">${ico('x')}</button></div>
-    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
+    <div class="links">${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn primary', 'link-apply-drawer')}${j.sources.map(x => ext(x.url, esc(pname(x.platform)) + ' listing ' + ico('out'), 'btn')).join('')}${markSel(j)}${WF() ? `<button class="btn sm" data-cmp-toggle="${esc(j.id)}" data-testid="button-cmp-drawer">${S.ui.compareIds.includes(j.id) ? 'In compare' : '+ Compare'}</button>` : ''}${SR() ? `<button class="btn sm ghost" data-mute-company="${esc(j.company)}" data-testid="button-mute-company" title="Hide all jobs from this company">Mute co.</button>` : ''}</div>
     ${L.excluded ? `<div class="note warn">${ico('alert')}<span>Filtered out: ${esc(exLabel(L.excluded))}.</span></div>` : ''}
     ${s.penalty ? `<div class="note warn">${ico('alert')}<span>Language penalty: −${s.penalty} points (${esc(pen.join(', '))}).</span></div>` : ''}
     <div><h3 class="h3">Score ${L.total} of 100${s.base + L.fresh > s.cap ? ` · capped at ${s.cap}` : ''}</h3>
@@ -584,7 +586,7 @@ function openDrawer(id) {
     </dl></div>
     ${(kw.length || pen.length) ? `<div><h3 class="h3">Matched in the posting</h3><div class="tags" style="margin-top:12px">${kw.map(k => `<span class="tag good">${esc(k)}</span>`).join('')}${pen.map(p => `<span class="tag bad">${esc(p)} (downgraded)</span>`).join('')}</div></div>` : ''}
     ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${esc(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
-    ${WF() ? WF().renderDrawerSections(j, ST(), fmtIST) : ''}
+    ${WF() ? WF().renderDrawerSections(j, ST(), fmtIST, applyUrl(j)) : ''}
   </div>`;
   if (!d.open) d.showModal();
 }
@@ -800,7 +802,7 @@ function render(keepFocus) {
     return;
   }
   const focusId = keepFocus && document.activeElement?.id, pos = focusId === 'q' ? document.activeElement.selectionStart : null;
-  main.innerHTML = ({shortlist: viewShortlist, employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab])();
+  main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
   if (S.tab === 'shortlist') syncSelection();
   if (focusId === 'q') { const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }
 }
@@ -856,14 +858,80 @@ function openRemindersModal() {
   if (!m.open) m.showModal();
 }
 
+function openCompareModal() {
+  if (!WF()) return;
+  const list = S.ui.compareIds.map(id => S.jobs.find(j => j.id === id)).filter(Boolean);
+  const m = $('#modal');
+  m.classList.add('cmp-modal');
+  m.innerHTML = WF().renderCompareModal(list, ST(), live, esc, applyUrl);
+  if (!m.open) m.showModal();
+}
+function moveKanbanJob(jobId, targetCol) {
+  if (!WF() || !ST()) return;
+  const j = S.jobs.find(x => x.id === jobId);
+  if (!j) return;
+  if (targetCol === 'saved') { setJobMark(j.id, 'saved'); WF().setStage(j, '', '', ST()); }
+  else if (targetCol === 'applied') { setJobMark(j.id, 'applied'); WF().setStage(j, '', '', ST()); }
+  else { if (!['applied', 'saved'].includes(S.marks[j.id])) setJobMark(j.id, 'applied'); WF().setStage(j, targetCol, '', ST()); }
+  render();
+  toast(`Moved to ${targetCol}.`);
+}
+
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],#btn-refresh,#btn-theme,#btn-reminders');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],[data-meta-save],[data-ics-export],[data-tpl-copy],[data-tpl-save],[data-cmp-toggle],[data-cmp-remove],[data-kmove],#btn-refresh,#btn-theme,#btn-reminders');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
   if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
   if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.'); return; }
+  if (d.kmove && WF()) return moveKanbanJob(d.kmove, d.kto);
+  if (d.cmpToggle && WF()) {
+    const idx = S.ui.compareIds.indexOf(d.cmpToggle);
+    if (idx >= 0) S.ui.compareIds.splice(idx, 1);
+    else if (S.ui.compareIds.length < 4) S.ui.compareIds.push(d.cmpToggle);
+    else return toast('Maximum 4 roles can be compared.');
+    render(); if ($('#drawer').open) openDrawer(d.cmpToggle);
+    toast(idx >= 0 ? 'Removed from compare.' : `Added to compare (${S.ui.compareIds.length}/4).`);
+    return;
+  }
+  if (d.cmpRemove && WF()) { S.ui.compareIds = S.ui.compareIds.filter(x => x !== d.cmpRemove); openCompareModal(); render(); return; }
+  if (d.metaSave && WF()) {
+    const j = S.jobs.find(x => x.id === d.metaSave);
+    if (j) {
+      WF().saveMeta(j, {
+        ctcTarget: $('#wf-meta-ctc-target')?.value.trim() || '',
+        ctcQuoted: $('#wf-meta-ctc-quoted')?.value.trim() || '',
+        noticeFit: $('#wf-meta-notice')?.value.trim() || '',
+        recruiter: $('#wf-meta-recruiter')?.value.trim() || '',
+        contact: $('#wf-meta-contact')?.value.trim() || '',
+        refId: $('#wf-meta-ref')?.value.trim() || '',
+      }, ST());
+      render(); openDrawer(j.id); toast('CTC & recruiter details saved.');
+    }
+    return;
+  }
+  if (d.icsExport && WF()) {
+    const j = S.jobs.find(x => x.id === d.icsExport);
+    if (j) {
+      const dt = $('#wf-rem-date')?.value || new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+      const nt = $('#wf-rem-note')?.value || '';
+      WF().downloadIcs(j, dt, nt, applyUrl(j));
+      toast('Calendar .ics downloaded.');
+    }
+    return;
+  }
+  if (d.tplCopy && WF()) {
+    const txt = $('#wf-tpl-body')?.value || '';
+    try { await navigator.clipboard.writeText(txt); toast('Outreach text copied.'); } catch { toast('Ready — press Ctrl+C to copy.'); }
+    return;
+  }
+  if (d.tplSave && WF()) {
+    const kind = $('#wf-tpl-kind')?.value || 'recruiter';
+    WF().saveTemplate(kind, $('#wf-tpl-body')?.value || '', ST());
+    toast('Template saved.');
+    return;
+  }
   if (d.preset && SR()) { const p = SR().allPresets(ST()).find(x => x.id === d.preset); if (p) { applyPresetObj(p); toast(`View: ${p.name}`); } return; }
   if (d.presetDel && SR()) { SR().deletePreset(d.presetDel, ST()); if (S.ui.activePresetId === d.presetDel) S.ui.activePresetId = ''; render(); return; }
   if (d.presetRename && SR()) { const cur = (ST()?.data.presets || []).find(x => x.id === d.presetRename); const nm = prompt('Rename view:', cur?.name || ''); if (nm) { SR().renamePreset(d.presetRename, nm, ST()); render(); } return; }
@@ -899,6 +967,11 @@ document.addEventListener('click', async e => {
     case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
     case 'open-mutes': return openMutesModal();
     case 'open-reminders': return openRemindersModal();
+    case 'open-compare': {
+      if (S.selected.size && !S.ui.compareIds.length) S.ui.compareIds = [...S.selected].slice(0, 4);
+      return openCompareModal();
+    }
+    case 'clear-compare': S.ui.compareIds = []; openCompareModal(); render(); return;
     case 'add-mute-company': { const v = $('#mute-company-input')?.value.trim(); if (v && SR()) { SR().addMuteCompany(v, ST()); openMutesModal(); render(); toast(`Muted ${v}.`); } return; }
     case 'add-mute-keyword': { const v = $('#mute-keyword-input')?.value.trim(); if (v && SR()) { SR().addMuteKeyword(v, ST()); openMutesModal(); render(); toast(`Muted keyword “${v}”.`); } return; }
     case 'more': S.limit += (S.pageSize || 50); S.page = 1; return render();
@@ -909,7 +982,7 @@ document.addEventListener('click', async e => {
     case 'clear': S.f = {window: 0, bands: new Set(), skills: new Set(), seniority: '', category: '', city: '', platform: '', remoteOnly: false, target: false, verified: false, onlyNew: false, hideReposts: false, hideDone: true, excluded: false, q: '', minScore: 0, minExp: 0, maxApplicants: 0, noPenalty: false, excludeLang: '', hideTitleOnly: false, atsOnly: false, multiCityOnly: false, tagFilter: '', watchedOnly: false, sinceLastVisit: false}; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; return render();
     case 'csv': return csv();
     case 'close-drawer': return $('#drawer').close();
-    case 'close-modal': return $('#modal').close();
+    case 'close-modal': $('#modal').classList.remove('cmp-modal'); return $('#modal').close();
     case 'reload': { $('#modal').open && $('#modal').close(); S.loaded = !!S.cfg; const ch = await load(true); render(); toast(S.loadError ? 'Could not load data.' : ch ? 'Results updated.' : 'Already showing the latest results.'); checkRun(); return; }
     case 'dispatch': return dispatch(store.get('token', ''));
     case 'save-token': { const v = $('#tok').value.trim(); if (!v) return toast('Paste a token first.'); if (await dispatch(v)) store.set('token', v); return; }
@@ -926,6 +999,11 @@ document.addEventListener('change', e => {
   else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.et) { S.empF[d.et] = t.checked; render(); }
+  else if (d.tplJob && WF()) {
+    const j = S.jobs.find(x => x.id === d.tplJob);
+    const body = $('#wf-tpl-body');
+    if (j && body) body.value = WF().fillTemplate(t.value, j, ST(), applyUrl(j));
+  }
   else if (d.wfStage && WF()) { const j = S.jobs.find(x => x.id === d.wfStage); if (j) { WF().setStage(j, t.value, '', ST()); render(); if ($('#drawer').open) openDrawer(j.id); toast(`Stage: ${WF().stageLabel(t.value) || 'Cleared'}`); } }
   else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); }
 });
@@ -940,7 +1018,12 @@ document.addEventListener('input', e => {
   else if (e.target.dataset?.adv === 'minScore') { const lbl = $('#adv-score-val'); if (lbl) lbl.textContent = e.target.value; }
 });
 document.addEventListener('keydown', e => { const r = e.target.closest?.('tr[data-open]'); if (r && e.target === r && e.key === 'Enter') openDrawer(r.dataset.open); });
-for (const id of ['drawer', 'modal']) $('#' + id).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+for (const id of ['drawer', 'modal']) $('#' + id).addEventListener('click', e => { if (e.target === e.currentTarget) { e.currentTarget.classList.remove('cmp-modal'); e.currentTarget.close(); } });
+// Kanban drag & drop
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-kcard]'); if (c) e.dataTransfer.setData('text/plain', c.dataset.kcard); });
+document.addEventListener('dragover', e => { const col = e.target.closest?.('[data-kcol]'); if (col) { e.preventDefault(); col.classList.add('drag-over'); } });
+document.addEventListener('dragleave', e => { const col = e.target.closest?.('[data-kcol]'); if (col) col.classList.remove('drag-over'); });
+document.addEventListener('drop', e => { const col = e.target.closest?.('[data-kcol]'); if (col) { e.preventDefault(); col.classList.remove('drag-over'); const id = e.dataTransfer.getData('text/plain'); if (id) moveKanbanJob(id, col.dataset.kcol); } });
 $('#skip-link').addEventListener('click', e => { e.preventDefault(); $('#main').focus(); });
 
 document.querySelectorAll('[data-ico]').forEach(n => { n.innerHTML = ico(n.dataset.ico); });

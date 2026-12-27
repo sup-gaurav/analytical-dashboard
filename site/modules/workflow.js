@@ -264,14 +264,184 @@
     </div>`;
   }
 
-  function renderDrawerSections(job, state, fmtIST) {
+  // ---------------- F13: Compensation / CTC & Recruiter Tracker
+  function getMeta(job, state) {
+    if (!state || !job) return {};
+    return state.data.meta[state.keyOf(job)] || {};
+  }
+  function saveMeta(job, patch, state) {
+    if (!state || !job) return;
+    const key = state.keyOf(job);
+    state.data.meta[key] = { ...(state.data.meta[key] || {}), ...patch, updatedAt: new Date().toISOString() };
+    state.saveKey('meta');
+    state.logActivity('Update CTC/recruiter', job.company);
+  }
+
+  // ---------------- F14: Outreach & Cover-Note Template Generator
+  const DEFAULT_TEMPLATES = {
+    recruiter: 'Hi {recruiter},\n\nI saw the {title} opening at {company} ({location}). I bring 8+ years of hands-on leadership in analytics using {tools} and would love to discuss how I can contribute to your team.\n\nHappy to share my resume or hop on a quick call.\n\nBest regards,',
+    referral: 'Hi [Name],\n\nHope you are doing well! I am applying for the {title} role at {company} ({location}). My background spans {tools} and senior analytics leadership. Would you be open to sharing a referral?\n\nRole link: {url}\n\nThanks!',
+    cover: 'Dear Hiring Manager,\n\nI am writing to express my strong interest in the {title} role at {company}. With 8+ years of experience driving data-backed decisions using {tools}, I have consistently delivered measurable impact in analytics strategy, executive reporting, and team leadership.\n\nI would welcome the opportunity to discuss how my experience aligns with {company}\'s goals.\n\nSincerely,',
+  };
+  function getTemplate(kind, state) {
+    return state?.data?.templates?.[kind] || DEFAULT_TEMPLATES[kind] || DEFAULT_TEMPLATES.recruiter;
+  }
+  function saveTemplate(kind, text, state) {
+    if (!state) return;
+    state.data.templates[kind] = String(text || '').slice(0, 4000);
+    state.saveKey('templates');
+    state.logActivity('Save template', kind);
+  }
+  function fillTemplate(kind, job, state, url) {
+    const raw = getTemplate(kind, state);
+    const meta = getMeta(job, state);
+    const tools = [...(job.matched?.sas || []), ...(job.matched?.core_stack || [])].join(', ') || 'SAS, Python, SQL, and Advanced Excel';
+    return raw
+      .replaceAll('{title}', job.title || 'this role')
+      .replaceAll('{company}', job.company || 'your company')
+      .replaceAll('{location}', job.city || job.location || 'India')
+      .replaceAll('{tools}', tools)
+      .replaceAll('{recruiter}', meta.recruiter || 'Hiring Team')
+      .replaceAll('{url}', url || job.apply_url || '');
+  }
+
+  // ---------------- F15: RFC-5545 .ics Calendar Export
+  function buildIcs(job, dueDate, note, applyUrl) {
+    const escIcs = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    const cleanDate = String(dueDate || new Date().toISOString().slice(0, 10)).replace(/-/g, '').slice(0, 8);
+    const nextDay = (() => {
+      const d = new Date(`${cleanDate.slice(0, 4)}-${cleanDate.slice(4, 6)}-${cleanDate.slice(6, 8)}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() + 1);
+      return d.toISOString().slice(0, 10).replace(/-/g, '');
+    })();
+    const uid = `ad-${(job.id || Date.now())}-${cleanDate}@analytical-dashboard`;
+    const dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const summary = `Follow up: ${job.title} @ ${job.company}`;
+    const desc = [note || '', applyUrl ? `Apply: ${applyUrl}` : '', `Location: ${job.location || job.city || ''}`].filter(Boolean).join('\n');
+    return [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Analytical Dashboard//Job Search//EN',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART;VALUE=DATE:${cleanDate}`,
+      `DTEND;VALUE=DATE:${nextDay}`,
+      `SUMMARY:${escIcs(summary)}`,
+      `DESCRIPTION:${escIcs(desc)}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+      '',
+    ].join('\r\n');
+  }
+  function downloadIcs(job, dueDate, note, applyUrl) {
+    const content = buildIcs(job, dueDate, note, applyUrl);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `followup-${String(job.company || 'role').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${String(dueDate || '').slice(0, 10)}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // ---------------- F11: Application Pipeline Kanban Board
+  const KANBAN_COLS = [
+    { id: 'saved', label: 'Saved' },
+    { id: 'applied', label: 'Applied' },
+    { id: 'screening', label: 'Screening' },
+    { id: 'interview', label: 'Interview' },
+    { id: 'final', label: 'Final Round' },
+    { id: 'offer', label: 'Offer' },
+  ];
+  function colOf(job, marks, state) {
+    const stg = getStage(job, state)?.stage;
+    if (stg && ['screening', 'interview', 'final', 'offer'].includes(stg)) return stg;
+    if (stg === 'rejected' || stg === 'withdrawn') return 'closed';
+    const mk = marks?.[job.id];
+    if (mk === 'applied') return 'applied';
+    if (mk === 'saved') return 'saved';
+    return '';
+  }
+  function renderKanban(jobs, marks, state, liveFn, escFn, applyUrlFn) {
+    const cols = KANBAN_COLS.map(c => ({ ...c, items: [] }));
+    const colMap = new Map(cols.map(c => [c.id, c]));
+    let closedCount = 0;
+    (jobs || []).forEach(j => {
+      const cid = colOf(j, marks, state);
+      if (cid === 'closed') { closedCount++; return; }
+      if (cid && colMap.has(cid)) colMap.get(cid).items.push(j);
+    });
+    const total = cols.reduce((s, c) => s + c.items.length, 0);
+    return `<section class="view" data-testid="view-pipeline">
+      <div class="head"><h2 class="h2">Application Pipeline</h2><span class="sub">${total} active tracked roles${closedCount ? ` · ${closedCount} rejected/withdrawn` : ''} · drag cards or use arrows to move stages</span></div>
+      <div class="kanban" data-testid="kanban-board">
+        ${cols.map((col, ci) => `<div class="kcol" data-kcol="${col.id}" data-testid="kcol-${col.id}">
+          <div class="khead"><b>${escFn(col.label)}</b><span class="tag">${col.items.length}</span></div>
+          <div class="kbody">
+            ${col.items.length ? col.items.map(j => {
+              const L = liveFn(j);
+              const meta = getMeta(j, state);
+              const rem = getReminder(j, state);
+              const notes = getNotes(j, state);
+              return `<div class="kcard" draggable="true" data-kcard="${escFn(j.id)}" data-testid="kcard-${escFn(j.id)}">
+                <button class="t" data-open="${escFn(j.id)}">${escFn(j.title)}</button>
+                <div class="sub">${escFn(j.company)} · <b>${L.total}</b></div>
+                <div class="tags" style="margin-top:4px">
+                  ${meta.ctcTarget ? `<span class="tag good">CTC ${escFn(meta.ctcTarget)}</span>` : ''}
+                  ${meta.recruiter ? `<span class="tag info">${escFn(meta.recruiter)}</span>` : ''}
+                  ${rem && !rem.done ? `<span class="tag warn">⏰ ${escFn(rem.due)}</span>` : ''}
+                  ${notes.length ? `<span class="tag">📝 ${notes.length}</span>` : ''}
+                </div>
+                <div class="kactions">
+                  ${ci > 0 ? `<button class="btn sm ghost" data-kmove="${escFn(j.id)}" data-kto="${KANBAN_COLS[ci - 1].id}" title="Move left" aria-label="Move to ${KANBAN_COLS[ci - 1].label}">←</button>` : ''}
+                  ${ci < KANBAN_COLS.length - 1 ? `<button class="btn sm ghost" data-kmove="${escFn(j.id)}" data-kto="${KANBAN_COLS[ci + 1].id}" data-testid="kmove-right-${escFn(j.id)}" title="Move right" aria-label="Move to ${KANBAN_COLS[ci + 1].label}">→</button>` : ''}
+                  <a class="btn sm ghost" href="${escFn(applyUrlFn(j))}" target="_blank" rel="noopener noreferrer">Open</a>
+                </div>
+              </div>`;
+            }).join('') : '<div class="kempty sub">No roles</div>'}
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  // ---------------- F12: Side-by-Side Comparison Modal (Up to 4 Roles)
+  function renderCompareModal(compareJobs, state, liveFn, escFn, applyUrlFn) {
+    if (!compareJobs.length) {
+      return `<div class="in" data-testid="modal-compare"><div class="dhead"><div><h2 class="h2">Compare roles</h2><p class="sub">Select up to 4 roles to compare side by side.</p></div><button class="btn ghost icon x" data-act="close-modal" aria-label="Close">×</button></div></div>`;
+    }
+    const rows = [
+      ['Score / Band', j => { const L = liveFn(j); return `<b>${L.total}</b> (${escFn(L.band || 'OUT')})`; }],
+      ['Seniority', j => escFn(j.score?.seniority_label || 'Not stated')],
+      ['Experience', j => escFn(j.exp_years?.text || 'Not stated')],
+      ['Employer Tier', j => escFn(j.tier || 'Non-target')],
+      ['Location / Mode', j => escFn(`${(j.cities || [j.city]).join(', ')}${j.work_mode ? ' · ' + j.work_mode : ''}`)],
+      ['Priority Stack', j => escFn([...(j.matched?.sas || []), ...(j.matched?.core_stack || [])].join(', ') || '—')],
+      ['Penalties', j => escFn((j.penalized || []).length ? '−' + j.score?.penalty + ' (' + j.penalized.join(', ') + ')' : 'None')],
+      ['Applicants', j => escFn(j.applicants_text || '—')],
+      ['Platforms', j => escFn((j.platforms || []).join(', '))],
+      ['Target CTC', j => escFn(getMeta(j, state).ctcTarget || '—')],
+      ['Stage', j => escFn(stageLabel(getStage(j, state)?.stage || '') || '—')],
+      ['Notes', j => escFn(String(getNotes(j, state).length))],
+    ];
+    return `<div class="in" data-testid="modal-compare">
+      <div class="dhead"><div><h2 class="h2">Side-by-side comparison (${compareJobs.length}/4)</h2><p class="sub">Compare key criteria before applying.</p></div><div class="links"><button class="btn sm ghost" data-act="clear-compare">Clear</button><button class="btn ghost icon x" data-act="close-modal" aria-label="Close">×</button></div></div>
+      <div class="tablewrap"><table class="cmp-table"><thead><tr><th>Metric</th>${compareJobs.map(j => `<th><b>${escFn(j.title)}</b><div class="sub">${escFn(j.company)}</div><button class="mini-x" data-cmp-remove="${escFn(j.id)}" aria-label="Remove from compare">Remove ×</button></th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([lbl, fn]) => `<tr><td><b>${escFn(lbl)}</b></td>${compareJobs.map(j => `<td>${fn(j)}</td>`).join('')}</tr>`).join('')}
+      <tr><td><b>Apply</b></td>${compareJobs.map(j => `<td><a class="btn sm primary" href="${escFn(applyUrlFn(j))}" target="_blank" rel="noopener noreferrer">Apply</a></td>`).join('')}</tr></tbody></table></div>
+    </div>`;
+  }
+
+  function renderDrawerSections(job, state, fmtIST, applyUrlVal) {
     if (!state) return '';
     const notes = getNotes(job, state);
     const tags = getTags(job, state);
     const stageObj = getStage(job, state);
     const rem = getReminder(job, state);
+    const meta = getMeta(job, state);
     const snz = isSnoozed(job, state) ? state.data.snoozes[state.keyOf(job)] : null;
     const allTagNames = Object.keys(state.data.tagDefs || {}).filter(t => !tags.includes(t)).slice(0, 8);
+    const tplKind = 'recruiter';
+    const tplPreview = fillTemplate(tplKind, job, state, applyUrlVal || '');
     return `
     <div class="wf-section" data-testid="drawer-stage">
       <h3 class="h3">Pipeline stage &amp; snooze</h3>
@@ -285,6 +455,19 @@
              <button class="btn sm" data-snooze="${esc(job.id)}" data-snooze-h="168">7d</button>`}
       </div>
       ${stageObj?.history?.length ? `<ul class="timeline">${stageObj.history.slice().reverse().map(h => `<li><b>${esc(stageLabel(h.stage))}</b> <span class="sub">${esc(fmtIST(h.ts))}</span>${h.note ? ` · ${esc(h.note)}` : ''}</li>`).join('')}</ul>` : ''}
+    </div>
+
+    <div class="wf-section" data-testid="drawer-meta">
+      <h3 class="h3">Compensation &amp; recruiter tracker</h3>
+      <div class="meta-grid">
+        <label>Target CTC<input type="text" id="wf-meta-ctc-target" data-testid="input-meta-ctc" value="${esc(meta.ctcTarget || '')}" placeholder="e.g. 60 LPA"></label>
+        <label>Quoted CTC<input type="text" id="wf-meta-ctc-quoted" value="${esc(meta.ctcQuoted || '')}" placeholder="e.g. 55-65 LPA"></label>
+        <label>Notice fit<input type="text" id="wf-meta-notice" value="${esc(meta.noticeFit || '')}" placeholder="e.g. 60d OK"></label>
+        <label>Recruiter<input type="text" id="wf-meta-recruiter" data-testid="input-meta-recruiter" value="${esc(meta.recruiter || '')}" placeholder="Name"></label>
+        <label>Contact / LinkedIn<input type="text" id="wf-meta-contact" value="${esc(meta.contact || '')}" placeholder="Email or URL"></label>
+        <label>App Ref ID<input type="text" id="wf-meta-ref" value="${esc(meta.refId || '')}" placeholder="Req / Ref #"></label>
+      </div>
+      <button class="btn sm primary" style="margin-top:8px" data-meta-save="${esc(job.id)}" data-testid="button-save-meta">Save details</button>
     </div>
 
     <div class="wf-section" data-testid="drawer-tags">
@@ -301,13 +484,28 @@
     </div>
 
     <div class="wf-section" data-testid="drawer-reminder">
-      <h3 class="h3">Follow-up reminder</h3>
+      <h3 class="h3">Follow-up reminder &amp; calendar</h3>
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center">
         <input type="date" id="wf-rem-date" data-testid="input-reminder-date" value="${esc(rem && !rem.done ? rem.due : '')}" style="min-height:34px">
         <input type="text" id="wf-rem-note" data-testid="input-reminder-note" value="${esc(rem && !rem.done ? rem.note : '')}" placeholder="Reminder note" style="flex:1 1 150px;min-height:34px">
         <button class="btn sm primary" data-rem-save="${esc(job.id)}" data-testid="button-save-reminder">Save</button>
+        <button class="btn sm" data-ics-export="${esc(job.id)}" data-testid="button-export-ics">Export .ics</button>
         ${rem && !rem.done ? `<button class="btn sm ghost" data-rem-clear="${esc(job.id)}">Clear</button>` : ''}
       </div>
+    </div>
+
+    <div class="wf-section" data-testid="drawer-outreach">
+      <h3 class="h3">Outreach &amp; cover-note generator</h3>
+      <div class="links" style="margin-top:8px">
+        <select id="wf-tpl-kind" data-tpl-job="${esc(job.id)}" data-testid="select-template" style="min-height:34px">
+          <option value="recruiter">LinkedIn recruiter DM</option>
+          <option value="referral">Referral request</option>
+          <option value="cover">Cover note</option>
+        </select>
+        <button class="btn sm primary" data-tpl-copy="${esc(job.id)}" data-testid="button-copy-template">Copy text</button>
+        <button class="btn sm ghost" data-tpl-save="${esc(job.id)}">Save as template</button>
+      </div>
+      <textarea id="wf-tpl-body" data-testid="textarea-template" rows="4" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:var(--text-xs)">${esc(tplPreview)}</textarea>
     </div>
 
     <div class="wf-section" data-testid="drawer-notes">
@@ -323,11 +521,18 @@
   window.ADWorkflow = {
     TAG_COLORS,
     STAGES,
+    KANBAN_COLS,
+    DEFAULT_TEMPLATES,
     getNotes, addNote, deleteNote,
     getTags, getTagColor, addTag, removeTag, tagCls,
     getReminder, setReminder, shiftReminder, completeReminder, clearReminder, dueReminders,
     getStage, setStage, stageLabel,
     isSnoozed, snoozeJob, unsnoozeKey, activeSnoozes,
+    getMeta, saveMeta,
+    getTemplate, saveTemplate, fillTemplate,
+    buildIcs, downloadIcs,
+    colOf, renderKanban,
+    renderCompareModal,
     rowBadges,
     renderDueBanner,
     renderRemindersModal,

@@ -178,8 +178,44 @@
     assert(countShown() === totalBase, 'F10: unsnoozing restores role count');
     $('[data-act="close-modal"]')?.click();
 
+    // ===== BATCH 3 (Features 11–15) =====
+    // F13: CTC / recruiter tracker
+    $('[data-open="' + firstRowId + '"]').click();
+    $('#wf-meta-ctc-target').value = '65 LPA';
+    $('#wf-meta-recruiter').value = 'Priya S.';
+    $('[data-testid="button-save-meta"]').click();
+    assert($('#wf-meta-ctc-target').value === '65 LPA', 'F13: CTC target saved & persisted');
+
+    // F14: Outreach & cover-note generator
+    const tplSel = $('[data-testid="select-template"]');
+    tplSel.value = 'cover'; tplSel.dispatchEvent(new Event('change', { bubbles: true }));
+    assert($('[data-testid="textarea-template"]').value.includes('Hiring Manager'), 'F14: cover note template generated');
+
+    // F15: RFC-5545 .ics export builder
+    const icsTxt = window.ADWorkflow.buildIcs({ id: 't1', title: 'VP Analytics', company: 'Barclays', city: 'Mumbai' }, todayStr, 'Call', 'https://example.com');
+    assert(icsTxt.includes('BEGIN:VCALENDAR') && icsTxt.includes('DTSTART;VALUE=DATE:') && icsTxt.includes('Barclays'), 'F15: valid RFC-5545 .ics generated');
+
+    // F12: Side-by-side comparison modal
+    $('[data-testid="button-cmp-drawer"]').click();
+    $('#drawer').close();
+    const secondRowId = $$('tbody tr')[1].getAttribute('data-open');
+    $('[data-open="' + secondRowId + '"]').click();
+    $('[data-testid="button-cmp-drawer"]').click();
+    $('#drawer').close();
+    $('[data-testid="button-open-compare"]').click();
+    assert($$('.cmp-table thead th').length === 3, 'F12: compare modal compares 2 selected roles');
+    $('[data-act="close-modal"]').click();
+
+    // F11: Pipeline Kanban board tab + move stage
+    $('[data-testid="tab-pipeline"]').click();
+    assert(!!$('[data-testid="kanban-board"]'), 'F11: Pipeline Kanban tab renders');
+    assert(!!$('[data-testid="kcard-' + firstRowId + '"]'), 'F11: staged role appears in Kanban board');
+    $('[data-testid="kmove-right-' + firstRowId + '"]').click();
+    assert(!!$('[data-testid="kcol-final"] [data-testid="kcard-' + firstRowId + '"]'), 'F11: moving card advances stage to Final Round');
+    $('[data-testid="tab-shortlist"]').click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batches 1–2 (Features 1–10)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–3 (Features 1–15)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }
