@@ -124,6 +124,52 @@ class Scan:
                 stats["refreshed"] += 1
         return stats
 
+    _GULF_COUNTRY_MAP = {
+        "emirates-nbd": "United Arab Emirates", "first-abu-dhabi-bank": "United Arab Emirates",
+        "abu-dhabi-commercial-bank": "United Arab Emirates", "dubai-islamic-bank": "United Arab Emirates",
+        "abu-dhabi-islamic-bank": "United Arab Emirates", "mashreq": "United Arab Emirates",
+        "commercial-bank-of-dubai": "United Arab Emirates",
+        "national-bank-of-kuwait": "Kuwait", "boubyan-bank": "Kuwait", "gulf-bank-kuwait": "Kuwait",
+        "qnb": "Qatar", "commercial-bank-qatar": "Qatar", "qib": "Qatar", "doha-bank": "Qatar",
+        "bank-albilad": "Saudi Arabia", "saudi-national-bank": "Saudi Arabia", "al-rajhi-bank": "Saudi Arabia",
+        "riyad-bank": "Saudi Arabia", "saudi-british-bank": "Saudi Arabia", "arab-national-bank": "Saudi Arabia",
+        "ncb-saudi": "Saudi Arabia",
+        "bank-muscat": "Oman", "national-bank-of-oman": "Oman", "sohar-international": "Oman",
+        "bbahrain": "Bahrain", "national-bank-bahrain": "Bahrain", "bahrain-islamic-bank": "Bahrain",
+    }
+
+    _REMOTE_RX = re.compile(r"\b(remote|work from home|wfh|anywhere)\b", re.I)
+    _HYBRID_RX = re.compile(r"\bhybrid\b", re.I)
+
+    @classmethod
+    def detect_work_mode(cls, obj: dict) -> str | None:
+        explicit = (obj.get("work_mode") or "").strip().lower()
+        if explicit in ("remote", "hybrid"):
+            return explicit
+        locs = obj.get("locations") or []
+        text = " ".join([
+            str(obj.get("title") or ""),
+            str(obj.get("location") or ""),
+            " ".join(str(x) for x in locs if x),
+        ])
+        if cls._REMOTE_RX.search(text):
+            return "remote"
+        if cls._HYBRID_RX.search(text):
+            return "hybrid"
+        desc = str(obj.get("description") or obj.get("excerpt") or "")[:1200]
+        if re.search(r"\b(100%\s*remote|fully remote|remote[- ]first|work from home|wfh|remote position|remote role)\b", desc, re.I):
+            return "remote"
+        if re.search(r"\b(hybrid model|hybrid work|hybrid role|hybrid working|days?.{0,10}(in[- ]office|onsite))\b", desc, re.I):
+            return "hybrid"
+        return None
+
+    @staticmethod
+    def _merge_work_mode(a: str | None, b: str | None) -> str | None:
+        rank = {"remote": 2, "hybrid": 1}
+        if rank.get(b, 0) > rank.get(a, 0):
+            return b
+        return a if a in rank else (b if b in rank else None)
+
     # ------------------------------------------------------------ LinkedIn
     def linkedin_queries(self):
         li = self.search["linkedin"]
@@ -131,13 +177,17 @@ class Scan:
         for emp in self.employers["employers"]:
             if emp.get("same_as"):
                 continue
+            loc = self._GULF_COUNTRY_MAP.get(emp["id"], "India") if emp.get("category") == "C" and emp["id"] != "dbs" else "India"
             company.append({"id": f"C{emp['n']:02d}", "kind": "company", "label": emp["name"], "employer_id": emp["id"],
                             "keywords": linkedin.company_keywords(emp["query"], li["company_terms"]),
-                            "location": "India", "max_pages": li["max_pages_company"]})
+                            "location": loc, "max_pages": li["max_pages_company"]})
         for q in li["skill_queries"]:
             for index, location in enumerate(q.get("locations") or ["India"]):
-                skill.append({"id": q["id"] + (chr(97 + index) if q.get("locations") else ""), "kind": "skill", "label": q["label"],
-                              "set": q["set"], "keywords": q["keywords"], "location": location, "max_pages": li["max_pages_skill"]})
+                entry = {"id": q["id"] + (chr(97 + index) if q.get("locations") else ""), "kind": "skill", "label": q["label"],
+                         "set": q["set"], "keywords": q["keywords"], "location": location, "max_pages": li["max_pages_skill"]}
+                if q.get("workplace_type"):
+                    entry["workplace_type"] = str(q["workplace_type"])
+                skill.append(entry)
         company = company[self.args.employer_start:self.args.employer_end]
         skill = skill[self.args.skill_start:self.args.skill_end]
         if self.args.max_queries:
@@ -147,7 +197,7 @@ class Scan:
     def run_linkedin(self, queries, hours, budget):
         seconds, done = int(hours * 3600), 0
         for q in queries:
-            record = {k: q[k] for k in ("id", "kind", "label", "keywords", "location", "mode", "company_names") if k in q}
+            record = {k: q[k] for k in ("id", "kind", "label", "keywords", "location", "mode", "company_names", "workplace_type") if k in q}
             record.update(employer_id=q.get("employer_id"), set=q.get("set"), window_hours=hours)
             if self.guard.aborted or budget.spent:
                 record.update(state="skipped_throttled" if self.guard.aborted else "skipped_budget", returned=0)
@@ -155,7 +205,11 @@ class Scan:
                 continue
             seen_at = now_utc()
             try:
-                result = self.guard.run(lambda q=q: linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget, q.get("company_ids")), budget)
+                def call_search(q=q):
+                    if q.get("workplace_type"):
+                        return linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget, q.get("company_ids"), workplace_type=q["workplace_type"])
+                    return linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget, q.get("company_ids"))
+                result = self.guard.run(call_search, budget)
             except ConnectionError as exc:
                 result = [], {"state": "network_error", "error": str(exc)[:160], "returned": 0}
             if result is None:
@@ -165,7 +219,8 @@ class Scan:
                 record.update(status)
                 for card in cards:
                     estimate = posted_estimate(seen_at, linkedin.card_bounds(card), hours)
-                    self.observe({**card, "platform": "linkedin"}, seen_at, estimate, q["id"], window=hours, assume_india=True,
+                    extra = {"work_mode": "remote"} if q.get("workplace_type") == "2" else {}
+                    self.observe({**card, "platform": "linkedin", **extra}, seen_at, estimate, q["id"], window=hours, assume_india=True,
                                  targeted=q.get("mode") == "company_filter")
                 done += int(status["state"] == "ok")
             self.queries.append(record)
@@ -192,18 +247,93 @@ class Scan:
         return count
 
     # ------------------------------------------------------------ ATS
-    def run_ats(self, budget):
+    @staticmethod
+    def _is_workday_target(emp: dict) -> bool:
+        a = emp.get("ats") or {}
+        return a.get("type") == "workday" or a.get("format") == "workday_sitemap"
+
+    @staticmethod
+    def _round_robin_workday(targets: list[dict]) -> list[dict]:
+        """Interleave Workday targets across clusters (wd1, wd5, wd3, ...) before slicing."""
+        from collections import defaultdict, deque
+
+        buckets: dict[str, deque] = defaultdict(deque)
+        for emp in targets:
+            host = (emp.get("ats") or {}).get("host") or ""
+            if not host and (emp.get("ats") or {}).get("url"):
+                host = urlsplit(emp["ats"]["url"]).netloc
+            key = Http._pace_key(host)
+            buckets[key].append(emp)
+        ordered: list[dict] = []
+        keys = sorted(buckets.keys(), key=lambda k: -len(buckets[k]))
+        while any(buckets[k] for k in keys):
+            for k in keys:
+                if buckets[k]:
+                    ordered.append(buckets[k].popleft())
+        return ordered
+
+    def ats_targets(self) -> list[dict]:
         targets = [e for e in self.employers["employers"] if e.get("ats") and not e.get("same_as")]
         # Discovery only: new sources must not change employer scoring or LinkedIn queries.
         targets.extend(load_json(CONFIG / "gcc_listing_sources.json", []))
+        mode = getattr(self.args, "ats_mode", "all") or "all"
+        if mode == "workday":
+            targets = self._round_robin_workday([e for e in targets if self._is_workday_target(e)])
+        elif mode == "non_workday":
+            targets = [e for e in targets if not self._is_workday_target(e)]
+        start = getattr(self.args, "ats_start", 0) or 0
+        end = getattr(self.args, "ats_end", None)
+        targets = targets[start:end]
         if self.args.max_queries:
             targets = targets[: self.args.max_queries]
-        settings, terms = self.search["ats"], self.search["ats"]["search_terms"]
+        return targets
+
+    def run_ats(self, budget):
+        targets = self.ats_targets()
+        if not targets:
+            return
         import threading
+        settings = dict(self.search["ats"])
+        terms = settings["search_terms"]
         shared_pace = ({}, {}, threading.Lock())
+        breaker_lock = threading.Lock()
+        consec_throttled: dict[str, int] = {}
+        open_clusters: set[str] = set()
+        BREAKER_LIMIT = 4
+
+        def is_breaker_open(host: str) -> bool:
+            key = Http._pace_key(host)
+            if not key.endswith(".myworkdayjobs.com"):
+                return False
+            with breaker_lock:
+                return key in open_clusters
+
+        def record_cluster_outcome(emp: dict, status: dict):
+            if not self._is_workday_target(emp):
+                return
+            host = (emp.get("ats") or {}).get("host") or urlsplit((emp.get("ats") or {}).get("url") or "").netloc
+            key = Http._pace_key(host)
+            if not key.endswith(".myworkdayjobs.com"):
+                return
+            err = str(status.get("error") or "").lower()
+            st = status.get("state")
+            is_throttled = st in ("throttled", "http_429") or "429" in err or "throttled" in err
+            with breaker_lock:
+                if is_throttled:
+                    consec_throttled[key] = consec_throttled.get(key, 0) + 1
+                    if consec_throttled[key] >= BREAKER_LIMIT:
+                        open_clusters.add(key)
+                elif st == "ok":
+                    consec_throttled[key] = 0
+
+        settings["_cluster_breaker"] = is_breaker_open
 
         def work(emp):
-            is_wd = emp["ats"]["type"] == "workday" or emp["ats"].get("format") == "workday_sitemap"
+            is_wd = self._is_workday_target(emp)
+            if is_wd:
+                host = (emp.get("ats") or {}).get("host") or urlsplit((emp.get("ats") or {}).get("url") or "").netloc
+                if is_breaker_open(host):
+                    return emp, [], {"state": "throttled", "error": "cluster_circuit_open", "returned": 0}, now_utc(), 0
             http = Http(
                 min_gap=1.5 if is_wd else 0.25,
                 max_gap=2.3 if is_wd else 0.55,
@@ -213,6 +343,7 @@ class Scan:
             )
             seen_at = now_utc()
             rows, status = ats.scan_employer(http, emp, terms, settings, budget)
+            record_cluster_outcome(emp, status)
             return emp, rows, status, seen_at, http.requests
 
         with ThreadPoolExecutor(max_workers=16) as pool:
@@ -228,6 +359,47 @@ class Scan:
                 for row in rows:
                     self.observe(row, seen_at, ats.posted_from_row(row, seen_at), key, assume_india=True)
                 print(f"   {emp['name'][:30]:30} {emp['ats']['type']:15} {status['state']} {status.get('returned', '')} {status.get('error', '')}", flush=True)
+
+    def write_ats_shard(self, path: Path):
+        payload = {
+            "schema": 1,
+            "started": iso(self.started),
+            "ats_status": self.ats_status,
+            "sources": {k: v for k, v in self.archive["sources"].items() if k.startswith("ats:")},
+            "observations": self.observations,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, default=datetime.isoformat), encoding="utf-8")
+
+    def read_ats_shards(self, pattern: str):
+        directory = Path(pattern)
+        paths = directory.glob("*.json") if directory.is_dir() else map(Path, glob.glob(pattern))
+        seen = set()
+        loaded = 0
+        for path in sorted(paths):
+            shard = json.loads(path.read_text(encoding="utf-8"))
+            if shard.get("schema") != 1:
+                raise ValueError(f"Unsupported ATS shard: {path}")
+            loaded += 1
+            for k, v in (shard.get("ats_status") or {}).items():
+                self.ats_status[k] = v
+            for k, v in (shard.get("sources") or {}).items():
+                cur = self.archive["sources"].setdefault(k, {})
+                if v.get("first_ok") and (not cur.get("first_ok") or v["first_ok"] < cur["first_ok"]):
+                    cur["first_ok"] = v["first_ok"]
+                if v.get("last_ok") and (not cur.get("last_ok") or v["last_ok"] > cur["last_ok"]):
+                    cur["last_ok"] = v["last_ok"]
+            for row in shard.get("observations") or []:
+                key = (row["via"], row["platform"], row["job_id"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                row["seen_at"] = parse_iso(row["seen_at"])
+                if row["estimate"]:
+                    *dates, precision = row["estimate"]
+                    row["estimate"] = (*map(parse_iso, dates), precision)
+                self.observations.append(row)
+        return loaded
 
     # ------------------------------------------------------------ merge
     def _non_root_url(self, url: str) -> str:
@@ -409,6 +581,9 @@ class Scan:
                       "applicants_text", "applicants_n", "detail_at"):
             if dst.get(field) in (None, "") and src.get(field) not in (None, ""):
                 dst[field] = src[field]
+        wm = self._merge_work_mode(dst.get("work_mode"), src.get("work_mode"))
+        if wm:
+            dst["work_mode"] = wm
         dst["reposted"] = bool(dst.get("reposted") or src.get("reposted"))
         if "closed" in dst or "closed" in src:
             dst["closed"] = bool(dst.get("closed")) and bool(src.get("closed"))
@@ -602,6 +777,10 @@ class Scan:
                     self.archive["learned"].setdefault(emp["id"], {})["linkedin_slug"] = obs["company_slug"]
             if obs.get("apply_url"):
                 job["apply_url"] = obs["apply_url"]
+            obs_wm = self.detect_work_mode(obs)
+            merged_wm = self._merge_work_mode(job.get("work_mode"), obs_wm)
+            if merged_wm:
+                job["work_mode"] = merged_wm
             if obs.get("description") and len(obs["description"]) > max(job.get("desc_chars", 0), len(job.get("description") or "")):
                 job["description"] = obs["description"]
 
@@ -671,10 +850,9 @@ class Scan:
 
     # ------------------------------------------------------------ enrich
     def enrich(self, budget):
-        """Read LinkedIn descriptions for the most promising unread roles."""
+        """Read LinkedIn descriptions for the most promising unread roles (including analyst_level & near-threshold)."""
         candidates = []
-        # Roles seen in this run, plus recent ones from earlier runs that were published on their title alone.
-        recent = self.windows["secondary_hours"]
+        recent = self.windows["retain_days"] * 24
         for key, job in self.archive["jobs"].items():
             if key not in self.touched:
                 seen = self.best_posted(job)
@@ -688,19 +866,30 @@ class Scan:
             best = self.best_posted(job)
             age = age_hours(parse_iso(best["posted_at"]), self.started) if best else None
             probe = self.scorer.score(dict(job), age)
-            stale = age is None or age > self.windows["primary_hours"]
+            stale_7d = age is None or age > 168
             if probe["excluded"] == "pending_description":
-                candidates.append((stale, -40, key, li["job_id"]))
+                candidates.append((0, stale_7d, -40, key, li["job_id"]))
                 continue
-            if not probe["score"] or probe["excluded"] in ("non_india", "junior", "low_experience", "analyst_level", "other_risk", "engineering", "operations", "non_analytical", "junior_grade", "irrelevant"):
+            if not probe["score"] or probe["excluded"] in (
+                "non_india", "junior", "low_experience", "engineering",
+                "non_analytical", "junior_grade", "irrelevant", "no_analytical_context",
+            ):
                 continue
-            if probe["score"]["role"] < 16:
-                continue
-            candidates.append((stale, -probe["score"]["base"], key, li["job_id"]))
+            base = probe["score"]["base"]
+            if probe["excluded"] is None:
+                candidates.append((0, stale_7d, -base, key, li["job_id"]))
+            elif probe["excluded"] == "below_threshold" and base >= 45:
+                candidates.append((0, stale_7d, -base, key, li["job_id"]))
+            elif probe["excluded"] == "analyst_level":
+                sen = probe["score"].get("seniority_label") or ""
+                bucket = 1 if sen in ("Senior Analyst / Consultant", "Not stated") else 2
+                candidates.append((bucket, stale_7d, -base, key, li["job_id"]))
+            elif probe["excluded"] == "below_threshold" and base >= 35:
+                candidates.append((2, stale_7d, -base, key, li["job_id"]))
         candidates.sort()
         limit = max(0, self.args.max_details - self.details["read"])
         read = failed = 0
-        for _, _, key, job_id in candidates[:limit]:
+        for _, _, _, key, job_id in candidates[:limit]:
             if budget.spent or self.detail_guard.aborted:
                 break
             detail = self.detail_guard.run(lambda job_id=job_id: linkedin.fetch_detail(self.li_http, job_id), budget)
@@ -713,6 +902,9 @@ class Scan:
                           "applicants_text", "applicants_n", "apply_url", "closed"):
                 if detail.get(field) not in (None, ""):
                     job[field] = detail[field][:8000] if field == "description" else detail[field]
+            wm = self._merge_work_mode(job.get("work_mode"), self.detect_work_mode(job))
+            if wm:
+                job["work_mode"] = wm
             if detail.get("reposted"):
                 job["reposted"] = True
             read += 1
@@ -766,7 +958,7 @@ class Scan:
                 "posted_source": best["platform"] if best else None, "posted_text": best.get("posted_text") if best else None,
                 "first_seen": job["first_seen"], "last_seen": job["last_seen"], "in_latest_scan": job["id"] in getattr(self, "touched", set()),
                 "platforms": platforms, "ats_only": ats_only, "new_to_source": new_to_source,
-                "reposted": is_reposted,
+                "reposted": is_reposted, "work_mode": self.detect_work_mode(job),
                 "sources": [{"platform": s["platform"], "url": s["url"], "posted_text": s.get("posted_text"), "via": s["via"]}
                             for s in job["sources"].values()],
                 "apply_url": job.get("apply_url"), "applicants_text": job.get("applicants_text"), "applicants_n": job.get("applicants_n"),
@@ -912,8 +1104,15 @@ class Scan:
                     save_json(DATA / "jobs.json", {"generated_at": None, "jobs": []})
             return
 
+        if getattr(args, "ats_shard_out", None):
+            with Budget(args.ats_minutes * 60) as ats_budget:
+                self.run_ats(ats_budget)
+            self.write_ats_shard(args.ats_shard_out)
+            return
+
         company, skill = self.linkedin_queries()
-        primary, secondary = self.windows["primary_hours"], self.windows["secondary_hours"]
+        primary = float(getattr(args, "window_hours", None) or self.windows["primary_hours"])
+        secondary = self.windows["secondary_hours"]
         li_budget = Budget(args.linkedin_minutes * 60)
         detail_budget = Budget(args.detail_minutes * 60)
 
@@ -971,10 +1170,16 @@ class Scan:
         self.close(p3, "ok" if nk["state"] == "ok" else "manual", **{("source_state" if k == "state" else k): v for k, v in nk.items()})
 
         p4 = self.phase(4, "Career-portal (ATS) checks")
-        with Budget(args.ats_minutes * 60) as ats_budget:
-            self.run_ats(ats_budget)
-        ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
-        self.close(p4, "ok" if ok == len(self.ats_status) else "partial" if ok else "failed", portals=len(self.ats_status), responded=ok)
+        if getattr(args, "ats_shards_in", None):
+            shards_loaded = self.read_ats_shards(args.ats_shards_in)
+            ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
+            self.close(p4, "ok" if self.ats_status and ok == len(self.ats_status) else "partial" if ok else "failed",
+                       portals=len(self.ats_status), responded=ok, shards=shards_loaded)
+        else:
+            with Budget(args.ats_minutes * 60) as ats_budget:
+                self.run_ats(ats_budget)
+            ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
+            self.close(p4, "ok" if ok == len(self.ats_status) else "partial" if ok else "failed", portals=len(self.ats_status), responded=ok)
 
         p5 = self.phase(5, "Deduplication, enrichment and ranking")
         touched = self.merge()
@@ -1003,23 +1208,32 @@ def main():
     parser.add_argument("--init", action="store_true", help="write site config and an empty state without scanning")
     parser.add_argument("--rescore", action="store_true", help="re-apply scoring to the archive without any network calls")
     parser.add_argument("--max-queries", type=int, default=0, help="limit queries per phase (smoke test")
-    parser.add_argument("--max-details", type=int, default=int(os.environ.get("MAX_DETAILS", 220)))
+    parser.add_argument("--max-details", type=int, default=int(os.environ.get("MAX_DETAILS", 450)))
     parser.add_argument("--no-secondary", action="store_true")
+    parser.add_argument("--window-hours", type=float, default=None, help="override LinkedIn primary lookback window in hours")
     parser.add_argument("--linkedin-minutes", type=float, default=float(os.environ.get("LINKEDIN_MINUTES", 40)))
-    parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 15)))
+    parser.add_argument("--detail-minutes", type=float, default=float(os.environ.get("DETAIL_MINUTES", 22)))
     parser.add_argument("--ats-minutes", type=float, default=float(os.environ.get("ATS_MINUTES", 20)))
+    parser.add_argument("--ats-mode", choices=("all", "workday", "non_workday"), default="all")
+    parser.add_argument("--ats-start", type=int, default=0)
+    parser.add_argument("--ats-end", type=int, default=None)
     for kind in ("employer", "skill"):
         parser.add_argument(f"--{kind}-start", type=int, default=0, help="inclusive index")
         parser.add_argument(f"--{kind}-end", type=int, default=None, help="exclusive index")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--linkedin-shard-out", type=Path)
     modes.add_argument("--linkedin-shards-in", metavar="GLOB_OR_DIR")
+    ats_modes = parser.add_mutually_exclusive_group()
+    ats_modes.add_argument("--ats-shard-out", type=Path)
+    ats_modes.add_argument("--ats-shards-in", metavar="GLOB_OR_DIR")
     args = parser.parse_args()
     for kind in ("employer", "skill"):
         start, end = getattr(args, f"{kind}_start"), getattr(args, f"{kind}_end")
         if start < 0 or (end is not None and end < start):
             parser.error(f"{kind} range must satisfy 0 <= start <= end")
-    if (args.linkedin_shard_out or args.linkedin_shards_in) and (args.init or args.rescore):
+    if args.ats_start < 0 or (args.ats_end is not None and args.ats_end < args.ats_start):
+        parser.error("ats range must satisfy 0 <= start <= end")
+    if (args.linkedin_shard_out or args.linkedin_shards_in or args.ats_shard_out or args.ats_shards_in) and (args.init or args.rescore):
         parser.error("shard modes cannot be combined with --init or --rescore")
     Scan(args).run()
 

@@ -158,6 +158,8 @@ td.num, th.num { text-align: right; }
 .mono { font-family: var(--mono); font-size: var(--text-xs); overflow-wrap: anywhere; }
 tr.dim td { opacity: .55; }
 .more { display: flex; justify-content: center; padding: var(--s4); }
+.pager { flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.pager select { min-height: 32px; font-size: var(--text-xs); }
 .empty { padding: var(--s10) var(--s6); text-align: center; color: var(--muted); }
 .empty h3 { color: var(--text); font-size: var(--text-lg); margin-bottom: var(--s2); }
 .empty .btn { margin-top: var(--s4); }

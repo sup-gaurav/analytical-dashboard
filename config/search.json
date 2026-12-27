@@ -10,9 +10,9 @@
       "insights",
       "business analyst"
     ],
-    "max_pages_company": 2,
+    "max_pages_company": 3,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
-    "max_pages_skill": 4,
+    "max_pages_skill": 8,
     "skill_queries": [
       {"id": "S01", "set": "Leadership analytics", "label": "VP / Head of Analytics", "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
       {"id": "S02", "set": "Leadership analytics", "label": "Director of Analytics / BI", "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
@@ -28,14 +28,25 @@
       {"id": "S12", "set": "Specialized leadership", "label": "Decision Analytics Lead / Dir", "keywords": "(\"Decision Analytics\" OR \"Analytics Consultant\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\" OR \"Principal\")"},
       {"id": "S13", "set": "Specialized leadership", "label": "Insights & Reporting Head / Dir", "keywords": "(\"Insights\" OR \"Reporting\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\") AND \"Analytics\""},
       {"id": "S14", "set": "Specialized leadership", "label": "Marketing & Product Analytics Lead", "keywords": "(\"Marketing Analytics\" OR \"Product Analytics\" OR \"Customer Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"Senior Manager\" OR \"Lead\")"},
-      {"id": "S15", "set": "Specialized leadership", "label": "Operations & Strategy Analytics Lead", "keywords": "(\"Operations Analytics\" OR \"Strategy Analytics\" OR \"Commercial Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\")"}
+      {"id": "S15", "set": "Specialized leadership", "label": "Operations & Strategy Analytics Lead", "keywords": "(\"Operations Analytics\" OR \"Strategy Analytics\" OR \"Commercial Analytics\") AND (\"Director\" OR \"Head\" OR \"VP\" OR \"AVP\" OR \"Senior Manager\")"},
+      {"id": "S16", "set": "Remote India", "label": "Remote VP / Director / Head of Analytics", "workplace_type": "2", "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
+      {"id": "S17", "set": "Remote India", "label": "Remote AVP / Senior Manager Analytics", "workplace_type": "2", "keywords": "(\"AVP\" OR \"Associate Director\" OR \"Senior Manager\" OR \"Group Manager\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
+      {"id": "S18", "set": "Remote India", "label": "Remote Analytics Manager / Lead", "workplace_type": "2", "keywords": "(\"Analytics Manager\" OR \"Analytics Lead\" OR \"BI Manager\" OR \"Data Science Manager\") AND (\"SQL\" OR \"Python\" OR \"SAS\" OR \"Excel\")"},
+      {"id": "S19", "set": "Remote India", "label": "Remote SAS Analytics (Senior)", "workplace_type": "2", "keywords": "\"SAS\" AND (\"Analytics\" OR \"Analyst\" OR \"Reporting\" OR \"BI\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Senior\")"},
+      {"id": "S20", "set": "Remote India", "label": "Remote Python + SQL + Excel (Senior)", "workplace_type": "2", "keywords": "\"Python\" AND \"SQL\" AND (\"Excel\" OR \"Advanced Excel\" OR \"Power BI\" OR \"Tableau\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"Senior\")"},
+      {"id": "S21", "set": "Remote India", "label": "Remote Insights / Reporting / Decision Analytics", "workplace_type": "2", "keywords": "(\"Insights\" OR \"Reporting\" OR \"Decision Analytics\" OR \"Product Analytics\" OR \"Marketing Analytics\") AND (\"Manager\" OR \"Lead\" OR \"Head\" OR \"Director\")"},
+      {"id": "S22", "set": "Priority tech stack", "label": "SAS + SQL / Python (Broad India)", "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Analytics\" OR \"Data Analyst\" OR \"Business Analyst\" OR \"Reporting\")"},
+      {"id": "S23", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC VP / Director / Head of Analytics", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
+      {"id": "S24", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC Analytics Manager / Senior Manager / AVP", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"Analytics Manager\" OR \"Senior Manager\" OR \"AVP\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"Analytics\" OR \"BI\" OR \"Data\")"},
+      {"id": "S25", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC SAS / Python / SQL Analytics (Senior)", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")"}
     ]
   },
   "ats": {
     "search_terms": ["data analyst", "business analyst", "analytics", "reporting analyst", "insights analyst"],
     "workday_terms": ["analyst", "analytics"],
-    "max_pages": 1,
-    "max_details_per_employer": 2
+    "ats_terms": ["analyst", "analytics", "business intelligence", "data science", "reporting", "insights"],
+    "max_pages": 2,
+    "max_details_per_employer": 12
   },
   "naukri": {
     "skill_searches": [

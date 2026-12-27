@@ -486,7 +486,7 @@ class PipelineTests(unittest.TestCase):
         (linkedin.search, linkedin.fetch_detail, ats.scan_employer, naukri.canary, pipeline.now_utc, linkedin.resolve_company_ids) = self.orig
 
     def run_scan(self, cards_by_query, ats_rows=None, argv=("--max-details", "20"), warm_cache=True):
-        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None):
+        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None, workplace_type=None):
             haystack = keywords + " | " + " ".join(company_ids or [])
             for needle, cards in cards_by_query.items():
                 if needle in haystack:
@@ -913,6 +913,244 @@ class PipelineTests(unittest.TestCase):
         digest.write_digest(sample_jobs, st, SCORING, now)
         dig = json.loads((Path(os.environ["CRJS_DATA_DIR"]) / "digest.json").read_text())
         self.assertEqual(dig["ids"], ["fresh-mid", "repost-hi"])
+
+    def test_is_target_location_and_remote_geo(self):
+        from scanner import remote_feeds
+
+        for good in ("Bengaluru, India", "Dubai, UAE", "Riyadh, Saudi Arabia", "Remote, Worldwide",
+                     "Anywhere", "Remote - APAC", "Remote", "India / Global Remote"):
+            with self.subTest(good=good):
+                self.assertTrue(ats.is_target_location(good, allow_global_remote=True))
+        for bad in ("Indianapolis, IN", "Remote - US", "Remote - United States", "Remote - UK only",
+                    "Remote - Europe", "Remote (Canada)", "Remote - LATAM", "EMEA Remote", "San Francisco, CA"):
+            with self.subTest(bad=bad):
+                self.assertFalse(ats.is_target_location(bad, allow_global_remote=True))
+        self.assertTrue(remote_feeds.is_eligible_remote_geo("Worldwide", ["India"]))
+        self.assertTrue(remote_feeds.is_eligible_remote_geo("Worldwide", ["Worldwide"]))
+        self.assertTrue(remote_feeds.is_eligible_remote_geo("Dubai, UAE", ["United Arab Emirates"]))
+        self.assertFalse(remote_feeds.is_eligible_remote_geo("Remote", ["United States"]))
+        self.assertFalse(remote_feeds.is_eligible_remote_geo("Remote - UK", None))
+        self.assertFalse(remote_feeds.is_eligible_remote_geo("Remote - EMEA", None))
+
+    def test_remote_feeds_parsing(self):
+        from scanner import remote_feeds
+
+        class Resp:
+            def __init__(self, status_code=200, payload=None, text="", content=b""):
+                self.status_code, self._payload, self.text = status_code, payload, text
+                self.content = content or text.encode("utf-8")
+
+            def json(self):
+                return self._payload
+
+        class FakeHttp:
+            def __init__(self, fn):
+                self.fn = fn
+
+            def get(self, url, **kw):
+                return self.fn(url, kw.get("params") or {})
+
+        # Himalayas
+        him_payload = {"jobs": [
+            {"title": "Head of Analytics", "companyName": "Acme", "guid": "g1", "applicationLink": "https://him/1",
+             "locationRestrictions": ["India"], "description": "<p>SAS Python SQL</p>", "pubDate": 1798000000},
+            {"title": "Head of Analytics", "companyName": "USCo", "guid": "g2", "applicationLink": "https://him/2",
+             "locationRestrictions": ["United States"], "description": "<p>SQL</p>", "pubDate": 1798000000},
+        ]}
+        rows, st = remote_feeds.himalayas(FakeHttp(lambda u, p: Resp(payload=him_payload)), {"name": "Himalayas"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["work_mode"], rows[0]["platform"]), ("ok", 1, "remote", "himalayas"))
+
+        # Remotive
+        rem_payload = {"jobs": [
+            {"id": 11, "title": "Director of Data Analytics", "company_name": "GlobCo", "url": "https://rem/11",
+             "candidate_required_location": "Worldwide", "description": "<p>Python SQL</p>", "publication_date": "2026-12-25T10:00:00"},
+            {"id": 12, "title": "Director of Analytics", "company_name": "EuCo", "url": "https://rem/12",
+             "candidate_required_location": "Europe Only", "description": "<p>SQL</p>", "publication_date": "2026-12-25T10:00:00"},
+        ]}
+        rows, st = remote_feeds.remotive(FakeHttp(lambda u, p: Resp(payload=rem_payload)), {"name": "Remotive"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["platform"]), ("ok", 1, "remotive"))
+
+        # Jobicy
+        jbc_payload = {"jobs": [
+            {"id": 21, "jobTitle": "VP Analytics &amp; Insights", "companyName": "DataCorp", "url": "https://jbc/21",
+             "jobGeo": "APAC", "jobDescription": "<p>SAS SQL</p>", "pubDate": "2026-12-25 12:00:00"},
+            {"id": 22, "jobTitle": "VP Analytics", "companyName": "UkCorp", "url": "https://jbc/22",
+             "jobGeo": "UK", "jobDescription": "<p>SQL</p>", "pubDate": "2026-12-25 12:00:00"},
+        ]}
+        rows, st = remote_feeds.jobicy(FakeHttp(lambda u, p: Resp(payload=jbc_payload)), {"name": "Jobicy"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["title"]), ("ok", 1, "VP Analytics & Insights"))
+
+        # WeWorkRemotely RSS
+        rss = """<rss><channel>
+        <item><title>Globex: Senior Manager Analytics</title><region>Anywhere in the World</region><link>https://wwr/1</link><guid>wwr1</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate><description>&lt;p&gt;SQL Python&lt;/p&gt;</description></item>
+        <item><title>USInc: Director Analytics</title><region>USA Only</region><link>https://wwr/2</link><guid>wwr2</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +0000</pubDate><description>&lt;p&gt;SQL&lt;/p&gt;</description></item>
+        </channel></rss>"""
+        rows, st = remote_feeds.weworkremotely(FakeHttp(lambda u, p: Resp(text=rss)), {"name": "WWR"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["company"]), ("ok", 1, "Globex"))
+
+        # RemoteOK
+        rok_payload = [{"legal": "notice"}, {"id": "31", "position": "Analytics Lead", "company": "ROK", "url": "https://rok/31", "location": "Worldwide", "description": "Python SQL", "epoch": 1798000000}]
+        rows, st = remote_feeds.remoteok(FakeHttp(lambda u, p: Resp(payload=rok_payload)), {"name": "RemoteOK"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["platform"]), ("ok", 1, "remoteok"))
+
+        # WorkingNomads
+        wn_payload = [{"title": "Lead Data Analyst", "company_name": "WNCo", "url": "https://wn/1", "location": "Anywhere", "description": "SQL Excel", "pub_date": "2026-12-25T08:00:00"}]
+        rows, st = remote_feeds.workingnomads(FakeHttp(lambda u, p: Resp(payload=wn_payload)), {"name": "WN"}, {}, [], {}, common.Budget(30))
+        self.assertEqual((st, len(rows), rows[0]["platform"]), ("ok", 1, "workingnomads"))
+
+    def test_workday_html_waf_returns_throttled_cleanly(self):
+        class HtmlResp:
+            status_code = 200
+            text = "<html>Access Denied</html>"
+
+            def json(self):
+                raise ValueError("Expecting value")
+
+        class FakeHttp:
+            requests = 0
+
+            def post(self, url, **kw):
+                return HtmlResp()
+
+            def get(self, url, **kw):
+                return HtmlResp()
+
+        emp = {"name": "TestWD", "ats": {"type": "workday", "host": "test.wd1.myworkdayjobs.com", "site": "Jobs"}}
+        rows, status = ats.scan_employer(FakeHttp(), emp, ["analytics"], {"max_pages": 1}, common.Budget(30))
+        self.assertEqual((rows, status["state"]), ([], "throttled"))
+
+    def test_smartrecruiters_eightfold_oracle_enrichment(self):
+        class Resp:
+            def __init__(self, payload, status_code=200):
+                self._p, self.status_code = payload, status_code
+
+            def json(self):
+                return self._p
+
+        class SRHttp:
+            def get(self, url, **kw):
+                if url.endswith("/sr1"):
+                    return Resp({"jobAd": {"sections": {"jobDescription": {"text": "<p>10+ years SAS Python SQL</p>"}}}})
+                return Resp({"content": [{"id": "sr1", "name": "Head of Analytics", "location": {"city": "Hyderabad", "remote": True}, "releasedDate": "2026-12-25T00:00:00Z"}]})
+
+        sr_rows, sr_st = ats.smartrecruiters(SRHttp(), {"name": "Wise"}, {"company": "Wise"}, [], {"ats_terms": ["analytics"], "max_details_per_employer": 5}, common.Budget(30))
+        self.assertEqual((sr_st, len(sr_rows), sr_rows[0]["work_mode"]), ("ok", 1, "remote"))
+        self.assertIn("SAS Python SQL", sr_rows[0]["description"])
+
+        class EFHttp:
+            def get(self, url, **kw):
+                if "position_details" in url:
+                    return Resp({"data": {"jobDescription": "<p>10+ years Python SQL</p>"}})
+                return Resp({"data": {"positions": [{"id": 77, "name": "Director Analytics", "locations": ["Bengaluru, India"], "postedTs": 1798000000}]}})
+
+        ef_rows, ef_st = ats.eightfold(EFHttp(), {"name": "PayPal"}, {"host": "paypal.eightfold.ai", "domain": "paypal.com", "api": "pcsx"}, [], {"ats_terms": ["analytics"], "max_details_per_employer": 5}, common.Budget(30))
+        self.assertEqual((ef_st, len(ef_rows)), ("ok", 1))
+        self.assertIn("Python SQL", ef_rows[0]["description"])
+
+        class OraHttp:
+            def get(self, url, **kw):
+                if url.endswith("/901"):
+                    return Resp({"ExternalDescriptionStr": "<p>12+ years SAS SQL Advanced Excel</p>"})
+                return Resp({"items": [{"requisitionList": [{"Id": "901", "Title": "VP Analytics", "PrimaryLocation": "Dubai, UAE", "PrimaryLocationCountry": "AE", "PostedDate": "2026-12-25", "ShortDescriptionStr": "Short"}]}]})
+
+        ora_rows, ora_st = ats.oracle(OraHttp(), {"name": "ENBD"}, {"host": "https://ora.example", "site": "CX_1"}, [], {"ats_terms": ["analytics"], "max_details_per_employer": 5}, common.Budget(30))
+        self.assertEqual((ora_st, len(ora_rows)), ("ok", 1))
+        self.assertIn("SAS SQL", ora_rows[0]["description"])
+
+    def test_enrich_reads_unread_analyst_level_and_below_threshold(self):
+        import argparse
+
+        scan = pipeline.Scan(argparse.Namespace(
+            init=False, rescore=False, max_queries=0, max_details=10, no_secondary=True,
+            linkedin_minutes=1, detail_minutes=1, ats_minutes=1, window_hours=None,
+            employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+            linkedin_shard_out=None, linkedin_shards_in=None,
+            ats_mode="all", ats_start=0, ats_end=None, ats_shard_out=None, ats_shards_in=None,
+        ))
+        now_iso = common.iso(scan.started - timedelta(hours=2))
+        scan.archive["jobs"] = {
+            "a1": {
+                "id": "a1", "title": "Senior Data Analyst", "company": "Barclays",
+                "location": "Mumbai, India", "first_seen": now_iso, "last_seen": now_iso, "assume_india": True,
+                "sources": {"linkedin:a1": {"platform": "linkedin", "job_id": "a1", "url": "https://www.linkedin.com/jobs/view/1", "posted_at": now_iso, "precision": "hour", "via": []}},
+            },
+            "b1": {
+                "id": "b1", "title": "Senior Manager - Analytics", "company": "SomeTech",
+                "location": "Bengaluru, India", "first_seen": now_iso, "last_seen": now_iso, "assume_india": True,
+                "sources": {"linkedin:b1": {"platform": "linkedin", "job_id": "b1", "url": "https://www.linkedin.com/jobs/view/2", "posted_at": now_iso, "precision": "hour", "via": []}},
+            },
+        }
+        scan.touched = {"a1", "b1"}
+        seen_ids = []
+
+        def fake_detail(http, jid):
+            seen_ids.append(jid)
+            return {"description": RICH}
+
+        with patch.object(linkedin, "fetch_detail", side_effect=fake_detail):
+            detail = scan.enrich(common.Budget(30))
+        self.assertEqual(detail["read"], 2)
+        self.assertEqual(set(seen_ids), {"a1", "b1"})
+
+    def test_ats_shard_roundtrip_and_round_robin_workday(self):
+        import argparse
+
+        wd_list = [
+            {"id": "a", "ats": {"type": "workday", "host": "a.wd1.myworkdayjobs.com"}},
+            {"id": "b", "ats": {"type": "workday", "host": "b.wd1.myworkdayjobs.com"}},
+            {"id": "c", "ats": {"type": "workday", "host": "c.wd5.myworkdayjobs.com"}},
+            {"id": "d", "ats": {"type": "workday", "host": "d.wd3.myworkdayjobs.com"}},
+        ]
+        rr = pipeline.Scan._round_robin_workday(wd_list)
+        # First 3 entries must span 3 distinct clusters
+        self.assertEqual({e["ats"]["host"].split(".")[1] for e in rr[:3]}, {"wd1", "wd5", "wd3"})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            shard_path = Path(tmp) / "ats-1.json"
+            s1 = pipeline.Scan(argparse.Namespace(
+                init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+                linkedin_minutes=1, detail_minutes=1, ats_minutes=1, window_hours=None,
+                employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+                linkedin_shard_out=None, linkedin_shards_in=None,
+                ats_mode="non_workday", ats_start=0, ats_end=1, ats_shard_out=shard_path, ats_shards_in=None,
+            ))
+            s1.ats_status["demo"] = {"state": "ok", "returned": 1, "name": "Demo", "type": "greenhouse"}
+            s1.archive["sources"]["ats:demo"] = {"first_ok": common.iso(s1.started), "last_ok": common.iso(s1.started)}
+            s1.observe({"company": "Demo", "title": "VP Analytics", "location": "Mumbai, India", "url": "https://x/1", "job_id": "1", "platform": "greenhouse", "work_mode": "remote"}, s1.started, None, "ats:demo", assume_india=True)
+            s1.write_ats_shard(shard_path)
+
+            s2 = pipeline.Scan(argparse.Namespace(
+                init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+                linkedin_minutes=1, detail_minutes=1, ats_minutes=1, window_hours=None,
+                employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+                linkedin_shard_out=None, linkedin_shards_in=None,
+                ats_mode="all", ats_start=0, ats_end=None, ats_shard_out=None, ats_shards_in=tmp,
+            ))
+            loaded = s2.read_ats_shards(tmp)
+            self.assertEqual(loaded, 1)
+            self.assertEqual(s2.ats_status["demo"]["state"], "ok")
+            self.assertEqual(len(s2.observations), 1)
+            self.assertEqual(s2.observations[0]["work_mode"], "remote")
+
+    def test_gulf_employers_map_to_gulf_locations(self):
+        import argparse
+
+        s = pipeline.Scan(argparse.Namespace(
+            init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True,
+            linkedin_minutes=1, detail_minutes=1, ats_minutes=1, window_hours=None,
+            employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+            linkedin_shard_out=None, linkedin_shards_in=None,
+            ats_mode="all", ats_start=0, ats_end=None, ats_shard_out=None, ats_shards_in=None,
+        ))
+        company, skill = s.linkedin_queries()
+        by_id = {q["employer_id"]: q["location"] for q in company}
+        self.assertEqual(by_id["emirates-nbd"], "United Arab Emirates")
+        self.assertEqual(by_id["al-rajhi-bank"], "Saudi Arabia")
+        self.assertEqual(by_id["qnb"], "Qatar")
+        self.assertEqual(by_id["dbs"], "India")
+        s16 = next(q for q in skill if q["id"] == "S16")
+        self.assertEqual(s16["workplace_type"], "2")
+        self.assertTrue(any(q["id"] == "S23a" and q["location"] == "United Arab Emirates" for q in skill))
 
 
 if __name__ == "__main__":

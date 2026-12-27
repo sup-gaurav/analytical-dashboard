@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reachability filters, sorts, and pagination regression</title>
+<body>
+<a id="skip-link" href="#main">Skip</a>
+<div id="scan-state"></div><button id="btn-refresh"><span></span><span>Refresh</span></button>
+<button id="btn-theme"></button><nav id="tabs"></nav><main id="main"></main>
+<dialog id="drawer"></dialog><dialog id="modal"></dialog><div id="toast"></div>
+<pre id="test-result">RUNNING</pre>
+<script>
+(async () => {
+  const output = document.querySelector('#test-result');
+  window.addEventListener('error', e => { output.textContent = 'FAIL: ' + e.message; });
+  try {
+    const now = Date.now();
+    const isoAgo = h => new Date(now - h * 3600e3).toISOString();
+    const mk = (i, ov = {}) => ({
+      id: `rf-${i}`, role_key: `co-${i}|role-${i}`, alt_ids: [],
+      title: `Analytics Lead ${i}`, company: i % 2 === 0 ? 'Alpha Bank' : 'Zeta Corp',
+      employer_id: i % 2 === 0 ? 'barclays' : null, category: i % 2 === 0 ? 'A' : null, tier: i % 2 === 0 ? 'A2' : null,
+      location: i % 3 === 0 ? 'Remote, India' : 'Mumbai, India',
+      locations: [i % 3 === 0 ? 'Remote, India' : 'Mumbai, India'],
+      city: i % 3 === 0 ? 'Remote / hybrid' : 'Mumbai', cities: [i % 3 === 0 ? 'Remote / hybrid' : 'Mumbai'],
+      city_group: i % 3 === 0 ? 'remote' : 'primary',
+      work_mode: i % 3 === 0 ? 'remote' : (i === 5 ? 'hybrid' : null),
+      posted_at: isoAgo(i + 2), original_posted_at: isoAgo(i + 2), precision: 'hour',
+      posted_source: i % 4 === 0 ? 'himalayas' : 'linkedin', posted_text: `${i + 2}h ago`,
+      first_seen: isoAgo(i + 2), last_seen: isoAgo(0.1), in_latest_scan: true,
+      platforms: [i % 4 === 0 ? 'himalayas' : 'linkedin'], ats_only: false, reposted: false,
+      sources: [{platform: i % 4 === 0 ? 'himalayas' : 'linkedin', url: `https://example.com/j/${i}`, via: []}],
+      score: {total: 65 + (i % 25), base: 60 + (i % 20), cap: 100, role: 28, skills: 15, employer: 10, seniority: 14, location: 5, fresh: 5, penalty: 0, role_class: 'Core', seniority_label: i === 2 ? 'VP / Director / Head' : 'Senior Manager / Lead', title_only: false},
+      matched: {sas: i === 3 ? ['SAS'] : [], core_stack: i === 3 ? ['Python', 'SQL', 'Advanced Excel'] : ['SQL'], bi_domain: []},
+      penalized: [], exp_years: {min: i === 4 ? 12 : 8, max: null, text: i === 4 ? '12+ yrs' : '8+ yrs'},
+      excluded: null, band: (65 + (i % 25)) >= 75 ? 'Tier 2' : 'Tier 3', closed: false,
+      applicants_n: 10 + i, applicants_text: `${10 + i} applicants`, excerpt: 'Analytics role.', desc_chars: 250,
+      ...ov,
+    });
+    // 65 jobs spanning > 14d (one at 200h = 8.3d)
+    const jobs = Array.from({length: 65}, (_, i) => mk(i, i === 64 ? {posted_at: isoAgo(200), original_posted_at: isoAgo(200), company: 'AAA First Co'} : {}));
+    const cfg = await (await fetch('../../site/data/config.json')).json();
+    const status = {state: 'complete', secondary_window_used: true, finished: new Date().toISOString(), sources: {}, funnel: {}};
+    localStorage.removeItem('crjs.marks');
+    localStorage.removeItem('crjs.mark_fps');
+    window.fetch = async url => ({ok: true, json: async () => String(url).includes('config.json') ? cfg : String(url).includes('status.json') ? status : String(url).includes('jobs.json') ? {jobs} : {workflow_runs: []}});
+    const app = document.createElement('script'); app.src = '../../site/app.js';
+    await new Promise((resolve, reject) => { app.onload = resolve; app.onerror = reject; document.body.appendChild(app); });
+    for (let i = 0; i < 100 && !document.querySelector('[data-testid="table-roles"]'); i++) await new Promise(r => setTimeout(r, 10));
+
+    const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+    let count = 0;
+    const assert = (v, m) => { if (!v) throw Error(m); count++; };
+
+    // 1. Default window is All (0), NOT narrowed to 72h by secondary_window_used
+    assert($('[data-testid="filter-window-0"]').getAttribute('aria-pressed') === 'true', 'default window must be All');
+    assert($('[data-testid="text-count"]').textContent.startsWith('65 shown'), 'all 65 active jobs counted');
+    assert($$('tbody tr').length === 50, 'initial page size is 50');
+
+    // 2. Remote/Hybrid KPI & filter + badge
+    assert(Number($('[data-testid="kpi-2"] .v').textContent) === 23, 'Remote/Hybrid KPI counts 22 remote + 1 hybrid');
+    $('[data-testid="toggle-remote"]').click();
+    assert($('[data-testid="text-count"]').textContent.startsWith('23 shown'), 'Remote/Hybrid toggle filters to 23');
+    assert($$('[data-testid="badge-workmode"]').length > 0, 'work mode badge displayed');
+    $('[data-testid="toggle-remote"]').click();
+
+    // 3. Priority stack skill chip (SAS)
+    $('[data-testid="filter-skill-sas"]').click();
+    assert($('[data-testid="text-count"]').textContent.startsWith('1 shown'), 'SAS chip filters to 1 job');
+    assert(!!$('[data-testid="row-role-rf-3"]'), 'rf-3 matched SAS');
+    $('[data-testid="filter-skill-sas"]').click();
+
+    // 4. Seniority filter dropdown
+    let senSel = $('[data-testid="filter-seniority"]');
+    senSel.value = 'VP / Director / Head';
+    senSel.dispatchEvent(new Event('change', {bubbles: true}));
+    assert($('[data-testid="text-count"]').textContent.startsWith('1 shown'), 'Seniority filter isolates VP/Director');
+    assert(!!$('[data-testid="row-role-rf-2"]'), 'rf-2 matched VP/Director');
+    senSel = $('[data-testid="filter-seniority"]');
+    senSel.value = '';
+    senSel.dispatchEvent(new Event('change', {bubbles: true}));
+
+    // 5. All 7 sort modes work cleanly
+    const sortChecks = [
+      ['stack', 'rf-3'],
+      ['seniority', 'rf-2'],
+      ['experience', 'rf-4'],
+      ['company', 'rf-64'],
+      ['score', 'rf-19'],
+      ['applicants', 'rf-0'],
+      ['posted', 'rf-0'],
+    ];
+    for (const [mode, expectedFirst] of sortChecks) {
+      const sel = $('[data-testid="select-sort"]');
+      sel.value = mode;
+      sel.dispatchEvent(new Event('change', {bubbles: true}));
+      const firstRow = $('tbody tr')?.getAttribute('data-testid');
+      assert(firstRow === `row-role-${expectedFirst}`, `sort=${mode} expected ${expectedFirst}, got ${firstRow}`);
+    }
+
+    // 6. Pagination Next / Prev & Page-size All
+    $('[data-testid="button-page-next"]').click();
+    assert($('[data-testid="text-page"]').textContent === 'Page 2 of 2', 'page 2 indicator');
+    assert($$('tbody tr').length === 15, 'page 2 shows remaining 15 rows');
+    $('[data-testid="button-page-prev"]').click();
+    assert($('[data-testid="text-page"]').textContent === 'Page 1 of 2', 'back to page 1');
+    const ps = $('[data-testid="select-pagesize"]');
+    ps.value = '0'; ps.dispatchEvent(new Event('change', {bubbles: true}));
+    assert($$('tbody tr').length === 65, 'All rows page size renders all 65 rows');
+
+    // 7. Clear filters resets skills/seniority/remote while keeping window=0 and hideDone=true
+    $('[data-testid="filter-skill-sas"]').click();
+    $('[data-testid="toggle-remote"]').click();
+    $('#q').value = 'zzzz-no-match-xyz';
+    $('#q').dispatchEvent(new Event('input', {bubbles: true}));
+    await new Promise(r => setTimeout(r, 160));
+    $('[data-testid="button-clear"]').click();
+    assert($('[data-testid="text-count"]').textContent.startsWith('65 shown'), 'Clear filters restores all 65 rows');
+    assert($('[data-testid="toggle-hide-done"]').checked, 'Clear filters keeps hideDone=true');
+    assert($('[data-testid="filter-window-0"]').getAttribute('aria-pressed') === 'true', 'Clear filters keeps window=All');
+
+    output.textContent = `PASS: ${count} reachability filter, sort, and pagination browser assertions`;
+  } catch (err) {
+    output.textContent = 'FAIL: ' + err.stack;
+  }
+})();
+</script>
+</body>
+</html>
