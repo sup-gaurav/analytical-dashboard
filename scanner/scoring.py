@@ -28,7 +28,7 @@ class Scorer:
                 else:
                     self.single[key] = target
         role = scoring["role"]
-        self.role_classes = [(name, role[name], [_rx(p) for p in role[name]["patterns"]]) for name in ("core", "strong", "adjacent", "weak")]
+        self.role_classes = [(name, role[name], [_rx(p) for p in role[name]["patterns"]]) for name in ("core", "risk", "strong", "adjacent", "weak") if name in role]
         self.skill_groups = [
             (name, grp, [(label, _rx(pat)) for label, pat in grp["terms"].items()])
             for name, grp in scoring["skills"].items() if isinstance(grp, dict)

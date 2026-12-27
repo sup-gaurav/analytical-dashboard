@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import gzip
 import json
 import os
 import re
@@ -25,6 +26,7 @@ from .scoring import Scorer
 
 PRECISION_RANK = {"hour": 3, "day": 2, "coarse": 1, "updated": 0, None: -1}
 ARCHIVE = STATE / "archive.json"
+WORKDAY_LOCAL = STATE / "workday_local.json.gz"  # written by scanner.workday_local on the owner's computer
 
 
 IDS_RULE = 2  # bump to re-resolve LinkedIn company ids after the matching rule changes
@@ -60,8 +62,24 @@ class Scan:
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
         self.touched = set()
+        self.deferred_daily = 0
+        self.dropped_titles = {}
+        try:
+            self.local_workday = self.load_ats_shard(WORKDAY_LOCAL) if WORKDAY_LOCAL.exists() else None
+        except (OSError, EOFError, ValueError) as exc:  # a damaged file must not stop the scan
+            print(f"Ignoring {WORKDAY_LOCAL.name}: {exc}", flush=True)
+            self.local_workday = None
 
     # ------------------------------------------------------------ helpers
+    @staticmethod
+    def load_ats_shard(path):
+        opener = gzip.open if Path(path).suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8") as handle:
+            shard = json.load(handle)
+        if shard.get("schema") != 1:
+            raise ValueError(f"Unsupported ATS shard: {path}")
+        return shard
+
     def phase(self, number, name):
         entry = {"id": number, "name": name, "state": "running", "started": iso(now_utc())}
         self.phases.append(entry)
@@ -188,6 +206,20 @@ class Scan:
                 if q.get("workplace_type"):
                     entry["workplace_type"] = str(q["workplace_type"])
                 skill.append(entry)
+        # Shards slice this list by position, so the order may depend only on the committed archive, never on the clock.
+        reads = self.archive.get("search_reads", {})
+        previous = parse_iso(self.archive["history"][-1].get("started")) if self.archive["history"] else None
+
+        def due(q):
+            last = parse_iso(reads.get(q["id"]))
+            return q["employer_id"] not in self._GULF_COUNTRY_MAP or not last or not previous or previous - last >= timedelta(hours=16)
+
+        planned = len(company)
+        company = [q for q in company if due(q)]  # Gulf banks return little, so they are searched about once a day
+        self.deferred_daily = planned - len(company)
+        # Longest unread first; a batch cut short by throttling is then first in line next time.
+        company.sort(key=lambda q: (reads.get(q["id"]) or "", q["employer_id"] in self._GULF_COUNTRY_MAP))
+        skill.sort(key=lambda q: reads.get(q["id"]) or "")
         company = company[self.args.employer_start:self.args.employer_end]
         skill = skill[self.args.skill_start:self.args.skill_end]
         if self.args.max_queries:
@@ -204,25 +236,31 @@ class Scan:
                 self.queries.append(record)
                 continue
             seen_at = now_utc()
+            progress = {}  # pages read so far, kept across retries
+
+            def call_search(q=q, progress=progress):
+                extra = {"workplace_type": q["workplace_type"]} if q.get("workplace_type") else {}
+                return linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget,
+                                       q.get("company_ids"), resume=progress, **extra)
             try:
-                def call_search(q=q):
-                    if q.get("workplace_type"):
-                        return linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget, q.get("company_ids"), workplace_type=q["workplace_type"])
-                    return linkedin.search(self.li_http, q["keywords"], q["location"], seconds, q["max_pages"], budget, q.get("company_ids"))
                 result = self.guard.run(call_search, budget)
+                failure = {"state": "throttled"}
             except ConnectionError as exc:
-                result = [], {"state": "network_error", "error": str(exc)[:160], "returned": 0}
+                result, failure = None, {"state": "network_error", "error": str(exc)[:160]}
             if result is None:
-                record.update(state="throttled", returned=0)
+                cards = progress.get("cards") or []
+                if cards:
+                    failure = {**failure, "state": "partial", "stopped": failure["state"]}
+                status = {**failure, "pages": progress.get("pages", 0), "returned": len(cards), "capped": False}
             else:
                 cards, status = result
-                record.update(status)
-                for card in cards:
-                    estimate = posted_estimate(seen_at, linkedin.card_bounds(card), hours)
-                    extra = {"work_mode": "remote"} if q.get("workplace_type") == "2" else {}
-                    self.observe({**card, "platform": "linkedin", **extra}, seen_at, estimate, q["id"], window=hours, assume_india=True,
-                                 targeted=q.get("mode") == "company_filter")
-                done += int(status["state"] == "ok")
+            record.update(status)
+            for card in cards:
+                estimate = posted_estimate(seen_at, linkedin.card_bounds(card), hours)
+                extra = {"work_mode": "remote"} if q.get("workplace_type") == "2" else {}
+                self.observe({**card, "platform": "linkedin", **extra}, seen_at, estimate, q["id"], window=hours, assume_india=True,
+                             targeted=q.get("mode") == "company_filter")
+            done += int(status["state"] == "ok")
             self.queries.append(record)
             print(f"   {record['id']} {record['label'][:34]:34} {hours}h -> {record.get('state')} {record.get('returned', 0)}", flush=True)
         return done
@@ -272,13 +310,26 @@ class Scan:
                     ordered.append(buckets[k].popleft())
         return ordered
 
+    def ats_source(self, employer_id: str) -> dict:
+        """When a portal was last tried and last read, counting a local Workday scan not yet merged."""
+        key = "ats:" + employer_id
+        known = [self.archive["sources"].get(key) or {}, ((self.local_workday or {}).get("sources") or {}).get(key) or {}]
+        return {f: max(filter(None, (s.get(f) for s in known)), default=None) for f in ("last_ok", "last_try")}
+
     def ats_targets(self) -> list[dict]:
         targets = [e for e in self.employers["employers"] if e.get("ats") and not e.get("same_as")]
         # Discovery only: new sources must not change employer scoring or LinkedIn queries.
         targets.extend(load_json(CONFIG / "gcc_listing_sources.json", []))
         mode = getattr(self.args, "ats_mode", "all") or "all"
         if mode == "workday":
-            targets = self._round_robin_workday([e for e in targets if self._is_workday_target(e)])
+            targets = [e for e in targets if self._is_workday_target(e)]
+            rotate = getattr(self.args, "workday_rotate", 0) or 0
+            if rotate:
+                fresh = self.started - timedelta(hours=20)
+                targets = [e for e in targets if not (last := parse_iso(self.ats_source(e["id"]).get("last_ok"))) or last < fresh]
+                targets.sort(key=lambda e: self.ats_source(e["id"]).get("last_try") or "")
+                targets = targets[:rotate]
+            targets = self._round_robin_workday(targets)
         elif mode == "non_workday":
             targets = [e for e in targets if not self._is_workday_target(e)]
         start = getattr(self.args, "ats_start", 0) or 0
@@ -327,6 +378,14 @@ class Scan:
                     consec_throttled[key] = 0
 
         settings["_cluster_breaker"] = is_breaker_open
+        settings["_read_ids"], settings["_tried_ids"] = set(), set()
+        for job in self.archive["jobs"].values():
+            read = bool(job.get("skill_hits")) or (job.get("desc_chars") or 0) >= 200
+            for sid, source in job["sources"].items():
+                if read:
+                    settings["_read_ids"].add(sid)
+                elif source.get("detail_try"):
+                    settings["_tried_ids"].add(sid)
 
         def work(emp):
             is_wd = self._is_workday_target(emp)
@@ -353,6 +412,8 @@ class Scan:
                 self.ats_status[emp["id"]] = status
                 key = "ats:" + emp["id"]
                 src = self.archive["sources"].setdefault(key, {})
+                if status.get("error") != "cluster_circuit_open":
+                    src["last_try"] = iso(seen_at)
                 if status["state"] == "ok":
                     src.setdefault("first_ok", iso(seen_at))
                     src["last_ok"] = iso(seen_at)
@@ -369,7 +430,8 @@ class Scan:
             "observations": self.observations,
         }
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload, default=datetime.isoformat), encoding="utf-8")
+        with (gzip.open if path.suffix == ".gz" else open)(path, "wt", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, default=datetime.isoformat))
 
     def read_ats_shards(self, pattern: str):
         directory = Path(pattern)
@@ -377,29 +439,52 @@ class Scan:
         seen = set()
         loaded = 0
         for path in sorted(paths):
-            shard = json.loads(path.read_text(encoding="utf-8"))
-            if shard.get("schema") != 1:
-                raise ValueError(f"Unsupported ATS shard: {path}")
+            self.add_ats_shard(self.load_ats_shard(path), seen)
             loaded += 1
-            for k, v in (shard.get("ats_status") or {}).items():
-                self.ats_status[k] = v
-            for k, v in (shard.get("sources") or {}).items():
-                cur = self.archive["sources"].setdefault(k, {})
-                if v.get("first_ok") and (not cur.get("first_ok") or v["first_ok"] < cur["first_ok"]):
-                    cur["first_ok"] = v["first_ok"]
-                if v.get("last_ok") and (not cur.get("last_ok") or v["last_ok"] > cur["last_ok"]):
-                    cur["last_ok"] = v["last_ok"]
-            for row in shard.get("observations") or []:
-                key = (row["via"], row["platform"], row["job_id"])
-                if key in seen:
-                    continue
-                seen.add(key)
-                row["seen_at"] = parse_iso(row["seen_at"])
-                if row["estimate"]:
-                    *dates, precision = row["estimate"]
-                    row["estimate"] = (*map(parse_iso, dates), precision)
-                self.observations.append(row)
         return loaded
+
+    def add_ats_shard(self, shard: dict, seen: set):
+        self.ats_status.update(shard.get("ats_status") or {})
+        for k, v in (shard.get("sources") or {}).items():
+            cur = self.archive["sources"].setdefault(k, {})
+            if v.get("first_ok") and (not cur.get("first_ok") or v["first_ok"] < cur["first_ok"]):
+                cur["first_ok"] = v["first_ok"]
+            for field in ("last_ok", "last_try"):
+                if v.get(field) and (not cur.get(field) or v[field] > cur[field]):
+                    cur[field] = v[field]
+        for row in shard.get("observations") or []:
+            key = (row["via"], row["platform"], row["job_id"])
+            if key in seen:
+                continue
+            seen.add(key)
+            row["seen_at"] = parse_iso(row["seen_at"])
+            if row["estimate"]:
+                *dates, precision = row["estimate"]
+                row["estimate"] = (*map(parse_iso, dates), precision)
+            self.observations.append(row)
+
+    def add_local_workday(self) -> int:
+        """Merge the owner's local Workday scan once, while it is recent. Returns the portals it read."""
+        shard, started = self.local_workday, parse_iso((self.local_workday or {}).get("started"))
+        if not started or self.archive.get("workday_local") == shard["started"] or age_hours(started, self.started) > 48:
+            return 0
+        read = {k: v for k, v in (shard.get("ats_status") or {}).items() if v.get("state") == "ok"}
+        self.add_ats_shard({**shard, "ats_status": read}, set())
+        self.archive["workday_local"] = shard["started"]
+        return len(read)
+
+    def list_unscanned_portals(self):
+        """Every configured portal stays visible under coverage, including those outside this scan's rotation."""
+        targets = [e for e in self.employers["employers"] if e.get("ats") and not e.get("same_as")]
+        for emp in targets + (load_json(CONFIG / "gcc_listing_sources.json", []) or []):
+            if emp["id"] in self.ats_status:
+                continue
+            last = self.ats_source(emp["id"])["last_ok"]
+            self.ats_status[emp["id"]] = {
+                "state": "not_due" if self._is_workday_target(emp) else "skipped_missing_shard",
+                "name": emp["name"], "type": emp["ats"]["type"],
+                "coverage_limit": f"not in this scan's rotation; last read {last}" if last else "not in this scan's rotation; not read yet",
+            }
 
     # ------------------------------------------------------------ merge
     def _non_root_url(self, url: str) -> str:
@@ -710,6 +795,7 @@ class Scan:
 
         touched = set()
         skipped = 0
+        self.dropped_titles = {}
         for obs in self.observations:
             emp, company_key = self.company_key_for(obs["company"])
             generic = False
@@ -719,6 +805,8 @@ class Scan:
                 generic = bool(obs.get("targeted") and emp and self.scorer.is_generic_title(obs["title"]))
                 if not generic:
                     skipped += 1
+                    self.dropped_titles.setdefault((norm_title(obs["title"]), company_key), {
+                        "title": obs["title"], "company": obs["company"], "platform": obs["platform"], "via": obs["via"], "url": obs.get("url")})
                     continue
             sid = f"{obs['platform']}:{obs['job_id']}"
             clean_url = norm_url(obs.get("url") or "") or (obs.get("url") or "")
@@ -760,6 +848,8 @@ class Scan:
                 # the queries listed against a source are the ones that returned it in the latest scan that saw it
                 src["via"], src["via_run"] = [], now
             src["last_seen"] = now
+            if obs.get("detail_tried"):
+                src["detail_try"] = now
             src["url"] = clean_url
             src["posted_text"] = obs.get("posted_text") or obs.get("posted_date") or obs.get("posted_iso") or ""
             if obs["via"] not in src["via"]:
@@ -1005,7 +1095,9 @@ class Scan:
                 throttle_events=self.guard.events, aborted=self.guard.aborted, requests=self.li_http.requests,
                 state="not_run" if not li_queries else "ok" if li_ok == len(li_queries) else "partial" if li_ok else "failed",
             )
+        day_ago = iso(now - timedelta(hours=24))
         self.sources["ats"] = {"configured": len(self.ats_status), "ok": ats_ok,
+                               "read_24h": sum(1 for k in self.ats_status if (self.archive["sources"].get("ats:" + k, {}).get("last_ok") or "") >= day_ago),
                                "state": "not_run" if not self.ats_status else "ok" if ats_ok == len(self.ats_status) else "partial" if ats_ok else "failed"}
         run_id = os.environ.get("GITHUB_RUN_ID")
         repo = os.environ.get("GITHUB_REPOSITORY")
@@ -1018,6 +1110,10 @@ class Scan:
             "coverage_note": "Counts reflect what public, logged-out sources returned to this runner. A failed, capped or blocked source is a gap, not zero vacancies.",
         }
         if finished:
+            reads = self.archive.setdefault("search_reads", {})
+            reads.update({q["id"]: iso(self.started) for q in li_queries if q.get("state") in ("ok", "partial")})
+            save_json(DATA / "dropped_titles.json", {"scan_started": iso(self.started), "titles": sorted(
+                self.dropped_titles.values(), key=lambda d: (d["company"].lower(), d["title"].lower()))}, indent=1)
             self.archive["history"] = (self.archive["history"] + [{
                 "started": status["started"], "duration_seconds": status["duration_seconds"], "trigger": status["trigger"],
                 "qualified_primary": len(q30), "qualified_secondary": len(q72), "linkedin_ok": li_ok, "linkedin_queries": len(li_queries),
@@ -1068,7 +1164,7 @@ class Scan:
                 continue
             self.li_http.requests += shard["requests"]
             guard = shard["guard"]
-            self.guard.aborted |= guard["aborted"]
+            self.guard.aborted = guard["aborted"]  # each batch re-tests the limit, so the latest answer stands
             self.guard.cooled |= guard["cooled"]
             self.guard.events = max(self.guard.events, guard["events"])
             self.guard.strikes = guard["strikes"]
@@ -1121,6 +1217,7 @@ class Scan:
             prior = json.loads(os.environ["LINKEDIN_PRIOR_GUARD"])
             for key in ("aborted", "cooled", "strikes", "events"):
                 setattr(self.guard, key, prior[key])
+            self.guard.reopen()
 
         def primary_search(queries):
             if outcomes is None:
@@ -1140,7 +1237,8 @@ class Scan:
             resolved = self.prepare_companies(company)
             done = primary_search(company)
         self.close(p2, "ok" if done == len(company) else "partial" if done else "failed", queries=len(company), completed=done,
-                   window_hours=primary, company_filter=resolved, keyword_fallback=len(company) - resolved, **self.search_counts(len(company)))
+                   window_hours=primary, company_filter=resolved, keyword_fallback=len(company) - resolved,
+                   searched_daily=self.deferred_daily, **self.search_counts(len(company)))
 
         if args.linkedin_shard_out:
             self.write_shard(args.linkedin_shard_out)
@@ -1172,9 +1270,11 @@ class Scan:
         p4 = self.phase(4, "Career-portal (ATS) checks")
         if getattr(args, "ats_shards_in", None):
             shards_loaded = self.read_ats_shards(args.ats_shards_in)
+            local_read = self.add_local_workday()
+            self.list_unscanned_portals()
             ok = sum(1 for s in self.ats_status.values() if s["state"] == "ok")
             self.close(p4, "ok" if self.ats_status and ok == len(self.ats_status) else "partial" if ok else "failed",
-                       portals=len(self.ats_status), responded=ok, shards=shards_loaded)
+                       portals=len(self.ats_status), responded=ok, shards=shards_loaded, local_workday=local_read)
         else:
             with Budget(args.ats_minutes * 60) as ats_budget:
                 self.run_ats(ats_budget)
@@ -1217,6 +1317,8 @@ def main():
     parser.add_argument("--ats-mode", choices=("all", "workday", "non_workday"), default="all")
     parser.add_argument("--ats-start", type=int, default=0)
     parser.add_argument("--ats-end", type=int, default=None)
+    parser.add_argument("--workday-rotate", type=int, default=0, metavar="N",
+                        help="with --ats-mode workday: scan only the N portals untried for longest, skipping any read in the last 20 hours")
     for kind in ("employer", "skill"):
         parser.add_argument(f"--{kind}-start", type=int, default=0, help="inclusive index")
         parser.add_argument(f"--{kind}-end", type=int, default=None, help="exclusive index")

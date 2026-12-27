@@ -36,7 +36,9 @@ RELEVANT = re.compile(
     r"analyst|analytics|business intelligence|\bbi\b|insights|reporting|decision scien|data scien|"
     r"head of data|chief data|director.{0,15}data|vp.{0,15}data|vice president.{0,15}data|avp.{0,15}data|"
     r"data strategy|data governance|pricing|actuarial|economist|statistician|"
-    r"consult|specialist|strateg|quantitative|forecast|\bmis\b",
+    r"consult|specialist|strateg|quantitative|forecast|\bmis\b|"
+    r"credit|\brisk\b|ifrs|\becl\b|\bbasel\b|\bccar\b|stress test|scorecard|model (validat|develop)|"
+    r"(statistical|pd|lgd|ead) model|underwriting|fraud",
     re.I,
 )
 WORKDAY_INDIA = "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -98,16 +100,26 @@ def _detect_work_mode(title: str = "", location: str = "") -> str | None:
     return None
 
 
-def _prioritize_details(rows: list[dict], limit: int) -> list[dict]:
+def _prioritize_details(rows: list[dict], settings: dict) -> list[dict]:
+    """Pick the rows whose description to read now: unread ones only, senior titles first.
+
+    `_read_ids` holds postings read on earlier scans and `_tried_ids` those attempted without success,
+    so the per-employer limit moves through the backlog instead of re-reading the same postings.
+    """
+    read, tried = settings.get("_read_ids") or (), settings.get("_tried_ids") or ()
+
+    def sid(r):
+        return f"{r.get('platform')}:{r.get('job_id')}"
+
     def key(r):
         t = r.get("title") or ""
-        if _LEADERSHIP.search(t):
-            return 0
-        if _SR_ANALYST.search(t):
-            return 1
-        return 2
-    eligible = [r for r in rows if not _SKIP_DETAIL.search(r.get("title") or "")]
-    return sorted(eligible, key=key)[:limit]
+        grade = 0 if _LEADERSHIP.search(t) else 1 if _SR_ANALYST.search(t) else 2
+        return sid(r) in tried, grade
+    eligible = [r for r in rows if not _SKIP_DETAIL.search(r.get("title") or "") and sid(r) not in read]
+    picked = sorted(eligible, key=key)[:settings.get("max_details_per_employer", 12)]
+    for r in picked:
+        r["detail_tried"] = True
+    return picked
 
 
 def _row(company, title, location, url, job_id, platform, **extra):
@@ -202,7 +214,7 @@ def workday(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, 
                 )
             if len(postings) < 20:
                 break
-    for row in _prioritize_details(rows, settings.get("max_details_per_employer", 12)):
+    for row in _prioritize_details(rows, settings):
         if budget.spent:
             break
         try:
@@ -300,7 +312,7 @@ def smartrecruiters(http: Http, emp: dict, cfg: dict, terms, settings, budget: B
                                  f"https://jobs.smartrecruiters.com/{cfg['company']}/{jid}", jid,
                                  "smartrecruiters", posted_iso=job.get("releasedDate"),
                                  work_mode="remote" if loc.get("remote") else _detect_work_mode(title, place)))
-    for row in _prioritize_details(rows, settings.get("max_details_per_employer", 12)):
+    for row in _prioritize_details(rows, settings):
         if budget.spent:
             break
         try:
@@ -383,7 +395,7 @@ def eightfold(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget)
             if len(positions) < 20:
                 break
     if api != "v2":
-        for row in _prioritize_details([r for r in rows if not r.get("description")], settings.get("max_details_per_employer", 12)):
+        for row in _prioritize_details([r for r in rows if not r.get("description")], settings):
             if budget.spent:
                 break
             try:
@@ -460,7 +472,7 @@ def phenom(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
                              posted_date=posted_date, description=clean_text(job.get("descriptionTeaser") or ""),
                              work_mode=_detect_work_mode(title, location), _detail_url=detail_url))
     short_rows = [r for r in rows if len(r.get("description") or "") < 250]
-    for row in _prioritize_details(short_rows, settings.get("max_details_per_employer", 12)):
+    for row in _prioritize_details(short_rows, settings):
         if budget.spent:
             break
         try:
@@ -517,7 +529,7 @@ def successfactors(http: Http, emp: dict, cfg: dict, terms, settings, budget: Bu
             rows.append(_row(emp["name"], title, location, link, jid, "successfactors",
                              posted_date=posted_date, posted_text=date_txt if not posted_date else None,
                              work_mode=_detect_work_mode(title, location)))
-    for row in _prioritize_details(rows, settings.get("max_details_per_employer", 12)):
+    for row in _prioritize_details(rows, settings):
         if budget.spent:
             break
         try:
@@ -611,23 +623,30 @@ def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
             if len(reqs) < 50:
                 break
     short_rows = [r for r in rows if len(r.get("description") or "") < 250]
-    for row in _prioritize_details(short_rows, settings.get("max_details_per_employer", 12)):
+    for row in _prioritize_details(short_rows, settings):
         if budget.spent:
             break
-        try:
-            dresp = http.get(
-                f"{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions/{row['job_id']}",
-                params={"onlyData": "true", "expand": "all"},
-            )
-            if dresp.status_code == 200:
+        base = f"{host}/hcmRestApi/resources/latest"
+        for url, params in (
+            # The careers site reads a posting from the Details resource; the item URL is a fallback.
+            (f"{base}/recruitingCEJobRequisitionDetails",
+             {"onlyData": "true", "expand": "all", "finder": f'ById;Id="{row["job_id"]}",siteNumber={site}'}),
+            (f"{base}/recruitingCEJobRequisitions/{row['job_id']}", {"onlyData": "true", "expand": "all"}),
+        ):
+            try:
+                dresp = http.get(url, params=params)
+                if dresp.status_code != 200:
+                    continue
                 d = dresp.json()
+                d = (d.get("items") or [{}])[0] if "items" in d else d
                 desc = clean_text("\n".join(str(d.get(k) or "") for k in (
                     "ExternalDescriptionStr", "ExternalQualificationsStr", "ExternalResponsibilitiesStr",
                 )))
-                if len(desc) > len(row.get("description") or ""):
-                    row["description"] = desc
-        except Exception:
-            continue
+            except Exception:
+                continue
+            if len(desc) > len(row.get("description") or ""):
+                row["description"] = desc
+                break
     return rows, "ok"
 
 

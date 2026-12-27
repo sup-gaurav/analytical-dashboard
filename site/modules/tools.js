@@ -157,7 +157,7 @@
       <div class="head" style="margin-bottom:8px"><h2 class="h2">Interactive Score Simulator</h2><span class="sub">Test how role fit, tools, penalties, seniority &amp; freshness move the score</span></div>
       <div class="meta-grid">
         <label>Role class
-          <select data-sim="roleClass" data-testid="sim-role">${['core', 'strong', 'adjacent', 'weak'].map(k => `<option value="${k}"${sim.roleClass === k ? ' selected' : ''}>${esc(sc.role[k].label)}</option>`).join('')}</select>
+          <select data-sim="roleClass" data-testid="sim-role">${['core', 'risk', 'strong', 'adjacent', 'weak'].filter(k => sc.role[k]).map(k => `<option value="${k}"${sim.roleClass === k ? ' selected' : ''}>${esc(sc.role[k].label)}</option>`).join('')}</select>
         </label>
         <label>Employer tier
           <select data-sim="tier" data-testid="sim-tier">${Object.keys(sc.employer.tier_points).map(t => `<option value="${t}"${sim.tier === t ? ' selected' : ''}>Tier ${t}</option>`).join('')}<option value="NON_FIN"${sim.tier === 'NON_FIN' ? ' selected' : ''}>Other financial</option><option value="OTHER"${sim.tier === 'OTHER' ? ' selected' : ''}>Other employer</option></select>

@@ -850,7 +850,7 @@ function viewLauncher() {
 }
 
 /* ---------------------------------------------------------------- coverage */
-const stateTag = s => { const good = s === 'ok', warn = ['partial', 'manual', 'running', 'budget_exhausted', 'skipped_budget'].includes(s); return `<span class="tag ${good ? 'good' : warn ? 'warn' : 'bad'}">${ico(good ? 'check' : 'alert')}${esc(String(s).replace(/_/g, ' '))}</span>`; };
+const stateTag = s => { const good = s === 'ok', warn = ['partial', 'manual', 'running', 'budget_exhausted', 'skipped_budget', 'not_due'].includes(s); return `<span class="tag ${good ? 'good' : warn ? 'warn' : 'bad'}">${ico(good ? 'check' : 'alert')}${esc(String(s).replace(/_/g, ' '))}</span>`; };
 function viewCoverage() {
   const st = S.status;
   if (st.state === 'never_run') return `<section class="view"><div class="panel empty"><h3>No scan has run yet</h3><p>Coverage appears after the first scan.</p></div></section>`;
@@ -881,7 +881,7 @@ function viewCoverage() {
     <div class="kpis">
       <div class="kpi"><div class="v">${li.ok ?? 0}/${li.queries ?? 0}</div><div class="l">LinkedIn queries</div><div class="d">${li.throttle_events || 0} rate-limit event${li.throttle_events === 1 ? '' : 's'}${li.aborted ? ', stopped early' : ''}</div></div>
       <div class="kpi"><div class="v">${d.read ?? 0}</div><div class="l">Descriptions read</div><div class="d">${d.unread ?? 0} promising roles unread</div></div>
-      <div class="kpi"><div class="v">${at.ok ?? 0}/${at.configured ?? 0}</div><div class="l">Career portals</div><div class="d">Public job feeds answering</div></div>
+      <div class="kpi"><div class="v">${at.ok ?? 0}/${at.configured ?? 0}</div><div class="l">Career portals</div><div class="d">Answered this scan${at.read_24h != null ? ` · ${at.read_24h} read in 24h` : ''}</div></div>
       <div class="kpi"><div class="v">${nk.state === 'ok' ? nk.returned : 'Manual'}</div><div class="l">Naukri.com</div><div class="d">${nk.state === 'ok' ? 'Listings read' : 'Interactive check required'}</div></div>
       <div class="kpi"><div class="v">${fn.observations ?? 0}</div><div class="l">Listings seen</div><div class="d">Before deduplication</div></div>
       <div class="kpi"><div class="v">${fn.qualified_primary ?? 0}</div><div class="l">Cleared threshold, ${S.cfg.scoring.windows.primary_hours}h</div><div class="d">${fn.qualified_secondary ?? 0} within ${S.cfg.scoring.windows.secondary_hours}h</div></div>
@@ -906,7 +906,7 @@ function viewCoverage() {
 function viewLogic() {
   const sc = S.cfg.scoring, w = sc.weights, win = sc.windows, se = S.cfg.search;
   const pat = p => esc(p.replace(/\\b/g, '').replace(/\\/g, '').replace(/ \?/g, ' '));
-  const roleRows = ['core', 'strong', 'adjacent', 'weak'].map(k => { const r = sc.role[k]; return `<tr><td><b>${esc(r.label)}</b></td><td class="num">${r.points}${r.boost_points ? ` → ${r.boost_points}` : ''}</td><td class="num">${r.boost_cap ? `${r.cap} → ${r.boost_cap}` : r.cap}</td><td class="sub">${r.patterns.slice(0, 14).map(pat).join(', ')}${r.patterns.length > 14 ? `, +${r.patterns.length - 14} more` : ''}</td></tr>`; }).join('');
+  const roleRows = ['core', 'risk', 'strong', 'adjacent', 'weak'].filter(k => sc.role[k]).map(k => { const r = sc.role[k]; return `<tr><td><b>${esc(r.label)}</b></td><td class="num">${r.points}${r.boost_points ? ` → ${r.boost_points}` : ''}</td><td class="num">${r.boost_cap ? `${r.cap} → ${r.boost_cap}` : r.cap}</td><td class="sub">${r.patterns.slice(0, 14).map(pat).join(', ')}${r.patterns.length > 14 ? `, +${r.patterns.length - 14} more` : ''}</td></tr>`; }).join('');
   const skillRows = Object.entries(sc.skills).filter(([, g]) => g && g.terms).map(([k, g]) => `<tr><td><b>${esc(k[0].toUpperCase() + k.slice(1))}</b></td><td class="num">${g.each}</td><td class="num">${g.cap}</td><td class="sub">${Object.keys(g.terms).map(esc).join(', ')}</td></tr>`).join('');
   const senRows = sc.seniority.levels.map(l => `<tr><td><b>${esc(l.label)}</b></td><td class="num">${l.points}${l.tier1_points ? ` (${l.tier1_points} at tier-1 banks)` : ''}${l.top_tier_points ? ` (${l.top_tier_points} at GS, JPM, MS, MBB)` : ''}</td><td class="num">${l.cap}${l.tier1_cap ? ` (${l.tier1_cap})` : ''}</td><td class="sub">${l.require_min_exp ? `Requires ${sc.experience?.min_years || 8}+ yrs stated` : l.junior ? 'Filtered out below the top-tier firms' : ''}</td></tr>`).join('');
   const tierPts = Object.entries(sc.employer.tier_points).map(([t, p]) => `<tr><td><b>${t}</b></td><td>${esc(S.cfg.tiers[t])}</td><td class="num">${p}</td></tr>`).join('');
@@ -916,7 +916,7 @@ function viewLogic() {
     <p>Automatic scan: <b>${esc(se.schedule.label)}</b> on GitHub Actions. Each successful scan publishes updated results. Use Refresh to request an additional scan.</p>
     <ol>
       <li><b>LinkedIn company scans.</b> One query per employer, restricted to that employer with LinkedIn’s company filter, for any of ${se.linkedin.company_terms.map(t => `“${esc(t)}”`).join(', ')}. Location India, most recent first, up to ${se.linkedin.max_pages_company} pages. An employer LinkedIn cannot identify falls back to a keyword match and is flagged under Coverage.</li>
-      <li><b>LinkedIn skill searches.</b> The 15 aggregated queries in three sets, up to ${se.linkedin.max_pages_skill} pages each.</li>
+      <li><b>LinkedIn skill searches.</b> ${se.linkedin.skill_queries.length} aggregated queries in ${new Set(se.linkedin.skill_queries.map(q => q.set)).size} sets, up to ${se.linkedin.max_pages_skill} pages each.</li>
       <li><b>Naukri.com.</b> One probe per scan. Naukri requires an interactive check, so its searches open from the Search launcher instead.</li>
       <li><b>Career portals.</b> Public job feeds on Workday, Oracle HCM, Greenhouse, Lever, SmartRecruiters, Ashby, Eightfold, Phenom, SuccessFactors and Amazon Jobs for employers that expose one, searched for ${se.ats.search_terms.map(t => `“${esc(t)}”`).join(', ')}.</li>
       <li><b>Deduplication and enrichment.</b> Listings merge by source ID, normalised URL, and canonical role key (employer and normalised title, or description fingerprint for generic grade titles). All city locations merge into one row. The earliest LinkedIn posting date is kept so reposts do not reset age.</li>

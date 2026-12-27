@@ -89,6 +89,37 @@
    ],
    "cap": 100
   },
+  "risk": {
+   "points": 28,
+   "label": "Credit / model risk title",
+   "patterns": [
+    "credit risk",
+    "model risk",
+    "model validation",
+    "risk model",
+    "risk analytics",
+    "risk quant",
+    "quantitative risk",
+    "portfolio risk",
+    "risk strateg",
+    "risk scor",
+    "credit (model|analytic|scor|strateg|polic|portfolio|decision)",
+    "scoring model",
+    "(?<!balanced )scorecard",
+    "ifrs ?9",
+    "\\becl\\b",
+    "\\bccar\\b",
+    "\\bicaap\\b",
+    "\\bbasel\\b ?(ii|iii|iv|2|3|4|reg|norm|model|capital|risk)",
+    "stress testing(?!.*engineer)",
+    "\\b(pd|lgd|ead)\\b.{0,12}model",
+    "(statistical|quantitative) model",
+    "underwriting (strateg|analytic|model|polic)",
+    "collections? (strateg|analytic|model)",
+    "fraud (strateg|analytic|model|risk)"
+   ],
+   "cap": 100
+  },
   "strong": {
    "points": 24,
    "label": "BI / Analytics / Decision Science title",
@@ -227,7 +258,9 @@
    "G1": 9,
    "G2": 8,
    "G3": 7,
-   "H": 8
+   "H": 8,
+   "I1": 10,
+   "I2": 9
   },
   "non_target_financial": 6,
   "non_target_other": 5,

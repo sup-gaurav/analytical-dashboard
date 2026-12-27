@@ -8,11 +8,13 @@
       "SAS",
       "reporting",
       "insights",
-      "business analyst"
+      "business analyst",
+      "credit risk",
+      "model risk"
     ],
     "max_pages_company": 3,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
-    "max_pages_skill": 8,
+    "max_pages_skill": 4,
     "skill_queries": [
       {"id": "S01", "set": "Leadership analytics", "label": "VP / Head of Analytics", "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
       {"id": "S02", "set": "Leadership analytics", "label": "Director of Analytics / BI", "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
@@ -38,13 +40,17 @@
       {"id": "S22", "set": "Priority tech stack", "label": "SAS + SQL / Python (Broad India)", "keywords": "\"SAS\" AND (\"SQL\" OR \"Python\") AND (\"Analytics\" OR \"Data Analyst\" OR \"Business Analyst\" OR \"Reporting\")"},
       {"id": "S23", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC VP / Director / Head of Analytics", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"VP\" OR \"Vice President\" OR \"Director\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
       {"id": "S24", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC Analytics Manager / Senior Manager / AVP", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"Analytics Manager\" OR \"Senior Manager\" OR \"AVP\" OR \"Analytics Lead\" OR \"BI Manager\") AND (\"Analytics\" OR \"BI\" OR \"Data\")"},
-      {"id": "S25", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC SAS / Python / SQL Analytics (Senior)", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")"}
+      {"id": "S25", "set": "GCC Hubs (UAE / Saudi / Qatar)", "label": "GCC SAS / Python / SQL Analytics (Senior)", "locations": ["United Arab Emirates", "Saudi Arabia", "Qatar"], "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"Business Intelligence\" OR \"Reporting\") AND (\"Manager\" OR \"Lead\" OR \"Director\" OR \"VP\" OR \"Head\")"},
+      {"id": "S26", "set": "Credit & model risk", "label": "Credit Risk Modelling / Analytics (Senior)", "keywords": "(\"credit risk\" OR \"risk modeling\" OR \"risk modelling\" OR \"risk analytics\") AND (\"VP\" OR \"Vice President\" OR \"AVP\" OR \"Director\" OR \"Head\" OR \"Senior Manager\" OR \"Manager\" OR \"Lead\")"},
+      {"id": "S27", "set": "Credit & model risk", "label": "Model Risk / Model Validation (Senior)", "keywords": "(\"model risk\" OR \"model validation\" OR \"model development\" OR \"quantitative modeling\") AND (\"VP\" OR \"Vice President\" OR \"AVP\" OR \"Director\" OR \"Senior Manager\" OR \"Manager\" OR \"Lead\")"},
+      {"id": "S28", "set": "Credit & model risk", "label": "IFRS 9 / Basel / Stress Testing", "keywords": "(\"IFRS 9\" OR \"IFRS9\" OR \"ECL\" OR \"Basel\" OR \"CCAR\" OR \"stress testing\" OR \"scorecard\") AND (\"credit\" OR \"risk\")"},
+      {"id": "S29", "set": "Credit & model risk", "label": "Credit Policy / Risk Strategy / Fraud Analytics", "keywords": "(\"credit policy\" OR \"credit strategy\" OR \"risk strategy\" OR \"underwriting strategy\" OR \"collections strategy\" OR \"fraud analytics\" OR \"portfolio risk\") AND (\"analytics\" OR \"SAS\" OR \"SQL\" OR \"Python\")"}
     ]
   },
   "ats": {
     "search_terms": ["data analyst", "business analyst", "analytics", "reporting analyst", "insights analyst"],
-    "workday_terms": ["analyst", "analytics"],
-    "ats_terms": ["analyst", "analytics", "business intelligence", "data science", "reporting", "insights"],
+    "workday_terms": ["analyst", "analytics", "credit risk"],
+    "ats_terms": ["analyst", "analytics", "business intelligence", "data science", "reporting", "insights", "credit risk", "model risk"],
     "max_pages": 2,
     "max_details_per_employer": 12
   },

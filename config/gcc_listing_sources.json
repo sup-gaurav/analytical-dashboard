@@ -90,16 +90,6 @@
     }
   },
   {
-    "id": "paytm",
-    "name": "Paytm",
-    "careers_url": "https://jobs.lever.co/paytm",
-    "ats": {
-      "type": "lever",
-      "company": "paytm",
-      "verified": true
-    }
-  },
-  {
     "id": "mongodb",
     "name": "MongoDB",
     "careers_url": "https://boards.greenhouse.io/mongodb",
@@ -340,16 +330,6 @@
     }
   },
   {
-    "id": "cred",
-    "name": "CRED",
-    "careers_url": "https://jobs.lever.co/cred",
-    "ats": {
-      "type": "lever",
-      "company": "cred",
-      "verified": true
-    }
-  },
-  {
     "id": "groww",
     "name": "Groww",
     "careers_url": "https://boards.greenhouse.io/groww",
@@ -396,16 +376,6 @@
     "ats": {
       "type": "smartrecruiters",
       "company": "AveryDennison",
-      "verified": true
-    }
-  },
-  {
-    "id": "razorpay",
-    "name": "Razorpay",
-    "careers_url": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited",
-    "ats": {
-      "type": "greenhouse",
-      "board": "razorpaysoftwareprivatelimited",
       "verified": true
     }
   },
@@ -636,16 +606,6 @@
     "ats": {
       "type": "greenhouse",
       "board": "duolingo",
-      "verified": true
-    }
-  },
-  {
-    "id": "lendingkart",
-    "name": "Lendingkart",
-    "careers_url": "https://jobs.smartrecruiters.com/Lendingkart",
-    "ats": {
-      "type": "smartrecruiters",
-      "company": "Lendingkart",
       "verified": true
     }
   },

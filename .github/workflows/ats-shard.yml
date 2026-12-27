@@ -14,6 +14,9 @@ on:
       end:
         type: string
         default: ''
+      rotate:
+        type: string
+        default: '0'
 
 permissions:
   contents: read
@@ -36,9 +39,10 @@ jobs:
           MODE: ${{ inputs.mode }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
+          ROTATE: ${{ inputs.rotate }}
           SHARD: ats-shard-${{ inputs.slice }}.json
         run: |
-          ARGS=(--ats-mode "$MODE" --ats-start "$START" --ats-shard-out "$SHARD" --ats-minutes 22)
+          ARGS=(--ats-mode "$MODE" --ats-start "$START" --ats-shard-out "$SHARD" --ats-minutes 22 --workday-rotate "$ROTATE")
           if [ -n "$END" ]; then
             ARGS+=(--ats-end "$END")
           fi

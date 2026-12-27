@@ -104,11 +104,16 @@ def looks_blocked(markup: str) -> bool:
     return "authwall" in low or "sign in to linkedin" in low or "captcha" in low
 
 
-def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None, workplace_type=None):
-    """Run one query. Returns (cards, status) where status records coverage honestly."""
-    cards, seen, pages = [], set(), 0
+def search(http: Http, keywords: str, location: str, seconds: int, max_pages: int, budget: Budget, company_ids=None, workplace_type=None, resume=None):
+    """Run one query. Returns (cards, status) where status records coverage honestly.
+
+    `resume` is a dict owned by the caller. Finished pages are recorded in it, so a retry after
+    throttling continues from the page that failed and the pages already read are never lost.
+    """
+    progress = resume if resume is not None else {}
+    cards, seen = progress.setdefault("cards", []), progress.setdefault("seen", set())
+    pages, start = progress.get("pages", 0), progress.get("start", 0)
     status = {"state": "ok", "pages": 0, "returned": 0, "capped": False}
-    start = 0
     while pages < max_pages:
         if budget.spent:
             status["state"] = "budget_exhausted"
@@ -134,6 +139,7 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
             seen.add(card["job_id"])
         cards.extend(page)
         start += len(page)
+        progress.update(pages=pages, start=start)
         if pages == max_pages:
             status["capped"] = True
     status["pages"], status["returned"] = pages, len(cards)
@@ -216,11 +222,27 @@ class ThrottleGuard:
         self.cooled = False
         self.aborted = False
         self.events = 0
+        self.probe = False
+
+    def reopen(self):
+        """An earlier batch stopped early: allow this one a single test request after a cool-off."""
+        if self.aborted:
+            self.aborted, self.probe, self.strikes = False, True, 0
 
     def run(self, fn, budget: Budget):
         """Call fn(); returns its value or None when the call stayed throttled."""
         if self.aborted:
             return None
+        if self.probe:
+            self.probe = False
+            if budget.left > self.cooloff + 30:
+                time.sleep(self.cooloff)
+            try:
+                return fn()
+            except Throttled:
+                self.events += 1
+                self.aborted = True  # still limited: stop at once, without retries
+                return None
         for wait in (0,) + tuple(self.waits):
             if wait:
                 if budget.left < wait + 5:

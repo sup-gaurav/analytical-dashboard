@@ -7,7 +7,8 @@
     "E": "KPO / Analytics GCCs",
     "F": "Credit Bureaus & Rating Agencies",
     "G": "Fintech & Payments",
-    "H": "Asset Managers & Insurance"
+    "H": "Asset Managers & Insurance",
+    "I": "Indian Banks, NBFCs & Digital Lenders"
   },
   "tiers": {
     "A1": "Bulge bracket GCC",
@@ -26,7 +27,9 @@
     "F2": "Rating agencies",
     "G1": "Global payments",
     "G2": "Digital lending & fintech",
-    "H": "Asset management & insurance"
+    "H": "Asset management & insurance",
+    "I1": "Indian private banks",
+    "I2": "NBFCs & digital lenders"
   },
   "employers": [
     {
@@ -321,6 +324,463 @@
       "conditional": false,
       "points": null,
       "note": ""
+    },
+    {
+      "n": 201,
+      "id": "hdfc-bank",
+      "name": "HDFC Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Wholesale Banking Risk, Retail Risk",
+      "query": "HDFC Bank",
+      "aliases": [
+        "HDFC Bank"
+      ],
+      "careers_url": "https://www.hdfcbank.com/personal/about-us/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 202,
+      "id": "icici-bank",
+      "name": "ICICI Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Corporate Credit Risk, Retail Risk Analytics",
+      "query": "ICICI Bank",
+      "aliases": [
+        "ICICI Bank"
+      ],
+      "careers_url": "https://www.icicicareers.com/",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 203,
+      "id": "axis-bank",
+      "name": "Axis Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Credit Risk Management",
+      "query": "Axis Bank",
+      "aliases": [
+        "Axis Bank"
+      ],
+      "careers_url": "https://www.axisbank.com/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 204,
+      "id": "kotak-mahindra-bank",
+      "name": "Kotak Mahindra Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Credit Risk, Analytics",
+      "query": "Kotak",
+      "aliases": [
+        "Kotak Mahindra Bank",
+        "Kotak",
+        "Kotak Mahindra"
+      ],
+      "careers_url": "https://www.kotak.com/en/careers.html",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 205,
+      "id": "indusind-bank",
+      "name": "IndusInd Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Risk Analytics",
+      "query": "IndusInd Bank",
+      "aliases": [
+        "IndusInd Bank",
+        "IndusInd"
+      ],
+      "careers_url": "https://www.indusind.com/in/en/careers.html",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 206,
+      "id": "yes-bank",
+      "name": "YES BANK",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Credit Risk Management",
+      "query": "YES BANK",
+      "aliases": [
+        "YES BANK",
+        "Yes Bank"
+      ],
+      "careers_url": "https://www.yesbank.in/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 207,
+      "id": "idfc-first-bank",
+      "name": "IDFC First Bank",
+      "category": "I",
+      "tier": "I1",
+      "focus": "Risk Analytics",
+      "query": "IDFC First Bank",
+      "aliases": [
+        "IDFC First Bank",
+        "IDFC FIRST Bank",
+        "IDFC Bank"
+      ],
+      "careers_url": "https://www.idfcfirstbank.com/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 208,
+      "id": "bajaj-finserv",
+      "name": "Bajaj Finserv",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk Analytics",
+      "query": "Bajaj",
+      "aliases": [
+        "Bajaj Finserv",
+        "Bajaj Finance",
+        "Bajaj Finance Limited",
+        "Bajaj Housing Finance",
+        "Bajaj Finserv Limited"
+      ],
+      "careers_url": "https://bflcareers.peoplestrong.com/",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 209,
+      "id": "aditya-birla-capital",
+      "name": "Aditya Birla Capital",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk",
+      "query": "Aditya Birla Capital",
+      "aliases": [
+        "Aditya Birla Capital",
+        "Aditya Birla Finance",
+        "Aditya Birla Housing Finance",
+        "Aditya Birla Sun Life"
+      ],
+      "careers_url": "https://careers.adityabirlacapital.com/",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 210,
+      "id": "fullerton-india",
+      "name": "SMFG India Credit",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk, SMBC Group",
+      "query": "SMFG India Credit",
+      "aliases": [
+        "Fullerton India",
+        "SMFG India Credit",
+        "SMFG India",
+        "Fullerton India Credit",
+        "SMFG Grihashakti"
+      ],
+      "careers_url": "https://www.smfgindiacredit.com/careers.aspx",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": "Now SMFG India Credit"
+    },
+    {
+      "n": 211,
+      "id": "shriram-finance",
+      "name": "Shriram Finance",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Analytics",
+      "query": "Shriram Finance",
+      "aliases": [
+        "Shriram Finance",
+        "Shriram Finance Limited",
+        "Shriram Group"
+      ],
+      "careers_url": "https://www.shriramfinance.in/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 212,
+      "id": "tata-capital",
+      "name": "Tata Capital",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Risk Analytics",
+      "query": "Tata Capital",
+      "aliases": [
+        "Tata Capital",
+        "Tata Capital Limited",
+        "Tata Capital Housing Finance"
+      ],
+      "careers_url": "https://eofh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/jobs",
+      "ats": {
+        "type": "oracle",
+        "host": "https://eofh.fa.em2.oraclecloud.com",
+        "site": "CX_3001",
+        "india_only": true,
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 213,
+      "id": "credit-saison-india",
+      "name": "Credit Saison India",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk Modeling",
+      "query": "Credit Saison India",
+      "aliases": [
+        "Credit Saison India",
+        "Kisetsu Saison Finance",
+        "Credit Saison",
+        "Saison Omni"
+      ],
+      "careers_url": "https://saison.wd102.myworkdayjobs.com/Credit_Saison_India",
+      "ats": {
+        "type": "workday",
+        "host": "saison.wd102.myworkdayjobs.com",
+        "site": "Credit_Saison_India",
+        "india_only": true,
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 214,
+      "id": "phonepe",
+      "name": "PhonePe",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk",
+      "query": "PhonePe",
+      "aliases": [
+        "PhonePe"
+      ],
+      "careers_url": "https://www.phonepe.com/careers/job-openings/",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 215,
+      "id": "razorpay",
+      "name": "Razorpay",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Risk Management",
+      "query": "Razorpay",
+      "aliases": [
+        "Razorpay"
+      ],
+      "careers_url": "https://razorpay.com/jobs/",
+      "ats": {
+        "type": "greenhouse",
+        "board": "razorpaysoftwareprivatelimited",
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 216,
+      "id": "cred",
+      "name": "CRED",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk",
+      "query": "CRED",
+      "aliases": [
+        "CRED"
+      ],
+      "careers_url": "https://jobs.lever.co/cred",
+      "ats": {
+        "type": "lever",
+        "company": "cred",
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 217,
+      "id": "paytm",
+      "name": "Paytm",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit & Risk",
+      "query": "Paytm",
+      "aliases": [
+        "Paytm",
+        "One97 Communications",
+        "Paytm Payments",
+        "Paytm Money"
+      ],
+      "careers_url": "https://jobs.lever.co/paytm/",
+      "ats": {
+        "type": "lever",
+        "company": "paytm",
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 218,
+      "id": "payu",
+      "name": "PayU",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Risk Analytics, Prosus",
+      "query": "PayU",
+      "aliases": [
+        "PayU",
+        "PayU India",
+        "PayU Finance",
+        "LazyPay"
+      ],
+      "careers_url": "https://careers.payu.in/jobs",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 219,
+      "id": "bharatpe",
+      "name": "BharatPe",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk Analytics",
+      "query": "BharatPe",
+      "aliases": [
+        "BharatPe"
+      ],
+      "careers_url": "https://bharatpe.com/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 220,
+      "id": "lendingkart",
+      "name": "Lendingkart",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Analytics",
+      "query": "Lendingkart",
+      "aliases": [
+        "Lendingkart"
+      ],
+      "careers_url": "https://careers.smartrecruiters.com/Lendingkart/",
+      "ats": {
+        "type": "smartrecruiters",
+        "company": "Lendingkart",
+        "verified": true
+      },
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 221,
+      "id": "kreditbee",
+      "name": "KreditBee",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Risk Analytics",
+      "query": "KreditBee",
+      "aliases": [
+        "KreditBee",
+        "Finnovation Tech Solutions",
+        "KrazyBee"
+      ],
+      "careers_url": "https://www.kreditbee.in/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": ""
+    },
+    {
+      "n": 222,
+      "id": "earlysalary",
+      "name": "Fibe (EarlySalary)",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Credit Risk Analytics",
+      "query": "Fibe",
+      "aliases": [
+        "EarlySalary",
+        "Fibe",
+        "Fibe India",
+        "Social Worth Technologies"
+      ],
+      "careers_url": "https://www.fibe.in/careers/",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": "Now Fibe"
+    },
+    {
+      "n": 223,
+      "id": "capital-float",
+      "name": "axio (Capital Float)",
+      "category": "I",
+      "tier": "I2",
+      "focus": "Risk Management",
+      "query": "axio",
+      "aliases": [
+        "Capital Float",
+        "axio",
+        "Axio Digital",
+        "CapFloat"
+      ],
+      "careers_url": "https://www.axio.co.in/careers",
+      "ats": null,
+      "conditional": false,
+      "points": null,
+      "note": "Now axio"
     },
     {
       "n": 14,

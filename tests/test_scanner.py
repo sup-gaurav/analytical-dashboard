@@ -413,7 +413,8 @@ class AtsTests(unittest.TestCase):
     def test_workday_config_has_no_duplicates(self):
         emp_doc = common.load_json(common.CONFIG / "gcc_employers.json")
         src_doc = common.load_json(common.CONFIG / "gcc_listing_sources.json")
-        self.assertEqual(len(emp_doc["employers"]), 200)
+        self.assertEqual(len(emp_doc["employers"]), 223)
+        self.assertEqual(len({e["n"] for e in emp_doc["employers"]}), 223)
         ids = [e["id"].lower() for e in emp_doc["employers"]] + [s["id"].lower() for s in src_doc]
         self.assertEqual(len(ids), len(set(ids)))
         wd_pairs = [
@@ -486,7 +487,7 @@ class PipelineTests(unittest.TestCase):
         (linkedin.search, linkedin.fetch_detail, ats.scan_employer, naukri.canary, pipeline.now_utc, linkedin.resolve_company_ids) = self.orig
 
     def run_scan(self, cards_by_query, ats_rows=None, argv=("--max-details", "20"), warm_cache=True):
-        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None, workplace_type=None):
+        def fake_search(http, keywords, location, seconds, max_pages, budget, company_ids=None, workplace_type=None, resume=None):
             haystack = keywords + " | " + " ".join(company_ids or [])
             for needle, cards in cards_by_query.items():
                 if needle in haystack:
@@ -605,7 +606,7 @@ class PipelineTests(unittest.TestCase):
         real_main = pipeline.main
 
         def main():
-            linkedin.search = lambda *args: ([], {"state": "http_503", "pages": 1, "returned": 0})
+            linkedin.search = lambda *args, **kwargs: ([], {"state": "http_503", "pages": 1, "returned": 0})
             real_main()
 
         with patch.object(pipeline, "main", main):
@@ -1151,6 +1152,166 @@ class PipelineTests(unittest.TestCase):
         s16 = next(q for q in skill if q["id"] == "S16")
         self.assertEqual(s16["workplace_type"], "2")
         self.assertTrue(any(q["id"] == "S23a" and q["location"] == "United Arab Emirates" for q in skill))
+
+
+def make_scan(**overrides):
+    import argparse
+    args = dict(init=False, rescore=False, max_queries=0, max_details=0, no_secondary=True, linkedin_minutes=1, detail_minutes=1,
+                ats_minutes=1, window_hours=None, employer_start=0, employer_end=None, skill_start=0, skill_end=None,
+                linkedin_shard_out=None, linkedin_shards_in=None, ats_mode="all", ats_start=0, ats_end=None,
+                ats_shard_out=None, ats_shards_in=None, workday_rotate=0)
+    scan = pipeline.Scan(argparse.Namespace(**{**args, **overrides}))
+    scan.archive = {"jobs": {}, "sources": {}, "learned": {}, "history": []}
+    scan.local_workday = None
+    return scan
+
+
+class CoverageRecoveryTests(unittest.TestCase):
+    """Throttling must cost as little coverage as possible, and what was not covered must stay visible."""
+
+    class PagedHttp:
+        """Answers 10 cards a page; `fail` lists the request numbers that are rate limited."""
+        requests = 0
+
+        def __init__(self, fail=()):
+            self.fail, self.starts = set(fail), []
+
+        def get(self, url, params=None, **kw):
+            self.starts.append(params["start"])
+            if len(self.starts) in self.fail:
+                raise linkedin.Throttled("HTTP 429")
+            cards = "".join(f'<div data-entity-urn="urn:li:jobPosting:{params["start"] + i}"><h3 class="base-search-card__title">VP Analytics</h3>'
+                            f'<time>2 hours ago</time></div>' for i in range(10))
+            return type("Resp", (), {"status_code": 200, "text": cards})()
+
+    def query(self):
+        return {"id": "S01", "kind": "skill", "label": "x", "keywords": "x", "location": "India", "max_pages": 4}
+
+    def test_retry_continues_from_the_throttled_page(self):
+        scan = make_scan()
+        scan.li_http = self.PagedHttp(fail={3})
+        with patch("time.sleep"):
+            self.assertEqual(scan.run_linkedin([self.query()], 30, common.Budget(600)), 1)
+        self.assertEqual(scan.li_http.starts, [0, 10, 20, 20, 30])
+        self.assertEqual((scan.queries[0]["state"], len(scan.observations)), ("ok", 40))
+
+    def test_pages_read_before_throttling_are_kept_and_reported_partial(self):
+        scan = make_scan()
+        scan.li_http = self.PagedHttp(fail={3, 4, 5})
+        with patch("time.sleep"):
+            self.assertEqual(scan.run_linkedin([self.query()], 30, common.Budget(600)), 0)
+        q = scan.queries[0]
+        self.assertEqual((q["state"], q["stopped"], q["pages"], q["returned"], len(scan.observations)), ("partial", "throttled", 2, 20, 20))
+
+    def test_reopened_guard_makes_one_test_request(self):
+        def limited():
+            calls.append(1)
+            raise linkedin.Throttled("HTTP 429")
+        for fn, expected in ((limited, (None, True)), (lambda: "ok", ("ok", False))):
+            guard, calls = linkedin.ThrottleGuard(), []
+            guard.aborted = True
+            guard.reopen()
+            with patch("time.sleep") as sleep:
+                self.assertEqual((guard.run(fn, common.Budget(600)), guard.aborted), expected)
+            sleep.assert_called_once_with(guard.cooloff)
+            self.assertLessEqual(len(calls), 1)
+
+    def test_longest_unread_first_and_gulf_banks_daily(self):
+        scan = make_scan()
+        company, skill = scan.linkedin_queries()
+        gulf = {q["id"] for q in company if q["employer_id"] in scan._GULF_COUNTRY_MAP}
+        self.assertEqual({q["id"] for q in company[-len(gulf):]}, gulf)  # last in line on a cold start
+        early, late = "2026-12-27T00:00:00Z", "2026-12-27T06:00:00Z"
+        scan.archive["history"] = [{"started": late}]
+        scan.archive["search_reads"] = {q["id"]: late for q in company + skill}
+        scan.archive["search_reads"]["S15"] = early
+        del scan.archive["search_reads"]["C150"]
+        again, skill = scan.linkedin_queries()
+        self.assertEqual((again[0]["id"], skill[0]["id"]), ("C150", "S15"))
+        self.assertFalse(gulf & {q["id"] for q in again})
+        self.assertEqual(scan.deferred_daily, len(gulf))
+        scan.archive["history"] = [{"started": "2026-12-27T22:30:00Z"}]
+        self.assertTrue(gulf <= {q["id"] for q in scan.linkedin_queries()[0]})
+
+    def test_workflow_shards_cover_every_query(self):
+        import re
+        flow = (common.ROOT / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        bounds = [tuple(map(int, b.split())) for b in re.findall(r"bounds: '([\d ]+)'", flow)]
+        company, skill = make_scan().linkedin_queries()
+        for lo, hi, total in ((0, 1, len(company)), (2, 3, len(skill))):
+            self.assertEqual([b[lo] for b in bounds], [0] + [b[hi] for b in bounds[:-1]])
+            self.assertGreaterEqual(bounds[-1][hi], total)
+
+    def test_credit_risk_titles_are_recognised(self):
+        for title in ("Credit Risk Manager", "VP - Credit Risk Modeling", "Senior Manager - Model Risk Management", "Model Validation Lead",
+                      "IFRS 9 / ECL Lead", "Director, Risk Modelling", "Fraud Strategy Manager", "Credit Policy Manager", "Stress Testing AVP",
+                      "Scorecard Development Lead", "LGD & EAD Modeller", "Vice President, Quantitative Modeling"):
+            with self.subTest(title=title):
+                self.assertEqual(SCORER.role_fit(title)[0], "risk")
+                self.assertTrue(ats.RELEVANT.search(title))
+        for title in ("Manager - Finance, Basel Office", "Load and Stress Testing Engineer", "Risk and Compliance Officer", "Balanced Scorecard Manager"):
+            with self.subTest(title=title):
+                self.assertNotEqual(SCORER.role_fit(title)[0], "risk")
+        self.assertIsNone(score("VP - Credit Risk Modeling", "HDFC Bank", description=RICH)["excluded"])
+
+    def test_discarded_titles_are_recorded(self):
+        scan = make_scan()
+        for i in range(2):
+            scan.observe({"company": "Acme", "title": "Head Chef", "location": "Pune", "url": "https://x/1", "job_id": str(i), "platform": "linkedin"},
+                         scan.started, None, "S01", assume_india=True)
+        scan.merge()
+        self.assertEqual([d["title"] for d in scan.dropped_titles.values()], ["Head Chef"])
+        self.assertEqual(scan.funnel["irrelevant_titles"], 2)
+
+    def test_description_limit_moves_through_the_backlog(self):
+        rows = [{"platform": "oracle", "job_id": str(i), "title": t} for i, t in enumerate(("VP Analytics", "Director Analytics", "Data Analyst", "Manager Analytics"))]
+        settings = {"max_details_per_employer": 2, "_read_ids": {"oracle:0"}, "_tried_ids": {"oracle:1"}}
+        self.assertEqual([r["job_id"] for r in ats._prioritize_details(rows, settings)], ["3", "2"])
+        self.assertTrue(rows[3]["detail_tried"])
+
+    def test_oracle_reads_the_details_resource(self):
+        class Resp:
+            status_code = 200
+
+            def __init__(self, payload):
+                self.json = lambda: payload
+
+        class OraHttp:
+            def get(self, url, params=None, **kw):
+                if url.endswith("Details"):
+                    assert params["finder"] == 'ById;Id="901",siteNumber=CX_1'
+                    return Resp({"items": [{"ExternalDescriptionStr": "<p>12+ years SAS SQL</p>"}]})
+                return Resp({"items": [{"requisitionList": [{"Id": "901", "Title": "VP Analytics", "PrimaryLocation": "Mumbai, India", "PrimaryLocationCountry": "IN"}]}]})
+        rows, _ = ats.oracle(OraHttp(), {"name": "X"}, {"host": "https://ora.example", "site": "CX_1"}, [], {"ats_terms": ["analytics"]}, common.Budget(30))
+        self.assertIn("SAS SQL", rows[0]["description"])
+
+    def test_workday_rotation_skips_fresh_and_takes_longest_untried(self):
+        scan = make_scan(ats_mode="workday", workday_rotate=3)
+        everything = [e["id"] for e in make_scan(ats_mode="workday").ats_targets()]
+        now, old = common.iso(scan.started), common.iso(scan.started - timedelta(days=3))
+        scan.archive["sources"] = {"ats:" + i: {"last_ok": old, "last_try": now} for i in everything}
+        for i in everything[:3]:
+            scan.archive["sources"]["ats:" + i]["last_try"] = old
+        self.assertEqual({e["id"] for e in scan.ats_targets()}, set(everything[:3]))
+        # portals read by a local scan that is not merged yet are not scanned again
+        scan.local_workday = {"sources": {"ats:" + i: {"last_ok": now} for i in everything}}
+        self.assertEqual(scan.ats_targets(), [])
+
+    def test_local_workday_scan_is_merged_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "workday_local.json.gz"
+            local = make_scan()
+            local.ats_status = {"barclays": {"state": "ok", "returned": 1}, "citi": {"state": "error"}}
+            local.archive["sources"]["ats:barclays"] = {"last_ok": common.iso(local.started)}
+            local.observe({"company": "Barclays", "title": "VP Analytics", "location": "Pune, India", "url": "https://x/1", "job_id": "1", "platform": "workday"},
+                          local.started, None, "ats:barclays", assume_india=True)
+            local.write_ats_shard(path)
+            scan = make_scan()
+            scan.local_workday = scan.load_ats_shard(path)
+        self.assertEqual((scan.add_local_workday(), scan.add_local_workday(), len(scan.observations)), (1, 0, 1))
+        self.assertEqual(set(scan.ats_status), {"barclays"})
+        scan.list_unscanned_portals()
+        self.assertEqual((scan.ats_status["citi"]["state"], scan.ats_status["barclays"]["state"]), ("not_due", "ok"))
 
 
 if __name__ == "__main__":
