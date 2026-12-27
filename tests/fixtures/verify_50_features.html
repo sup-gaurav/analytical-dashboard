@@ -10,6 +10,7 @@
     <div class="brand"><h1>Analytical Dashboard</h1><span class="ver">v2.0</span></div>
     <div class="scan-state" id="scan-state" data-testid="status-scan"></div>
     <div class="top-actions" id="top-actions">
+      <button class="btn ghost icon" id="btn-reminders" data-testid="button-reminders" style="position:relative;display:none"></button>
       <button class="btn ghost icon" id="btn-theme" data-testid="button-theme" aria-label="Theme"></button>
       <button class="btn primary" id="btn-refresh" data-testid="button-refresh"><span class="ico" data-ico="refresh"></span><span>Refresh</span></button>
     </div>
@@ -45,6 +46,7 @@
     for (const src of [
       '../../site/modules/state.js',
       '../../site/modules/search.js',
+      '../../site/modules/workflow.js',
       '../../site/app.js',
     ]) await loadScript(src);
 
@@ -129,8 +131,55 @@
     $('[data-testid="button-toggle-adv"]').click();
     assert(!$('[data-testid="text-hidden-muted"]'), 'F5: unmuting removes hidden muted counter');
 
+    // ===== BATCH 2 (Features 6–10) =====
+    // Reset active filters from Batch 1
+    await setSearch('zzzz-no-match-reset');
+    $('[data-testid="button-clear"]').click();
+    if (!$('[data-testid="toggle-hide-reposts"]').checked) $('[data-testid="toggle-hide-reposts"]').click();
+    assert(countShown() === totalBase, `B2: reset restores ${totalBase}`);
+    // F6: Per-job rich notes editor
+    const firstRowId = $('tbody tr').getAttribute('data-open');
+    $('[data-open="' + firstRowId + '"]').click();
+    assert($('#drawer').open, 'B2: drawer opened');
+    $('#wf-note-input').value = 'Strong SAS leadership fit — ping hiring mgr';
+    $('[data-testid="button-add-note"]').click();
+    assert($('[data-testid="drawer-notes"]').textContent.includes('Strong SAS leadership fit'), 'F6: note saved in drawer');
+    await setSearch('has:note');
+    assert(countShown() === 1, `F6: has:note finds exactly 1 noted role (${countShown()})`);
+    await setSearch('');
+
+    // F7: Custom user tags
+    $('#wf-tag-input').value = 'Referral';
+    $('[data-testid="button-add-tag"]').click();
+    assert($('[data-testid="drawer-tags"]').textContent.includes('Referral'), 'F7: tag added in drawer');
+    assert(!!$('[data-testid="badge-tag"]'), 'F7: tag badge shown in table row');
+
+    // F8: Follow-up reminder & due banner + header bell badge
+    const todayStr = new Date().toISOString().slice(0, 10);
+    $('#wf-rem-date').value = todayStr;
+    $('#wf-rem-note').value = 'Check status';
+    $('[data-testid="button-save-reminder"]').click();
+    assert($('[data-testid="badge-bell"]')?.textContent === '1', 'F8: header bell badge shows 1 due reminder');
+    assert(!!$('[data-testid="banner-due-reminders"]'), 'F8: due reminder banner displayed');
+
+    // F9: Extended pipeline stage + timeline
+    const stSel = $('[data-testid="select-stage"]');
+    stSel.value = 'interview'; stSel.dispatchEvent(new Event('change', { bubbles: true }));
+    assert($('[data-testid="drawer-stage"]').textContent.includes('Interview'), 'F9: stage history timeline records Interview');
+    assert(!!$('[data-testid="badge-stage"]'), 'F9: stage badge shown in table row');
+
+    // F10: Role snooze + restore
+    $('[data-testid="button-snooze-24"]').click();
+    assert(countShown() === totalBase - 1, `F10: snoozed role hidden (${countShown()} vs ${totalBase - 1})`);
+    assert(!!$('[data-testid="text-hidden-snoozed"]'), 'F10: snoozed counter displayed');
+    $('[data-testid="text-hidden-snoozed"]').click();
+    assert(!!$('[data-testid="modal-reminders"]'), 'F10: reminders/snooze modal opens');
+    $('[data-testid^="button-unsnooze-"]').click();
+    assert(countShown() === totalBase, 'F10: unsnoozing restores role count');
+    $('[data-act="close-modal"]')?.click();
+
     assert(errs.length === 0, 'Console/runtime errors: ' + errs.join('; '));
-    out.textContent = `PASS: ${n} assertions across Batch 1 (Features 1–5)`;
+    out.textContent = `PASS: ${n} assertions across Batches 1–2 (Features 1–10)`;
   } catch (e) {
     out.textContent = 'FAIL: ' + (e.stack || e.message);
   }

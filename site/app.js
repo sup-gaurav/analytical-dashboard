@@ -43,6 +43,7 @@ const store = (() => {
 
 const ST = () => window.ADState || null;
 const SR = () => window.ADSearch || null;
+const WF = () => window.ADWorkflow || null;
 
 const S = {
   tab: 'shortlist', jobs: [], status: null, cfg: null, loadError: null, loaded: false, run: null,
@@ -276,6 +277,14 @@ function renderTabs() {
   const fresh = S.loaded && S.cfg ? shortlistBase().filter(x => x.L.age != null && x.L.age <= S.cfg.scoring.windows.primary_hours && !x.L.excluded && !isDone(x.j) && (!S.f.hideReposts || !x.j.reposted)).length : null;
   const tabs = [['shortlist', 'Shortlist', fresh], ['employers', 'Employers', S.cfg ? S.cfg.employers.length : null], ['launcher', 'Search launcher'], ['coverage', 'Coverage'], ['logic', 'Logic']];
   $('#tabs').innerHTML = tabs.map(([id, label, n]) => `<button class="tab" role="tab" aria-selected="${S.tab === id}" data-tab="${id}" data-testid="tab-${id}">${label}${n != null ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+  const bell = $('#btn-reminders');
+  if (bell && WF() && ST()) {
+    const dueN = WF().dueReminders(S.jobs, ST()).length;
+    const snzN = WF().activeSnoozes(S.jobs, ST()).length;
+    bell.style.display = 'inline-flex';
+    bell.innerHTML = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>${dueN ? `<span class="bell-badge" data-testid="badge-bell">${dueN}</span>` : ''}`;
+    bell.title = `${dueN} due reminders · ${snzN} snoozed`;
+  }
 }
 
 /* ---------------------------------------------------------------- shortlist */
@@ -352,6 +361,7 @@ function filtered(opts = {}) {
     if (f.hideReposts && j.reposted) return false;
     if (!opts.ignoreHideDone && f.hideDone && isDone(j)) return false;
     if (!opts.ignoreMutes && sr && sr.isMuted(j, st)) return false;
+    if (!opts.ignoreSnooze && WF() && WF().isSnoozed(j, st)) return false;
     if ((f.minScore || 0) > 0 && L.total < f.minScore) return false;
     if ((f.minExp || 0) > 0 && ((j.exp_years?.min ?? 0) < f.minExp)) return false;
     if ((f.maxApplicants || 0) > 0 && (j.applicants_n == null || j.applicants_n > f.maxApplicants)) return false;
@@ -450,6 +460,7 @@ function viewShortlist() {
   const rows = filtered();
   const hiddenDone = f.hideDone ? Math.max(0, filtered({ignoreHideDone: true}).length - rows.length) : 0;
   const hiddenMuted = SR() ? Math.max(0, filtered({ignoreMutes: true}).length - rows.length) : 0;
+  const hiddenSnoozed = WF() ? Math.max(0, filtered({ignoreSnooze: true}).length - rows.length) : 0;
   const hlTerms = SR() ? SR().parseQuery(f.q).highlightTerms : [];
   const hl = txt => SR() ? SR().highlight(txt, hlTerms) : esc(txt);
   const advCount = SR() ? SR().activeAdvCount(f) : 0;
@@ -482,6 +493,7 @@ function viewShortlist() {
   const showingRange = rows.length ? `${pageStart + 1}–${Math.min(rows.length, pageStart + shown.length)} of ${rows.length}` : '0';
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
+  ${WF() ? WF().renderDueBanner(S.jobs, ST()) : ''}
   ${notes.join('')}
   <div class="head"><h2 class="h2">Top ${top.length || 10} to apply</h2><span class="sub">${esc(winLabel)}, ranked by score then freshness${f.hideReposts ? ' · reposts hidden' : ''}</span></div>
   ${top.length ? `<ol class="top10">${top.map(({j, L}, i) => `<li class="pick" data-testid="pick-${i + 1}">
@@ -489,7 +501,7 @@ function viewShortlist() {
       <div><button class="t" data-open="${esc(j.id)}" data-testid="button-open-pick-${i + 1}">${esc(j.title)}</button><div class="m"><b>${esc(j.company)}</b> · ${cityBadge(j)} · ${esc(fmtAge(L.age, j.precision))}${j.applicants_text ? ' · ' + esc(j.applicants_text) : ''}</div><div class="tags" style="margin-top:6px">${newTag(j)}${repostTag(j)}${workModeTag(j)}${freshTag(L)}${j.tier ? `<span class="tag">${esc(j.tier)}</span>` : ''}${senExpTags(j)}${toolTags(j)}</div></div>
       <div class="side">${scoreBox(j, L)}<button class="btn sm ghost" data-quick-skip="${esc(j.id)}" data-testid="button-skip-pick-${i + 1}" title="Skip this role">Skip</button>${ext(applyUrl(j), 'Apply ' + ico('out'), 'btn sm primary', `link-apply-pick-${i + 1}`)}</div></li>`).join('')}</ol>`
     : `<div class="panel empty" data-testid="empty-top"><h3>Nothing cleared the threshold in this window</h3><p>Widen the window, or check coverage before treating this as a quiet day.</p></div>`}
-  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
+  <div class="head"><h2 class="h2">All roles</h2><div class="links"><span class="sub" data-testid="text-count">${rows.length} shown${hiddenDone ? ` · <span data-testid="text-hidden-done">${hiddenDone} skipped/applied hidden</span>` : ''}${hiddenMuted ? ` · <span data-testid="text-hidden-muted">${hiddenMuted} muted</span>` : ''}${hiddenSnoozed ? ` · <button class="mini-x" data-act="open-reminders" data-testid="text-hidden-snoozed">${hiddenSnoozed} snoozed</button>` : ''}</span><button class="btn sm" data-act="csv" data-testid="button-csv">${ico('down')} CSV</button></div></div>
   ${SR() ? SR().renderPresetBar(ST(), S.ui.activePresetId) : ''}
   <div class="filters" role="group" aria-label="Filters">
     <div class="seg" role="group" aria-label="Posting window">${[[24, '24h'], [30, '30h'], [72, '72h'], [168, '7d'], [336, '14d'], [0, 'All']].map(([v, l]) => `<button aria-pressed="${f.window === v}" data-window="${v}" data-testid="filter-window-${v}">${l}</button>`).join('')}</div>
@@ -526,7 +538,7 @@ function viewShortlist() {
     ${shown.map(({j, L}) => `<tr class="rowlink${L.excluded ? ' dim' : ''}" tabindex="0" data-open="${esc(j.id)}" data-testid="row-role-${esc(j.id)}">
       <td class="job-selection"><input type="checkbox" data-select-job="${esc(j.id)}" data-testid="select-job-${esc(j.id)}" aria-label="Select ${esc(j.title)} at ${esc(j.company)}"></td>
       <td>${scoreBox(j, L)}</td>
-      <td class="role"><div class="t">${hl(j.title)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}</div></td>
+      <td class="role"><div class="t">${hl(j.title)}</div><div class="c">${hl(j.company)}${j.tier ? ` <span class="tag">${esc(j.tier)}</span>` : ''}${L.excluded ? ` <span class="tag bad">${esc(exLabel(L.excluded))}</span>` : ''}${j.score.title_only ? ' <span class="tag" title="Description not read; skills estimated from the title">Title only</span>' : ''}</div><div class="tags" style="margin-top:4px">${workModeTag(j)}${senExpTags(j)}${toolTags(j)}${WF() ? WF().rowBadges(j, ST()) : ''}</div></td>
       <td>${cityBadge(j)}</td>
       <td class="nowrap">${esc(fmtAge(L.age, j.precision))}<div class="tags" style="margin-top:4px">${newTag(j)}${repostTag(j)}${freshTag(L)}</div></td>
       <td class="muted">${esc(j.applicants_text || j.badge || '—')}</td>
@@ -572,6 +584,7 @@ function openDrawer(id) {
     </dl></div>
     ${(kw.length || pen.length) ? `<div><h3 class="h3">Matched in the posting</h3><div class="tags" style="margin-top:12px">${kw.map(k => `<span class="tag good">${esc(k)}</span>`).join('')}${pen.map(p => `<span class="tag bad">${esc(p)} (downgraded)</span>`).join('')}</div></div>` : ''}
     ${j.excerpt ? `<div><h3 class="h3">Description excerpt</h3><p class="excerpt" style="margin-top:12px">${esc(j.excerpt)}${j.desc_chars > j.excerpt.length ? '…' : ''}</p></div>` : ''}
+    ${WF() ? WF().renderDrawerSections(j, ST(), fmtIST) : ''}
   </div>`;
   if (!d.open) d.showModal();
 }
@@ -836,12 +849,18 @@ function openMutesModal() {
   m.innerHTML = SR().renderMutesModal(ST());
   if (!m.open) m.showModal();
 }
+function openRemindersModal() {
+  if (!WF() || !ST()) return;
+  const m = $('#modal');
+  m.innerHTML = WF().renderRemindersModal(S.jobs, ST());
+  if (!m.open) m.showModal();
+}
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],#btn-refresh,#btn-theme');
+  const t = e.target.closest('[data-tab],[data-act],[data-bulk-mark],[data-quick-skip],[data-open],[data-window],[data-band],[data-skill],[data-sort],[data-ecat],[data-check],[data-goto],[data-preset],[data-preset-del],[data-preset-rename],[data-mute-company],[data-unmute-kind],[data-note-add],[data-note-del],[data-tag-add],[data-tag-del],[data-tag-quick],[data-rem-save],[data-rem-clear],[data-rem-shift],[data-rem-done],[data-snooze],[data-unsnooze],#btn-refresh,#btn-theme,#btn-reminders');
   if (!t) return;
   if (e.target.closest('a[href]') && !t.dataset.goto) return;
-  if (e.target.closest('select,input,label')) return;
+  if (e.target.closest('select,input,textarea,label')) return;
   const d = t.dataset;
   if (d.bulkMark != null) return bulkMark(d.bulkMark);
   if (d.quickSkip) { setJobMark(d.quickSkip, 'skip'); S.selected.delete(d.quickSkip); render(); toast('Role skipped.'); return; }
@@ -850,7 +869,19 @@ document.addEventListener('click', async e => {
   if (d.presetRename && SR()) { const cur = (ST()?.data.presets || []).find(x => x.id === d.presetRename); const nm = prompt('Rename view:', cur?.name || ''); if (nm) { SR().renamePreset(d.presetRename, nm, ST()); render(); } return; }
   if (d.muteCompany && SR()) { SR().addMuteCompany(d.muteCompany, ST()); $('#drawer').open && $('#drawer').close(); render(); toast(`Muted ${d.muteCompany}.`); return; }
   if (d.unmuteKind && SR()) { SR().removeMute(d.unmuteKind, d.unmuteVal, ST()); openMutesModal(); render(); return; }
+  if (d.noteAdd && WF()) { const j = S.jobs.find(x => x.id === d.noteAdd); const v = $('#wf-note-input')?.value.trim(); if (j && v) { WF().addNote(j, v, ST()); render(); openDrawer(j.id); toast('Note saved.'); } return; }
+  if (d.noteDel && WF()) { const j = S.jobs.find(x => x.id === d.noteDel); if (j) { WF().deleteNote(j, d.noteId, ST()); render(); openDrawer(j.id); } return; }
+  if (d.tagAdd && WF()) { const j = S.jobs.find(x => x.id === d.tagAdd); const v = $('#wf-tag-input')?.value.trim(); const c = $('#wf-tag-color')?.value; if (j && v) { WF().addTag(j, v, c, ST()); render(); openDrawer(j.id); } return; }
+  if (d.tagQuick && WF()) { const j = S.jobs.find(x => x.id === d.tagQuick); if (j) { WF().addTag(j, d.tagVal, null, ST()); render(); openDrawer(j.id); } return; }
+  if (d.tagDel && WF()) { const j = S.jobs.find(x => x.id === d.tagDel); if (j) { WF().removeTag(j, d.tagVal, ST()); render(); openDrawer(j.id); } return; }
+  if (d.remSave && WF()) { const j = S.jobs.find(x => x.id === d.remSave); const dt = $('#wf-rem-date')?.value; const nt = $('#wf-rem-note')?.value; if (j && dt) { WF().setReminder(j, dt, nt, ST()); render(); openDrawer(j.id); toast(`Reminder set for ${dt}.`); } return; }
+  if (d.remClear && WF()) { const j = S.jobs.find(x => x.id === d.remClear); if (j) { WF().clearReminder(j, ST()); render(); openDrawer(j.id); } return; }
+  if (d.remShift && WF()) { WF().shiftReminder(d.remShift, +d.remDays, ST()); if ($('#modal').open) openRemindersModal(); render(); toast(`Reminder shifted +${d.remDays}d.`); return; }
+  if (d.remDone && WF()) { WF().completeReminder(d.remDone, ST()); if ($('#modal').open) openRemindersModal(); render(); toast('Reminder completed.'); return; }
+  if (d.snooze && WF()) { const j = S.jobs.find(x => x.id === d.snooze); if (j) { WF().snoozeJob(j, +d.snoozeH, ST()); $('#drawer').open && $('#drawer').close(); render(); toast(`Snoozed ${+d.snoozeH >= 24 ? (+d.snoozeH / 24) + 'd' : d.snoozeH + 'h'}.`); } return; }
+  if (d.unsnooze && WF()) { WF().unsnoozeKey(d.unsnooze, ST()); if ($('#modal').open) openRemindersModal(); render(); if ($('#drawer').open) { const j = S.jobs.find(x => ST()?.keyOf(x) === d.unsnooze); if (j) openDrawer(j.id); } toast('Role restored.'); return; }
   if (t.id === 'btn-refresh') return openRefresh();
+  if (t.id === 'btn-reminders') return openRemindersModal();
   if (t.id === 'btn-theme') return setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   if (d.tab) { S.tab = d.tab; render(); window.scrollTo(0, 0); return; }
   if (d.goto) { e.preventDefault(); S.tab = d.goto; render(); window.scrollTo(0, 0); return; }
@@ -867,6 +898,7 @@ document.addEventListener('click', async e => {
     case 'toggle-search-help': S.ui.showSearchHelp = !S.ui.showSearchHelp; return render();
     case 'save-preset': { const nm = prompt('Name this saved view:'); if (nm && SR()) { const p = SR().savePreset(nm, S.f, S.sort, ST()); if (p) { S.ui.activePresetId = p.id; render(); toast(`Saved view “${p.name}”.`); } } return; }
     case 'open-mutes': return openMutesModal();
+    case 'open-reminders': return openRemindersModal();
     case 'add-mute-company': { const v = $('#mute-company-input')?.value.trim(); if (v && SR()) { SR().addMuteCompany(v, ST()); openMutesModal(); render(); toast(`Muted ${v}.`); } return; }
     case 'add-mute-keyword': { const v = $('#mute-keyword-input')?.value.trim(); if (v && SR()) { SR().addMuteKeyword(v, ST()); openMutesModal(); render(); toast(`Muted keyword “${v}”.`); } return; }
     case 'more': S.limit += (S.pageSize || 50); S.page = 1; return render();
@@ -894,6 +926,7 @@ document.addEventListener('change', e => {
   else if (d.f) { S.f[d.f] = t.value; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.t) { S.f[d.t] = t.checked; S.ui.activePresetId = ''; S.page = 1; S.limit = S.pageSize || 50; render(); }
   else if (d.et) { S.empF[d.et] = t.checked; render(); }
+  else if (d.wfStage && WF()) { const j = S.jobs.find(x => x.id === d.wfStage); if (j) { WF().setStage(j, t.value, '', ST()); render(); if ($('#drawer').open) openDrawer(j.id); toast(`Stage: ${WF().stageLabel(t.value) || 'Cleared'}`); } }
   else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); }
 });
 window.addEventListener('storage', e => {
