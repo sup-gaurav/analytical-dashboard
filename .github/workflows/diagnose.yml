@@ -4,6 +4,11 @@ name: Source diagnostics
 # to the log, so query changes are based on what the sources actually return.
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [linkedin, portals]
+        default: linkedin
 
 permissions:
   contents: read
@@ -19,4 +24,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m scanner.diagnose
+      - if: inputs.target != 'portals'
+        run: python -m scanner.diagnose
+      - if: inputs.target == 'portals'
+        run: python -m scanner.diagnose_portals

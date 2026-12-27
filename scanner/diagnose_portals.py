@@ -1,0 +1,96 @@
+"""Portal diagnostics: shows how career portals answer this machine, with few requests.
+
+Run from GitHub Actions (workflow: Source diagnostics, target: portals).
+"""
+from __future__ import annotations
+
+import time
+
+import requests
+
+from .common import CONFIG, USER_AGENT, load_json
+
+SHOW = ("retry-after", "server", "location", "content-type", "x-ratelimit-limit", "x-ratelimit-remaining", "ratelimit", "via", "cf-ray", "x-cache")
+PLAIN = {"User-Agent": "analytical-dashboard job reader", "Accept": "application/json"}
+
+
+def show(label, call):
+    began = time.monotonic()
+    try:
+        r = call()
+    except requests.RequestException as exc:
+        print(f"  {label}: {type(exc).__name__} {str(exc)[:120]}", flush=True)
+        return None
+    heads = {k: v[:90] for k, v in r.headers.items() if k.lower() in SHOW}
+    print(f"  {label}: HTTP {r.status_code} {time.monotonic() - began:.1f}s {len(r.content)}b {heads} {r.text[:110]!r}", flush=True)
+    return r
+
+
+def jobs(session, ats, headers, term="analytics", timeout=20):
+    host, site = ats["host"], ats["site"]
+    url = f"https://{host}/wday/cxs/{host.split('.')[0]}/{site}/jobs"
+    return session.post(url, json={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term}, timeout=timeout,
+                        headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
+
+
+def main():
+    emps = load_json(CONFIG / "gcc_employers.json")["employers"]
+    extra = load_json(CONFIG / "gcc_listing_sources.json")
+    by_cluster = {}
+    for e in emps + extra:
+        a = e.get("ats") or {}
+        if a.get("type") == "workday":
+            by_cluster.setdefault(".".join(a["host"].split(".")[1:]), []).append(e)
+    print("Workday portals per cluster:", {k: len(v) for k, v in by_cluster.items()})
+    biggest = sorted(by_cluster, key=lambda k: -len(by_cluster[k]))
+    browser = {"User-Agent": USER_AGENT}
+
+    print("== first request on each cluster")
+    for c in biggest:
+        e = by_cluster[c][0]
+        show(f"{c} {e['name']}", lambda: jobs(requests.Session(), e["ats"], browser))
+        time.sleep(3)
+
+    main_cluster = by_cluster[biggest[0]]
+    print("== same portal: identification")
+    a = main_cluster[1]["ats"]
+    show("plain identification", lambda: jobs(requests.Session(), a, PLAIN))
+    time.sleep(15)
+    show("careers page", lambda: requests.get(f"https://{a['host']}/{a['site']}", headers=PLAIN, timeout=20))
+    show("robots.txt", lambda: requests.get(f"https://{a['host']}/robots.txt", headers=PLAIN, timeout=20))
+
+    print("== spacing: a new portal on the largest cluster after each pause")
+    for gap, e in zip((5, 10, 20, 40, 60, 90), main_cluster[2:]):
+        time.sleep(gap)
+        show(f"after {gap}s {e['name']}", lambda: jobs(requests.Session(), e["ats"], PLAIN))
+
+    print("== Oracle")
+    for name in ("jpmorgan-chase", "kpmg", "tata-capital", "goldman-sachs"):
+        e = next(x for x in emps if x["id"] == name)
+        host, site = e["ats"]["host"].rstrip("/"), e["ats"]["site"]
+        base = f"{host}/hcmRestApi/resources/latest"
+        finder = f'findReqs;siteNumber={site},facetsList=LOCATIONS;POSTING_DATES,limit=5,offset=0,keyword="analytics",sortBy=POSTING_DATES_DESC'
+        if e["ats"].get("location_id"):
+            finder += f",locationId={e['ats']['location_id']}"
+        for ua in (browser, PLAIN):
+            r = show(f"{name} list {ua['User-Agent'][:12]}", lambda: requests.get(
+                f"{base}/recruitingCEJobRequisitions", headers=ua, timeout=20, allow_redirects=False,
+                params={"onlyData": "true", "expand": "requisitionList.secondaryLocations", "finder": finder}))
+            time.sleep(2)
+        try:
+            rid = r.json()["items"][0]["requisitionList"][0]["Id"]
+        except Exception as exc:
+            print("   no posting to open:", type(exc).__name__)
+            continue
+        d = show(f"{name} details {rid}", lambda: requests.get(
+            f"{base}/recruitingCEJobRequisitionDetails", headers=PLAIN, timeout=20,
+            params={"onlyData": "true", "expand": "all", "finder": f'ById;Id="{rid}",siteNumber={site}'}))
+        try:
+            print("   text fields:", {k: len(v) for k, v in d.json()["items"][0].items() if isinstance(v, str) and len(v) > 60})
+        except Exception as exc:
+            print("   details unreadable:", type(exc).__name__)
+        time.sleep(2)
+
+
+if __name__ == "__main__":
+    main()
