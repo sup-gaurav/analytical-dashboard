@@ -1340,7 +1340,7 @@ class CoverageRecoveryTests(unittest.TestCase):
         self.assertEqual((order, len(pauses)), (("abcd" * limit)[:limit], limit - 1))
         self.assertEqual(set(states), set("abcd"))
         states, order, pauses = self.read_cluster(["429"] * 9, seconds=60)  # no time left for a pause
-        self.assertEqual((order, pauses, states["d"]), ("a", [], "throttled"))
+        self.assertEqual((order, pauses, states["d"]), ("a", [], "waiting"))
 
     def test_untouched_portals_keep_their_place_in_the_rotation(self):
         scan = make_scan()

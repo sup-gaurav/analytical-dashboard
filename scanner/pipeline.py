@@ -418,7 +418,7 @@ class Scan:
                 break
             time.sleep(self.CLUSTER_PAUSE)
         for emp in queue:
-            results.setdefault(emp["id"], (emp, [], {"state": "throttled", "error": "cluster_limit_reached", "returned": 0}, now_utc(), 0))
+            results.setdefault(emp["id"], (emp, [], {"state": "waiting", "coverage_limit": "due, but Workday refused this scan before its turn"}, now_utc(), 0))
         return list(results.values())
 
     def record_portal(self, emp, rows, status, seen_at, requests_made):

@@ -60,8 +60,9 @@ jobs:
       slice: 'nonwd'
       mode: 'non_workday'
       start: '0'
-  # Workday limits GitHub's shared servers, so each scan tries only the 40 portals waiting longest.
-  # The rest are read by "python -m scanner.workday_local" on the owner's computer.
+  # Workday limits GitHub's shared servers, and how much gets through varies a lot between runs. Every
+  # portal that is due is queued, longest-waiting first; each cluster stops after repeated refusals.
+  # The dependable way to read all of them is "python -m scanner.workday_local" on the owner's computer.
   ats_wd:
     if: >-
       github.event_name != 'issues' ||
@@ -70,7 +71,7 @@ jobs:
     with:
       slice: 'wd'
       mode: 'workday'
-      rotate: '40'
+      rotate: '400'
       minutes: 75  # a slow trickle; the LinkedIn batches running alongside take longer than this
   scan:
     needs: [shard1, shard2, shard3, shard4, ats_nonwd, ats_wd]
