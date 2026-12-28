@@ -291,7 +291,7 @@ class Scan:
     CLUSTER_PAUSE = 170
     CLUSTER_MAX_REFUSALS = 12  # in a row; then the cluster is left alone for the rest of the scan
     READ_STATES = ("ok", "capped")  # "capped": the portal was read, but it lists only part of its postings
-    WORKDAY_REREAD_HOURS = 12
+    WORKDAY_REREAD_HOURS = 10  # shorter than the 12 hours between scans, so every portal is due each time
 
     @staticmethod
     def _is_workday_target(emp: dict) -> bool:

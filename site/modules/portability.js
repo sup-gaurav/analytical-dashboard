@@ -57,11 +57,11 @@
     return `<div class="note warn" data-testid="banner-offline"><span><b>Offline cache active.</b> Showing snapshot saved ${esc(cachedAt ? new Date(cachedAt).toLocaleString() : 'earlier')}.</span><button class="btn sm" data-act="reload" data-testid="button-offline-retry">Retry live</button></div>`;
   }
 
-  function renderStaleBanner(finishedIso, maxHours = 8) {
+  function renderStaleBanner(finishedIso, maxHours = 18) {
     if (!finishedIso) return '';
     const hrs = (Date.now() - Date.parse(finishedIso)) / 3600e3;
     if (!(hrs > maxHours)) return '';
-    return `<div class="note warn" data-testid="banner-stale"><span><b>Scan may be stale.</b> Last update was ${Math.round(hrs)}h ago (expected every ~4h).</span><button class="btn sm" data-act="refresh" data-testid="button-stale-refresh">Refresh scan</button></div>`;
+    return `<div class="note warn" data-testid="banner-stale"><span><b>Scan may be stale.</b> Last update was ${Math.round(hrs)}h ago (expected twice a day).</span><button class="btn sm" data-act="refresh" data-testid="button-stale-refresh">Refresh scan</button></div>`;
   }
 
   // ---------------- F43: Portable Base64 UTF-8 Sync Code

@@ -1,6 +1,6 @@
 # Analytical Dashboard v2.1
 
-A free, self-refreshing dashboard for senior & leadership analytical roles in India (**8+ years experience**, prioritizing **VP, SVP, Director, Head, Principal, AVP, Associate Director, and Senior Manager** designations). A GitHub Actions workflow runs the search every four hours and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
+A free, self-refreshing dashboard for senior & leadership analytical roles in India (**8+ years experience**, prioritizing **VP, SVP, Director, Head, Principal, AVP, Associate Director, and Senior Manager** designations). A GitHub Actions workflow runs the search twice a day and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
 
 **Dashboard:** https://sup-gaurav.github.io/analytical-dashboard/
 
@@ -54,13 +54,13 @@ python -m http.server --directory site      # view the dashboard
 
 ## Workday portals from your own computer
 
-Workday rate-limits GitHub's shared servers, so each GitHub scan queues every portal not read in the last 12 hours, longest-waiting first, for up to 75 minutes. How many answer varies from almost none to most of them. To read all of them, run this once a day from the `main` branch:
+Workday rate-limits GitHub's shared servers, so each GitHub scan queues every portal not read in the last 10 hours, longest-waiting first, for up to 75 minutes. How many answer varies from almost none to most of them. To read all of them, run this once a day from the `main` branch:
 
 ```bash
 python -m scanner.workday_local
 ```
 
-It scans every Workday portal, commits only `state/workday_local.json.gz` and pushes it to `main`. The next scheduled scan merges and scores those roles, and skips portals read in the last 12 hours. Nothing is published if fewer than 20 portals answer.
+It scans every Workday portal, commits only `state/workday_local.json.gz` and pushes it to `main`. The next scheduled scan merges and scores those roles, and skips portals read in the last 10 hours. Nothing is published if fewer than 20 portals answer.
 
 To run it daily on Windows, create a scheduled task (change the folder and time):
 

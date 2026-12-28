@@ -353,12 +353,12 @@ async function checkRun() {
 /* ---------------------------------------------------------------- header */
 function nextRun() {
   const s = S.cfg?.search?.schedule; if (!s) return null;
-  const match = /^(\d+) (?:\*\/(\d+)|(\d+)) \* \* \*$/.exec(s.cron_utc);
+  const match = /^(\d+) (?:\*\/(\d+)|(\d+(?:,\d+)*)) \* \* \*$/.exec(s.cron_utc);
   if (!match) return null;
   const now = new Date(), d = new Date(now);
   d.setUTCMinutes(Number(match[1]), 0, 0);
   for (let i = 0; i <= 24; i++, d.setUTCHours(d.getUTCHours() + 1)) {
-    if (d > now && (match[2] ? d.getUTCHours() % Number(match[2]) === 0 : d.getUTCHours() === Number(match[3]))) return d;
+    if (d > now && (match[2] ? d.getUTCHours() % Number(match[2]) === 0 : match[3].split(',').map(Number).includes(d.getUTCHours()))) return d;
   }
   return null;
 }
@@ -658,7 +658,7 @@ function viewShortlist() {
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
   ${PT() && S.offlineCachedAt ? PT().renderOfflineBanner(S.offlineCachedAt) : ''}
-  ${PT() && !S.offlineCachedAt ? PT().renderStaleBanner(st.finished, 8) : ''}
+  ${PT() && !S.offlineCachedAt ? PT().renderStaleBanner(st.finished, 18) : ''}
   ${deltaBanner}
   ${WF() ? WF().renderDueBanner(S.jobs, ST()) : ''}
   ${notes.join('')}

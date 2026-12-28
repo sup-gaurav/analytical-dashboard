@@ -80,5 +80,5 @@
     {"id": "cutshort", "name": "Cutshort", "cadence": "Monthly", "cadence_days": 30, "why": "Analytics, BI and data leadership roles", "params": "Senior Manager / Director / VP Analytics · 8+ yrs", "links": [
       {"label": "Analytics lead", "url": "https://cutshort.io/jobs/analytics-manager-jobs"}]}
   ],
-  "schedule": {"cron_utc": "30 */4 * * *", "label": "Every 4 hours", "hour_ist": null, "minute_ist": 30}
+  "schedule": {"cron_utc": "30 6,18 * * *", "label": "Twice a day, 12:00 and 00:00 IST", "hour_ist": null, "minute_ist": 30}
 }
