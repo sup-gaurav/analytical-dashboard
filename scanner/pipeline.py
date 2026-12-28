@@ -22,6 +22,7 @@ from urllib.parse import urlsplit
 from . import ats, linkedin, naukri
 from .common import (CONFIG, DATA, STATE, Budget, Http, age_hours, iso, load_json, norm, norm_company, norm_title,
                      norm_url, now_utc, parse_iso, posted_estimate, save_json, stable_id)
+from .descriptions import save_descriptions
 from .scoring import Scorer
 
 PRECISION_RANK = {"hour": 3, "day": 2, "coarse": 1, "updated": 0, None: -1}
@@ -922,6 +923,7 @@ class Scan:
                 if new_exp and (not cur_exp or (new_exp["min"], new_exp.get("max") or 0) > (cur_exp["min"], cur_exp.get("max") or 0)):
                     job["exp_years"] = new_exp
                 job["desc_chars"], job["excerpt"] = max(job.get("desc_chars") or 0, len(desc)), desc[:700]
+                self.__dict__.setdefault("full_text", {})[job["id"]] = desc
                 del job["description"]
 
     @staticmethod
@@ -1147,6 +1149,7 @@ class Scan:
             }])[-45:]
         status["history"] = self.archive["history"]
         save_json(DATA / "jobs.json", {"generated_at": iso(now), "scan_started": iso(self.started), "jobs": out})
+        save_descriptions(DATA / "descriptions.json", out, self.__dict__.get("full_text", {}))
         save_json(DATA / "status.json", status, indent=1)
         save_json(DATA / "config.json", self.site_config())
         save_json(ARCHIVE, self.archive)
