@@ -1,6 +1,6 @@
 # Analytical Dashboard v2.1
 
-A free, self-refreshing dashboard for senior & leadership analytical roles in India (**8+ years experience**, prioritizing **VP, SVP, Director, Head, Principal, AVP, Associate Director, and Senior Manager** designations). A GitHub Actions workflow runs the search twice a day and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
+A free, self-refreshing dashboard for senior & leadership analytical roles in India (**8+ years experience**, prioritizing **VP, SVP, Director, Head, Principal, AVP, Associate Director, and Senior Manager** designations). A GitHub Actions workflow runs the search every six hours and on demand, scores every role with strict priority for **SAS**, **Python**, **SQL**, and **Advanced Excel**, and publishes a static dashboard on GitHub Pages. No paid API, server or AI model is involved in a refresh.
 
 **Dashboard:** https://sup-gaurav.github.io/analytical-dashboard/
 

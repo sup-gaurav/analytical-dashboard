@@ -658,7 +658,7 @@ function viewShortlist() {
   return `<section class="view">
   <div class="kpis">${kpis.map(([c, v, l, d], i) => `<div class="kpi ${c}" data-testid="kpi-${i}"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('')}</div>
   ${PT() && S.offlineCachedAt ? PT().renderOfflineBanner(S.offlineCachedAt) : ''}
-  ${PT() && !S.offlineCachedAt ? PT().renderStaleBanner(st.finished, 18) : ''}
+  ${PT() && !S.offlineCachedAt ? PT().renderStaleBanner(st.finished, 12) : ''}
   ${deltaBanner}
   ${WF() ? WF().renderDueBanner(S.jobs, ST()) : ''}
   ${notes.join('')}

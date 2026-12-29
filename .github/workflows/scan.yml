@@ -1,12 +1,12 @@
 name: Analytical job scan
 
 # Three ways in, one scan:
-#   schedule           twice a day at 06:30 and 18:30 UTC (12:00 and 00:00 IST)
+#   schedule           every 6 hours at 00:30, 06:30, 12:30 and 18:30 UTC (06:00, 12:00, 18:00 and 00:00 IST)
 #   workflow_dispatch  "Run workflow" on GitHub, or the dashboard Refresh button with a saved token
 #   issues             the dashboard's "Open scan request" link; only the repository owner's request runs
 on:
   schedule:
-    - cron: "30 6,18 * * *"
+    - cron: "30 */6 * * *"
   workflow_dispatch:
   issues:
     types: [opened]
