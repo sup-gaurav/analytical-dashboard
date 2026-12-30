@@ -53,6 +53,41 @@
     }
   }
 
+  async function saveMarksBackup(marks, markFps) {
+    try {
+      const db = await openIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(
+          { marks: marks || {}, markFps: markFps || {}, updatedAt: new Date().toISOString() },
+          'marks_backup'
+        );
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function loadMarksBackup() {
+    try {
+      const db = await openIDB();
+      const rec = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get('marks_backup');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return rec;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function renderOfflineBanner(cachedAt) {
     return `<div class="note warn" data-testid="banner-offline"><span><b>Offline cache active.</b> Showing snapshot saved ${esc(cachedAt ? new Date(cachedAt).toLocaleString() : 'earlier')}.</span><button class="btn sm" data-act="reload" data-testid="button-offline-retry">Retry live</button></div>`;
   }
@@ -306,6 +341,8 @@
   window.ADPortability = {
     saveSnapshot,
     loadSnapshot,
+    saveMarksBackup,
+    loadMarksBackup,
     renderOfflineBanner,
     renderStaleBanner,
     makeSyncCode,

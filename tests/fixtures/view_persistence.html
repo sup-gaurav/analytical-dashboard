@@ -58,6 +58,13 @@
       score: {total: 88, base: 78, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
     }),
     mkJob({
+      id: 'vp-ct-v1', role_key: 'hsbc|lead decision analytics v1',
+      title: 'Lead Decision Analytics', company: 'HSBC India', employer_id: 'hsbc',
+      posted_at: isoAgo(6), first_seen: isoAgo(6),
+      sources: [{platform: 'workday', url: 'https://hsbc.wd3.myworkdayjobs.com/HSBC/job/Mumbai/Lead_R11111', posted_text: 'Posted Today', via: []}],
+      score: {total: 85, base: 75, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'Senior Manager / Lead', title_only: false},
+    }),
+    mkJob({
       id: 'vp-older-50h', role_key: 'hsbc|dir analytics',
       title: 'Director - Analytics', company: 'HSBC', employer_id: 'hsbc',
       posted_at: isoAgo(50), first_seen: isoAgo(50),
@@ -67,6 +74,7 @@
   ];
 
   // Phase 2 changes id, role_key, subdomain, and removes slug — only numeric LinkedIn job ID matches!
+  // Also tests ct: fingerprint when id, role_key, company suffix, and URL ALL change!
   const scan2Jobs = [
     mkJob({
       id: 'vp-li-v2-completely-new', role_key: 'barclays|analytics vp renamed',
@@ -76,7 +84,14 @@
       score: {total: 96, base: 86, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'VP / Director / Head', title_only: false},
     }),
     scan1Jobs[1],
-    scan1Jobs[2],
+    mkJob({
+      id: 'vp-ct-v2-brand-new', role_key: 'hsbc-gcc|lead decision analytics v2',
+      title: 'Lead Decision Analytics', company: 'HSBC', employer_id: 'hsbc',
+      posted_at: isoAgo(2), first_seen: isoAgo(2),
+      sources: [{platform: 'linkedin', url: 'https://www.linkedin.com/jobs/view/77777777', posted_text: '2 hours ago', via: []}],
+      score: {total: 86, base: 76, cap: 100, role: 28, skills: 25, employer: 11, seniority: 20, location: 5, fresh: 10, penalty: 0, role_class: 'Core', seniority_label: 'Senior Manager / Lead', title_only: false},
+    }),
+    scan1Jobs[3],
   ];
 
   try {
@@ -112,6 +127,13 @@
       $('[data-testid="button-skip-pick-1"]').click();
       assert(!$('[data-testid="row-role-vp-li-v1"]'), 'skipped LinkedIn role hidden immediately');
       assert(!$('[data-testid="pick-1"]')?.textContent.includes('Barclays'), 'skipped LinkedIn role removed from Top-10');
+      // Also skip vp-ct-v1 via dropdown to test ct: fingerprint across total id/role_key/url change
+      const ctSel = $('[data-testid="select-mark-vp-ct-v1"]');
+      ctSel.value = 'skip'; ctSel.dispatchEvent(new Event('change', {bubbles: true}));
+      assert(!$('[data-testid="row-role-vp-ct-v1"]'), 'skipped ct role hidden immediately');
+      // Uncheck Hide applied and skipped before reload — reload MUST restore hideDone=true!
+      $('[data-testid="toggle-hide-done"]').click();
+      assert(!$('[data-testid="toggle-hide-done"]').checked, 'hideDone unchecked in session');
       // Switch to 30h and verify secondary_window_used will NOT clobber it to 72h on reload
       $('[data-testid="filter-window-30"]').click();
       assert($('[data-testid="filter-window-30"]').getAttribute('aria-pressed') === 'true', '30h pressed before reload');
@@ -125,13 +147,16 @@
     if (phase === '2') {
       for (let i = 0; i < 100 && !$('[data-testid="table-roles"]'); i++) await new Promise(r => setTimeout(r, 10));
       // Assert filters persisted cleanly across real reload (and secondary_window_used did not overwrite 30h -> 72h)
+      assert($('[data-testid="toggle-hide-done"]').checked, 'hideDone ALWAYS restored to true on reload');
       assert($('[data-testid="filter-window-30"]').getAttribute('aria-pressed') === 'true', '30h window persisted across reload');
       assert($('[data-testid="filter-skill-sas"]').getAttribute('aria-pressed') === 'true', 'SAS skill filter persisted across reload');
       assert($('[data-testid="select-sort"]').value === 'score', 'sort=score persisted across reload');
       // Assert skipped LinkedIn job stays hidden even with new id, new role_key, different subdomain, and no slug
       assert(!$('[data-testid="row-role-vp-li-v2-completely-new"]'), 'skipped LinkedIn role hidden via numeric li:<id> fingerprint');
-      assert($('[data-testid="tab-shortlist"] .n').textContent === '1', 'Shortlist tab count excludes skipped LinkedIn role');
-      assert($('[data-testid="kpi-0"] .v').textContent === '1', 'KPI 0 excludes skipped LinkedIn role');
+      // Assert skipped role stays hidden when id, role_key, company suffix, and URL ALL change (via ct: fingerprint)
+      assert(!$('[data-testid="row-role-vp-ct-v2-brand-new"]'), 'skipped role hidden via normalized company+title ct: fingerprint');
+      assert($('[data-testid="tab-shortlist"] .n').textContent === '1', 'Shortlist tab count excludes skipped roles');
+      assert($('[data-testid="kpi-0"] .v').textContent === '1', 'KPI 0 excludes skipped roles');
       assert(!!$('[data-testid="row-role-vp-keep-24h"]'), 'non-skipped 5h job visible inside 30h window');
       assert(!$('[data-testid="row-role-vp-older-50h"]'), '50h job excluded by persisted 30h window');
 

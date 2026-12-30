@@ -28,16 +28,51 @@ const ICONS = {
 };
 const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-/* localStorage is unavailable in sandboxed previews; fall back to memory. */
+/* localStorage is unavailable in sandboxed previews; fall back to memory without reading stale data. */
 const store = (() => {
   const mem = {};
+  const memFallback = new Set();
   let ok = false;
   try { localStorage.setItem('crjs.t', '1'); localStorage.removeItem('crjs.t'); ok = true; } catch (e) { ok = false; }
   return {
     persistent: ok,
-    get(k, d) { try { const v = ok ? localStorage.getItem('crjs.' + k) : mem[k]; return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { const s = JSON.stringify(v); if (ok) { try { localStorage.setItem('crjs.' + k, s); } catch (e) { mem[k] = s; } } else mem[k] = s; },
-    del(k) { if (ok) { try { localStorage.removeItem('crjs.' + k); } catch (e) { /* ignore */ } } delete mem[k]; },
+    get(k, d) {
+      try {
+        const v = (!ok || memFallback.has(k)) ? mem[k] : localStorage.getItem('crjs.' + k);
+        return v == null ? d : JSON.parse(v);
+      } catch (e) { return d; }
+    },
+    set(k, v) {
+      const s = JSON.stringify(v);
+      if (ok) {
+        try {
+          localStorage.setItem('crjs.' + k, s);
+          memFallback.delete(k);
+          delete mem[k];
+          return;
+        } catch (e) {
+          // Free space from non-critical history keys and retry once before falling back to memory.
+          try {
+            localStorage.removeItem('crjs.v2.activity');
+            localStorage.removeItem('crjs.v2.recent');
+            localStorage.setItem('crjs.' + k, s);
+            memFallback.delete(k);
+            delete mem[k];
+            return;
+          } catch (e2) {
+            mem[k] = s;
+            memFallback.add(k);
+            return;
+          }
+        }
+      }
+      mem[k] = s;
+    },
+    del(k) {
+      if (ok) { try { localStorage.removeItem('crjs.' + k); } catch (e) { /* ignore */ } }
+      memFallback.delete(k);
+      delete mem[k];
+    },
   };
 })();
 
@@ -101,6 +136,7 @@ function restoreViewState() {
       minScore: Number.isFinite(+sf.minScore) ? +sf.minScore : 0,
       minExp: Number.isFinite(+sf.minExp) ? +sf.minExp : 0,
       maxApplicants: Number.isFinite(+sf.maxApplicants) ? +sf.maxApplicants : 0,
+      hideDone: true, // Always hide applied/skipped jobs on reload so skipped jobs never reappear
     };
   }
   if (saved.sort && typeof saved.sort === 'object' && saved.sort.key) {
@@ -161,11 +197,48 @@ function jobUrls(j) {
 function jobLinkedInIds(j) {
   return [...new Set(jobRawUrls(j).map(linkedinJobId).filter(Boolean))];
 }
+const BARE_GRADE_WORDS = new Set([
+  'analyst', 'associate', 'assistant', 'deputy', 'senior', 'sr', 'snr', 'junior', 'jr',
+  'lead', 'leader', 'team', 'manager', 'mgr', 'director', 'vp', 'avp', 'svp', 'evp', 'dvp',
+  'vice', 'president', 'head', 'chief', 'principal', 'partner', 'specialist', 'expert',
+  'consultant', 'advisor', 'officer', 'executive', 'staff', 'managing', 'general',
+  'gm', 'dgm', 'agm', 'md', 'group', 'i', 'ii', 'iii', 'iv', 'v', 'l', 'grade', 'level', 'band', 'role',
+]);
+const CO_SUFFIX_RX = /\b(private|pvt|limited|ltd|llp|llc|inc|incorporated|corp|corporation|plc|co|company|group|india|services|service|technologies|technology|solutions|global)\b/g;
+function normCoTitle(j) {
+  if (!j) return '';
+  const coBase = String(j.company || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const co = coBase.replace(CO_SUFFIX_RX, ' ').replace(/\s+/g, ' ').trim() || coBase;
+  let ti = String(j.title || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  ti = ti.replace(/\b(sr|snr)\b/g, 'senior').replace(/\bmodelling\b/g, 'modeling').replace(/\bvice president\b/g, 'vp').replace(/\bassistant vp\b|\bassociate vp\b/g, 'avp');
+  const words = ti.replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(Boolean);
+  if (!co || !ti || !words.length || (words.length <= 5 && words.every(w => BARE_GRADE_WORDS.has(w)))) return '';
+  return `${co}|${ti}`;
+}
+function atsReqKeys(j) {
+  const keys = new Set();
+  jobRawUrls(j).forEach(u => {
+    try {
+      const p = new URL(String(u).trim());
+      if (!/^https?:$/i.test(p.protocol)) return;
+      const host = p.hostname.toLowerCase();
+      if (/(^|\.)linkedin\.com$/i.test(host)) return;
+      const path = p.pathname.replace(/\/+$/, '');
+      const m = /_(JR\d{4,}|R-?\d{4,}|REQ-?\d{4,}|[A-Z]{0,3}\d{5,})$/i.exec(path);
+      if (m) keys.add(`req:${host}:${m[1].toLowerCase()}`);
+    } catch (e) { /* ignore */ }
+  });
+  return [...keys];
+}
 function computeSharedUrls(jobs) {
   const counts = new Map();
+  const bump = k => counts.set(k, (counts.get(k) || 0) + 1);
   jobs.forEach(j => {
-    jobUrls(j).forEach(u => counts.set(u, (counts.get(u) || 0) + 1));
-    jobLinkedInIds(j).forEach(lid => { const k = `li:${lid}`; counts.set(k, (counts.get(k) || 0) + 1); });
+    jobUrls(j).forEach(bump);
+    jobLinkedInIds(j).forEach(lid => bump(`li:${lid}`));
+    atsReqKeys(j).forEach(bump);
+    const ct = normCoTitle(j);
+    if (ct) bump(`ct:${ct}`);
   });
   const shared = new Set();
   counts.forEach((n, u) => { if (n > 1) shared.add(u); });
@@ -177,6 +250,9 @@ function jobFingerprints(j) {
   if (j.role_key) fps.add(`role:${j.role_key}`);
   jobUrls(j).forEach(u => { if (!S.sharedUrls.has(u)) fps.add(`url:${u}`); });
   jobLinkedInIds(j).forEach(lid => { const k = `li:${lid}`; if (!S.sharedUrls.has(k)) fps.add(k); });
+  atsReqKeys(j).forEach(k => { if (!S.sharedUrls.has(k)) fps.add(k); });
+  const ct = normCoTitle(j);
+  if (ct && !S.sharedUrls.has(`ct:${ct}`)) fps.add(`ct:${ct}`);
   return [...fps];
 }
 function markOf(j) {
@@ -190,6 +266,7 @@ function markOf(j) {
 function persistMarks() {
   store.set('marks', S.marks);
   store.set('mark_fps', S.markFps);
+  if (PT()?.saveMarksBackup) PT().saveMarksBackup(S.marks, S.markFps);
 }
 function syncMarks(reloadFromStore = false) {
   if (reloadFromStore) {
@@ -229,6 +306,15 @@ function setJobMark(id, value, skipPersist = false) {
         const key = ST().keyOf(j);
         const pIdx = ST().data.pins.indexOf(key);
         if (pIdx >= 0) { ST().data.pins.splice(pIdx, 1); ST().saveKey('pins'); }
+        const rLen = (ST().data.recent || []).length;
+        ST().data.recent = (ST().data.recent || []).filter(r => r.key !== key && r.id !== id);
+        if (ST().data.recent.length !== rLen) ST().saveKey('recent');
+        if (ST().data.stages?.[key]) { delete ST().data.stages[key]; ST().saveKey('stages'); }
+        if (ST().data.reminders?.[key] && !ST().data.reminders[key].done) {
+          ST().data.reminders[key].done = true;
+          ST().data.reminders[key].updatedAt = new Date().toISOString();
+          ST().saveKey('reminders');
+        }
       }
     }
   } else {
@@ -314,8 +400,18 @@ async function load(quiet) {
     const [cfg, status, jobs] = await Promise.all([getJSON('config.json'), getJSON('status.json'), getJSON('jobs.json')]);
     const changed = !S.status || S.status.finished !== status.finished || S.status.rescored_at !== status.rescored_at;
     S.cfg = cfg; S.status = status; S.jobs = jobs.jobs || []; S.loadError = null; S.offlineCachedAt = null; S.loaded = true;
-    if (PT()) PT().saveSnapshot({ cfg, status, jobs });
+    if (!Object.keys(store.get('marks', {})).length && !Object.keys(store.get('mark_fps', {})).length && PT()?.loadMarksBackup) {
+      const bak = await Promise.race([
+        PT().loadMarksBackup(),
+        new Promise(res => setTimeout(() => res(null), 1500)),
+      ]);
+      if (bak && (Object.keys(bak.marks || {}).length || Object.keys(bak.markFps || {}).length)) {
+        store.set('marks', bak.marks || {});
+        store.set('mark_fps', bak.markFps || {});
+      }
+    }
     syncMarks(true);
+    if (PT()) PT().saveSnapshot({ cfg, status, jobs });
     if (!quiet && !S._hashApplied) {
       S._hashApplied = true;
       const hadHash = applyHashState();
@@ -763,7 +859,7 @@ function openEmployerDrawer(empId) {
   const e = S.cfg.employers.find(x => x.id === empId);
   if (!e) return;
   const d = $('#drawer');
-  d.innerHTML = TL().renderEmployerDrawer(e, S.cfg, S.status, S.jobs, ST(), pname, live, applyUrl);
+  d.innerHTML = TL().renderEmployerDrawer(e, S.cfg, S.status, S.jobs.filter(j => markOf(j) !== 'skip'), ST(), pname, live, applyUrl);
   if (!d.open) d.showModal();
 }
 function toggleEmpWatch(empId) {
@@ -1023,7 +1119,7 @@ function render(keepFocus) {
     return;
   }
   const focusId = keepFocus && document.activeElement?.id, pos = (focusId === 'q' || focusId === 'emp-q' || focusId === 'cov-q') ? document.activeElement.selectionStart : null;
-  main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), insights: () => IN() ? IN().renderInsights(shortlistBase(), S.status, S.cfg, S.marks, ST(), workModeOf, pname) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
+  main.innerHTML = ({shortlist: viewShortlist, pipeline: () => WF() ? WF().renderKanban(S.jobs, S.marks, ST(), live, esc, applyUrl) : viewShortlist(), insights: () => IN() ? IN().renderInsights(shortlistBase().filter(x => markOf(x.j) !== 'skip'), S.status, S.cfg, S.marks, ST(), workModeOf, pname) : viewShortlist(), employers: viewEmployers, launcher: viewLauncher, coverage: viewCoverage, logic: viewLogic}[S.tab] || viewShortlist)();
   if (S.tab === 'shortlist') {
     syncSelection();
     if (S._pendingChunk && S._pendingChunk.rows.length) {
@@ -1117,7 +1213,7 @@ function openPalette(query = '') {
   if (!UX()) return;
   const p = $('#palette');
   if (!p) return;
-  const items = UX().buildPaletteItems({ jobs: S.jobs, employers: S.cfg?.employers || [], presets: SR() ? SR().allPresets(ST()) : [] });
+  const items = UX().buildPaletteItems({ jobs: S.jobs.filter(j => !isDone(j)), employers: S.cfg?.employers || [], presets: SR() ? SR().allPresets(ST()) : [] });
   S._paletteItems = items;
   p.innerHTML = UX().renderPaletteModal(items, query);
   if (!p.open) p.showModal();
@@ -1152,7 +1248,7 @@ function openShortcutsModal() {
 }
 function startTriage() {
   if (!UX()) return;
-  S.ui.triageQueue = filtered().filter(x => !S.marks[x.j.id]).map(x => x.j.id);
+  S.ui.triageQueue = filtered().filter(x => !markOf(x.j)).map(x => x.j.id);
   S.ui.triageIdx = 0;
   renderTriage();
 }
@@ -1576,7 +1672,7 @@ document.addEventListener('change', e => {
     if (j && body) body.value = WF().fillTemplate(t.value, j, ST(), applyUrl(j));
   }
   else if (d.wfStage && WF()) { const j = S.jobs.find(x => x.id === d.wfStage); if (j) { WF().setStage(j, t.value, '', ST()); render(); if ($('#drawer').open) openDrawer(j.id); toast(`Stage: ${WF().stageLabel(t.value) || 'Cleared'}`); } }
-  else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); render(); if (inDrawer) openDrawer(d.mark); toast(`Marked ${t.value || 'New'}.`, true); }
+  else if (d.mark) { setJobMark(d.mark, t.value); const inDrawer = !!t.closest('#drawer'); if (inDrawer && t.value === 'skip') $('#drawer').close(); render(); if (inDrawer && t.value !== 'skip') openDrawer(d.mark); toast(`Marked ${t.value || 'New'}.`, true); }
 });
 window.addEventListener('storage', e => {
   if (e.key === 'crjs.marks' || e.key === 'crjs.mark_fps') {
