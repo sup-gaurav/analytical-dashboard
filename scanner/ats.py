@@ -665,12 +665,228 @@ def oracle(http: Http, emp: dict, cfg: dict, terms, settings, budget: Budget):
     return rows, "ok"
 
 
+def _extract_avature_desc(markup: str) -> str:
+    from bs4 import BeautifulSoup
+
+    desc = _extract_jsonld_desc(markup)
+    if len(desc) >= 120:
+        return desc
+    soup = BeautifulSoup(markup or "", "html.parser")
+    parts = [clean_text(str(el)) for el in soup.select(".article__content__view__field__value, .job-description")]
+    joined = "\n".join(p for p in parts if len(p) > 40)
+    return joined if len(joined) > len(desc) else desc
+
+
+def avature(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, budget: Budget):
+    from urllib.parse import quote, urljoin
+    from bs4 import BeautifulSoup
+    from .common import stable_id
+
+    host = cfg["host"].rstrip("/")
+    path = cfg.get("path", "/en_US/careers/SearchJobs/").rstrip("/")
+    suffix = (cfg.get("query_suffix") or "").strip()
+    av_terms = list(settings.get("ats_terms") or ["analytics", "analyst"])
+    if cfg.get("include_india_query") and "India" not in av_terms:
+        av_terms.append("India")
+    rows, seen = [], set()
+    for term in av_terms:
+        if budget.spent:
+            return rows, "budget_exhausted"
+        query = f"{term} {suffix}".strip() if (suffix and term.lower() != suffix.lower()) else term
+        resp = http.get(f"https://{host}{path}/{quote(query)}")
+        if resp.status_code != 200:
+            return rows, f"http_{resp.status_code}"
+        soup = BeautifulSoup(resp.text or "", "html.parser")
+        for art in soup.select("article.article--result"):
+            lnk = art.select_one("a[href*='JobDetail']") or art.select_one("h3 a") or art.select_one(".article__header__text__title a")
+            if not lnk or not lnk.get("href"):
+                continue
+            title = lnk.get_text(" ", strip=True)
+            link = urljoin(f"https://{host}", lnk["href"])
+            card_txt = art.get_text(" ", strip=True)
+            sub_el = art.select_one(".article__header__text__subtitle")
+            location = sub_el.get_text(" ", strip=True) if sub_el else card_txt.replace(title, "").strip(" •|")
+            m_id = re.search(r"(?:jobId=|/)(\d{4,})(?:$|[/?#])", link, re.I)
+            jid = m_id.group(1) if m_id else stable_id(link)
+            if jid in seen or link in seen or not RELEVANT.search(title) or not is_target_location(card_txt):
+                continue
+            seen.add(jid)
+            seen.add(link)
+            rows.append(_row(emp["name"], title, location[:160] or "India", link, jid, "avature",
+                             work_mode=_detect_work_mode(title, card_txt)))
+    for row in _prioritize_details(rows, settings):
+        if budget.spent:
+            break
+        try:
+            dresp = http.get(row["url"])
+            if dresp.status_code == 200:
+                desc = _extract_avature_desc(dresp.text)
+                if desc:
+                    row["description"] = desc
+        except Exception:
+            continue
+    return rows, "ok"
+
+
+def _parse_tb_date(text: str) -> str | None:
+    clean = (text or "").strip().replace("Sept.", "Sep.").replace("Sept ", "Sep ")
+    for fmt in ("%b. %d, %Y", "%b %d, %Y", "%B %d, %Y", "%m/%d/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(clean, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
+
+
+def talentbrew(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, budget: Budget):
+    from urllib.parse import quote, urljoin
+    from bs4 import BeautifulSoup
+    from .common import stable_id
+
+    host = cfg["host"].rstrip("/")
+    path = cfg.get("path", "/search-jobs/").rstrip("/")
+    tb_terms = settings.get("ats_terms") or ["analytics", "analyst"]
+    rows, seen = [], set()
+    for term in tb_terms:
+        if budget.spent:
+            return rows, "budget_exhausted"
+        resp = http.get(f"https://{host}{path}/{quote(term)}/India")
+        if resp.status_code != 200:
+            return rows, f"http_{resp.status_code}"
+        soup = BeautifulSoup(resp.text or "", "html.parser")
+        for a in soup.select("#search-results-list a[href*='/job/']"):
+            href = a.get("href") or ""
+            link = urljoin(f"https://{host}", href)
+            title_el = a.select_one("h2, h3, .job-title")
+            title = title_el.get_text(" ", strip=True) if title_el else a.get_text(" ", strip=True)
+            loc_el = a.select_one(".job-location")
+            location = loc_el.get_text(" ", strip=True) if loc_el else a.get_text(" ", strip=True)
+            date_el = a.select_one(".job-date-posted")
+            posted_date = _parse_tb_date(date_el.get_text(" ", strip=True)) if date_el else None
+            m_id = re.search(r"/(\d{5,})/?(?:[?#]|$)", link)
+            jid = m_id.group(1) if m_id else stable_id(link)
+            if jid in seen or link in seen or not RELEVANT.search(title) or not is_target_location(location + " " + link):
+                continue
+            seen.add(jid)
+            seen.add(link)
+            rows.append(_row(emp["name"], title, location[:160] or "India", link, jid, "talentbrew",
+                             posted_date=posted_date, work_mode=_detect_work_mode(title, location)))
+    for row in _prioritize_details(rows, settings):
+        if budget.spent:
+            break
+        try:
+            dresp = http.get(row["url"])
+            if dresp.status_code == 200:
+                desc = _extract_jsonld_desc(dresp.text)
+                if len(desc) < 120:
+                    sp = BeautifulSoup(dresp.text or "", "html.parser")
+                    el = sp.select_one(".ats-description")
+                    if el:
+                        alt = clean_text(str(el))
+                        if len(alt) > len(desc):
+                            desc = alt
+                if desc:
+                    row["description"] = desc
+        except Exception:
+            continue
+    return rows, "ok"
+
+
+def workable(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, budget: Budget):
+    account = cfg["account"]
+    url = f"https://apply.workable.com/api/v3/accounts/{account}/jobs"
+    rows, seen, token = [], set(), None
+    for _ in range(3):
+        if budget.spent:
+            return rows, "budget_exhausted"
+        body = {"query": "", "location": [{"country": "India"}]}
+        if token:
+            body["token"] = token
+        resp = http.post(url, json=body, headers={"Content-Type": "application/json", "Accept": "application/json"})
+        if resp.status_code != 200:
+            return rows, f"http_{resp.status_code}"
+        try:
+            data = resp.json()
+        except ValueError:
+            return rows, "unexpected_response"
+        results = data.get("results")
+        if not isinstance(results, list):
+            return rows, "unexpected_response"
+        for item in results:
+            jid = str(item.get("shortcode") or item.get("id") or "")
+            title = item.get("title") or ""
+            loc = item.get("location") or {}
+            place = ", ".join(x for x in [loc.get("city"), loc.get("region"), loc.get("country")] if x) or "India"
+            is_rem = bool(item.get("remote"))
+            if not jid or jid in seen or not RELEVANT.search(title) or not is_target_location(place, allow_global_remote=is_rem):
+                continue
+            seen.add(jid)
+            pub = item.get("published") or ""
+            rows.append(_row(emp["name"], title, place, f"https://apply.workable.com/{account}/j/{jid}/", jid, "workable",
+                             posted_iso=pub if "T" in pub else None,
+                             posted_date=pub[:10] if pub and "T" not in pub else None,
+                             work_mode="remote" if is_rem else _detect_work_mode(title, place)))
+        token = data.get("nextPage")
+        if not token:
+            break
+    for row in _prioritize_details(rows, settings):
+        if budget.spent:
+            break
+        try:
+            dresp = http.get(f"https://apply.workable.com/api/v2/accounts/{account}/jobs/{row['job_id']}", headers={"Accept": "application/json"})
+            if dresp.status_code == 200:
+                d = dresp.json()
+                desc = clean_text("\n".join(str(d.get(k) or "") for k in ("description", "requirements", "benefits")))
+                if desc:
+                    row["description"] = desc
+        except Exception:
+            continue
+    return rows, "ok"
+
+
+def atlassian(http: Http, emp: dict, cfg: dict, terms: list[str], settings: dict, budget: Budget):
+    import json as _json
+
+    resp = http.get(cfg.get("url") or "https://www.atlassian.com/company/careers/all-jobs")
+    if resp.status_code != 200:
+        return [], f"http_{resp.status_code}"
+    text = resp.text or ""
+    idx = text.find('"careersGallery"')
+    if idx < 0:
+        return [], "unexpected_response"
+    val_idx = text.find('"value":[', idx)
+    if val_idx < 0:
+        return [], "unexpected_response"
+    try:
+        items, _ = _json.JSONDecoder().raw_decode(text[val_idx + len('"value":'):])
+    except ValueError:
+        return [], "unexpected_response"
+    if not isinstance(items, list):
+        return [], "unexpected_response"
+    rows, seen = [], set()
+    for item in items:
+        fields = (item.get("fields") or {}) if isinstance(item, dict) else {}
+        title = fields.get("title") or ""
+        jid = str(fields.get("id") or "")
+        locs = fields.get("locations") or []
+        loc_str = "; ".join(str(x) for x in locs if x)
+        link = fields.get("applyUrl") or ""
+        if not jid or jid in seen or not RELEVANT.search(title) or not is_target_location(loc_str, allow_global_remote=True):
+            continue
+        seen.add(jid)
+        desc = clean_text("\n".join(str(fields.get(k) or "") for k in ("overview", "responsibilities", "qualifications")))
+        rows.append(_row(emp["name"], title, loc_str[:160] or "Remote", link, jid, "atlassian",
+                         description=desc, work_mode=_detect_work_mode(title, loc_str)))
+    return rows, "ok"
+
+
 from . import remote_feeds as _remote_feeds
 
 ADAPTERS = {
     "workday": workday, "greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters,
     "oracle": oracle, "ashby": ashby, "eightfold": eightfold, "phenom": phenom,
     "successfactors": successfactors, "amazon": amazon,
+    "avature": avature, "talentbrew": talentbrew, "workable": workable, "atlassian": atlassian,
     **_remote_feeds.REMOTE_ADAPTERS,
 }
 

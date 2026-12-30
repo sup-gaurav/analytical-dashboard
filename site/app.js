@@ -284,7 +284,7 @@ function live(j) {
 const bandCls = b => b === 'Tier 1' ? 't1' : b === 'Tier 2' ? 't2' : b === 'Tier 3' ? 't3' : 'x';
 const scoreBox = (j, L) => `<span class="score ${bandCls(L.band)}" title="${esc(L.band || 'Filtered out')}">${L.total}<small>${L.band ? L.band.replace('Tier ', 'T') : 'OUT'}</small></span>`;
 const applyUrl = j => safeUrl(j.apply_url) || safeUrl(((j.sources || []).find(s => s.platform === 'linkedin') || (j.sources || [])[0] || {}).url);
-const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM', ashby: 'Ashby', eightfold: 'Eightfold', phenom: 'Phenom', successfactors: 'SuccessFactors', amazon: 'Amazon Jobs', career_portal: 'Career Portal', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy', weworkremotely: 'We Work Remotely', remoteok: 'Remote OK', workingnomads: 'Working Nomads'};
+const PLATFORM = {linkedin: 'LinkedIn', naukri: 'Naukri', workday: 'Workday', greenhouse: 'Greenhouse', lever: 'Lever', smartrecruiters: 'SmartRecruiters', oracle: 'Oracle HCM', ashby: 'Ashby', eightfold: 'Eightfold', phenom: 'Phenom', successfactors: 'SuccessFactors', amazon: 'Amazon Jobs', avature: 'Avature', talentbrew: 'TalentBrew', workable: 'Workable', atlassian: 'Atlassian', career_portal: 'Career Portal', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy', weworkremotely: 'We Work Remotely', remoteok: 'Remote OK', workingnomads: 'Working Nomads'};
 const pname = p => PLATFORM[p] || p;
 const exLabel = id => id === 'irrelevant' ? 'Not relevant' : ((S.cfg.scoring.exclusions.find(x => x.id === id) || {}).label || id);
 const emp = id => S.cfg.employers.find(e => e.id === id);

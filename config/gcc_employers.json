@@ -993,7 +993,12 @@
         "Australia and New Zealand Banking Group"
       ],
       "careers_url": "https://www.anz.com/careers/",
-      "ats": null,
+      "ats": {
+        "type": "successfactors",
+        "host": "careers.anz.com",
+        "path": "/search/",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": ""
@@ -1672,7 +1677,12 @@
         "Deloitte Middle East"
       ],
       "careers_url": "https://www.deloitte.com/careers",
-      "ats": null,
+      "ats": {
+        "type": "successfactors",
+        "host": "southasiacareers.deloitte.com",
+        "path": "/search/",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": ""
@@ -2012,7 +2022,11 @@
         "Tiger Analytics"
       ],
       "careers_url": "https://careers.tigeranalytics.com/",
-      "ats": null,
+      "ats": {
+        "type": "workable",
+        "account": "tiger-analytics",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": ""
@@ -2262,7 +2276,12 @@
         "Visa Inc"
       ],
       "careers_url": "https://www.visa.com/careers",
-      "ats": null,
+      "ats": {
+        "type": "workday",
+        "host": "visa.wd5.myworkdayjobs.com",
+        "site": "Visa",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": ""
@@ -2281,7 +2300,12 @@
         "American Express Global Business Services"
       ],
       "careers_url": "https://careers.americanexpress.com/",
-      "ats": null,
+      "ats": {
+        "type": "oracle",
+        "host": "https://egug.fa.us2.oraclecloud.com",
+        "site": "CX_1",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": ""
@@ -3664,7 +3688,13 @@
         "Microsoft Global Delivery"
       ],
       "careers_url": "https://jobs.careers.microsoft.com/",
-      "ats": null,
+      "ats": {
+        "type": "eightfold",
+        "host": "apply.careers.microsoft.com",
+        "domain": "microsoft.com",
+        "api": "pcsx",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": "Foreign in-house GCC"
@@ -4066,7 +4096,12 @@
         "Siemens India"
       ],
       "careers_url": "https://www.siemens.com/careers",
-      "ats": null,
+      "ats": {
+        "type": "avature",
+        "host": "jobs.siemens.com",
+        "path": "/en_US/externaljobs/SearchJobs/",
+        "verified": true
+      },
       "conditional": false,
       "points": null,
       "note": "Foreign in-house GCC"

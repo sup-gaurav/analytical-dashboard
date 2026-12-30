@@ -433,6 +433,99 @@ class AtsTests(unittest.TestCase):
         rows, status = ats.scan_employer(Boom(), emp, ["credit risk"], {}, common.Budget(60))
         self.assertEqual((rows, status["state"]), ([], "error"))
 
+    def test_avature_filters_india_and_relevance(self):
+        markup = '''
+        <article class="article--result">
+          <h3><a href="/en_US/careers/JobDetail/533179">Senior Analytics Engineer</a></h3>
+          <div class="article__header__text__subtitle">Bangalore, Karnataka, India</div>
+        </article>
+        <article class="article--result">
+          <h3><a href="/en_US/careers/JobDetail/999999">Senior Analytics Engineer</a></h3>
+          <div class="article__header__text__subtitle">London, United Kingdom</div>
+        </article>
+        <article class="article--result">
+          <h3><a href="/en_US/careers/JobDetail/888888">Receptionist</a></h3>
+          <div class="article__header__text__subtitle">Mumbai, India</div>
+        </article>'''
+
+        class Resp:
+            status_code, text = 200, markup
+
+        class FakeHttp:
+            def get(self, url, **k):
+                return Resp()
+
+        rows, state = ats.avature(FakeHttp(), {"name": "Siemens"}, {"host": "jobs.siemens.com", "path": "/en_US/externaljobs/SearchJobs/"}, ["analytics"], {"ats_terms": ["analytics"], "max_details_per_employer": 0}, common.Budget(30))
+        self.assertEqual(state, "ok")
+        self.assertEqual([r["job_id"] for r in rows], ["533179"])
+        self.assertEqual(rows[0]["platform"], "avature")
+
+    def test_talentbrew_filters_india_and_parses_date(self):
+        markup = '''
+        <div id="search-results-list">
+          <a href="/job/karnataka/avp-analytics/49398/105171581856">
+            <h2>AVP, Analytics Lead</h2>
+            <span class="job-location">Bengaluru, India</span>
+            <span class="job-date-posted">Dec. 29, 2026</span>
+          </a>
+          <a href="/job/ohio/avp-analytics/49398/105171581857">
+            <h2>AVP, Analytics Lead</h2>
+            <span class="job-location">Columbus, United States</span>
+          </a>
+        </div>'''
+
+        class Resp:
+            status_code, text = 200, markup
+
+        class FakeHttp:
+            def get(self, url, **k):
+                return Resp()
+
+        rows, state = ats.talentbrew(FakeHttp(), {"name": "Synchrony"}, {"host": "www.synchronycareers.com", "path": "/search-jobs/"}, ["analytics"], {"ats_terms": ["analytics"], "max_details_per_employer": 0}, common.Budget(30))
+        self.assertEqual(state, "ok")
+        self.assertEqual([r["job_id"] for r in rows], ["105171581856"])
+        self.assertEqual(rows[0]["posted_date"], "2026-12-29")
+
+    def test_workable_filters_relevance_and_india(self):
+        payload = {"results": [
+            {"shortcode": "ABC123", "title": "Analytics Manager", "published": "2026-12-20T00:00:00Z", "location": {"city": "Chennai", "country": "India"}, "remote": False},
+            {"shortcode": "DEF456", "title": "Senior Recruiter", "published": "2026-12-20T00:00:00Z", "location": {"city": "Chennai", "country": "India"}, "remote": False},
+        ], "nextPage": None}
+
+        class Resp:
+            status_code = 200
+            def json(self):
+                return payload
+
+        class FakeHttp:
+            def post(self, url, **k):
+                return Resp()
+
+        rows, state = ats.workable(FakeHttp(), {"name": "Tiger Analytics"}, {"account": "tiger-analytics"}, ["analytics"], {"max_details_per_employer": 0}, common.Budget(30))
+        self.assertEqual(state, "ok")
+        self.assertEqual([r["job_id"] for r in rows], ["ABC123"])
+
+    def test_atlassian_parses_careers_gallery(self):
+        import json as _json
+        gallery = [
+            {"fields": {"id": "30871", "title": "Principal Analyst", "locations": ["Remote - India - Remote"], "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/30871/principal-analyst/job"}},
+            {"fields": {"id": "30872", "title": "Principal Analyst", "locations": ["United States - Remote"], "applyUrl": "https://careers-americas.icims.com/jobs/30872"}},
+            {"fields": {"id": "30873", "title": "Office Coordinator", "locations": ["Bengaluru, India"], "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/30873"}},
+        ]
+        html_doc = f'<script>{{"type":"careersGallery","parameters":{{"data":{{"type":"json","value":{_json.dumps(gallery)}}}}}}}</script>'
+
+        class Resp:
+            status_code, text = 200, html_doc
+
+        class FakeHttp:
+            def get(self, url, **k):
+                return Resp()
+
+        rows, state = ats.atlassian(FakeHttp(), {"name": "Atlassian"}, {"url": "https://www.atlassian.com/company/careers/all-jobs"}, ["analytics"], {}, common.Budget(30))
+        self.assertEqual(state, "ok")
+        self.assertEqual([r["job_id"] for r in rows], ["30871"])
+        self.assertEqual(rows[0]["work_mode"], "remote")
+
 
 class NaukriTests(unittest.TestCase):
     def test_search_url(self):

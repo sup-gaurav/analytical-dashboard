@@ -2121,5 +2121,117 @@
       "type": "workingnomads",
       "verified": true
     }
+  },
+  {
+    "id": "alter-domus",
+    "name": "Alter Domus",
+    "careers_url": "https://careers.alterdomus.com/en/search-jobs",
+    "ats": {
+      "type": "talentbrew",
+      "host": "careers.alterdomus.com",
+      "path": "/en/search-jobs/",
+      "verified": true
+    }
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian",
+    "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
+    "ats": {
+      "type": "atlassian",
+      "url": "https://www.atlassian.com/company/careers/all-jobs",
+      "verified": true
+    }
+  },
+  {
+    "id": "electronic-arts",
+    "name": "Electronic Arts",
+    "careers_url": "https://jobs.ea.com/en_US/careers",
+    "ats": {
+      "type": "avature",
+      "host": "jobs.ea.com",
+      "path": "/en_US/careers/SearchJobs/",
+      "include_india_query": true,
+      "verified": true
+    }
+  },
+  {
+    "id": "emerson",
+    "name": "Emerson",
+    "careers_url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001",
+    "ats": {
+      "type": "oracle",
+      "host": "https://hdjq.fa.us2.oraclecloud.com",
+      "site": "CX_1001",
+      "verified": true
+    }
+  },
+  {
+    "id": "latent-health",
+    "name": "Latent",
+    "careers_url": "https://jobs.ashbyhq.com/latent",
+    "ats": {
+      "type": "ashby",
+      "board": "latent",
+      "verified": true
+    }
+  },
+  {
+    "id": "liberis",
+    "name": "Liberis",
+    "careers_url": "https://boards.greenhouse.io/liberis",
+    "ats": {
+      "type": "greenhouse",
+      "board": "liberis",
+      "verified": true
+    }
+  },
+  {
+    "id": "macquarie-group",
+    "name": "Macquarie Group",
+    "careers_url": "https://recruitment.macquarie.com/en_US/careers",
+    "ats": {
+      "type": "avature",
+      "host": "recruitment.macquarie.com",
+      "path": "/en_US/careers/SearchJobs/",
+      "query_suffix": "India",
+      "include_india_query": true,
+      "verified": true
+    }
+  },
+  {
+    "id": "natwest-group",
+    "name": "NatWest Group",
+    "careers_url": "https://rbs.wd3.myworkdayjobs.com/RBS",
+    "ats": {
+      "type": "workday",
+      "host": "rbs.wd3.myworkdayjobs.com",
+      "site": "RBS",
+      "verified": true
+    }
+  },
+  {
+    "id": "ntt-data",
+    "name": "NTT DATA",
+    "careers_url": "https://careers.nttdata.com/global/en",
+    "ats": {
+      "type": "phenom",
+      "host": "careers.nttdata.com",
+      "prefix": "/global/en",
+      "country": "global",
+      "lang": "en_global",
+      "verified": true
+    }
+  },
+  {
+    "id": "synchrony-financial",
+    "name": "Synchrony",
+    "careers_url": "https://www.synchronycareers.com/",
+    "ats": {
+      "type": "talentbrew",
+      "host": "www.synchronycareers.com",
+      "path": "/search-jobs/",
+      "verified": true
+    }
   }
 ]
