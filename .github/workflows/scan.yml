@@ -60,6 +60,7 @@ jobs:
       slice: 'nonwd'
       mode: 'non_workday'
       start: '0'
+      minutes: 45
   # Workday limits GitHub's shared servers, and how much gets through varies a lot between runs. Every
   # portal that is due is queued, longest-waiting first; each cluster stops after repeated refusals.
   # The dependable way to read all of them is "python -m scanner.workday_local" on the owner's computer.
