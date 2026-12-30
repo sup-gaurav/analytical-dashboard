@@ -1,36 +1,36 @@
 # Top 10 analytical roles
 
-Scan finished 30 Dec 2026, 13:31 IST. Window: last 30 hours. 22 roles cleared the threshold in the last 30 hours.
+Scan finished 31 Dec 2026, 00:01 IST. Window: last 30 hours. 21 roles cleared the threshold in the last 30 hours.
 
 1. **Manager, Fraud Data Analytics** · U.S. Bank · Chennai
-   Score 84 (Tier 2) · 16h ago · verified fresh · 33 applicants
+   Score 84 (Tier 2) · 26h ago · verified fresh · 33 applicants
    [Apply](https://www.linkedin.com/jobs/view/4507049865) · [Listing](https://www.linkedin.com/jobs/view/4507049865)
-2. **Principal - Data Scientist** · IndiGo (InterGlobe Aviation Ltd) · Delhi NCR
-   Score 75 (Tier 2) · 20h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4507030681) · [Listing](https://www.linkedin.com/jobs/view/4507030681)
-3. **Lead, Business Analyst - ITAD** · Ingram Micro · Mumbai
-   Score 74 (Tier 3) · 14h ago · fresh, single source
+2. **Director - Data & Analytics** · Valtech · Bengaluru
+   Score 81 (Tier 2) · 2h ago · verified fresh
+   [Apply](https://www.linkedin.com/jobs/view/4500258228) · [Listing](https://www.linkedin.com/jobs/view/4500258228)
+3. **Vice President, Commercial Analytics and Commercial Services** · Azurity Pharmaceuticals · Hyderabad
+   Score 80 (Tier 2) · 11h ago · verified fresh
+   [Apply](https://www.linkedin.com/jobs/view/4507353529) · [Listing](https://www.linkedin.com/jobs/view/4507353529)
+4. **Principal Data Science Manager** · GSK · Bengaluru
+   Score 76 (Tier 2) · 2h ago · verified fresh · Be among the first 25 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4505377920) · [Listing](https://www.linkedin.com/jobs/view/4505377920)
+5. **Cyber R&R - ER&CS - Data Analytics - Manager - HYD/BLR/KOL/GUR** · PwC Acceleration Center India · Bengaluru
+   Score 75 (Tier 2) · 3h ago · verified fresh · 65 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4491145942) · [Listing](https://www.linkedin.com/jobs/view/4491145942)
+6. **Lead, Business Analyst - ITAD** · Ingram Micro · Mumbai
+   Score 74 (Tier 3) · 24h ago · fresh, single source
    [Apply](https://www.linkedin.com/jobs/view/4498452586) · [Listing](https://www.linkedin.com/jobs/view/4498452586)
-4. **Model & AI Validation Manager** · Abu Dhabi Islamic Bank · Dubai
-   Score 71 (Tier 3) · 1d ago · fresh, single source · 111 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4507016152) · [Listing](https://www.linkedin.com/jobs/view/4507016152)
-5. **Area Manager-Digital Marketing-Marketing Analytics** · EXL · Delhi NCR
-   Score 69 (Tier 3) · 20h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4456203428) · [Listing](https://www.linkedin.com/jobs/view/4456203428)
-6. **Head - Data Science & Machine Learning** · Rebel Foods · Mumbai
-   Score 69 (Tier 3) · 25h ago · fresh, single source · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4507021124) · [Listing](https://www.linkedin.com/jobs/view/4507021124)
-7. **DART Market Risk Reporting- Vice President** · Citi · Mumbai
-   Score 68 (Tier 3) · 15h ago · fresh, single source · Be among the first 25 applicants
+7. **Senior Manager, Data Science — Compass (Payments Intelligence)** · Walmart Global Tech Finance Risk · Chennai
+   Score 71 (Tier 3) · 9h ago · verified fresh · 85 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4497436291) · [Listing](https://www.linkedin.com/jobs/view/4497436291)
+8. **Senior Manager, Data Analyst** · Tekion Corp · Bengaluru
+   Score 70 (Tier 3) · 7h ago · verified fresh · 44 applicants
+   [Apply](https://www.linkedin.com/jobs/view/4507358861) · [Listing](https://www.linkedin.com/jobs/view/4507358861)
+9. **Lead Data Science IRC297066** · GlobalLogic · Delhi NCR
+   Score 69 (Tier 3) · 4h ago · verified fresh
+   [Apply](https://www.linkedin.com/jobs/view/4454992260) · [Listing](https://www.linkedin.com/jobs/view/4454992260)
+10. **DART Market Risk Reporting- Vice President** · Citi · Mumbai
+   Score 68 (Tier 3) · 25h ago · fresh, single source · Be among the first 25 applicants
    [Apply](https://www.linkedin.com/jobs/view/4506233555) · [Listing](https://www.linkedin.com/jobs/view/4506233555)
-8. **Head of Data and Insights - AI** · Aventus · Dubai
-   Score 66 (Tier 3) · 20h ago · fresh, single source · 183 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4505089367) · [Listing](https://www.linkedin.com/jobs/view/4505089367)
-9. **Senior Consultant _ Business Consulting (Product Analyst FP&A)** · Infosys · Hyderabad
-   Score 64 (Tier 3) · 10h ago · verified fresh · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4506243965) · [Listing](https://www.linkedin.com/jobs/view/4506243965)
-10. **Senior Consultant _ Business Consulting (Product Analyst I2P)** · Infosys · Hyderabad
-   Score 64 (Tier 3) · 10h ago · verified fresh · Be among the first 25 applicants
-   [Apply](https://www.linkedin.com/jobs/view/4506254741) · [Listing](https://www.linkedin.com/jobs/view/4506254741)
 
-Coverage: LinkedIn 12/258 queries answered, career portals 146/310, Naukri error.
+Coverage: LinkedIn 0/245 queries answered, career portals 285/439, Naukri error.
