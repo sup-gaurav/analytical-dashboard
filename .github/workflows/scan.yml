@@ -1,17 +1,20 @@
 name: Analytical job scan
 
 # Three ways in, one scan:
-#   schedule           every 3 hours at :17 UTC (02:47, 05:47, 08:47, 11:47, 14:47, 17:47, 20:47 and 23:47 IST)
+#   schedule           every 4 hours at :17 UTC (01:47, 05:47, 09:47, 13:47, 17:47 and 21:47 IST) with two staggered self-healing retries
 #   workflow_dispatch  "Run workflow" on GitHub, or the dashboard Refresh button with a saved token
 #   issues             the dashboard's "Open scan request" link; only the repository owner's request runs
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 */4 * * *"
+    - cron: "57 */4 * * *"
+    - cron: "02 2,6,10,14,18,22 * * *"
   workflow_dispatch:
   issues:
     types: [opened]
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -22,10 +25,85 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EVENT_NAME: ${{ github.event_name }}
+      RUN_ID: ${{ github.run_id }}
+      ISSUE_USER: ${{ github.event.issue.user.login }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      REPO_OWNER: ${{ github.repository_owner }}
+    steps:
+      - name: Decide whether to run scan
+        id: check
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+
+          event = os.environ.get("EVENT_NAME", "")
+          out_path = os.environ["GITHUB_OUTPUT"]
+
+          def emit(val, msg):
+              print(f"gate={val}: {msg}")
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write(f"run={'true' if val else 'false'}\n")
+
+          if event == "workflow_dispatch":
+              emit(True, "manual workflow_dispatch always runs")
+              raise SystemExit(0)
+          if event == "issues":
+              ok = os.environ.get("ISSUE_USER") == os.environ.get("REPO_OWNER") and os.environ.get("ISSUE_TITLE", "").startswith("[SCAN]")
+              emit(ok, f"issue trigger authorized={ok}")
+              raise SystemExit(0)
+
+          # Scheduled tick: run unless another scan is active or a real scan (>= 5m) succeeded < 3.25h ago.
+          cur_id = os.environ.get("RUN_ID", "")
+          try:
+              raw = subprocess.check_output(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/scan.yml/runs?per_page=15"],
+                  text=True,
+                  timeout=20,
+              )
+              runs = json.loads(raw).get("workflow_runs") or []
+          except Exception as exc:
+              emit(True, f"API check failed ({type(exc).__name__}), defaulting to run")
+              raise SystemExit(0)
+
+          now = datetime.now(timezone.utc)
+          def parse_ts(s):
+              return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+
+          for r in runs:
+              if str(r.get("id", "")) == cur_id:
+                  continue
+              if r.get("status") in ("in_progress", "queued", "pending", "waiting"):
+                  emit(False, f"run #{r.get('run_number')} ({r.get('id')}) is already {r.get('status')}")
+                  raise SystemExit(0)
+
+          for r in runs:
+              if str(r.get("id", "")) == cur_id:
+                  continue
+              if r.get("status") == "completed" and r.get("conclusion") == "success":
+                  created = parse_ts(r.get("created_at"))
+                  updated = parse_ts(r.get("updated_at"))
+                  if created and updated and (updated - created).total_seconds() >= 300:
+                      age_h = (now - created).total_seconds() / 3600.0
+                      if age_h < 3.25:
+                          emit(False, f"last real scan #{r.get('run_number')} started {age_h:.2f}h ago (< 3.25h)")
+                          raise SystemExit(0)
+                      emit(True, f"last real scan #{r.get('run_number')} started {age_h:.2f}h ago (>= 3.25h)")
+                      raise SystemExit(0)
+
+          emit(True, "no recent real successful scan found")
+          PY
   shard1:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
@@ -52,9 +130,8 @@ jobs:
       bounds: '150 400 27 99'
       prior_guard: ${{ needs.shard3.outputs.guard }}
   ats_nonwd:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/ats-shard.yml
     with:
       slice: 'nonwd'
@@ -65,9 +142,8 @@ jobs:
   # portal that is due is queued, longest-waiting first; each cluster stops after repeated refusals.
   # The dependable way to read all of them is "python -m scanner.workday_local" on the owner's computer.
   ats_wd:
-    if: >-
-      github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]'))
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/ats-shard.yml
     with:
       slice: 'wd'
@@ -75,10 +151,8 @@ jobs:
       rotate: '400'
       minutes: 75  # a slow trickle; the LinkedIn batches running alongside take longer than this
   scan:
-    needs: [shard1, shard2, shard3, shard4, ats_nonwd, ats_wd]
-    if: >-
-      always() && !cancelled() && (github.event_name != 'issues' ||
-      (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[SCAN]')))
+    needs: [gate, shard1, shard2, shard3, shard4, ats_nonwd, ats_wd]
+    if: always() && !cancelled() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 165 || 85 }}
     environment:
