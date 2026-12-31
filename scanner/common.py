@@ -108,11 +108,15 @@ class Budget:
 class Http:
     """Small polite client: per-host/cluster pacing, bounded retries, no bypass tricks."""
 
-    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25, retry_throttled=False, shared_pace=None):
+    def __init__(self, min_gap=1.2, max_gap=2.6, timeout=25, retry_throttled=False, shared_pace=None,
+                 default_retries=2, clear_cookies_on_throttle=False, throttle_backoff=None):
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"})
         self.min_gap, self.max_gap, self.timeout = min_gap, max_gap, timeout
         self.retry_throttled = retry_throttled
+        self.default_retries = default_retries
+        self.clear_cookies_on_throttle = clear_cookies_on_throttle
+        self.throttle_backoff = tuple(throttle_backoff) if throttle_backoff else None
         if shared_pace is not None:
             self._locks, self._next, self._guard = shared_pace
         else:
@@ -138,7 +142,8 @@ class Http:
                 time.sleep(wait)
             self._next[key] = time.monotonic() + random.uniform(self.min_gap, self.max_gap)
 
-    def request(self, method, url, *, retries=2, throttle_codes=(429, 999), **kwargs):
+    def request(self, method, url, *, retries=None, throttle_codes=(429, 999), **kwargs):
+        retries = self.default_retries if retries is None else retries
         host = re.sub(r"^https?://([^/]+).*$", r"\1", url)
         last = None
         for attempt in range(retries + 1):
@@ -153,10 +158,17 @@ class Http:
                 continue
             if resp.status_code in throttle_codes:
                 self.failures += 1
+                if self.clear_cookies_on_throttle:
+                    self.session.cookies.clear()
                 if self.retry_throttled and attempt < retries:
                     retry_after = resp.headers.get("Retry-After")
-                    delay = float(retry_after) if retry_after and retry_after.isdigit() else (6 + attempt * 8)
-                    delay = min(25.0, max(4.0, delay))
+                    if retry_after and retry_after.isdigit():
+                        delay = float(retry_after)
+                    elif self.throttle_backoff:
+                        delay = self.throttle_backoff[min(attempt, len(self.throttle_backoff) - 1)] + random.uniform(0.5, 2.0)
+                    else:
+                        delay = 6 + attempt * 8
+                    delay = min(25.0, max(2.0, delay))
                     key = self._pace_key(host)
                     with self._guard:
                         lock = self._locks.setdefault(key, threading.Lock())

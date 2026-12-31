@@ -1335,6 +1335,73 @@ class CoverageRecoveryTests(unittest.TestCase):
             self.assertEqual([b[lo] for b in bounds], [0] + [b[hi] for b in bounds[:-1]])
             self.assertGreaterEqual(bounds[-1][hi], total)
 
+    def test_workflow_has_6_independent_parallel_linkedin_shards(self):
+        flow = (common.ROOT / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        for i in range(1, 7):
+            self.assertIn(f"\n  shard{i}:\n", flow)
+        self.assertNotIn("prior_guard:", flow)
+
+    def test_http_clears_cookies_and_retries_429_with_backoff(self):
+        http = common.Http(
+            min_gap=0, max_gap=0, retry_throttled=True, default_retries=5,
+            clear_cookies_on_throttle=True, throttle_backoff=(2.0, 4.0, 6.0),
+        )
+        http.session.cookies.set("bcookie", "stale-value")
+        calls = []
+
+        def fake_request(method, url, timeout=25, **kw):
+            calls.append(dict(http.session.cookies))
+            code = 429 if len(calls) <= 2 else 200
+            return type("Resp", (), {"status_code": code, "headers": {}, "text": "ok"})()
+
+        with patch.object(http.session, "request", side_effect=fake_request), patch("time.sleep"):
+            resp = http.get("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[0].get("bcookie"), "stale-value")
+        self.assertNotIn("bcookie", calls[1])
+
+    def test_linkedin_search_stops_early_when_page_under_10_cards(self):
+        calls = []
+
+        class ShortHttp:
+            def get(self, url, params=None, **kw):
+                calls.append(params["start"])
+                cards = "".join(
+                    f'<div data-entity-urn="urn:li:jobPosting:{i}"><h3 class="base-search-card__title">VP Analytics</h3>'
+                    f'<time>2 hours ago</time></div>' for i in range(4)
+                )
+                return type("Resp", (), {"status_code": 200, "text": cards})()
+
+        cards, status = linkedin.search(ShortHttp(), "analytics", "India", 3600, 3, common.Budget(60))
+        self.assertEqual(calls, [0])
+        self.assertEqual((len(cards), status["pages"], status["state"]), (4, 1, "ok"))
+
+    def test_read_shards_only_aborts_when_every_shard_aborted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for idx, (qid, aborted) in enumerate((("S01", False), ("S02", True)), 1):
+                payload = {
+                    "schema": 1,
+                    "guard": {"aborted": aborted, "cooled": False, "strikes": 0, "events": 0},
+                    "started": "2026-12-31T12:00:00Z",
+                    "requests": 5,
+                    "queries": [{"id": qid, "state": "ok" if not aborted else "throttled", "returned": 10 if not aborted else 0}],
+                    "observations": [],
+                }
+                (Path(tmp) / f"shard-{idx}.json").write_text(json.dumps(payload), encoding="utf-8")
+            scan = make_scan()
+            scan.read_shards(tmp)
+            self.assertFalse(scan.guard.aborted)
+            # When all shards aborted, aborted should be True
+            for idx in (1, 2):
+                p = Path(tmp) / f"shard-{idx}.json"
+                d = json.loads(p.read_text(encoding="utf-8"))
+                d["guard"]["aborted"] = True
+                p.write_text(json.dumps(d), encoding="utf-8")
+            scan2 = make_scan()
+            scan2.read_shards(tmp)
+            self.assertTrue(scan2.guard.aborted)
+
     def test_credit_risk_titles_are_recognised(self):
         for title in ("Credit Risk Manager", "VP - Credit Risk Modeling", "Senior Manager - Model Risk Management", "Model Validation Lead",
                       "IFRS 9 / ECL Lead", "Director, Risk Modelling", "Fraud Strategy Manager", "Credit Policy Manager", "Stress Testing AVP",

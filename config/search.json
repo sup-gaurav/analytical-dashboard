@@ -12,9 +12,9 @@
       "credit risk",
       "model risk"
     ],
-    "max_pages_company": 3,
+    "max_pages_company": 2,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
-    "max_pages_skill": 4,
+    "max_pages_skill": 2,
     "skill_queries": [
       {"id": "S01", "set": "Leadership analytics", "label": "VP / Head of Analytics", "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
       {"id": "S02", "set": "Leadership analytics", "label": "Director of Analytics / BI", "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},

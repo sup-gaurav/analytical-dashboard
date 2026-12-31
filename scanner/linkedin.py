@@ -131,8 +131,11 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
             status["state"] = f"http_{resp.status_code}"
             break
         if looks_blocked(resp.text):
+            if hasattr(http, "session"):
+                http.session.cookies.clear()
             raise Throttled("login wall")
-        page = [c for c in parse_cards(resp.text) if c["job_id"] not in seen]
+        raw_cards = parse_cards(resp.text)
+        page = [c for c in raw_cards if c["job_id"] not in seen]
         if not page:
             break
         for card in page:
@@ -140,6 +143,8 @@ def search(http: Http, keywords: str, location: str, seconds: int, max_pages: in
         cards.extend(page)
         start += len(page)
         progress.update(pages=pages, start=start)
+        if len(raw_cards) < 10:
+            break
         if pages == max_pages:
             status["capped"] = True
     status["pages"], status["returned"] = pages, len(cards)
@@ -209,6 +214,8 @@ def fetch_detail(http: Http, job_id: str) -> dict:
     if resp.status_code != 200:
         return {}
     if looks_blocked(resp.text):
+        if hasattr(http, "session"):
+            http.session.cookies.clear()
         raise Throttled("login wall")
     return parse_detail(resp.text)
 

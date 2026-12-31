@@ -57,9 +57,16 @@ class Scan:
         self.sources = {}
         self.funnel = {}
         self.windows = self.scoring["windows"]
-        self.li_http = Http(min_gap=float(os.environ.get("LI_MIN_GAP", 1.6)), max_gap=float(os.environ.get("LI_MAX_GAP", 3.2)))
-        self.guard = linkedin.ThrottleGuard()
-        self.detail_guard = linkedin.ThrottleGuard(waits=(15, 45), cooloff=90, max_strikes=3)
+        self.li_http = Http(
+            min_gap=float(os.environ.get("LI_MIN_GAP", 2.0)),
+            max_gap=float(os.environ.get("LI_MAX_GAP", 3.6)),
+            retry_throttled=True,
+            default_retries=5,
+            clear_cookies_on_throttle=True,
+            throttle_backoff=(2.5, 4.5, 7.5, 12.0, 18.0),
+        )
+        self.guard = linkedin.ThrottleGuard(waits=(12, 30), cooloff=90, max_strikes=6)
+        self.detail_guard = linkedin.ThrottleGuard(waits=(10, 25), cooloff=60, max_strikes=6)
         self.secondary_used = False
         self.details = {"read": 0, "failed": 0, "unread": 0}
         self.touched = set()
@@ -1183,7 +1190,7 @@ class Scan:
     def read_shards(self, pattern):
         directory = Path(pattern)
         paths = directory.glob('*.json') if directory.is_dir() else map(Path, glob.glob(pattern))
-        outcomes, seen = {}, set()
+        outcomes, seen, aborted_flags = {}, set(), []
         for path in sorted(paths):
             shard = json.loads(path.read_text(encoding="utf-8"))
             if shard.get("schema") != 1:
@@ -1193,7 +1200,7 @@ class Scan:
                 continue
             self.li_http.requests += shard["requests"]
             guard = shard["guard"]
-            self.guard.aborted = guard["aborted"]  # each batch re-tests the limit, so the latest answer stands
+            aborted_flags.append(bool(guard.get("aborted")))
             self.guard.cooled |= guard["cooled"]
             self.guard.events = max(self.guard.events, guard["events"])
             self.guard.strikes = guard["strikes"]
@@ -1208,6 +1215,7 @@ class Scan:
                     *dates, precision = row["estimate"]
                     row["estimate"] = (*map(parse_iso, dates), precision)
                 self.observations.append(row)
+        self.guard.aborted = bool(aborted_flags) and all(aborted_flags)
         return outcomes
 
     def run(self):
@@ -1281,11 +1289,17 @@ class Scan:
         if found < self.windows["secondary_trigger_below"] and not args.no_secondary:
             self.secondary_used = True
             p2b = self.phase("2b", f"Secondary window ({secondary}h) volume supplement")
+            if outcomes is not None:
+                # Sharded run: scan executes on a fresh VM, so reset the guard and focus on high-yield skill queries.
+                self.guard = linkedin.ThrottleGuard(waits=(12, 30), cooloff=90, max_strikes=6)
+                supp_queries = skill
+            else:
+                supp_queries = skill + company
             with li_budget:
-                done = self.run_linkedin(skill + company, secondary, li_budget)
-            self.close(p2b, "ok" if done == len(skill) + len(company) else "partial" if done else "failed",
-                       reason=f"only {found} roles cleared the threshold in {primary}h", queries=len(skill) + len(company), completed=done,
-                       **self.search_counts(len(skill) + len(company)))
+                done = self.run_linkedin(supp_queries, secondary, li_budget)
+            self.close(p2b, "ok" if done == len(supp_queries) else "partial" if done else "failed",
+                       reason=f"only {found} roles cleared the threshold in {primary}h", queries=len(supp_queries), completed=done,
+                       **self.search_counts(len(supp_queries)))
 
         p3 = self.phase(3, "Naukri.com")
         rows, nk = naukri.scan(Http(min_gap=1, max_gap=2), self.search.get("naukri", {}).get("skill_searches"))
