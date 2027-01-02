@@ -378,6 +378,9 @@ class Scan:
         progress: dict[str, dict] = {}
         if getattr(self.args, "workday_rotate", 0):
             settings["max_details_per_employer"] = 2  # where requests are scarce, reading more portals comes first
+        env_cap = os.environ.get("MAX_DETAILS_PER_PORTAL")
+        if env_cap and env_cap.isdigit() and int(env_cap) > 0:
+            settings["max_details_per_employer"] = int(env_cap)
 
         def work(emp):
             is_wd = self._is_workday_target(emp)
@@ -410,6 +413,7 @@ class Scan:
         nothing more is sent to it until a pause has passed. A portal that is partly read keeps its turn;
         one that gave nothing goes to the back."""
         queue, results, refusals, made = list(emps), {}, 0, Counter()
+        pause = float(os.environ.get("WD_CLUSTER_PAUSE", self.CLUSTER_PAUSE))
         while queue:
             emp = queue.pop(0)
             result = work(emp)
@@ -422,9 +426,9 @@ class Scan:
             answered = result[4] > 1 and emp["ats"]["type"] == "workday"  # only this reader can continue where it stopped
             queue.insert(0 if answered else len(queue), emp)
             refusals = 1 if answered else refusals + 1
-            if refusals >= self.CLUSTER_MAX_REFUSALS or budget.left < self.CLUSTER_PAUSE + 30:
+            if refusals >= self.CLUSTER_MAX_REFUSALS or budget.left < pause + 30:
                 break
-            time.sleep(self.CLUSTER_PAUSE)
+            time.sleep(pause)
         for emp in queue:
             results.setdefault(emp["id"], (emp, [], {"state": "waiting", "coverage_limit": "due, but Workday refused this scan before its turn"}, now_utc(), 0))
         return list(results.values())

@@ -155,17 +155,41 @@ jobs:
   # Workday limits GitHub's shared servers, and how much gets through varies a lot between runs. Every
   # portal that is due is queued, longest-waiting first; each cluster stops after repeated refusals.
   # The dependable way to read all of them is "python -m scanner.workday_local" on the owner's computer.
-  ats_wd:
+  ats_wd1:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/ats-shard.yml
     with:
-      slice: 'wd'
+      slice: 'wd1'
       mode: 'workday'
+      start: '0'
+      end: '60'
       rotate: '400'
-      minutes: 75  # a slow trickle; the LinkedIn batches running alongside take longer than this
+      minutes: 60
+  ats_wd2:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    uses: ./.github/workflows/ats-shard.yml
+    with:
+      slice: 'wd2'
+      mode: 'workday'
+      start: '60'
+      end: '120'
+      rotate: '400'
+      minutes: 60
+  ats_wd3:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    uses: ./.github/workflows/ats-shard.yml
+    with:
+      slice: 'wd3'
+      mode: 'workday'
+      start: '120'
+      end: '400'
+      rotate: '400'
+      minutes: 60
   scan:
-    needs: [gate, shard1, shard2, shard3, shard4, shard5, shard6, ats_nonwd, ats_wd]
+    needs: [gate, shard1, shard2, shard3, shard4, shard5, shard6, ats_nonwd, ats_wd1, ats_wd2, ats_wd3]
     if: always() && !cancelled() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 165 || 85 }}

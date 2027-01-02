@@ -1341,6 +1341,28 @@ class CoverageRecoveryTests(unittest.TestCase):
             self.assertIn(f"\n  shard{i}:\n", flow)
         self.assertNotIn("prior_guard:", flow)
 
+    def test_workflow_has_3_parallel_workday_shards(self):
+        flow = (common.ROOT / ".github/workflows/scan.yml").read_text(encoding="utf-8")
+        for i, lo, hi in ((1, "0", "60"), (2, "60", "120"), (3, "120", "400")):
+            self.assertIn(f"\n  ats_wd{i}:\n", flow)
+            self.assertIn(f"start: '{lo}'", flow)
+            self.assertIn(f"end: '{hi}'", flow)
+        self.assertIn("ats_wd1, ats_wd2, ats_wd3", flow)
+
+    def test_workday_local_is_fresh(self):
+        from scanner import workday_local
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "workday_local.json.gz"
+            now = datetime(2027, 1, 2, 12, 0, tzinfo=timezone.utc)
+            self.assertFalse(workday_local.is_fresh(p, 10.0, now)[0])
+            s = make_scan()
+            s.started = now - timedelta(hours=3)
+            s.write_ats_shard(p)
+            self.assertTrue(workday_local.is_fresh(p, 10.0, now)[0])
+            s.started = now - timedelta(hours=12)
+            s.write_ats_shard(p)
+            self.assertFalse(workday_local.is_fresh(p, 10.0, now)[0])
+
     def test_http_clears_cookies_and_retries_429_with_backoff(self):
         http = common.Http(
             min_gap=0, max_gap=0, retry_throttled=True, default_retries=5,
