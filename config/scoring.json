@@ -11,6 +11,7 @@
  },
  "experience": {
   "min_years": 8,
+  "min_range_floor": 6,
   "max_plausible_years": 25
  },
  "bands": [
@@ -85,7 +86,14 @@
     "supply chain analyst",
     "revenue analyst",
     "growth analyst",
-    "data analytics"
+    "data analytics",
+    "(lead|principal|staff|chief).{0,10}analyst",
+    "head of (credit|risk|bi|insights|reporting|pricing|decision)",
+    "(lead|head|director|vp|avp|manager).{0,10}\\bbi\\b",
+    "\\bbi\\b.{0,10}(lead|head|director|vp|avp|manager)",
+    "(pricing|revenue|portfolio|mis|insights|reporting) (manager|director|head|lead|vp|avp)",
+    "data governance",
+    "data strategy"
    ],
    "cap": 100
   },
@@ -94,6 +102,12 @@
    "label": "Credit / model risk title",
    "patterns": [
     "credit risk",
+    "credit.{0,6}risk",
+    "market.{0,12}risk",
+    "liquidity risk",
+    "risk (manager|director|head|vp|avp|lead|mining|advisory)",
+    "fraud (manager|director|head|lead|vp|avp|operations|investigations)",
+    "applied scientist.{0,25}(risk|analy|data|fraud|pricing|credit)",
     "model risk",
     "model validation",
     "risk model",
@@ -226,11 +240,11 @@
    "C#": "(?<!\\w)c#(?!\\w)",
    "JavaScript": "\\bjavascript\\b",
    "TypeScript": "\\btypescript\\b",
-   "Go": "\\bgolang\\b|(?-i:\\bGo\\b)(?!\\s+(?:to|for|beyond|above|through|into|with|on|live|ahead|back|down|up|out|over|under|away|about|around|against|along|at|by|from|in|of|off|near|fast|far|deep|all|the|a|an|that|this|these|those|getter))",
+   "Go": "\\bgolang\\b|(?-i:\\bGo\\b)(?![-–]to)(?!\\s+(?:to|for|beyond|above|through|into|with|on|live|ahead|back|down|up|out|over|under|away|about|around|against|along|at|by|from|in|of|off|near|fast|far|deep|all|the|a|an|that|this|these|those|getter))",
    "Rust": "\\brust\\b",
    "Ruby": "\\bruby\\b",
    "PHP": "\\bphp\\b",
-   "Swift": "(?-i:\\bSwift\\b)",
+   "Swift": "(?-i:\\bSwift\\b)(?=\\s*(?:[,/)]|programming|language|iOS|UI|developer|SDK|code|\\bor\\s+(?:Kotlin|Objective-C)))",
    "Kotlin": "\\bkotlin\\b",
    "Scala": "\\bscala\\b",
    "Perl": "\\bperl\\b",
@@ -410,7 +424,7 @@
     "points": 1
    }
   ],
-  "unknown_applicant_points": 1
+  "unknown_applicant_points": 2
  },
  "exclusions": [
   {

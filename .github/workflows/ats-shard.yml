@@ -45,6 +45,9 @@ jobs:
           ROTATE: ${{ inputs.rotate }}
           MINUTES: ${{ inputs.minutes }}
           SHARD: ats-shard-${{ inputs.slice }}.json
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
         run: |
           ARGS=(--ats-mode "$MODE" --ats-start "$START" --ats-shard-out "$SHARD" --ats-minutes "$MINUTES" --workday-rotate "$ROTATE")
           if [ -n "$END" ]; then

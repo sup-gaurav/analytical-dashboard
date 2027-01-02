@@ -993,6 +993,23 @@ function viewCoverage() {
       <div class="panel pad"><h3 class="h3">Phases</h3>${(st.phases || []).map(p => `<div class="phase"><span class="n">${esc(p.id)}</span><div><b>${esc(p.name)}</b><div class="d">${esc(phaseDetail(p))}</div></div><div class="nowrap">${stateTag(p.state)} <span class="muted">${p.seconds != null ? Math.round(p.seconds) + 's' : ''}</span></div></div>`).join('')}</div>
       <div class="panel pad"><h3 class="h3">Run history</h3>${hist.length ? `<div class="scrollx"><table style="margin-top:8px"><thead><tr><th>Scan</th><th class="num">${S.cfg.scoring.windows.primary_hours}h</th><th class="num">${S.cfg.scoring.windows.secondary_hours}h</th><th class="num">LinkedIn</th><th class="num">Portals</th><th class="num">Min</th></tr></thead><tbody>${hist.map(h => `<tr><td>${esc(fmtIST(h.started))}<div class="sub">${esc(h.trigger)}</div></td><td class="num">${h.qualified_primary}</td><td class="num">${h.qualified_secondary}</td><td class="num">${h.linkedin_ok}/${h.linkedin_queries}</td><td class="num">${h.ats_ok}</td><td class="num">${Math.round(h.duration_seconds / 60)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">No history yet.</p>'}</div>
     </div>
+    <details class="fold" data-testid="fold-funnel"><summary>Funnel &amp; exclusions breakdown <span>${fn.published ?? 0} published · ${fn.qualified_total ?? 0} qualified · ${capN(qs)} capped LinkedIn queries</span></summary><div class="tablewrap"><table><thead><tr><th>Bucket</th><th class="num">Count</th><th>Notes</th></tr></thead><tbody>${(() => {
+      const jobs = S.jobs || [];
+      const counts = {};
+      for (const j of jobs) { const k = j.excluded || 'qualified'; counts[k] = (counts[k] || 0) + 1; }
+      const noDesc = jobs.filter(j => (j.desc_chars || 0) < 200).length;
+      const noDescAnalyst = jobs.filter(j => j.excluded === 'analyst_level' && (j.desc_chars || 0) < 200).length;
+      const rows = [
+        ['Qualified (active)', counts.qualified || 0, `${fn.qualified_primary ?? 0} in ${S.cfg.scoring.windows.primary_hours}h · ${fn.qualified_secondary ?? 0} in ${S.cfg.scoring.windows.secondary_hours}h`],
+        ['Excluded: low experience', counts.low_experience || 0, `Below ${S.cfg.scoring.experience?.min_years || 8}+ yrs bar (ranges spanning ${S.cfg.scoring.experience?.min_years || 8}+ yrs with floor ${S.cfg.scoring.experience?.min_range_floor || 6}+ are approved)`],
+        ['Excluded: analyst / ungraded', counts.analyst_level || 0, `${noDescAnalyst} missing full description (< 200 chars)`],
+        ['Excluded: below threshold', counts.below_threshold || 0, `Score < ${S.cfg.scoring.threshold}`],
+        ['Excluded: junior / intern', counts.junior || 0, ''],
+        ['Unread descriptions (all)', noDesc, `${jobs.length} total published`],
+        ['Capped LinkedIn queries', capN(qs), 'Reached max_pages limit'],
+      ];
+      return rows.map(([k, c, n]) => `<tr><td><b>${esc(k)}</b></td><td class="num">${c}</td><td class="sub">${esc(n)}</td></tr>`).join('');
+    })()}</tbody></table></div></details>
     <details class="fold" data-testid="fold-company-queries"><summary>LinkedIn company queries <span>${cq.length} shown, ${gaps(cq)} with gaps${capN(cq) ? `, ${capN(cq)} reached the page limit` : ''}</span></summary>${qTable(cq)}</details>
     <details class="fold" data-testid="fold-skill-queries"><summary>LinkedIn skill queries <span>${sq.length} shown, ${gaps(sq)} with gaps${capN(sq) ? `, ${capN(sq)} reached the page limit` : ''}</span></summary>${qTable(sq)}</details>
     <details class="fold" data-testid="fold-portals"><summary>Career portal feeds <span>${atsFiltered.length} shown · ${at.ok ?? 0} of ${at.configured ?? 0} answering</span></summary><div class="tablewrap"><table><thead><tr><th>Employer</th><th>System</th><th>State</th><th class="num">Relevant India roles read</th><th>Detail</th></tr></thead><tbody>${atsFiltered.map(([id, a]) => `<tr><td><b>${esc(a.name || emp(id)?.name || id)}</b></td><td>${esc(pname(a.type))}</td><td>${stateTag(a.state)}</td><td class="num">${a.listings_read === false ? '—' : a.returned ?? '—'}</td><td class="sub">${esc([a.error, a.coverage_limit, a.india_observed != null ? `${a.india_observed} India locations observed in index` : '', a.qualified_primary != null ? `${a.qualified_primary} passed in ${S.cfg.scoring.windows.primary_hours}h` : ''].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody></table></div></details>

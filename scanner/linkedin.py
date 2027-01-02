@@ -28,7 +28,7 @@ def resolve_company_ids(http: Http, names: list[str], accept) -> list[dict]:
     """
     found, seen = [], set()
     for name in names:
-        resp = http.get(TYPEAHEAD_API, params={"typeaheadType": "COMPANY", "query": name}, retries=0)
+        resp = http.get(TYPEAHEAD_API, params={"typeaheadType": "COMPANY", "query": name}, retries=3)
         if resp.status_code != 200:
             raise ConnectionError(f"company lookup: HTTP {resp.status_code}")
         try:

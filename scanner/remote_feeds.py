@@ -18,6 +18,12 @@ _HIMALAYAS_TERMS = (
     "business intelligence",
     "sas",
     "reporting",
+    "data analyst",
+    "business analyst",
+    "credit risk",
+    "decision science",
+    "pricing",
+    "insights",
 )
 _JOBICY_TAGS = ("analytics", "data", "business", "finance")
 _WWR_FEEDS = (
@@ -424,6 +430,151 @@ def workingnomads(http: Http, emp: dict, cfg: dict, terms, settings: dict, budge
     return rows, "ok"
 
 
+def arbeitnow(http: Http, emp: dict, cfg: dict, terms, settings: dict, budget: Budget):
+    from . import ats
+
+    rows, seen = [], set()
+    ok_calls = 0
+    for page in (1, 2, 3):
+        if budget.spent:
+            return rows, "budget_exhausted"
+        try:
+            resp = http.get("https://www.arbeitnow.com/api/job-board-api", params={"page": page}, headers={"Accept": "application/json"})
+        except Exception:
+            continue
+        if resp.status_code != 200:
+            if page == 1:
+                return [], f"http_{resp.status_code}"
+            break
+        try:
+            data = resp.json()
+        except ValueError:
+            continue
+        jobs = data.get("data") if isinstance(data, dict) else None
+        if not isinstance(jobs, list):
+            continue
+        ok_calls += 1
+        if not jobs:
+            break
+        for job in jobs:
+            if not isinstance(job, dict):
+                continue
+            title = html.unescape(str(job.get("title") or "")).strip()
+            if not title or not ats.RELEVANT.search(title):
+                continue
+            loc = str(job.get("location") or "").strip()
+            is_rem = bool(job.get("remote"))
+            if is_rem and not loc:
+                loc = "Remote"
+            if not is_eligible_remote_geo("Remote" if is_rem and not ats._is_india(loc) and not ats.GULF_TARGET.search(loc) else loc):
+                continue
+            if not is_rem and not ats._is_india(loc) and not ats.GULF_TARGET.search(loc):
+                continue
+            slug = str(job.get("slug") or "")
+            link = str(job.get("url") or "").strip()
+            jid = slug or stable_id(link or title)
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            company = html.unescape(str(job.get("company_name") or "")).strip() or "Unknown"
+            desc = clean_text(str(job.get("description") or ""))
+            posted_iso = _epoch_iso(job.get("created_at"))
+            rows.append(ats._row(
+                company, title, _loc_label(loc if not is_rem else (loc or "Remote")), link, jid, "arbeitnow",
+                description=desc, posted_iso=posted_iso,
+                work_mode="remote" if is_rem else None, apply_url=link,
+            ))
+    if not ok_calls:
+        return [], "error"
+    return rows, "ok"
+
+
+def adzuna(http: Http, emp: dict, cfg: dict, terms, settings: dict, budget: Budget):
+    import os
+    from . import ats
+
+    app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
+    app_key = os.environ.get("ADZUNA_APP_KEY", "").strip()
+    if not app_id or not app_key:
+        return [], "not_configured"
+    queries = ("VP Director Analytics", "Head of Analytics SAS", "Senior Manager Analytics SQL Python", "Credit Risk Analytics Manager")
+    rows, seen, ok_calls = [], set(), 0
+    for q in queries:
+        if budget.spent:
+            return rows, "budget_exhausted"
+        try:
+            resp = http.get(
+                "https://api.adzuna.com/v1/api/jobs/in/search/1",
+                params={"app_id": app_id, "app_key": app_key, "what": q, "results_per_page": 30, "content-type": "application/json"},
+                headers={"Accept": "application/json"},
+            )
+        except Exception:
+            continue
+        if resp.status_code != 200:
+            continue
+        try:
+            results = resp.json().get("results") or []
+        except ValueError:
+            continue
+        ok_calls += 1
+        for job in results:
+            jid = str(job.get("id") or "")
+            title = html.unescape(str(job.get("title") or "")).strip()
+            if not jid or jid in seen or not ats.RELEVANT.search(title):
+                continue
+            seen.add(jid)
+            company = html.unescape(str((job.get("company") or {}).get("display_name") or "Unknown")).strip()
+            loc = str((job.get("location") or {}).get("display_name") or "India").strip()
+            link = str(job.get("redirect_url") or "").strip()
+            desc = clean_text(str(job.get("description") or ""))
+            posted_iso = str(job.get("created") or "").strip() or None
+            rows.append(ats._row(company, title, loc, link, jid, "adzuna", description=desc, posted_iso=posted_iso, apply_url=link))
+    if not ok_calls:
+        return [], "error"
+    return rows, "ok"
+
+
+def jooble(http: Http, emp: dict, cfg: dict, terms, settings: dict, budget: Budget):
+    import os
+    from . import ats
+
+    api_key = os.environ.get("JOOBLE_API_KEY", "").strip()
+    if not api_key:
+        return [], "not_configured"
+    queries = (("analytics director", "India"), ("sas analytics manager", "India"), ("credit risk analytics", "India"), ("analytics manager", "Dubai"))
+    rows, seen, ok_calls = [], set(), 0
+    for kw, loc in queries:
+        if budget.spent:
+            return rows, "budget_exhausted"
+        try:
+            resp = http.post(f"https://jooble.org/api/{api_key}", json={"keywords": kw, "location": loc, "page": 1}, headers={"Content-Type": "application/json", "Accept": "application/json"})
+        except Exception:
+            continue
+        if resp.status_code != 200:
+            continue
+        try:
+            jobs = resp.json().get("jobs") or []
+        except ValueError:
+            continue
+        ok_calls += 1
+        for job in jobs:
+            link = str(job.get("link") or "").strip()
+            jid = str(job.get("id") or stable_id(link))
+            title = html.unescape(str(job.get("title") or "")).strip()
+            if not jid or jid in seen or not ats.RELEVANT.search(title):
+                continue
+            seen.add(jid)
+            company = html.unescape(str(job.get("company") or "Unknown")).strip()
+            place = str(job.get("location") or loc).strip()
+            desc = clean_text(str(job.get("snippet") or ""))
+            updated = str(job.get("updated") or "").strip()
+            posted_iso = updated if "T" in updated else (f"{updated[:10]}T00:00:00Z" if len(updated) >= 10 else None)
+            rows.append(ats._row(company, title, place, link, jid, "jooble", description=desc, posted_iso=posted_iso, apply_url=link))
+    if not ok_calls:
+        return [], "error"
+    return rows, "ok"
+
+
 REMOTE_ADAPTERS = {
     "himalayas": himalayas,
     "remotive": remotive,
@@ -431,4 +582,7 @@ REMOTE_ADAPTERS = {
     "weworkremotely": weworkremotely,
     "remoteok": remoteok,
     "workingnomads": workingnomads,
+    "arbeitnow": arbeitnow,
+    "adzuna": adzuna,
+    "jooble": jooble,
 }

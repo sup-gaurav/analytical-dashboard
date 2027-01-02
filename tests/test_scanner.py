@@ -138,11 +138,55 @@ class ScoringTests(unittest.TestCase):
         self.assertIsNone(job["excluded"])
 
     def test_experience_filter_excludes_below_8_years(self):
-        for phrase in ("5-6 years of experience", "3-5 years experience", "5+ years of experience", "7-10 years of relevant experience"):
+        for phrase in ("5-6 years of experience", "3-5 years experience", "5+ years of experience", "5-7 years of relevant experience"):
             with self.subTest(phrase=phrase):
                 desc = f"Lead analytics and reporting teams. Requirements: {phrase} in SQL, SAS, and Python. " * 2
                 job = score("Senior Manager - Analytics", "Barclays", description=desc, applicants_n=10)
                 self.assertEqual(job["excluded"], "low_experience")
+
+    def test_experience_filter_approves_senior_ranges_spanning_8_plus(self):
+        for phrase in ("6-10 years of experience", "7-10 years of relevant experience", "7-8 years of experience"):
+            with self.subTest(phrase=phrase):
+                desc = f"Lead analytics and reporting teams. Requirements: {phrase} in SQL, SAS, and Python. " * 2
+                job = score("AVP - Analytics", "Barclays", description=desc, applicants_n=10)
+                self.assertIsNone(job["excluded"])
+        for phrase in ("4-8 years of experience", "5-8 years of experience"):
+            with self.subTest(phrase=phrase):
+                desc = f"Lead analytics and reporting teams. Requirements: {phrase} in SQL, SAS, and Python. " * 2
+                job = score("Senior Manager - Analytics", "Barclays", description=desc, applicants_n=10)
+                self.assertEqual(job["excluded"], "low_experience")
+
+    def test_swift_banking_and_go_to_market_not_penalized(self):
+        desc_bank = "10+ years experience. Lead analytics for SWIFT payment messaging, Swift GPI, and Go-to-market reporting with SAS, Python, and SQL. " * 2
+        j = score("Director, Business Analytics", "Citi", description=desc_bank, applicants_n=10)
+        self.assertEqual(j["penalized"], [])
+        desc_ios = "10+ years experience. Build analytics apps in Swift programming language and Kotlin with Python and SQL. " * 2
+        j2 = score("Director, Business Analytics", "Citi", description=desc_ios, applicants_n=10)
+        self.assertIn("Swift", j2["penalized"])
+
+    def test_expanded_senior_titles_and_gcc_source_credit(self):
+        for title in ("Head of Credit & Risk", "Lead Analyst", "Principal Analyst, Sales Operations",
+                      "Pricing Manager", "Lead - BI & Power Apps", "Director, Market and Liquidity Risk Manager"):
+            with self.subTest(title=title):
+                self.assertIsNotNone(SCORER.role_fit(title)[0])
+        desc = "10+ years of experience with SAS, Python, SQL, and Advanced Excel. " * 2
+        amgen = score("Director, Analytics", "Amgen", description=desc, applicants_n=10)
+        self.assertEqual(amgen["score"]["employer"], 9)
+
+    def test_ats_india_matches_states_and_jsonld_date(self):
+        self.assertTrue(ats._is_india("Telangana"))
+        self.assertTrue(ats._is_india("Karnataka"))
+        html_doc = '<script type="application/ld+json">{"@type": "JobPosting", "datePosted": "2027-01-01T10:00:00Z"}</script>'
+        self.assertEqual(ats._extract_jsonld_date(html_doc), "2027-01-01")
+
+    def test_optional_aggregators_return_not_configured_without_env(self):
+        from scanner import remote_feeds
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ADZUNA_APP_ID", None)
+            os.environ.pop("ADZUNA_APP_KEY", None)
+            os.environ.pop("JOOBLE_API_KEY", None)
+            self.assertEqual(remote_feeds.adzuna(None, {}, {}, [], {}, common.Budget(10)), ([], "not_configured"))
+            self.assertEqual(remote_feeds.jooble(None, {}, {}, [], {}, common.Budget(10)), ([], "not_configured"))
 
     def test_experience_filter_approves_8_plus_and_uses_highest_min(self):
         for phrase in ("8+ years of experience", "8-12 years of experience", "10+ years in analytics and 3+ years in Python"):

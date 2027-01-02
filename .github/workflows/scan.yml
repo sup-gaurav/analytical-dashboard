@@ -107,42 +107,42 @@ jobs:
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '1'
-      bounds: '0 38 0 6'
+      bounds: '0 38 0 8'
   shard2:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '2'
-      bounds: '38 76 6 12'
+      bounds: '38 76 8 16'
   shard3:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '3'
-      bounds: '76 114 12 18'
+      bounds: '76 114 16 24'
   shard4:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '4'
-      bounds: '114 152 18 24'
+      bounds: '114 152 24 32'
   shard5:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '5'
-      bounds: '152 190 24 30'
+      bounds: '152 190 32 40'
   shard6:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     uses: ./.github/workflows/linkedin-shard.yml
     with:
       slice: '6'
-      bounds: '190 400 30 99'
+      bounds: '190 400 40 99'
   ats_nonwd:
     needs: gate
     if: needs.gate.outputs.run == 'true'

@@ -12,9 +12,9 @@
       "credit risk",
       "model risk"
     ],
-    "max_pages_company": 2,
+    "max_pages_company": 3,
     "company_name_reject": "stadium|plaza|foundation|chapter|lambda|hospital|changers|personal loan|\\bcares\\b|credit cards|\\batm\\b|charitable|university|small businesses|incubator|simpli|wi-?fi|insurance broker|first commonwealth|west state street|bahamas|indonesia|viet ?nam|polska|italia|brasil|france|philippines|sri lanka|canada|\\busa\\b|mobility|acuity, inc|ayco|\\bpage\\b|fort ?,",
-    "max_pages_skill": 2,
+    "max_pages_skill": 4,
     "skill_queries": [
       {"id": "S01", "set": "Leadership analytics", "label": "VP / Head of Analytics", "keywords": "(\"VP\" OR \"Vice President\" OR \"SVP\" OR \"Head\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
       {"id": "S02", "set": "Leadership analytics", "label": "Director of Analytics / BI", "keywords": "(\"Director\" OR \"Associate Director\" OR \"Principal\") AND (\"Analytics\" OR \"Data Analytics\" OR \"Business Intelligence\")"},
@@ -44,7 +44,13 @@
       {"id": "S26", "set": "Credit & model risk", "label": "Credit Risk Modelling / Analytics (Senior)", "keywords": "(\"credit risk\" OR \"risk modeling\" OR \"risk modelling\" OR \"risk analytics\") AND (\"VP\" OR \"Vice President\" OR \"AVP\" OR \"Director\" OR \"Head\" OR \"Senior Manager\" OR \"Manager\" OR \"Lead\")"},
       {"id": "S27", "set": "Credit & model risk", "label": "Model Risk / Model Validation (Senior)", "keywords": "(\"model risk\" OR \"model validation\" OR \"model development\" OR \"quantitative modeling\") AND (\"VP\" OR \"Vice President\" OR \"AVP\" OR \"Director\" OR \"Senior Manager\" OR \"Manager\" OR \"Lead\")"},
       {"id": "S28", "set": "Credit & model risk", "label": "IFRS 9 / Basel / Stress Testing", "keywords": "(\"IFRS 9\" OR \"IFRS9\" OR \"ECL\" OR \"Basel\" OR \"CCAR\" OR \"stress testing\" OR \"scorecard\") AND (\"credit\" OR \"risk\")"},
-      {"id": "S29", "set": "Credit & model risk", "label": "Credit Policy / Risk Strategy / Fraud Analytics", "keywords": "(\"credit policy\" OR \"credit strategy\" OR \"risk strategy\" OR \"underwriting strategy\" OR \"collections strategy\" OR \"fraud analytics\" OR \"portfolio risk\") AND (\"analytics\" OR \"SAS\" OR \"SQL\" OR \"Python\")"}
+      {"id": "S29", "set": "Credit & model risk", "label": "Credit Policy / Risk Strategy / Fraud Analytics", "keywords": "(\"credit policy\" OR \"credit strategy\" OR \"risk strategy\" OR \"underwriting strategy\" OR \"collections strategy\" OR \"fraud analytics\" OR \"portfolio risk\") AND (\"analytics\" OR \"SAS\" OR \"SQL\" OR \"Python\")"},
+      {"id": "S30", "set": "Leadership analytics", "label": "CDO / SVP / EVP / MD Analytics", "keywords": "(\"CDO\" OR \"Chief Data\" OR \"Chief Analytics\" OR \"SVP\" OR \"EVP\" OR \"Managing Director\") AND (\"Analytics\" OR \"Data\" OR \"BI\")"},
+      {"id": "S31", "set": "Specialized leadership", "label": "Pricing, Revenue & Actuarial Analytics Lead", "keywords": "(\"Pricing\" OR \"Revenue\" OR \"Actuarial\" OR \"Portfolio\") AND (\"Analytics\" OR \"Strategy\" OR \"Modelling\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Head\" OR \"Senior Manager\" OR \"Manager\")"},
+      {"id": "S32", "set": "Leadership analytics", "label": "Data Governance & Data Strategy Lead", "keywords": "(\"Data Governance\" OR \"Data Strategy\" OR \"Enterprise Data\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Head\" OR \"Lead\" OR \"Senior Manager\")"},
+      {"id": "S33", "set": "Credit & model risk", "label": "Fraud, Collections & Underwriting Analytics Lead", "keywords": "(\"Fraud\" OR \"Collections\" OR \"Underwriting\") AND (\"Analytics\" OR \"Risk\" OR \"Strategy\") AND (\"Director\" OR \"VP\" OR \"AVP\" OR \"Head\" OR \"Senior Manager\" OR \"Manager\")"},
+      {"id": "S34", "set": "India Metro Leadership", "label": "Bengaluru / Mumbai / Pune Senior SAS/Python/SQL", "locations": ["Bengaluru", "Mumbai", "Pune"], "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"BI\" OR \"Insights\") AND (\"VP\" OR \"Director\" OR \"AVP\" OR \"Head\" OR \"Senior Manager\")"},
+      {"id": "S35", "set": "India Metro Leadership", "label": "Delhi NCR / Hyderabad / Chennai Senior SAS/Python/SQL", "locations": ["Gurugram", "Hyderabad", "Chennai"], "keywords": "(\"SAS\" OR (\"Python\" AND \"SQL\")) AND (\"Analytics\" OR \"BI\" OR \"Insights\") AND (\"VP\" OR \"Director\" OR \"AVP\" OR \"Head\" OR \"Senior Manager\")"}
     ]
   },
   "ats": {

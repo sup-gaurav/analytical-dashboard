@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 
-from .common import norm, norm_company
+from .common import CONFIG, load_json, norm, norm_company
 
 
 def _rx(pattern: str):
@@ -56,7 +56,14 @@ class Scorer:
         self.tier1_tiers = set(emp_cfg["tier1_firm_tiers"])
         exp_cfg = scoring.get("experience") or {}
         self.min_exp_years = exp_cfg.get("min_years", 8)
+        self.min_range_floor = exp_cfg.get("min_range_floor", 6)
         self.max_exp_years = exp_cfg.get("max_plausible_years", 25)
+        self.gcc_source_names = set()
+        for src_emp in (load_json(CONFIG / "gcc_listing_sources.json", []) or []):
+            nm = src_emp.get("name") or ""
+            if nm:
+                self.gcc_source_names.add(norm(nm))
+                self.gcc_source_names.add(norm_company(nm))
 
     # ------------------------------------------------------------ experience
     _EXP_RANGE_RX = re.compile(
@@ -82,6 +89,12 @@ class Scorer:
     )
     _EXP_IGNORE_AFTER_RX = re.compile(
         r"^\s*(?:of\s+)?(?:[\w-]+\s+){0,2}(?:heritage|history|legacy|roadmap|strategy|plan|vision|bond|term|period|warranty|lease|anniversary|old|track record|excellence|innovation)\b",
+        re.I,
+    )
+
+    _EXP_WORD_NUM_MAP = {"eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15}
+    _EXP_WORD_NUM_RX = re.compile(
+        r"\b(eight|nine|ten|eleven|twelve|fifteen)\s*\+?\s*(?:years?|yrs?\.?)\s*(?:of\s+)?(?:[\w/&,-]+\s+){0,4}?(?:experience|exp\.?)\b",
         re.I,
     )
 
@@ -125,6 +138,8 @@ class Scorer:
             if re.search(r"(?:-|–|—|\bto\b)\s*$", text[max(0, m.start() - 6):m.start()], re.I):
                 continue
             consider(int(m.group(1)), None, m.start(), m.end(), need_ctx=False)
+        for m in self._EXP_WORD_NUM_RX.finditer(text):
+            consider(self._EXP_WORD_NUM_MAP[m.group(1).lower()], None, m.start(), m.end(), need_ctx=False)
 
         if not candidates:
             return None
@@ -269,6 +284,8 @@ class Scorer:
 
         if emp:
             emp_pts = emp.get("points") or cfg["employer"]["tier_points"].get(emp["tier"], 10)
+        elif norm(job.get("company", "")) in self.gcc_source_names or norm_company(job.get("company", "")) in self.gcc_source_names:
+            emp_pts = 9
         else:
             emp_pts = cfg["employer"]["non_target_financial"] if self.fin_rx.search(job.get("company", "") + " " + (job.get("industries") or "")) else cfg["employer"]["non_target_other"]
 
@@ -296,12 +313,18 @@ class Scorer:
         is_exec_or_avp = level_idx in (0, 1)
         is_senior_li = li_sen in ("director", "executive")
 
+        exp_ok = bool(
+            exp and (
+                exp["min"] >= self.min_exp_years
+                or (exp["max"] is not None and exp["max"] >= self.min_exp_years and exp["min"] >= self.min_range_floor)
+            )
+        )
         excluded = None
         if not place["india"]:
             excluded = "non_india"
         if not excluded:
             excluded = self.title_exclusion(title, emp)
-        if not excluded and exp and exp["min"] < self.min_exp_years:
+        if not excluded and exp and not exp_ok:
             excluded = "low_experience"
         if not excluded and li_sen in ("entry level", "internship") and not is_exec_or_avp:
             excluded = "junior"
@@ -309,9 +332,9 @@ class Scorer:
             (level and level.get("require_min_exp"))
             or (level is None and cfg["seniority"].get("unknown_require_min_exp"))
         ):
-            if not (exp and exp["min"] >= self.min_exp_years) and not is_senior_li:
+            if not exp_ok and not is_senior_li:
                 excluded = "analyst_level"
-        if not excluded and li_sen == "associate" and level_idx not in (0, 1, 2, 3) and not (exp and exp["min"] >= self.min_exp_years):
+        if not excluded and li_sen == "associate" and level_idx not in (0, 1, 2, 3) and not exp_ok:
             excluded = "analyst_level"
         if (not excluded and cls == "adjacent" and read and core_hits < role_cfg["context_core_hits"]
                 and not re.search(role_cfg["context_title"], title.lower())):

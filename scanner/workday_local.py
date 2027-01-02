@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None):
     parser.add_argument("--minutes", type=float, default=45, help="time limit for the scan (default 45)")
     parser.add_argument("--min-portals", type=int, default=20, help="publish only if at least this many portals were read")
     parser.add_argument("--min-age-hours", type=float, default=0.0, help="skip if existing shard is newer than this many hours")
-    parser.add_argument("--max-details-per-portal", type=int, default=3, help="detail fetches per portal (default 3)")
+    parser.add_argument("--max-details-per-portal", type=int, default=10, help="detail fetches per portal (default 10)")
     parser.add_argument("--cluster-pause", type=int, default=45, help="seconds to pause a Workday cluster after 429 (default 45)")
     parser.add_argument("--log-file", default=None, help="optional log file path")
     parser.add_argument("--no-push", action="store_true", help="scan and save the file, but do not commit or push")

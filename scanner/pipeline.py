@@ -127,7 +127,7 @@ class Scan:
         # pages that share an employer's name but are not the employer (stadiums, fan pages, foreign branches)
         reject = re.compile(self.search["linkedin"].get("company_name_reject") or r"(?!)", re.I)
         for q in queries:
-            if budget.spent or self.guard.events or self.guard.aborted or stats["attempted"] >= 5:
+            if budget.spent or self.guard.aborted or stats["attempted"] >= 15:
                 break
             emp = employers[q["employer_id"]]
             entry = self.archive["learned"].setdefault(emp["id"], {})
@@ -450,10 +450,10 @@ class Scan:
 
     def portal_counts(self) -> dict:
         """Portals contacted in this scan and how many answered; portals that were not due are not failures."""
-        tried = [s for s in self.ats_status.values() if s["state"] not in ("not_due", "waiting", "skipped_missing_shard")]
+        tried = [s for s in self.ats_status.values() if s["state"] not in ("not_due", "not_configured", "waiting", "skipped_missing_shard")]
         ok = sum(1 for s in tried if s["state"] in self.READ_STATES)
         missing = any(s["state"] in ("waiting", "skipped_missing_shard") for s in self.ats_status.values())
-        return {"tried": len(tried), "ok": ok, "not_due": sum(1 for s in self.ats_status.values() if s["state"] == "not_due"),
+        return {"tried": len(tried), "ok": ok, "not_due": sum(1 for s in self.ats_status.values() if s["state"] in ("not_due", "not_configured")),
                 "state": "not_run" if not self.ats_status else "failed" if not ok else "partial" if ok < len(tried) or missing else "ok"}
 
     def write_ats_shard(self, path: Path):

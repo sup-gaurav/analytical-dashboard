@@ -3606,5 +3606,32 @@
       "site": "GMI_External_Careers",
       "verified": true
     }
+  },
+  {
+    "id": "arbeitnow-remote",
+    "name": "Arbeitnow (Remote)",
+    "careers_url": "https://www.arbeitnow.com/",
+    "ats": {
+      "type": "arbeitnow",
+      "verified": true
+    }
+  },
+  {
+    "id": "adzuna-india",
+    "name": "Adzuna India",
+    "careers_url": "https://www.adzuna.in/",
+    "ats": {
+      "type": "adzuna",
+      "verified": true
+    }
+  },
+  {
+    "id": "jooble-india",
+    "name": "Jooble India/Gulf",
+    "careers_url": "https://in.jooble.org/",
+    "ats": {
+      "type": "jooble",
+      "verified": true
+    }
   }
 ]
